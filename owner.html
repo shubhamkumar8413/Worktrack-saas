@@ -26,7 +26,7 @@
 
             const basePage = (window.location.pathname.includes('owner.html') && window.location.hostname === '')
                 ? 'worktrack_mvp.html'
-                : 'index.html';
+                : 'app.html';
 
             if (secretKey === 'WT9988') {
                 document.getElementById('owner-frame').src = `${basePage}?app=owner&key=WT9988`;
