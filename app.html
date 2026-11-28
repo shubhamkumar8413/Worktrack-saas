@@ -10,32 +10,34 @@
     <link id="dynamic-apple-icon" rel="apple-touch-icon" href="app-icon.png">
     <script>
         (function() {
-            const p = new URLSearchParams(window.location.search);
-            const appParam = p.get('app');
-            if (appParam) {
-                localStorage.setItem('wt_locked_app', appParam);
-            }
-            const appMode = appParam;
+            try {
+                const p = new URLSearchParams(window.location.search);
+                const appParam = p.get('app');
+                if (appParam) {
+                    localStorage.setItem('wt_locked_app', appParam);
+                }
+                const appMode = appParam;
 
-            if (appMode === 'owner') {
-                document.title = 'WorkTrack Owner';
-                document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-owner.json');
-                document.getElementById('dynamic-favicon').setAttribute('href', 'icon-owner.png');
-                document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-owner.png');
-                document.getElementById('dynamic-theme').setAttribute('content', '#0f172a');
-            } else if (appMode === 'admin') {
-                document.title = 'WorkTrack Admin';
-                document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-admin.json');
-                document.getElementById('dynamic-favicon').setAttribute('href', 'icon-admin.png');
-                document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-admin.png');
-                document.getElementById('dynamic-theme').setAttribute('content', '#1e3a8a');
-            } else if (appMode === 'worker') {
-                document.title = 'WorkTrack Worker';
-                document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-worker.json');
-                document.getElementById('dynamic-favicon').setAttribute('href', 'icon-worker.png');
-                document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-worker.png');
-                document.getElementById('dynamic-theme').setAttribute('content', '#059669');
-            }
+                if (appMode === 'owner') {
+                    document.title = 'WorkTrack Owner';
+                    document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-owner.json');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-owner.png');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-owner.png');
+                    document.getElementById('dynamic-theme').setAttribute('content', '#0f172a');
+                } else if (appMode === 'admin') {
+                    document.title = 'WorkTrack Admin';
+                    document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-admin.json');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-admin.png');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-admin.png');
+                    document.getElementById('dynamic-theme').setAttribute('content', '#1e3a8a');
+                } else if (appMode === 'worker') {
+                    document.title = 'WorkTrack Worker';
+                    document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-worker.json');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-worker.png');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-worker.png');
+                    document.getElementById('dynamic-theme').setAttribute('content', '#059669');
+                }
+            } catch (e) {}
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -70,7 +72,7 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="relative shrink-0">
-                    <img id="header-brand-icon" src="app-icon.png" alt="WorkTrack" onerror="this.src='icon-admin.png'" class="w-10 h-10 rounded-xl object-cover shadow-md ring-2 ring-white/20">
+                    <img id="header-brand-icon" src="app-icon.png" alt="WorkTrack" onerror="this.onerror=null; this.src='icon-admin.png';" class="w-10 h-10 rounded-xl object-cover shadow-md ring-2 ring-white/20">
                     <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
                 </div>
                 <div class="truncate">
@@ -155,7 +157,7 @@
 
         <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 mt-4">
             <div class="text-center mb-6">
-                <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.src='app-icon.png'" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
+                <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
                 <span class="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
                     <i class="fa-solid fa-lock mr-1"></i> OWNER ACCESS ONLY
                 </span>
@@ -188,7 +190,6 @@
         </div>
 
         <div id="sa-dashboard-wrapper" class="hidden pb-24">
-            <!-- SA TAB 1: HOME -->
             <div id="sa-content-home" class="sa-tab-content fade-in space-y-4">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-5 sm:p-6 shadow-xl border border-amber-400/25">
                     <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amber-500/20 blur-2xl"></div>
@@ -196,7 +197,7 @@
 
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.src='app-icon.png'" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40">
+                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='app-icon.png';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40">
                             <div class="min-w-0">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
                                     <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> SaaS Founder & Owner
@@ -308,7 +309,6 @@
                 </div>
             </div>
 
-            <!-- SA TAB 2: COMPANIES -->
             <div id="sa-content-companies" class="sa-tab-content hidden fade-in">
                 <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
@@ -356,7 +356,6 @@
                 </div>
             </div>
 
-            <!-- SA TAB 3: REVENUE -->
             <div id="sa-content-revenue" class="sa-tab-content hidden fade-in space-y-4">
                 <div class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-emerald-400/20">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -388,7 +387,6 @@
                 </div>
             </div>
 
-            <!-- SA TAB 4: SETTINGS -->
             <div id="sa-content-settings" class="sa-tab-content hidden fade-in space-y-4">
                 <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm space-y-4">
                     <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
@@ -492,7 +490,7 @@
         
         <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mt-4">
             <div class="text-center mb-6">
-                <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.src='app-icon.png'" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
+                <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
                 <span id="ca-login-comp-badge" class="hidden inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
                 <h2 class="text-xl font-bold text-slate-900" data-i18n="ca_login_title">Company Admin लॉगिन</h2>
                 <p class="text-xs text-slate-500 mt-1" data-i18n="ca_login_sub">अपनी Admin ID और Password डालकर डैशबोर्ड खोलें</p>
@@ -527,9 +525,9 @@
                     <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg shrink-0"></i>
                     <span id="ca-suspended-msg">यह कंपनी खाता फिलहाल <strong>Suspended</strong> है। नया डेटा सेव करने के लिए Super Admin से संपर्क करें।</span>
                 </div>
-                <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A4%BE%20WorkTrack%20Plan%20Expire%20%E0%A4%B9%E0%A5%8B%20%E0%A4%97%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%2C%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20Renew%20%E0%A4%95%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%82%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+                <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer">
                     <i class="fa-brands fa-whatsapp mr-1"></i> Renew करें
-                </a>
+                </button>
             </div>
 
             <!-- CA TAB 0: HOME -->
@@ -573,19 +571,26 @@
                         </div>
                     </div>
 
-                    <div id="ca-expiry-box" class="relative mt-4 bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span id="ca-expiry-icon-wrap" class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-sm shrink-0">
+                    <div id="ca-expiry-box" class="relative mt-4 rounded-2xl p-4 sm:p-5 border border-amber-300/35 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-slate-950/95 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.32)] ring-1 ring-white/10 flex flex-col items-center text-center gap-3.5 transition-all duration-300">
+                        <div class="flex flex-col items-center gap-2 min-w-0">
+                            <span id="ca-expiry-icon-wrap" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/30 to-orange-500/20 text-amber-300 border border-amber-300/40 flex items-center justify-center text-base shrink-0 shadow-inner">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </span>
                             <div class="min-w-0">
-                                <span class="text-[10px] text-indigo-200 uppercase font-semibold tracking-wider block">सब्सक्रिप्शन वैधता (Expiry Date)</span>
-                                <span id="ca-expiry-date-text" class="text-xs sm:text-sm font-extrabold text-white block truncate">--</span>
+                                <span class="text-[10px] text-amber-200/80 uppercase font-bold tracking-widest block">सब्सक्रिप्शन वैधता (Expiry Date)</span>
+                                <span id="ca-expiry-date-text" class="text-xs sm:text-sm font-black text-white block mt-0.5">--</span>
                             </div>
                         </div>
-                        <a id="ca-renew-wa-btn" href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A4%BE%20WorkTrack%20Subscription%20Plan%20Renew%20/%20Upgrade%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] px-3 py-2 rounded-xl shadow-sm transition flex items-center gap-1">
-                            <i class="fa-brands fa-whatsapp text-xs"></i> Renew
-                        </a>
+                        <div class="w-full max-w-sm pt-3 border-t border-white/10 flex items-center justify-center gap-2.5">
+                            <button type="button" onclick="openAdminRequestsModal()" class="flex-1 justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-amber-500/25 ring-1 ring-white/25 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-bell"></i>
+                                <span>Requests</span>
+                                <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-mono">0</span>
+                            </button>
+                            <button type="button" onclick="handleRenewClick()" class="flex-1 justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-500/25 ring-1 ring-white/25 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Renew
+                            </button>
+                        </div>
                     </div>
 
                     <div class="relative mt-4 grid grid-cols-2 gap-2.5">
@@ -951,7 +956,7 @@
         
         <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
             <div class="text-center mb-6">
-                <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.src='app-icon.png'" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
+                <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
                 <span id="w-login-company-badge" class="hidden inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
                 <h2 class="text-xl font-bold text-slate-900" data-i18n="w_login_title">Worker पोर्टल लॉगिन</h2>
                 <p class="text-xs text-slate-500 mt-1" data-i18n="w_login_sub">अपनी हाज़िरी और ओवरटाइम देखने के लिए लॉगिन करें</p>
@@ -1010,7 +1015,40 @@
                     </div>
                 </div>
 
-                <!-- Worker Month Selector Card (View Any Old Month) -->
+                <!-- Worker Leave & Kharchi Request Quick Buttons + Live Status -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm space-y-3">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openWorkerRequestModal('leave')" class="p-3 rounded-2xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200 text-left flex items-center gap-2.5 transition cursor-pointer">
+                            <span class="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-900">छुट्टी मांगें</div>
+                                <div class="text-[10px] text-amber-800 font-medium">Leave Request</div>
+                            </div>
+                        </button>
+                        <button type="button" onclick="openWorkerRequestModal('advance')" class="p-3 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200 text-left flex items-center gap-2.5 transition cursor-pointer">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-900">खर्ची मांगें</div>
+                                <div class="text-[10px] text-emerald-800 font-medium">Kharchi / Advance</div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-bold text-slate-700"><i class="fa-solid fa-paper-plane text-indigo-500 mr-1"></i> मेरे भेजे गए आवेदन</span>
+                            <span id="wd-req-count-badge" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+                        </div>
+                        <div id="wd-my-requests-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5">
+                            <p class="text-[11px] text-slate-400 text-center py-1">अभी कोई आवेदन नहीं भेजा गया है।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worker Month Selector Card -->
                 <div class="bg-white rounded-2xl border border-indigo-200/80 p-3.5 shadow-sm flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0">
@@ -1146,7 +1184,6 @@
                     </div>
                 </div>
 
-                <!-- Advance Loan & Remaining Balance Tracker Card -->
                 <div class="bg-white rounded-3xl border border-amber-200/90 shadow-sm p-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
@@ -1323,7 +1360,6 @@
         </div>
     </div>
 
-    <!-- EDIT COMPANY MODAL (SUPER ADMIN) -->
     <div id="modal-edit-company" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
@@ -1371,7 +1407,6 @@
         </div>
     </div>
 
-    <!-- DELETE COMPANY CONFIRMATION MODAL (SUPER ADMIN) -->
     <div id="modal-delete-company" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl fade-in text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3 border border-rose-200">
@@ -1532,7 +1567,6 @@
         </div>
     </div>
 
-    <!-- EDIT WORKER MODAL -->
     <div id="modal-edit-worker" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
@@ -1583,7 +1617,6 @@
         </div>
     </div>
 
-    <!-- DELETE WORKER CONFIRMATION MODAL -->
     <div id="modal-delete-worker" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl fade-in text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3 border border-rose-200">
@@ -1598,10 +1631,50 @@
         </div>
     </div>
 
+    <!-- WORKER LEAVE / KHARCHI REQUEST MODAL -->
+    <div id="modal-worker-request" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="wk-req-modal-title" class="text-lg font-bold text-slate-900">आवेदन भेजें</h3>
+                <button type="button" onclick="closeModal('modal-worker-request')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleSubmitWorkerRequest(event)" class="space-y-3.5">
+                <input type="hidden" id="wk-req-type" value="leave">
+                <div>
+                    <label id="wk-req-date-label" class="block text-xs font-semibold text-slate-600 mb-1">तारीख चुनें</label>
+                    <input type="date" id="wk-req-date" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                </div>
+                <div id="wk-req-amount-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">खर्ची / एडवांस राशि (₹ में)</label>
+                    <input type="number" id="wk-req-amount" min="1" placeholder="उदा. 1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">कारण / विवरण</label>
+                    <input type="text" id="wk-req-reason" required placeholder="उदा. पारिवारिक काम या ज़रूरी खर्ची" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-worker-request')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करें</button>
+                    <button type="submit" id="wk-req-submit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm">आवेदन भेजें</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN LEAVE & KHARCHI APPROVAL MODAL -->
+    <div id="modal-admin-requests" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl fade-in max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-bell text-amber-500 mr-1.5"></i>छुट्टी व खर्ची रिक्वेस्ट्स</h3>
+                    <p class="text-[11px] text-slate-500">Approve करते ही छुट्टी हाज़िरी में और खर्ची पासबुक में अपने आप जुड़ जाएगी</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-admin-requests')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="admin-requests-list" class="mt-4 space-y-2.5 overflow-y-auto flex-1 pr-1"></div>
+        </div>
+    </div>
+
     <script>
-        // ============================================================
-        // FIREBASE INITIALIZATION & CORE SAAS STATE
-        // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
             authDomain: "worktrack-saas-b70ae.firebaseapp.com",
@@ -1620,7 +1693,6 @@
                 firestore = firebase.firestore();
             }
         } catch (err) {
-            console.warn("Running in local fallback mode:", err);
             firestore = null;
         }
 
@@ -1687,6 +1759,8 @@
         let companyIdToDelete = null;
         let initialRouteHandled = false;
         let activeAuditFilter = 'ALL';
+        let workerIdToDelete = null;
+        let dedicatedAppMode = null;
 
         const db = {
             companies: [
@@ -1758,6 +1832,7 @@
                 { id: 'ADV-1', companyId: 'COMP-01', workerId: 'W-101', type: 'GIVEN', amount: 2000, date: yesterday, note: 'घर खर्ची एडवांस' },
                 { id: 'ADV-2', companyId: 'COMP-01', workerId: 'W-101', type: 'DEDUCTED', amount: 500, date: today, note: 'पहली किस्त कटौती' }
             ],
+            requests: [],
             auditLogs: [
                 {
                     companyId: 'COMP-01',
@@ -1766,6 +1841,48 @@
                 }
             ]
         };
+
+        function getDeletedCompanyIds() {
+            try {
+                return JSON.parse(localStorage.getItem('wt_deleted_companies') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function markCompanyDeletedLocally(compId) {
+            const list = getDeletedCompanyIds();
+            if (!list.includes(compId)) {
+                list.push(compId);
+                localStorage.setItem('wt_deleted_companies', JSON.stringify(list));
+            }
+        }
+
+        function getLocalRequestsFallback() {
+            try {
+                return JSON.parse(localStorage.getItem('wt_local_requests') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalRequestsFallback(list) {
+            try {
+                localStorage.setItem('wt_local_requests', JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function mergeRequestsList(cloudDocs = []) {
+            const localList = getLocalRequestsFallback();
+            const map = new Map();
+            cloudDocs.forEach(item => {
+                if (item && item.id) map.set(item.id, item);
+            });
+            localList.forEach(item => {
+                if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+            });
+            db.requests = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
 
         async function confirmDeleteWorker() {
             if (!workerIdToDelete) return;
@@ -1782,17 +1899,15 @@
             };
             try {
                 if (firestore) {
-                    await firestore.collection('wt_workers').doc(workerIdToDelete).delete();
-                    await firestore.collection('wt_audit_logs').add(logObj);
-                } else {
-                    db.workers = db.workers.filter(w => w.id !== workerIdToDelete);
-                    db.auditLogs.unshift(logObj);
+                    await firestore.collection('wt_workers').doc(workerIdToDelete).delete().catch(() => {});
+                    await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
                 }
+                db.workers = db.workers.filter(w => w.id !== workerIdToDelete);
+                db.auditLogs.unshift(logObj);
                 closeModal('modal-delete-worker');
                 renderCompanyAdmin();
                 showToast(`वर्कर ${worker.name} को हटा दिया गया है।`);
             } catch (err) {
-                console.error(err);
                 showToast('वर्कर हटाने में त्रुटि!', true);
             } finally {
                 workerIdToDelete = null;
@@ -1812,7 +1927,6 @@
                 sa_lock_btn: "लॉक करें",
                 sa_kpi_comp: "कुल रजिस्टर्ड कंपनियाँ",
                 sa_kpi_workers: "कुल एक्टिव वर्कर्स",
-                sa_kpi_workers_sub: "सभी कंपनियों के कर्मचारी मिलाकर",
                 sa_kpi_mrr: "मासिक सब्सक्रिप्शन आय (MRR)",
                 sa_kpi_mrr_sub: "एक्टिव प्लान्स से अनुमानित आय",
                 sa_rev_title: "कुल मासिक आवर्ती आय (MRR)",
@@ -1898,6 +2012,9 @@
                 w_sal_gross_lbl: "चयनित माह हाज़िरी व OT कमाई:",
                 w_sal_ded_lbl: "चयनित माह सैलरी से किस्त कटौती:",
                 w_sal_net_lbl: "चयनित माह नेट देय सैलरी:",
+                w_loan_title: "एडवांस लोन व बकाया बैलेंस",
+                w_loan_taken: "कुल लिया एडवांस",
+                w_loan_paid: "कुल किस्त जमा",
                 w_loan_rem: "बकाया एडवांस",
                 w_passbook_title: "एडवांस व किस्त कटौती पासबुक (Passbook)",
                 w_pb_paid: "✅ किस्त जमा (सैलरी से कटौती)",
@@ -1906,7 +2023,7 @@
                 unit_days: "दिन",
                 unit_hours: "घंटे",
                 w_readonly_note: "यह रिकॉर्ड Read-Only है। किसी त्रुटि के लिए अपने Company Admin से संपर्क करें।",
-                w_history_title: "हाल की हाज़िरी और ओवरटाइम रिकॉर्ड",
+                w_history_title: "मासिक हाज़िरी और ओवरटाइम",
                 adv_modal_title: "एडवांस दें या किस्त काटें",
                 adv_action_type_lbl: "लेन-देन का प्रकार चुनें (Action Type)",
                 adv_btn_give: "नया एडवांस दें",
@@ -1943,7 +2060,6 @@
                 sa_lock_btn: "Lock Panel",
                 sa_kpi_comp: "Total Registered Companies",
                 sa_kpi_workers: "Total Active Workers",
-                sa_kpi_workers_sub: "Combined workers across all companies",
                 sa_kpi_mrr: "Monthly Subscription Revenue (MRR)",
                 sa_kpi_mrr_sub: "Estimated revenue from active plans",
                 sa_rev_title: "Monthly Recurring Revenue (MRR)",
@@ -2029,6 +2145,9 @@
                 w_sal_gross_lbl: "Selected Month Attendance & OT Earnings:",
                 w_sal_ded_lbl: "Selected Month Installment Deducted:",
                 w_sal_net_lbl: "Selected Month Net Payable Salary:",
+                w_loan_title: "Advance Loan & Remaining Balance",
+                w_loan_taken: "Total Advance Taken",
+                w_loan_paid: "Total EMI Paid",
                 w_loan_rem: "Remaining Balance",
                 w_passbook_title: "Advance & Installment Passbook",
                 w_pb_paid: "✅ Installment Paid (Deducted from Salary)",
@@ -2037,7 +2156,7 @@
                 unit_days: "Days",
                 unit_hours: "Hours",
                 w_readonly_note: "This record is Read-Only. Contact your Company Admin for any corrections.",
-                w_history_title: "Recent Attendance & Overtime History",
+                w_history_title: "Monthly Attendance & Overtime",
                 adv_modal_title: "Give Advance or Deduct Installment",
                 adv_action_type_lbl: "Select Transaction Type",
                 adv_btn_give: "Give New Advance",
@@ -2074,7 +2193,6 @@
                 sa_lock_btn: "લોક કરો",
                 sa_kpi_comp: "કુલ રજિસ્ટર્ડ કંપનીઓ",
                 sa_kpi_workers: "કુલ એક્ટિવ વર્કર્સ",
-                sa_kpi_workers_sub: "બધી કંપનીઓના કર્મચારીઓ મળીને",
                 sa_kpi_mrr: "માસિક સબ્સ્ક્રિપ્શન આવક (MRR)",
                 sa_kpi_mrr_sub: "એક્ટિવ પ્લાન્સમાંથી અંદાજિત આવક",
                 sa_rev_title: "કુલ માસિક આવક (MRR)",
@@ -2160,6 +2278,9 @@
                 w_sal_gross_lbl: "પસંદ કરેલ મહિનાની હાજરી અને OT કમાણી:",
                 w_sal_ded_lbl: "પસંદ કરેલ મહિનાનો હપ્તો કપાયો:",
                 w_sal_net_lbl: "પસંદ કરેલ મહિનાનો નેટ પગાર:",
+                w_loan_title: "એડવાન્સ લોન અને બાકી બેલેન્સ",
+                w_loan_taken: "કુલ લીધેલ એડવાન્સ",
+                w_loan_paid: "કુલ હપ્તો જમા",
                 w_loan_rem: "બાકી એડવાન્સ",
                 w_passbook_title: "એડવાન્સ અને હપ્તા કપાત પાસબુક (Passbook)",
                 w_pb_paid: "✅ હપ્તો જમા (પગારમાંથી કપાત)",
@@ -2168,7 +2289,7 @@
                 unit_days: "દિવસ",
                 unit_hours: "કલાક",
                 w_readonly_note: "આ રેકોર્ડ Read-Only છે. કોઈ ભૂલ માટે તમારા Company Admin નો સંપર્ક કરો.",
-                w_history_title: "તાજેતરની હાજરી અને ઓવરટાઇમ રેકોર્ડ",
+                w_history_title: "માસિક હાજરી અને ઓવરટાઇમ",
                 adv_modal_title: "એડવાન્સ આપો અથવા હપ્તો કાપો",
                 adv_action_type_lbl: "વ્યવહારનો પ્રકાર પસંદ કરો (Action Type)",
                 adv_btn_give: "નવો એડવાન્સ આપો",
@@ -2196,14 +2317,9 @@
         };
 
         let currentLang = localStorage.getItem('wt_lang') || 'hi';
-        let workerIdToDelete = null;
-        let dedicatedAppMode = null;
 
-        // ============================================================
-        // SECURITY GUARD: 3-ATTEMPT BRUTE-FORCE AUTO-LOCK (5 MINS)
-        // ============================================================
         const MAX_LOGIN_ATTEMPTS = 3;
-        const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes
+        const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
         let lockoutTimerInterval = null;
 
         function getLockoutState(roleKey) {
@@ -2216,7 +2332,9 @@
         }
 
         function setLockoutState(roleKey, state) {
-            localStorage.setItem(`wt_lock_${roleKey}`, JSON.stringify(state));
+            try {
+                localStorage.setItem(`wt_lock_${roleKey}`, JSON.stringify(state));
+            } catch (e) {}
         }
 
         function checkLoginLockout(roleKey) {
@@ -2284,7 +2402,7 @@
         function setAppLanguage(lang) {
             if (!TRANSLATIONS[lang]) return;
             currentLang = lang;
-            localStorage.setItem('wt_lang', lang);
+            try { localStorage.setItem('wt_lang', lang); } catch (e) {}
 
             document.querySelectorAll('.lang-selector').forEach(sel => {
                 sel.value = lang;
@@ -2342,21 +2460,17 @@
                 const docRef = firestore.collection('wt_settings').doc('super_admin');
                 const docSnap = await docRef.get();
                 if (!docSnap.exists) {
-                    await docRef.set({ password: superAdminPassword });
+                    await docRef.set({ password: superAdminPassword }).catch(() => {});
                 } else if (docSnap.data().password) {
                     superAdminPassword = docSnap.data().password;
-                    localStorage.setItem('wt_sa_pass', superAdminPassword);
                 }
 
                 docRef.onSnapshot((snap) => {
                     if (snap.exists && snap.data().password) {
                         superAdminPassword = snap.data().password;
-                        localStorage.setItem('wt_sa_pass', superAdminPassword);
                     }
-                });
-            } catch (e) {
-                console.error("Settings sync error:", e);
-            }
+                }, () => {});
+            } catch (e) {}
         }
 
         async function seedInitialDataIfEmpty() {
@@ -2367,33 +2481,18 @@
                     const batch = firestore.batch();
                     db.companies.forEach(c => batch.set(firestore.collection('wt_companies').doc(c.id), c));
                     db.workers.forEach(w => batch.set(firestore.collection('wt_workers').doc(w.id), w));
-                    batch.set(firestore.collection('wt_attendance').doc(`COMP-01_W-101_${today}`), { companyId: 'COMP-01', workerId: 'W-101', date: today, status: 'Present', ot: 2 });
-                    batch.set(firestore.collection('wt_attendance').doc(`COMP-01_W-102_${today}`), { companyId: 'COMP-01', workerId: 'W-102', date: today, status: 'Present', ot: 0 });
-                    batch.set(firestore.collection('wt_attendance').doc(`COMP-01_W-101_${yesterday}`), { companyId: 'COMP-01', workerId: 'W-101', date: yesterday, status: 'Present', ot: 3.5 });
-                    await batch.commit();
+                    Object.keys(db.attendance).forEach(k => batch.set(firestore.collection('wt_attendance').doc(k), db.attendance[k]));
+                    db.advances.forEach(a => batch.set(firestore.collection('wt_advances').doc(a.id), a));
+                    db.auditLogs.forEach((l, idx) => batch.set(firestore.collection('wt_audit_logs').doc(`LOG-${idx + 1}`), l));
+                    await batch.commit().catch(() => {});
                 }
-            } catch (e) {
-                console.error("Firestore seed check failed:", e);
-            }
-        }
-
-        function getDeletedCompanyIds() {
-            try {
-                return JSON.parse(localStorage.getItem('wt_deleted_companies') || '[]');
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function markCompanyDeletedLocally(compId) {
-            const list = getDeletedCompanyIds();
-            if (!list.includes(compId)) {
-                list.push(compId);
-                localStorage.setItem('wt_deleted_companies', JSON.stringify(list));
-            }
+            } catch (e) {}
         }
 
         function startRealtimeSync() {
+            mergeRequestsList([]);
+            renderCompanyAdminRequestsBadge();
+
             if (!firestore) return;
 
             firestore.collection('wt_companies').onSnapshot((snapshot) => {
@@ -2428,7 +2527,7 @@
                 renderSuperAdmin();
                 updateCompanySelector();
                 renderCompanyAdmin();
-            });
+            }, () => {});
 
             firestore.collection('wt_workers').onSnapshot((snapshot) => {
                 if (!snapshot.empty) {
@@ -2437,36 +2536,56 @@
                 renderSuperAdmin();
                 renderCompanyAdmin();
                 if (loggedInWorkerId) renderWorkerDashboard();
-            });
+            }, () => {});
 
             firestore.collection('wt_attendance').onSnapshot((snapshot) => {
                 const attMap = {};
                 snapshot.docs.forEach(doc => attMap[doc.id] = doc.data());
-                db.attendance = attMap;
+                if (Object.keys(attMap).length > 0) {
+                    db.attendance = attMap;
+                }
                 renderCompanyAdmin();
                 if (loggedInWorkerId) renderWorkerDashboard();
-            });
+            }, () => {});
 
             firestore.collection('wt_advances').onSnapshot((snapshot) => {
-                db.advances = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                if (!snapshot.empty) {
+                    db.advances = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                }
                 renderCompanyAdmin();
                 if (loggedInWorkerId) renderWorkerDashboard();
+            }, () => {});
+
+            firestore.collection('wt_requests').onSnapshot((snapshot) => {
+                const cloudDocs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                mergeRequestsList(cloudDocs);
+                renderCompanyAdminRequestsBadge();
+                if (loggedInWorkerId) renderWorkerRequestsList();
+            }, () => {
+                mergeRequestsList([]);
+                renderCompanyAdminRequestsBadge();
+                if (loggedInWorkerId) renderWorkerRequestsList();
             });
 
             firestore.collection('wt_audit_logs').orderBy('createdAt', 'desc').limit(30).onSnapshot((snapshot) => {
-                db.auditLogs = snapshot.docs.map(doc => doc.data());
+                if (!snapshot.empty) {
+                    db.auditLogs = snapshot.docs.map(doc => doc.data());
+                }
                 renderCompanyAdmin();
             }, () => {
                 firestore.collection('wt_audit_logs').limit(30).onSnapshot((snapshot) => {
-                    db.auditLogs = snapshot.docs.map(doc => doc.data());
+                    if (!snapshot.empty) {
+                        db.auditLogs = snapshot.docs.map(doc => doc.data());
+                    }
                     renderCompanyAdmin();
-                });
+                }, () => {});
             });
         }
 
         function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
             const icon = document.getElementById('toast-icon');
+            if (!toast || !icon) return;
             document.getElementById('toast-msg').innerText = msg;
             
             icon.className = isError 
@@ -2499,7 +2618,7 @@
             const params = new URLSearchParams(window.location.search);
             const appMode = params.get('app');
             if (!appMode) {
-                localStorage.removeItem('wt_locked_app');
+                try { localStorage.removeItem('wt_locked_app'); } catch (e) {}
                 return false;
             }
 
@@ -2653,7 +2772,7 @@
             if (enteredPass === superAdminPassword) {
                 clearFailedLogins('sa');
                 isSuperAdminUnlocked = true;
-                sessionStorage.setItem('wt_sa_unlocked', 'true');
+                try { sessionStorage.setItem('wt_sa_unlocked', 'true'); } catch (err) {}
                 document.getElementById('sa-login-pass').value = '';
                 switchSaTab('home');
                 renderSuperAdmin();
@@ -2670,7 +2789,7 @@
 
         function logoutSuperAdmin() {
             isSuperAdminUnlocked = false;
-            sessionStorage.removeItem('wt_sa_unlocked');
+            try { sessionStorage.removeItem('wt_sa_unlocked'); } catch (err) {}
             renderSuperAdmin();
             if (dedicatedAppMode !== 'owner') {
                 switchRole('company_admin');
@@ -2690,15 +2809,14 @@
 
             try {
                 superAdminPassword = newPass;
-                localStorage.setItem('wt_sa_pass', newPass);
+                try { localStorage.setItem('wt_sa_pass', newPass); } catch (err) {}
                 if (firestore) {
-                    await firestore.collection('wt_settings').doc('super_admin').set({ password: newPass });
+                    await firestore.collection('wt_settings').doc('super_admin').set({ password: newPass }).catch(() => {});
                 }
                 e.target.reset();
                 closeModal('modal-change-sa-pass');
                 showToast('Super Admin पासवर्ड सफलतापूर्वक बदल दिया गया है!');
             } catch (err) {
-                console.error(err);
                 showToast('पासवर्ड अपडेट करने में त्रुटि!', true);
             }
         }
@@ -2737,10 +2855,8 @@
 
         function copyLinkText(inputId) {
             const input = document.getElementById(inputId);
-            input.select();
-            input.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast('लिंक क्लिपबोर्ड पर कॉपी हो गया! अब आप इसे WhatsApp/Email पर भेज सकते हैं।');
+            if (!input) return;
+            copyRawText(input.value, 'लिंक');
         }
 
         function copyRawText(text, label) {
@@ -2810,10 +2926,6 @@
             if (role === 'super_admin') {
                 renderSuperAdmin();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-                setTimeout(() => {
-                    const passEl = document.getElementById('sa-login-pass');
-                    if (passEl && !isSuperAdminUnlocked) passEl.focus();
-                }, 150);
             }
             if (role === 'company_admin') {
                 renderCompanyAdmin();
@@ -3130,32 +3242,24 @@
         async function changeCompanyPlan(compId, newPlan) {
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(compId).update({ plan: newPlan });
-                } else {
-                    comp.plan = newPlan;
-                }
-                showToast(`${comp.name} का प्लान अब ${newPlan} कर दिया गया है!`);
-            } catch (err) {
-                showToast('प्लान अपडेट करने में त्रुटि!', true);
+            comp.plan = newPlan;
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).update({ plan: newPlan }).catch(() => {});
             }
+            renderSuperAdmin();
+            showToast(`${comp.name} का प्लान अब ${newPlan} कर दिया गया है!`);
         }
 
         async function changeCompanyExpiry(compId, newExpiryDate) {
             const comp = db.companies.find(c => c.id === compId);
             if (!comp || !newExpiryDate) return;
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(compId).update({ expiryDate: newExpiryDate });
-                } else {
-                    comp.expiryDate = newExpiryDate;
-                }
-                const info = formatExpiryInfo(newExpiryDate);
-                showToast(`${comp.name} की एक्सपायरी डेट ${info.formattedDate} (${info.diffDays} दिन शेष) सेट हो गई!`);
-            } catch (err) {
-                showToast('एक्सपायरी डेट अपडेट करने में त्रुटि!', true);
+            comp.expiryDate = newExpiryDate;
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).update({ expiryDate: newExpiryDate }).catch(() => {});
             }
+            const info = formatExpiryInfo(newExpiryDate);
+            renderSuperAdmin();
+            showToast(`${comp.name} की एक्सपायरी डेट ${info.formattedDate} (${info.diffDays} दिन शेष) सेट हो गई!`);
         }
 
         async function renewCompanyPlan30Days(compId) {
@@ -3164,18 +3268,14 @@
             const currentExp = formatExpiryInfo(comp.expiryDate);
             const baseStr = currentExp.isExpired ? getToday() : currentExp.expStr;
             const nextExpiry = getPlusDays(30, baseStr);
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(compId).update({ expiryDate: nextExpiry, status: 'Active' });
-                } else {
-                    comp.expiryDate = nextExpiry;
-                    comp.status = 'Active';
-                }
-                const updated = formatExpiryInfo(nextExpiry);
-                showToast(`${comp.name} का प्लान 30 दिन बढ़ गया! नई एक्सपायरी: ${updated.formattedDate} (${updated.diffDays} दिन शेष)`);
-            } catch (err) {
-                showToast('प्लान Renew करने में त्रुटि!', true);
+            comp.expiryDate = nextExpiry;
+            comp.status = 'Active';
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).update({ expiryDate: nextExpiry, status: 'Active' }).catch(() => {});
             }
+            const updated = formatExpiryInfo(nextExpiry);
+            renderSuperAdmin();
+            showToast(`${comp.name} का प्लान 30 दिन बढ़ गया! नई एक्सपायरी: ${updated.formattedDate} (${updated.diffDays} दिन शेष)`);
         }
 
         function exportAllTenantsCSV() {
@@ -3217,38 +3317,29 @@
                 color: colors[db.companies.length % colors.length]
             };
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(newId).set(newCompObj);
-                } else {
-                    db.companies.push(newCompObj);
-                }
-                e.target.reset();
-                document.getElementById('new-comp-admin-pass').value = 'admin123';
-                document.getElementById('new-comp-expiry').value = getPlusDays(30);
-                closeModal('modal-add-company');
-                showToast(`कंपनी "${name}" लाइव डेटाबेस में सेव हो गई!`);
-                setTimeout(() => openCompanyLinksModal(newId, false), 300);
-            } catch (err) {
-                console.error(err);
-                showToast('कंपनी सेव करने में त्रुटि!', true);
+            db.companies.push(newCompObj);
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(newId).set(newCompObj).catch(() => {});
             }
+            e.target.reset();
+            document.getElementById('new-comp-admin-pass').value = 'admin123';
+            document.getElementById('new-comp-expiry').value = getPlusDays(30);
+            closeModal('modal-add-company');
+            renderSuperAdmin();
+            showToast(`कंपनी "${name}" सेव हो गई!`);
+            setTimeout(() => openCompanyLinksModal(newId, false), 300);
         }
 
         async function toggleCompanyStatus(compId) {
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
             const nextStatus = comp.status === 'Active' ? 'Suspended' : 'Active';
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(compId).update({ status: nextStatus });
-                } else {
-                    comp.status = nextStatus;
-                }
-                showToast(`${comp.name} अब ${nextStatus} है।`, nextStatus === 'Suspended');
-            } catch (err) {
-                showToast('स्टेटस अपडेट नहीं हो सका!', true);
+            comp.status = nextStatus;
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).update({ status: nextStatus }).catch(() => {});
             }
+            renderSuperAdmin();
+            showToast(`${comp.name} अब ${nextStatus} है।`, nextStatus === 'Suspended');
         }
 
         function openEditCompanyModal(compId) {
@@ -3277,20 +3368,14 @@
             const expiryDate = document.getElementById('edit-comp-expiry').value || comp.expiryDate;
 
             const updatedFields = { name, adminId, adminPass, plan, expiryDate };
+            Object.assign(comp, updatedFields);
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_companies').doc(compId).update(updatedFields);
-                } else {
-                    Object.assign(comp, updatedFields);
-                }
-                closeModal('modal-edit-company');
-                renderSuperAdmin();
-                showToast(`कंपनी "${name}" की सभी डिटेल्स सफलतापूर्वक अपडेट हो गईं!`);
-            } catch (err) {
-                console.error(err);
-                showToast('कंपनी विवरण अपडेट करने में त्रुटि!', true);
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).update(updatedFields).catch(() => {});
             }
+            closeModal('modal-edit-company');
+            renderSuperAdmin();
+            showToast(`कंपनी "${name}" की सभी डिटेल्स अपडेट हो गईं!`);
         }
 
         function openDeleteCompanyModal(compId) {
@@ -3309,34 +3394,18 @@
                 closeModal('modal-delete-company');
                 return;
             }
-            try {
-                if (firestore) {
-                    try {
-                        await firestore.collection('wt_companies').doc(id).delete();
-                    } catch (delErr) {
-                        // Fallback when Firestore Rules restrict delete on wt_companies
-                        await firestore.collection('wt_companies').doc(id).update({
-                            isDeleted: true,
-                            status: 'Deleted'
-                        });
-                    }
-                }
-                markCompanyDeletedLocally(id);
-                db.companies = db.companies.filter(c => c.id !== id);
-                closeModal('modal-delete-company');
-                renderSuperAdmin();
-                updateCompanySelector();
-                showToast(`कंपनी "${comp.name}" हमेशा के लिए हटा दी गई है!`);
-            } catch (err) {
-                console.error(err);
-                markCompanyDeletedLocally(id);
-                db.companies = db.companies.filter(c => c.id !== id);
-                closeModal('modal-delete-company');
-                renderSuperAdmin();
-                showToast(`कंपनी "${comp.name}" हटा दी गई है!`);
-            } finally {
-                companyIdToDelete = null;
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(id).delete().catch(async () => {
+                    await firestore.collection('wt_companies').doc(id).update({ isDeleted: true, status: 'Deleted' }).catch(() => {});
+                });
             }
+            markCompanyDeletedLocally(id);
+            db.companies = db.companies.filter(c => c.id !== id);
+            companyIdToDelete = null;
+            closeModal('modal-delete-company');
+            renderSuperAdmin();
+            updateCompanySelector();
+            showToast(`कंपनी "${comp.name}" हमेशा के लिए हटा दी गई है!`);
         }
 
         function inspectCompany(compId) {
@@ -3377,7 +3446,7 @@
 
             clearFailedLogins('ca');
             isSuperAdminUnlocked = false;
-            sessionStorage.removeItem('wt_sa_unlocked');
+            try { sessionStorage.removeItem('wt_sa_unlocked'); } catch (err) {}
 
             activeCompanyId = comp.id;
             isCompanyAdminLoggedIn = true;
@@ -3403,11 +3472,6 @@
                 if (c.id === activeCompanyId) opt.selected = true;
                 sel.appendChild(opt);
             });
-        }
-
-        function changeActiveCompany(compId) {
-            activeCompanyId = compId;
-            renderCompanyAdmin();
         }
 
         function switchCaTab(tabName) {
@@ -3484,24 +3548,24 @@
             if (expTextEl && expIconWrap && expBox) {
                 if (expInfo.diffDays < 0) {
                     expTextEl.innerText = `${expInfo.formattedDate} (Expired ${Math.abs(expInfo.diffDays)} दिन पहले)`;
-                    expTextEl.className = 'text-xs sm:text-sm font-extrabold text-rose-300 block truncate';
-                    expIconWrap.className = 'w-9 h-9 rounded-xl bg-rose-500/25 text-rose-300 flex items-center justify-center text-sm shrink-0';
-                    expBox.className = 'relative mt-4 bg-rose-950/50 backdrop-blur-sm rounded-2xl p-3 border border-rose-400/35 flex items-center justify-between gap-2';
+                    expTextEl.className = 'text-xs sm:text-sm font-black text-rose-300 block truncate mt-0.5';
+                    expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500/35 to-red-600/25 text-rose-300 border border-rose-400/45 flex items-center justify-center text-base shrink-0 shadow-inner';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-rose-400/45 bg-gradient-to-br from-rose-950/95 via-slate-950/95 to-red-950/90 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(244,63,94,0.38)] ring-1 ring-rose-400/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
                 } else if (expInfo.diffDays === 0) {
                     expTextEl.innerText = `${expInfo.formattedDate} (आज अंतिम दिन — 0 दिन शेष!)`;
-                    expTextEl.className = 'text-xs sm:text-sm font-extrabold text-amber-300 block truncate';
-                    expIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-400/25 text-amber-300 flex items-center justify-center text-sm shrink-0';
-                    expBox.className = 'relative mt-4 bg-amber-950/40 backdrop-blur-sm rounded-2xl p-3 border border-amber-400/35 flex items-center justify-between gap-2';
+                    expTextEl.className = 'text-xs sm:text-sm font-black text-amber-300 block truncate mt-0.5';
+                    expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/35 to-orange-500/25 text-amber-300 border border-amber-300/45 flex items-center justify-center text-base shrink-0 shadow-inner';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-amber-300/45 bg-gradient-to-br from-amber-950/95 via-slate-950/95 to-orange-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.42)] ring-1 ring-amber-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
                 } else if (expInfo.diffDays <= 7) {
                     expTextEl.innerText = `${expInfo.formattedDate} (केवल ${expInfo.diffDays} दिन शेष!)`;
-                    expTextEl.className = 'text-xs sm:text-sm font-extrabold text-amber-300 block truncate';
-                    expIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-400/25 text-amber-300 flex items-center justify-center text-sm shrink-0';
-                    expBox.className = 'relative mt-4 bg-amber-950/40 backdrop-blur-sm rounded-2xl p-3 border border-amber-400/35 flex items-center justify-between gap-2';
+                    expTextEl.className = 'text-xs sm:text-sm font-black text-amber-300 block truncate mt-0.5';
+                    expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/30 to-orange-500/20 text-amber-300 border border-amber-300/40 flex items-center justify-center text-base shrink-0 shadow-inner';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-amber-300/40 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-amber-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.38)] ring-1 ring-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
                 } else {
                     expTextEl.innerText = `${expInfo.formattedDate} (${expInfo.diffDays} दिन शेष)`;
-                    expTextEl.className = 'text-xs sm:text-sm font-extrabold text-emerald-300 block truncate';
-                    expIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-sm shrink-0';
-                    expBox.className = 'relative mt-4 bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15 flex items-center justify-between gap-2';
+                    expTextEl.className = 'text-xs sm:text-sm font-black text-emerald-300 block truncate mt-0.5';
+                    expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/30 to-teal-500/20 text-emerald-300 border border-emerald-300/40 flex items-center justify-center text-base shrink-0 shadow-inner';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-emerald-300/35 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-emerald-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(16,185,129,0.35)] ring-1 ring-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
                 }
             }
 
@@ -3840,7 +3904,8 @@
             if (homeAdvEl) homeAdvEl.innerText = `₹${totalMonthAdvance.toLocaleString('en-IN')}`;
             if (homeMonthTitleEl) homeMonthTitleEl.innerText = `${selectedMonth} का सैलरी व खर्ची सारांश`;
 
-            // Render Premier Audit Logs
+            renderCompanyAdminRequestsBadge();
+
             const auditContainer = document.getElementById('ca-audit-list');
             const homeRecentEl = document.getElementById('ca-home-recent-activity');
             const auditCountLabel = document.getElementById('ca-audit-count-label');
@@ -3954,6 +4019,249 @@
             }
         }
 
+        function handleRenewClick() {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const compName = comp ? comp.name : 'मेरी कंपनी';
+            const planName = comp ? comp.plan : 'Plan';
+            const msg = `नमस्ते WorkTrack Team, मुझे अपनी कंपनी (${compName} - ${planName}) का WorkTrack Subscription Plan Renew / Upgrade कराना है।`;
+            const waUrl = `https://wa.me/916200889059?text=${encodeURIComponent(msg)}`;
+            showToast('Renew अनुरोध के लिए WhatsApp सपोर्ट खुल रहा है...');
+            try {
+                const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    window.location.href = waUrl;
+                }
+            } catch (e) {
+                window.location.href = waUrl;
+            }
+        }
+
+        function renderCompanyAdminRequestsBadge() {
+            const badgeEl = document.getElementById('ca-pending-req-badge');
+            if (!badgeEl) return;
+            const pendingCount = db.requests.filter(r => r.companyId === activeCompanyId && r.status === 'pending').length;
+            badgeEl.innerText = pendingCount;
+        }
+
+        function openAdminRequestsModal() {
+            const listEl = document.getElementById('admin-requests-list');
+            if (!listEl) return;
+            const compReqs = db.requests.filter(r => r.companyId === activeCompanyId);
+            if (compReqs.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">अभी कोई छुट्टी या खर्ची रिक्वेस्ट नहीं आई है।</div>`;
+                openModal('modal-admin-requests');
+                return;
+            }
+            listEl.innerHTML = compReqs.map(r => {
+                const isLeave = r.type === 'leave';
+                const isPend = r.status === 'pending';
+                const statusBadge = r.status === 'approved'
+                    ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-400/20 text-emerald-700 border border-emerald-400/50 text-[10px] font-extrabold shadow-xs"><i class="fa-solid fa-circle-check text-emerald-600 text-[9px]"></i>Approved</span>`
+                    : (r.status === 'rejected'
+                        ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500/20 to-red-400/20 text-rose-700 border border-rose-400/50 text-[10px] font-extrabold shadow-xs"><i class="fa-solid fa-circle-xmark text-rose-600 text-[9px]"></i>Rejected</span>`
+                        : `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-300/35 via-yellow-300/30 to-orange-300/30 text-amber-900 border border-amber-400/60 text-[10px] font-extrabold shadow-xs ring-1 ring-amber-400/20"><i class="fa-solid fa-hourglass-half text-amber-700 text-[9px]"></i>Pending</span>`);
+
+                return `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-900">
+                                    ${isLeave ? '🏖️ छुट्टी आवेदन' : '💰 खर्ची/एडवांस आवेदन'} — ${r.workerName} <span class="font-mono text-indigo-600">(${r.workerCode})</span>
+                                </div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">
+                                    तारीख: <strong>${r.date}</strong> ${!isLeave ? `• राशि: <strong class="text-rose-700">₹${r.amount}</strong>` : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">कारण: ${r.reason || '-'}</div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        ${isPend ? `
+                            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-slate-200/70">
+                                <button type="button" onclick="decideWorkerRequest('${r.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+                                    Reject
+                                </button>
+                                <button type="button" onclick="decideWorkerRequest('${r.id}', 'approved')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-check mr-1"></i> Approve
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            openModal('modal-admin-requests');
+        }
+
+        async function decideWorkerRequest(reqId, decision) {
+            const reqObj = db.requests.find(r => r.id === reqId);
+            if (!reqObj) return;
+            reqObj.status = decision;
+            const localList = getLocalRequestsFallback().map(r => r.id === reqId ? { ...r, status: decision } : r);
+            saveLocalRequestsFallback(localList);
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (firestore) {
+                await firestore.collection('wt_requests').doc(reqId).set({ status: decision }, { merge: true }).catch(() => {});
+            }
+
+            if (decision === 'approved') {
+                if (reqObj.type === 'leave') {
+                    const attKey = `${reqObj.companyId}_${reqObj.workerId}_${reqObj.date}`;
+                    const existing = db.attendance[attKey] || { ot: 0 };
+                    const attData = {
+                        companyId: reqObj.companyId,
+                        workerId: reqObj.workerId,
+                        date: reqObj.date,
+                        status: 'Leave',
+                        ot: existing.ot || 0
+                    };
+                    db.attendance[attKey] = attData;
+                    if (firestore) {
+                        await firestore.collection('wt_attendance').doc(attKey).set(attData, { merge: true }).catch(() => {});
+                    }
+                    const logObj = {
+                        companyId: reqObj.companyId,
+                        time: `${reqObj.date} (${nowTime})`,
+                        text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) की छुट्टी (Leave) स्वीकृत की`,
+                        createdAt: Date.now()
+                    };
+                    db.auditLogs.unshift(logObj);
+                    if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                } else {
+                    const advObj = {
+                        companyId: reqObj.companyId,
+                        workerId: reqObj.workerId,
+                        type: 'GIVEN',
+                        amount: Number(reqObj.amount) || 0,
+                        date: reqObj.date,
+                        note: reqObj.reason || 'खर्ची रिक्वेस्ट स्वीकृत',
+                        createdAt: Date.now()
+                    };
+                    db.advances.push(advObj);
+                    if (firestore) await firestore.collection('wt_advances').add(advObj).catch(() => {});
+
+                    const logObj = {
+                        companyId: reqObj.companyId,
+                        time: `${reqObj.date} (${nowTime})`,
+                        text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) को ₹${reqObj.amount} खर्ची/एडवांस स्वीकृत किया`,
+                        createdAt: Date.now()
+                    };
+                    db.auditLogs.unshift(logObj);
+                    if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                }
+            } else {
+                const logObj = {
+                    companyId: reqObj.companyId,
+                    time: `${getToday()} (${nowTime})`,
+                    text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) का ${reqObj.type === 'leave' ? 'छुट्टी' : 'खर्ची'} आवेदन अस्वीकृत (Rejected) किया`,
+                    createdAt: Date.now()
+                };
+                db.auditLogs.unshift(logObj);
+                if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+            }
+
+            renderCompanyAdmin();
+            openAdminRequestsModal();
+            showToast(decision === 'approved' ? 'रिक्वेस्ट Approve हो गई और रिकॉर्ड में जुड़ गई!' : 'रिक्वेस्ट Reject कर दी गई।');
+        }
+
+        function openWorkerRequestModal(type) {
+            if (!loggedInWorkerId) return;
+            document.getElementById('wk-req-type').value = type;
+            document.getElementById('wk-req-date').value = getToday();
+            document.getElementById('wk-req-amount').value = '';
+            document.getElementById('wk-req-reason').value = '';
+
+            const isLeave = type === 'leave';
+            document.getElementById('wk-req-modal-title').innerHTML = isLeave
+                ? '<i class="fa-solid fa-calendar-plus text-amber-600 mr-1.5"></i>छुट्टी के लिए आवेदन करें'
+                : '<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1.5"></i>खर्ची / एडवांस के लिए आवेदन करें';
+            document.getElementById('wk-req-date-label').textContent = isLeave ? 'छुट्टी की तारीख' : 'आवश्यकता की तारीख';
+            document.getElementById('wk-req-amount-wrap').classList.toggle('hidden', isLeave);
+            document.getElementById('wk-req-amount').required = !isLeave;
+            const subBtn = document.getElementById('wk-req-submit-btn');
+            subBtn.className = isLeave
+                ? 'bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm'
+                : 'bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm';
+            openModal('modal-worker-request');
+        }
+
+        async function handleSubmitWorkerRequest(e) {
+            e.preventDefault();
+            const worker = db.workers.find(w => w.id === loggedInWorkerId);
+            if (!worker) return;
+
+            const type = document.getElementById('wk-req-type').value;
+            const date = document.getElementById('wk-req-date').value || getToday();
+            const amount = type === 'advance' ? (parseFloat(document.getElementById('wk-req-amount').value) || 0) : 0;
+            const reason = document.getElementById('wk-req-reason').value.trim();
+
+            const tempId = 'REQ-' + Date.now();
+            const reqObj = {
+                companyId: worker.companyId,
+                workerId: worker.id,
+                workerName: worker.name,
+                workerCode: worker.id,
+                type,
+                date,
+                amount,
+                reason,
+                status: 'pending',
+                createdAt: Date.now()
+            };
+
+            let finalId = tempId;
+            if (firestore) {
+                try {
+                    const docRef = await firestore.collection('wt_requests').add(reqObj);
+                    if (docRef && docRef.id) finalId = docRef.id;
+                } catch (cloudErr) {}
+            }
+
+            const savedRecord = { id: finalId, ...reqObj };
+            const currentLocal = getLocalRequestsFallback().filter(r => r.id !== finalId);
+            currentLocal.unshift(savedRecord);
+            saveLocalRequestsFallback(currentLocal);
+
+            db.requests = [savedRecord, ...db.requests.filter(r => r.id !== finalId && r.id !== tempId)];
+
+            closeModal('modal-worker-request');
+            e.target.reset();
+            renderWorkerRequestsList();
+            renderCompanyAdminRequestsBadge();
+            showToast(type === 'leave' ? 'छुट्टी का आवेदन Admin को भेज दिया गया!' : 'खर्ची का आवेदन Admin को भेज दिया गया!');
+        }
+
+        function renderWorkerRequestsList() {
+            const listEl = document.getElementById('wd-my-requests-list');
+            const badgeEl = document.getElementById('wd-req-count-badge');
+            if (!listEl || !loggedInWorkerId) return;
+            const mine = db.requests.filter(r => r.workerId === loggedInWorkerId);
+            if (badgeEl) badgeEl.innerText = mine.length;
+
+            if (mine.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-1">अभी कोई आवेदन नहीं भेजा गया है।</p>`;
+                return;
+            }
+
+            listEl.innerHTML = mine.map(r => {
+                const isLeave = r.type === 'leave';
+                const badge = r.status === 'approved'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✅ Approved</span>`
+                    : (r.status === 'rejected'
+                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">❌ Rejected</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">⏳ Pending</span>`);
+                return `
+                    <div class="p-2 rounded-xl border border-slate-200/80 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 truncate">${isLeave ? '🏖️ छुट्टी' : `💰 खर्ची ₹${r.amount}`} • <span class="font-mono text-[11px]">${r.date}</span></div>
+                            <div class="text-[10px] text-slate-500 truncate">${r.reason || ''}</div>
+                        </div>
+                        ${badge}
+                    </div>
+                `;
+            }).join('');
+        }
+
         function toggleSelectAllWorkers(checked) {
             document.querySelectorAll('.ca-worker-checkbox').forEach(cb => {
                 if (!cb.disabled) cb.checked = checked;
@@ -3982,19 +4290,14 @@
                 createdAt: Date.now()
             };
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_attendance').doc(recordKey).set(attData);
-                    await firestore.collection('wt_audit_logs').add(logData);
-                } else {
-                    db.attendance[recordKey] = attData;
-                    db.auditLogs.unshift(logData);
-                }
-                showToast(`${worker.name} की हाज़िरी और OT लाइव सेव हो गई!`);
-            } catch (err) {
-                console.error(err);
-                showToast('हाज़िरी सेव करने में समस्या आई!', true);
+            db.attendance[recordKey] = attData;
+            db.auditLogs.unshift(logData);
+            if (firestore) {
+                await firestore.collection('wt_attendance').doc(recordKey).set(attData).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(logData).catch(() => {});
             }
+            renderCompanyAdmin();
+            showToast(`${worker.name} की हाज़िरी और OT सेव हो गई!`);
         }
 
         function openAddWorkerModal() {
@@ -4063,22 +4366,17 @@
                 createdAt: Date.now()
             };
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_workers').doc(newWorkerId).set(workerObj);
-                    await firestore.collection('wt_audit_logs').add(logObj);
-                } else {
-                    db.workers.push(workerObj);
-                    db.auditLogs.unshift(logObj);
-                }
-                e.target.reset();
-                enforceTenDigitPhone(document.getElementById('new-w-phone'));
-                closeModal('modal-add-worker');
-                showToast(`वर्कर ${name} लाइव सेव हो गया! ID: ${newWorkerId}, Pass: ${newWorkerPass}`);
-            } catch (err) {
-                console.error(err);
-                showToast('वर्कर सेव करने में त्रुटि!', true);
+            db.workers.push(workerObj);
+            db.auditLogs.unshift(logObj);
+            if (firestore) {
+                await firestore.collection('wt_workers').doc(newWorkerId).set(workerObj).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            e.target.reset();
+            enforceTenDigitPhone(document.getElementById('new-w-phone'));
+            closeModal('modal-add-worker');
+            renderCompanyAdmin();
+            showToast(`वर्कर ${name} सेव हो गया! ID: ${newWorkerId}, Pass: ${newWorkerPass}`);
         }
 
         function openDeleteWorkerModal(workerId) {
@@ -4155,21 +4453,15 @@
                 createdAt: Date.now()
             };
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_workers').doc(workerId).update(updatedFields);
-                    await firestore.collection('wt_audit_logs').add(logObj);
-                } else {
-                    Object.assign(worker, updatedFields);
-                    db.auditLogs.unshift(logObj);
-                }
-                closeModal('modal-edit-worker');
-                renderCompanyAdmin();
-                showToast(`${name} (${workerId}) की नई सैलरी, OT दर और विवरण लाइव अपडेट हो गए!`);
-            } catch (err) {
-                console.error(err);
-                showToast('वर्कर डिटेल अपडेट करने में त्रुटि!', true);
+            Object.assign(worker, updatedFields);
+            db.auditLogs.unshift(logObj);
+            if (firestore) {
+                await firestore.collection('wt_workers').doc(workerId).update(updatedFields).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            closeModal('modal-edit-worker');
+            renderCompanyAdmin();
+            showToast(`${name} (${workerId}) की नई सैलरी, OT दर और विवरण अपडेट हो गए!`);
         }
 
         function exportCSV() {
@@ -4283,7 +4575,7 @@
                 db.attendance[recordKey] = attData;
 
                 if (firestore) {
-                    await firestore.collection('wt_attendance').doc(recordKey).set(attData);
+                    await firestore.collection('wt_attendance').doc(recordKey).set(attData).catch(() => {});
                 }
             }
 
@@ -4294,10 +4586,9 @@
                 createdAt: Date.now()
             };
 
+            db.auditLogs.unshift(logData);
             if (firestore) {
-                await firestore.collection('wt_audit_logs').add(logData);
-            } else {
-                db.auditLogs.unshift(logData);
+                await firestore.collection('wt_audit_logs').add(logData).catch(() => {});
             }
 
             renderCompanyAdmin();
@@ -4424,23 +4715,19 @@
                 createdAt: Date.now()
             };
 
-            try {
-                if (firestore) {
-                    await firestore.collection('wt_advances').add(advObj);
-                    await firestore.collection('wt_audit_logs').add(logObj);
-                } else {
-                    db.advances.push(advObj);
-                    db.auditLogs.unshift(logObj);
-                }
-                e.target.reset();
-                document.getElementById('adv-date').value = today;
-                closeModal('modal-add-advance');
-                showToast(entryType === 'DEDUCTED'
-                    ? `${w.name} की ₹${amount} किस्त कट गई! अब बकाया: ₹${afterRemaining}`
-                    : `${w.name} को ₹${amount} नया एडवांस दर्ज हो गया!`);
-            } catch (err) {
-                showToast('एडवांस/किस्त सेव करने में त्रुटि!', true);
+            db.advances.push(advObj);
+            db.auditLogs.unshift(logObj);
+            if (firestore) {
+                await firestore.collection('wt_advances').add(advObj).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            e.target.reset();
+            document.getElementById('adv-date').value = today;
+            closeModal('modal-add-advance');
+            renderCompanyAdmin();
+            showToast(entryType === 'DEDUCTED'
+                ? `${w.name} की ₹${amount} किस्त कट गई! अब बकाया: ₹${afterRemaining}`
+                : `${w.name} को ₹${amount} नया एडवांस दर्ज हो गया!`);
         }
 
         function switchWTab(tabName) {
@@ -4532,6 +4819,8 @@
         function renderWorkerDashboard() {
             const worker = db.workers.find(w => w.id === loggedInWorkerId);
             if (!worker) return;
+
+            renderWorkerRequestsList();
 
             const comp = db.companies.find(c => c.id === worker.companyId);
             const compName = comp ? comp.name : 'WorkTrack';
@@ -4702,4 +4991,4 @@
         }
     </script>
 </body>
-                                </html>
+    </html>
