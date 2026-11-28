@@ -20,7 +20,7 @@
             color: #0f172a;
         }
         .glass-nav {
-            background: rgba(2, 6, 23, 0.88);
+            background: rgba(2, 6, 23, 0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
@@ -33,11 +33,11 @@
         }
     </style>
     <script>
-        // If someone opens ?app= or ?portal= directly on root domain, forward straight to app.html
+        // Forward any ?app= or ?portal= query directly to app.html cleanly
         (function() {
             const s = window.location.search;
             if (s && (s.includes('app=') || s.includes('portal='))) {
-                window.location.replace('app.html' + s);
+                window.location.replace('./app.html' + s);
             }
         })();
     </script>
@@ -48,7 +48,7 @@
     <!-- 1. PREMIUM STICKY NAVIGATION BAR                                      -->
     <!-- ===================================================================== -->
     <header class="glass-nav text-white sticky top-0 z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Brand Identity -->
             <a href="#" class="flex items-center gap-2.5 shrink-0">
                 <div class="relative">
@@ -57,7 +57,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="font-extrabold text-base tracking-tight text-white">WorkTrack</span>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">WorkTrack</span>
                         <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">SAAS</span>
                     </div>
                     <span class="text-[10px] text-slate-400 hidden sm:block leading-none mt-0.5">Attendance, OT & Payroll</span>
@@ -72,13 +72,13 @@
                 <a href="#download-apk" class="hover:text-emerald-300 transition">Android Apps</a>
             </nav>
 
-            <!-- Direct Portal Login Buttons (Connects straight to app.html) -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <a href="app.html?portal=admin" class="px-3 sm:px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <!-- Direct Portal Login Buttons (Single-line clean mobile fit) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <a href="./app.html?portal=admin" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-building-shield"></i>
-                    <span>Company Admin</span>
+                    <span>Admin</span>
                 </a>
-                <a href="app.html?portal=worker" class="px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <a href="./app.html?portal=worker" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-helmet-safety"></i>
                     <span>Worker</span>
                 </a>
@@ -109,12 +109,12 @@
 
                 <!-- Primary Portal Action Buttons -->
                 <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-                    <a href="app.html?portal=admin" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-sm shadow-xl shadow-indigo-950/50 transition flex items-center justify-center gap-2">
+                    <a href="./app.html?portal=admin" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-sm shadow-xl shadow-indigo-950/50 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-building-shield"></i>
                         <span>Company Admin लॉगिन खोलें</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
-                    <a href="app.html?portal=worker" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-950/50 transition flex items-center justify-center gap-2">
+                    <a href="./app.html?portal=worker" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-950/50 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-helmet-safety"></i>
                         <span>Worker पोर्टल खोलें</span>
                     </a>
@@ -158,7 +158,7 @@
                     </div>
                     <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
                         <span class="text-[11px] text-slate-300">मालिक / HR के लिए</span>
-                        <a href="app.html?portal=admin" class="text-xs font-extrabold text-indigo-300 hover:text-white">लॉगिन करें →</a>
+                        <a href="./app.html?portal=admin" class="text-xs font-extrabold text-indigo-300 hover:text-white">लॉगिन करें →</a>
                     </div>
                 </div>
 
@@ -174,7 +174,7 @@
                     <p class="text-xs text-emerald-200 mt-0.5">अपनी हाज़िरी, OT, किस्त पासबुक और डिजिटल ID Card देखें</p>
                     <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
                         <span class="text-[11px] text-slate-300">सभी कर्मचारियों के लिए</span>
-                        <a href="app.html?portal=worker" class="text-xs font-extrabold text-emerald-300 hover:text-white">Worker लॉगिन →</a>
+                        <a href="./app.html?portal=worker" class="text-xs font-extrabold text-emerald-300 hover:text-white">Worker लॉगिन →</a>
                     </div>
                 </div>
             </div>
@@ -210,7 +210,7 @@
                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Company Admin App फ़ीचर्स</h3>
                         </div>
                     </div>
-                    <a href="app.html?portal=admin" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
+                    <a href="./app.html?portal=admin" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
                         खोलें →
                     </a>
                 </div>
@@ -255,7 +255,7 @@
                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">WorkTrack Worker App फ़ीचर्स</h3>
                         </div>
                     </div>
-                    <a href="app.html?portal=worker" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
+                    <a href="./app.html?portal=worker" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
                         खोलें →
                     </a>
                 </div>
@@ -420,10 +420,10 @@
                 </p>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
-                <a href="admin.html" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
+                <a href="./app.html?portal=admin" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-building-shield"></i> WT Admin खोलें
                 </a>
-                <a href="worker.html" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
+                <a href="./app.html?portal=worker" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-helmet-safety"></i> WT Worker खोलें
                 </a>
             </div>
@@ -444,8 +444,8 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-                <a href="app.html?portal=admin" class="text-indigo-300 hover:text-white transition">Company Admin Login</a>
-                <a href="app.html?portal=worker" class="text-emerald-300 hover:text-white transition">Worker Portal Login</a>
+                <a href="./app.html?portal=admin" class="text-indigo-300 hover:text-white transition">Company Admin Login</a>
+                <a href="./app.html?portal=worker" class="text-emerald-300 hover:text-white transition">Worker Portal Login</a>
                 <a href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="text-white bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 rounded-xl hover:bg-emerald-600/30 transition">
                     <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> +91 6200889059
                 </a>
