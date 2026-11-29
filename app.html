@@ -3923,22 +3923,22 @@
                     if (payrollCards) {
                         payrollCards.innerHTML += `
                             <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
-                                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                                    <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="pb-2.5 border-b border-slate-100 space-y-2.5">
+                                    <div class="flex items-center gap-3 min-w-0">
                                         <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
-                                        <div class="min-w-0">
-                                            <div class="font-bold text-slate-900 text-sm truncate">${w.name}</div>
-                                            <div class="text-[11px] text-slate-500">${rateSubLabel}</div>
+                                        <div class="min-w-0 flex-1">
+                                            <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
+                                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">${rateSubLabel}</div>
                                         </div>
                                     </div>
-                                    <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold px-2 py-2 rounded-xl transition">
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="justify-center inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold px-2 py-2 rounded-xl transition whitespace-nowrap">
                                             <i class="fa-solid fa-scissors"></i> ${t('btn_deduct_inst')}
                                         </button>
-                                        <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold px-2 py-2 rounded-xl transition cursor-pointer">
+                                        <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="justify-center inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold px-2 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">
                                             <i class="fa-solid fa-file-pdf"></i> PDF
                                         </button>
-                                        <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2 py-2 rounded-xl shadow-sm transition">
+                                        <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="justify-center inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
                                             <i class="fa-brands fa-whatsapp text-sm"></i> Slip
                                         </a>
                                     </div>
@@ -4420,12 +4420,14 @@
             let slipRateNote = '';
 
             if (wt === 'monthly') {
-                const perDayDeduction = baseRate / 30;
-                const earnedBase = Math.max(0, baseRate - (mAbsent * perDayDeduction));
+                const [yrStr, moStr] = (selectedMonth || today.slice(0, 7)).split('-');
+                const daysInMonth = (yrStr && moStr) ? new Date(Number(yrStr), Number(moStr), 0).getDate() : 30;
+                const perDayRate = baseRate / daysInMonth;
+                const earnedBase = mPresent * perDayRate;
                 grossPay = Math.round(earnedBase + (mOt * otRate));
-                rateSubLabel = `₹${baseRate}/माह (Fixed) • OT ₹${otRate}/hr`;
-                attSummaryLabel = `${mPresent} दिन हाज़िर (${mAbsent} Absent) • ${mOt} hrs OT`;
-                slipRateNote = `मासिक फिक्स सैलरी: ₹${baseRate}/माह (अनुपस्थित: ${mAbsent} दिन) • OT: ${mOt} घंटे (₹${otRate}/hr)`;
+                rateSubLabel = `₹${baseRate}/माह (₹${Math.round(perDayRate)}/दिन) • OT ₹${otRate}/hr`;
+                attSummaryLabel = `${mPresent}/${daysInMonth} दिन कार्य • ${mOt} hrs OT`;
+                slipRateNote = `मासिक फिक्स: ₹${baseRate}/माह • कार्य दिवस: ${mPresent}/${daysInMonth} दिन (₹${Math.round(perDayRate)}/दिन) • OT: ${mOt} घंटे`;
             } else if (wt === 'piece') {
                 grossPay = Math.round((mPieces * baseRate) + (mOt * otRate));
                 rateSubLabel = `₹${baseRate}/पीस (ठेका) • OT ₹${otRate}/hr`;
@@ -4459,11 +4461,11 @@
             previewArea.innerHTML = `
                 <div id="printable-slip-sheet" class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden text-slate-900">
                     <!-- Dark Executive Voucher Header -->
-                    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-4">
+                    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-3.5 sm:p-4">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">OFFICIAL PAYSLIP</span>
-                                <h2 class="text-base sm:text-lg font-black text-white mt-1 leading-tight break-words">${comp.name}</h2>
+                                <h2 class="text-sm sm:text-base font-black text-white mt-1 leading-tight break-words">${comp.name}</h2>
                                 <p class="text-[10px] text-slate-300 mt-0.5">ID: ${comp.id} • Date: ${getToday()}</p>
                             </div>
                             <div class="text-right shrink-0">
@@ -4473,18 +4475,18 @@
                         </div>
                     </div>
 
-                    <div class="p-3.5 sm:p-4 space-y-3.5">
+                    <div class="p-3 sm:p-4 space-y-3">
                         <!-- Employee & Rate Info Box -->
-                        <div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/90">
+                        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/90">
                             <div class="min-w-0">
                                 <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">कर्मचारी (Employee)</div>
-                                <div class="font-extrabold text-slate-900 text-xs sm:text-sm truncate mt-0.5">${w.name}</div>
+                                <div class="font-extrabold text-slate-900 text-xs truncate mt-0.5">${w.name}</div>
                                 <div class="text-[10px] text-slate-600 mt-0.5 truncate">ID: <strong class="font-mono text-indigo-700">${w.id}</strong> • ${w.dept}</div>
                             </div>
                             <div class="text-right min-w-0">
                                 <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">वेतन दर (Wage Rate)</div>
-                                <div class="font-extrabold text-indigo-700 text-xs sm:text-sm mt-0.5">${getWageTypeLabel(w)}</div>
-                                <div class="text-[10px] text-slate-600 mt-0.5">${formatWorkerRateSummary(w)}</div>
+                                <div class="font-extrabold text-indigo-700 text-xs mt-0.5">${getWageTypeLabel(w)}</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5 leading-snug">${formatWorkerRateSummary(w)}</div>
                             </div>
                         </div>
 
@@ -4495,50 +4497,56 @@
                                 <span>राशि (Amount)</span>
                             </div>
                             <div class="divide-y divide-slate-100">
-                                <div class="p-3 flex items-center justify-between gap-3">
+                                <div class="p-2.5 sm:p-3 flex items-center justify-between gap-2">
                                     <div class="min-w-0">
-                                        <div class="font-bold text-slate-800">मासिक कार्य हाज़िरी / उत्पादन</div>
+                                        <div class="font-bold text-slate-800 text-xs">मासिक कार्य हाज़िरी / उत्पादन</div>
                                         <div class="text-[10px] text-slate-500 mt-0.5">${payCalc.attSummaryLabel}</div>
                                     </div>
-                                    <div class="font-extrabold text-slate-900 text-sm shrink-0 whitespace-nowrap">₹${payCalc.grossPay.toLocaleString('en-IN')}</div>
+                                    <div class="font-extrabold text-slate-900 text-xs sm:text-sm shrink-0 whitespace-nowrap">₹${payCalc.grossPay.toLocaleString('en-IN')}</div>
                                 </div>
-                                <div class="p-3 flex items-center justify-between gap-3">
+                                <div class="p-2.5 sm:p-3 flex items-center justify-between gap-2">
                                     <div class="min-w-0">
-                                        <div class="font-bold text-rose-700">इस माह की एडवांस / किस्त कटौती</div>
+                                        <div class="font-bold text-rose-700 text-xs">इस माह की एडवांस / किस्त कटौती</div>
                                         <div class="text-[10px] text-slate-400 mt-0.5">Installment Deduction</div>
                                     </div>
-                                    <div class="font-extrabold text-rose-600 text-sm shrink-0 whitespace-nowrap">- ₹${advStats.monthDeducted.toLocaleString('en-IN')}</div>
+                                    <div class="font-extrabold text-rose-600 text-xs sm:text-sm shrink-0 whitespace-nowrap">- ₹${advStats.monthDeducted.toLocaleString('en-IN')}</div>
                                 </div>
                             </div>
-                            <div class="bg-emerald-50 border-t border-emerald-200 px-3 py-3 flex items-center justify-between gap-2">
-                                <span class="font-black text-emerald-950 text-xs sm:text-sm">नेट देय सैलरी (Net Payable)</span>
+                            <!-- Net Payable Highlight Bar -->
+                            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border-t border-emerald-200 px-3 py-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="font-black text-emerald-950 text-xs block leading-tight">नेट देय सैलरी</span>
+                                    <span class="text-[10px] font-bold text-emerald-700 block">(Net Payable Salary)</span>
+                                </div>
                                 <span class="font-black text-emerald-700 text-base sm:text-lg shrink-0 whitespace-nowrap">₹${netPay.toLocaleString('en-IN')}</span>
                             </div>
                         </div>
 
                         <!-- Advance Loan Summary Strip -->
-                        <div class="grid grid-cols-3 gap-2 text-center bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80">
-                            <div>
-                                <div class="text-[9px] text-slate-500 font-bold">कुल एडवांस लिया</div>
-                                <div class="text-xs font-extrabold text-slate-800 mt-0.5">₹${advStats.totalGiven.toLocaleString('en-IN')}</div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80">
+                            <div class="min-w-0">
+                                <div class="text-[9px] text-slate-500 font-bold leading-tight">कुल एडवांस लिया</div>
+                                <div class="text-xs font-extrabold text-slate-800 mt-1">₹${advStats.totalGiven.toLocaleString('en-IN')}</div>
                             </div>
-                            <div>
-                                <div class="text-[9px] text-slate-500 font-bold">कुल किस्त जमा</div>
-                                <div class="text-xs font-extrabold text-emerald-700 mt-0.5">₹${advStats.totalDeducted.toLocaleString('en-IN')}</div>
+                            <div class="min-w-0 border-x border-amber-200/70 px-1">
+                                <div class="text-[9px] text-slate-500 font-bold leading-tight">कुल किस्त जमा</div>
+                                <div class="text-xs font-extrabold text-emerald-700 mt-1">₹${advStats.totalDeducted.toLocaleString('en-IN')}</div>
                             </div>
-                            <div>
-                                <div class="text-[9px] text-amber-800 font-bold">बकाया एडवांस शेष</div>
-                                <div class="text-xs font-black text-amber-900 mt-0.5">₹${advStats.remaining.toLocaleString('en-IN')}</div>
+                            <div class="min-w-0">
+                                <div class="text-[9px] text-amber-800 font-bold leading-tight">बकाया एडवांस</div>
+                                <div class="text-xs font-black text-amber-900 mt-1">₹${advStats.remaining.toLocaleString('en-IN')}</div>
                             </div>
                         </div>
 
                         <!-- Official Stamp & Signature Boxes -->
-                        <div class="grid grid-cols-2 gap-3 pt-2">
-                            <div class="h-14 border border-dashed border-slate-300 rounded-xl flex flex-col justify-end items-center pb-1.5 bg-slate-50/50">
-                                <span class="text-[9px] text-slate-400 font-semibold">कर्मचारी हस्ताक्षर (Worker Sign)</span>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div class="h-16 border border-dashed border-slate-300 rounded-xl p-2 flex flex-col justify-between items-center text-center bg-slate-50/60">
+                                <span class="text-[9px] text-slate-400 font-medium">हस्ताक्षर</span>
+                                <span class="text-[9px] text-slate-600 font-bold leading-tight">कर्मचारी हस्ताक्षर<br>(Worker Sign)</span>
                             </div>
-                            <div class="h-14 border border-dashed border-indigo-300 rounded-xl flex flex-col justify-end items-center pb-1.5 bg-indigo-50/30">
-                                <span class="text-[9px] text-indigo-700 font-bold">Authorized Signatory & Stamp</span>
+                            <div class="h-16 border border-dashed border-indigo-300 rounded-xl p-2 flex flex-col justify-between items-center text-center bg-indigo-50/40">
+                                <span class="text-[9px] text-indigo-400 font-medium">मुहर व हस्ताक्षर</span>
+                                <span class="text-[9px] text-indigo-800 font-extrabold leading-tight">Authorized Signatory<br>& Company Stamp</span>
                             </div>
                         </div>
                     </div>
@@ -5318,4 +5326,4 @@
         }
     </script>
 </body>
-                            </html>
+    </html>
