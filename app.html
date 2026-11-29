@@ -1872,18 +1872,6 @@
             } catch (e) {}
         }
 
-        function mergeRequestsList(cloudDocs = []) {
-            const localList = getLocalRequestsFallback();
-            const map = new Map();
-            cloudDocs.forEach(item => {
-                if (item && item.id) map.set(item.id, item);
-            });
-            localList.forEach(item => {
-                if (item && item.id && !map.has(item.id)) map.set(item.id, item);
-            });
-            db.requests = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        }
-
         async function confirmDeleteWorker() {
             if (!workerIdToDelete) return;
             const worker = db.workers.find(w => w.id === workerIdToDelete);
@@ -2567,17 +2555,21 @@
                 if (loggedInWorkerId) renderWorkerRequestsList();
             });
 
-            firestore.collection('wt_audit_logs').orderBy('createdAt', 'desc').limit(30).onSnapshot((snapshot) => {
+            firestore.collection('wt_audit_logs').orderBy('createdAt', 'desc').limit(50).onSnapshot((snapshot) => {
                 if (!snapshot.empty) {
                     db.auditLogs = snapshot.docs.map(doc => doc.data());
                 }
+                syncRequestsFromAuditLogs();
                 renderCompanyAdmin();
+                if (loggedInWorkerId) renderWorkerRequestsList();
             }, () => {
-                firestore.collection('wt_audit_logs').limit(30).onSnapshot((snapshot) => {
+                firestore.collection('wt_audit_logs').limit(50).onSnapshot((snapshot) => {
                     if (!snapshot.empty) {
                         db.auditLogs = snapshot.docs.map(doc => doc.data());
                     }
+                    syncRequestsFromAuditLogs();
                     renderCompanyAdmin();
+                    if (loggedInWorkerId) renderWorkerRequestsList();
                 }, () => {});
             });
         }
@@ -2756,8 +2748,44 @@
                     activePill.classList.add('bg-amber-100', 'text-amber-700');
                 }
             }
-
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function mergeRequestsList(cloudDocs = []) {
+            const localList = getLocalRequestsFallback();
+            const map = new Map();
+            db.requests.forEach(item => {
+                if (item && item.id) map.set(item.id, item);
+            });
+            cloudDocs.forEach(item => {
+                if (item && item.id) {
+                    const prev = map.get(item.id);
+                    if (!prev || (item.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                        map.set(item.id, item);
+                    }
+                }
+            });
+            localList.forEach(item => {
+                if (item && item.id) {
+                    const prev = map.get(item.id);
+                    if (!prev || (item.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                        map.set(item.id, item);
+                    }
+                }
+            });
+            db.requests = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        function syncRequestsFromAuditLogs() {
+            const mirrorReqs = [];
+            (db.auditLogs || []).forEach(log => {
+                if (log && log.reqPayload && log.reqPayload.id) {
+                    mirrorReqs.push({ ...log.reqPayload });
+                }
+            });
+            if (mirrorReqs.length > 0) {
+                mergeRequestsList(mirrorReqs);
+            }
         }
 
         function handleSuperAdminLogin(e) {
@@ -2767,24 +2795,23 @@
                 updateLockoutUI('sa');
                 return;
             }
-
-            const enteredPass = document.getElementById('sa-login-pass').value.trim();
-            if (enteredPass === superAdminPassword) {
-                clearFailedLogins('sa');
-                isSuperAdminUnlocked = true;
-                try { sessionStorage.setItem('wt_sa_unlocked', 'true'); } catch (err) {}
-                document.getElementById('sa-login-pass').value = '';
-                switchSaTab('home');
-                renderSuperAdmin();
-                showToast('Super Admin कंट्रोल सेंटर अनलॉक हो गया!');
-            } else {
+            const passInput = document.getElementById('sa-login-pass').value.trim();
+            if (passInput !== superAdminPassword) {
                 const res = recordFailedLogin('sa');
                 if (res.locked) {
-                    showToast('3 बार गलत पासवर्ड! सुरक्षा के लिए लॉगिन 5 मिनट के लिए लॉक हो गया है।', true);
+                    showToast('3 बार गलत पासवर्ड! सुरक्षा के लिए Owner लॉगिन 5 मिनट के लिए लॉक हो गया है।', true);
                 } else {
-                    showToast(`गलत पासवर्ड! केवल ${res.attemptsLeft} प्रयास शेष हैं।`, true);
+                    showToast(`गलत मास्टर पासवर्ड! केवल ${res.attemptsLeft} प्रयास शेष हैं।`, true);
                 }
+                return;
             }
+            clearFailedLogins('sa');
+            isSuperAdminUnlocked = true;
+            try { sessionStorage.setItem('wt_sa_unlocked', 'true'); } catch (err) {}
+            document.getElementById('sa-login-pass').value = '';
+            switchSaTab('home');
+            renderSuperAdmin();
+            showToast('Super Admin कंट्रोल सेंटर अनलॉक हो गया!');
         }
 
         function logoutSuperAdmin() {
@@ -4037,16 +4064,23 @@
         }
 
         function renderCompanyAdminRequestsBadge() {
+            mergeRequestsList([]);
             const badgeEl = document.getElementById('ca-pending-req-badge');
             if (!badgeEl) return;
-            const pendingCount = db.requests.filter(r => r.companyId === activeCompanyId && r.status === 'pending').length;
+            const compKey = String(activeCompanyId || '').trim().toLowerCase();
+            const pendingCount = db.requests.filter(r =>
+                String(r.companyId || '').trim().toLowerCase() === compKey &&
+                (r.status || 'pending') === 'pending'
+            ).length;
             badgeEl.innerText = pendingCount;
         }
 
         function openAdminRequestsModal() {
+            mergeRequestsList([]);
             const listEl = document.getElementById('admin-requests-list');
             if (!listEl) return;
-            const compReqs = db.requests.filter(r => r.companyId === activeCompanyId);
+            const compKey = String(activeCompanyId || '').trim().toLowerCase();
+            const compReqs = db.requests.filter(r => String(r.companyId || '').trim().toLowerCase() === compKey);
             if (compReqs.length === 0) {
                 listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">अभी कोई छुट्टी या खर्ची रिक्वेस्ट नहीं आई है।</div>`;
                 openModal('modal-admin-requests');
@@ -4095,12 +4129,13 @@
             const reqObj = db.requests.find(r => r.id === reqId);
             if (!reqObj) return;
             reqObj.status = decision;
-            const localList = getLocalRequestsFallback().map(r => r.id === reqId ? { ...r, status: decision } : r);
+            reqObj.updatedAt = Date.now();
+            const localList = getLocalRequestsFallback().map(r => r.id === reqId ? { ...r, status: decision, updatedAt: reqObj.updatedAt } : r);
             saveLocalRequestsFallback(localList);
             const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
             if (firestore) {
-                await firestore.collection('wt_requests').doc(reqId).set({ status: decision }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_requests').doc(reqId).set({ ...reqObj, status: decision }, { merge: true }).catch(() => {});
             }
 
             if (decision === 'approved') {
@@ -4122,6 +4157,7 @@
                         companyId: reqObj.companyId,
                         time: `${reqObj.date} (${nowTime})`,
                         text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) की छुट्टी (Leave) स्वीकृत की`,
+                        reqPayload: { ...reqObj },
                         createdAt: Date.now()
                     };
                     db.auditLogs.unshift(logObj);
@@ -4143,6 +4179,7 @@
                         companyId: reqObj.companyId,
                         time: `${reqObj.date} (${nowTime})`,
                         text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) को ₹${reqObj.amount} खर्ची/एडवांस स्वीकृत किया`,
+                        reqPayload: { ...reqObj },
                         createdAt: Date.now()
                     };
                     db.auditLogs.unshift(logObj);
@@ -4153,6 +4190,7 @@
                     companyId: reqObj.companyId,
                     time: `${getToday()} (${nowTime})`,
                     text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) का ${reqObj.type === 'leave' ? 'छुट्टी' : 'खर्ची'} आवेदन अस्वीकृत (Rejected) किया`,
+                    reqPayload: { ...reqObj },
                     createdAt: Date.now()
                 };
                 db.auditLogs.unshift(logObj);
@@ -4194,10 +4232,12 @@
             const date = document.getElementById('wk-req-date').value || getToday();
             const amount = type === 'advance' ? (parseFloat(document.getElementById('wk-req-amount').value) || 0) : 0;
             const reason = document.getElementById('wk-req-reason').value.trim();
+            const compId = worker.companyId || activeCompanyId;
 
             const tempId = 'REQ-' + Date.now();
             const reqObj = {
-                companyId: worker.companyId,
+                id: tempId,
+                companyId: compId,
                 workerId: worker.id,
                 workerName: worker.name,
                 workerCode: worker.id,
@@ -4209,20 +4249,26 @@
                 createdAt: Date.now()
             };
 
-            let finalId = tempId;
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const mirrorLog = {
+                companyId: compId,
+                time: `${date} (${nowTime})`,
+                text: `${worker.name} (${worker.id}) ने ${type === 'leave' ? 'छुट्टी (Leave)' : `₹${amount} खर्ची/एडवांस`} के लिए आवेदन भेजा`,
+                reqPayload: reqObj,
+                createdAt: Date.now()
+            };
+
             if (firestore) {
-                try {
-                    const docRef = await firestore.collection('wt_requests').add(reqObj);
-                    if (docRef && docRef.id) finalId = docRef.id;
-                } catch (cloudErr) {}
+                await firestore.collection('wt_requests').doc(tempId).set(reqObj).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(mirrorLog).catch(() => {});
             }
 
-            const savedRecord = { id: finalId, ...reqObj };
-            const currentLocal = getLocalRequestsFallback().filter(r => r.id !== finalId);
-            currentLocal.unshift(savedRecord);
+            const currentLocal = getLocalRequestsFallback().filter(r => r.id !== tempId);
+            currentLocal.unshift(reqObj);
             saveLocalRequestsFallback(currentLocal);
 
-            db.requests = [savedRecord, ...db.requests.filter(r => r.id !== finalId && r.id !== tempId)];
+            db.auditLogs.unshift(mirrorLog);
+            db.requests = [reqObj, ...db.requests.filter(r => r.id !== tempId)];
 
             closeModal('modal-worker-request');
             e.target.reset();
