@@ -43,6 +43,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
@@ -1691,25 +1692,27 @@
     </div>
 
     <!-- OFFICIAL PRINTABLE PDF SALARY SLIP MODAL (FEATURE #3) -->
-    <div id="modal-salary-slip-pdf" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-2.5 sm:p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl fade-in max-h-[92vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0">
+    <div id="modal-salary-slip-pdf" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl fade-in max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm border border-indigo-100">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                     </span>
-                    <div class="min-w-0">
-                        <h3 class="text-sm sm:text-base font-black text-slate-900 truncate">Official Salary Slip (PDF / Print)</h3>
-                        <p class="text-[10px] sm:text-[11px] text-slate-500 truncate">कंपनी मुहर व सिग्नेचर बॉक्स के साथ आधिकारिक वेतन पर्ची</p>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Official Salary Slip (PDF / Print)</h3>
+                        <p class="text-[11px] text-slate-500">कंपनी मुहर व Authorized Signatory बॉक्स के साथ आधिकारिक वेतन पर्ची</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeModal('modal-salary-slip-pdf')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-base"></i></button>
+                <button type="button" onclick="closeModal('modal-salary-slip-pdf')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <div id="salary-slip-preview-area" class="mt-3 overflow-y-auto flex-1 bg-slate-100/80 p-2 sm:p-4 rounded-2xl border border-slate-200"></div>
+
+            <div id="salary-slip-preview-area" class="mt-3.5 overflow-y-auto flex-1 border border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-100/70"></div>
+
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
                 <button type="button" onclick="closeModal('modal-salary-slip-pdf')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">बंद करें</button>
-                <button type="button" onclick="printOfficialSalarySlip()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-print"></i> Print / Save as PDF
+                <button type="button" id="btn-download-slip-pdf" onclick="printOfficialSalarySlip()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-arrow-down"></i> Download PDF
                 </button>
             </div>
         </div>
@@ -3618,22 +3621,22 @@
                     expTextEl.innerText = `${expInfo.formattedDate} (Expired ${Math.abs(expInfo.diffDays)} दिन पहले)`;
                     expTextEl.className = 'text-xs sm:text-sm font-black text-rose-300 block truncate mt-0.5';
                     expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500/35 to-red-600/25 text-rose-300 border border-rose-400/45 flex items-center justify-center text-base shrink-0 shadow-inner';
-                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-rose-400/45 bg-gradient-to-br from-rose-950/95 via-slate-950/95 to-red-950/90 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(244,63,94,0.38)] ring-1 ring-rose-400/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 sm:p-5 border border-rose-400/45 bg-gradient-to-br from-rose-950/95 via-slate-950/95 to-red-950/90 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(244,63,94,0.38)] ring-1 ring-rose-400/15 flex flex-col items-center text-center gap-3.5 transition-all duration-300';
                 } else if (expInfo.diffDays === 0) {
                     expTextEl.innerText = `${expInfo.formattedDate} (आज अंतिम दिन — 0 दिन शेष!)`;
                     expTextEl.className = 'text-xs sm:text-sm font-black text-amber-300 block truncate mt-0.5';
                     expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/35 to-orange-500/25 text-amber-300 border border-amber-300/45 flex items-center justify-center text-base shrink-0 shadow-inner';
-                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-amber-300/45 bg-gradient-to-br from-amber-950/95 via-slate-950/95 to-orange-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.42)] ring-1 ring-amber-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 sm:p-5 border border-amber-300/45 bg-gradient-to-br from-amber-950/95 via-slate-950/95 to-orange-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.42)] ring-1 ring-amber-300/15 flex flex-col items-center text-center gap-3.5 transition-all duration-300';
                 } else if (expInfo.diffDays <= 7) {
                     expTextEl.innerText = `${expInfo.formattedDate} (केवल ${expInfo.diffDays} दिन शेष!)`;
                     expTextEl.className = 'text-xs sm:text-sm font-black text-amber-300 block truncate mt-0.5';
                     expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/30 to-orange-500/20 text-amber-300 border border-amber-300/40 flex items-center justify-center text-base shrink-0 shadow-inner';
-                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-amber-300/40 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-amber-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.38)] ring-1 ring-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 sm:p-5 border border-amber-300/40 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-amber-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.38)] ring-1 ring-white/10 flex flex-col items-center text-center gap-3.5 transition-all duration-300';
                 } else {
                     expTextEl.innerText = `${expInfo.formattedDate} (${expInfo.diffDays} दिन शेष)`;
                     expTextEl.className = 'text-xs sm:text-sm font-black text-emerald-300 block truncate mt-0.5';
                     expIconWrap.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/30 to-teal-500/20 text-emerald-300 border border-emerald-300/40 flex items-center justify-center text-base shrink-0 shadow-inner';
-                    expBox.className = 'relative mt-4 rounded-2xl p-4 border border-emerald-300/35 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-emerald-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(16,185,129,0.35)] ring-1 ring-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all duration-300';
+                    expBox.className = 'relative mt-4 rounded-2xl p-4 sm:p-5 border border-emerald-300/35 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-emerald-950/85 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(16,185,129,0.35)] ring-1 ring-white/10 flex flex-col items-center text-center gap-3.5 transition-all duration-300';
                 }
             }
 
@@ -3907,7 +3910,7 @@
                                 <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
                                     <i class="fa-solid fa-scissors"></i> ${t('btn_deduct_inst')}
                                 </button>
-                                <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm transition cursor-pointer" title="Official Printable PDF Salary Slip">
+                                <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer" title="Official PDF Salary Slip">
                                     <i class="fa-solid fa-file-pdf"></i> PDF
                                 </button>
                                 <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-sm transition">
@@ -3929,13 +3932,13 @@
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold px-2 py-2 rounded-xl transition" title="${t('btn_deduct_inst')}">
-                                            <i class="fa-solid fa-scissors"></i>
+                                        <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold px-2 py-2 rounded-xl transition">
+                                            <i class="fa-solid fa-scissors"></i> ${t('btn_deduct_inst')}
                                         </button>
-                                        <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold px-2.5 py-2 rounded-xl shadow-sm transition cursor-pointer" title="Official Printable PDF Salary Slip">
+                                        <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold px-2 py-2 rounded-xl transition cursor-pointer">
                                             <i class="fa-solid fa-file-pdf"></i> PDF
                                         </button>
-                                        <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2.5 py-2 rounded-xl shadow-sm transition">
+                                        <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2 py-2 rounded-xl shadow-sm transition">
                                             <i class="fa-brands fa-whatsapp text-sm"></i> Slip
                                         </a>
                                     </div>
@@ -4088,134 +4091,6 @@
                     `).join('');
                 }
             }
-        }
-
-        // ==============================================================
-        // FEATURE #3: OFFICIAL PRINTABLE PDF SALARY SLIP
-        // ==============================================================
-        function openOfficialSalarySlipModal(workerId) {
-            const comp = db.companies.find(c => c.id === activeCompanyId);
-            const w = db.workers.find(x => x.id === workerId);
-            if (!comp || !w) return;
-
-            const selectedMonth = document.getElementById('ca-month-picker')?.value || today.slice(0, 7);
-            const payCalc = calculateWorkerMonthlyPay(activeCompanyId, w, selectedMonth);
-            const advStats = getWorkerAdvanceStats(activeCompanyId, w.id, selectedMonth);
-            const netPay = payCalc.grossPay - advStats.monthDeducted;
-            const slipNo = `SLIP-${selectedMonth.replace('-', '')}-${w.id}`;
-
-            const previewArea = document.getElementById('salary-slip-preview-area');
-            if (!previewArea) return;
-
-            previewArea.innerHTML = `
-                <div id="printable-slip-sheet" class="bg-white border-2 border-slate-800 rounded-2xl p-3.5 sm:p-6 text-slate-900 shadow-sm space-y-3.5">
-                    <!-- Top Header Banner -->
-                    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl p-3.5 sm:p-4 flex items-start justify-between gap-2.5">
-                        <div class="min-w-0">
-                            <div class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-amber-300 bg-white/10 px-2 py-0.5 rounded">
-                                OFFICIAL PAYSLIP • VOUCHER
-                            </div>
-                            <h2 class="text-base sm:text-xl font-black text-white mt-1 leading-tight break-words">${comp.name}</h2>
-                            <div class="text-[10px] text-slate-300 mt-1 font-mono">ID: ${comp.id} • Date: ${getToday()}</div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="inline-block bg-emerald-500 text-slate-950 text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-lg whitespace-nowrap">माह: ${selectedMonth}</span>
-                            <div class="text-[9px] font-mono text-indigo-200 mt-1 whitespace-nowrap">${slipNo}</div>
-                        </div>
-                    </div>
-
-                    <!-- Employee & Wage Details Card -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
-                        <div class="min-w-0">
-                            <span class="text-[9px] text-slate-400 uppercase font-extrabold tracking-wider block">कर्मचारी का नाम (Employee)</span>
-                            <span class="font-black text-slate-900 text-sm block mt-0.5 truncate">${w.name}</span>
-                            <span class="text-[11px] text-slate-600 block mt-0.5">ID: <strong class="font-mono text-indigo-700">${w.id}</strong> • विभाग: <strong>${w.dept}</strong></span>
-                        </div>
-                        <div class="sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200/80">
-                            <span class="text-[9px] text-slate-400 uppercase font-extrabold tracking-wider block">वेतन प्रकार व दर (Wage Rate)</span>
-                            <span class="font-extrabold text-indigo-700 block mt-0.5">${getWageTypeLabel(w)}</span>
-                            <span class="text-[11px] text-slate-600 block mt-0.5">${payCalc.rateSubLabel}</span>
-                        </div>
-                    </div>
-
-                    <!-- Clean Responsive Salary Breakdown Table (No Overflow) -->
-                    <div class="border border-slate-300 rounded-xl overflow-hidden text-xs">
-                        <table class="w-full table-fixed text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-300 text-[10px] sm:text-[11px] uppercase text-slate-700 font-extrabold">
-                                    <th class="w-[52%] py-2 px-2.5 sm:px-3.5">विवरण (Particulars)</th>
-                                    <th class="w-[24%] py-2 px-1.5 sm:px-3 text-right">मात्रा</th>
-                                    <th class="w-[24%] py-2 px-2.5 sm:px-3.5 text-right">राशि (₹)</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200">
-                                <tr>
-                                    <td class="py-2.5 px-2.5 sm:px-3.5 font-semibold text-slate-800 leading-snug">मासिक कार्य हाज़िरी / उत्पादन</td>
-                                    <td class="py-2.5 px-1.5 sm:px-3 text-right text-[11px] text-slate-600 leading-snug">${payCalc.attSummaryLabel}</td>
-                                    <td class="py-2.5 px-2.5 sm:px-3.5 text-right font-extrabold text-slate-900 whitespace-nowrap">₹${payCalc.grossPay.toLocaleString('en-IN')}</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-2.5 sm:px-3.5 font-semibold text-rose-700 leading-snug">इस माह की एडवांस / किस्त कटौती</td>
-                                    <td class="py-2.5 px-1.5 sm:px-3 text-right text-[10px] text-slate-500">EMI Deduct</td>
-                                    <td class="py-2.5 px-2.5 sm:px-3.5 text-right font-extrabold text-rose-600 whitespace-nowrap">- ₹${advStats.monthDeducted.toLocaleString('en-IN')}</td>
-                                </tr>
-                                <tr class="bg-emerald-50 font-black">
-                                    <td colspan="2" class="py-3 px-2.5 sm:px-3.5 text-emerald-950 text-xs sm:text-sm">नेट देय सैलरी (Net Payable)</td>
-                                    <td class="py-3 px-2.5 sm:px-3.5 text-right text-emerald-700 text-sm sm:text-base whitespace-nowrap">₹${netPay.toLocaleString('en-IN')}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Advance Balance Summary Bar -->
-                    <div class="bg-amber-50/80 border border-amber-200 rounded-xl px-3 py-2.5 text-[11px] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <span class="font-bold text-amber-900">एडवांस खाता: कुल लिया ₹${advStats.totalGiven.toLocaleString('en-IN')} • कुल जमा ₹${advStats.totalDeducted.toLocaleString('en-IN')}</span>
-                        <span class="font-black text-rose-700">शेष बकाया: ₹${advStats.remaining.toLocaleString('en-IN')}</span>
-                    </div>
-
-                    <!-- Signature & Company Stamp Footer -->
-                    <div class="pt-5 mt-3 border-t border-dashed border-slate-300 grid grid-cols-2 gap-4 text-center text-[10px] sm:text-[11px] text-slate-600">
-                        <div>
-                            <div class="h-10 border-b border-slate-400 mx-2 sm:mx-4 mb-1.5"></div>
-                            <span class="font-bold block">कर्मचारी के हस्ताक्षर</span>
-                        </div>
-                        <div>
-                            <div class="h-10 border-b border-slate-400 mx-2 sm:mx-4 mb-1.5 flex items-end justify-center">
-                                <span class="text-[8px] sm:text-[9px] uppercase tracking-widest text-slate-400 pb-1">[ Company Stamp / Seal ]</span>
-                            </div>
-                            <span class="font-extrabold text-slate-900 block truncate">Authorized Signatory</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-            openModal('modal-salary-slip-pdf');
-        }
-
-        function printOfficialSalarySlip() {
-            const slipEl = document.getElementById('printable-slip-sheet');
-            if (!slipEl) return;
-            const printWin = window.open('', '_blank', 'width=800,height=900');
-            if (!printWin) {
-                window.print();
-                return;
-            }
-            printWin.document.write(`
-                <!DOCTYPE html>
-                <html lang="hi">
-                <head>
-                    <meta charset="UTF-8">
-                    <title>WorkTrack Official Salary Slip</title>
-                    <script src="https://cdn.tailwindcss.com"><\/script>
-                </head>
-                <body class="p-6 bg-white">
-                    ${slipEl.outerHTML}
-                    <script>
-                        setTimeout(() => { window.print(); }, 500);
-                    <\/script>
-                </body>
-                </html>
-            `);
-            printWin.document.close();
         }
 
         function handleRenewClick() {
@@ -4566,6 +4441,163 @@
             return { mPresent, mAbsent, mOt, mPieces, grossPay, rateSubLabel, attSummaryLabel, slipRateNote };
         }
 
+        function openOfficialSalarySlipModal(workerId) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const w = db.workers.find(x => x.id === workerId);
+            if (!comp || !w) return;
+
+            const selectedMonth = document.getElementById('ca-month-picker')?.value || today.slice(0, 7);
+            const payCalc = calculateWorkerMonthlyPay(activeCompanyId, w, selectedMonth);
+            const advStats = getWorkerAdvanceStats(activeCompanyId, w.id, selectedMonth);
+            const netPay = payCalc.grossPay - advStats.monthDeducted;
+            const slipNo = `SLIP-${selectedMonth.replace('-', '')}-${w.id}`;
+
+            const previewArea = document.getElementById('salary-slip-preview-area');
+            if (!previewArea) return;
+            previewArea.dataset.filename = `Salary_Slip_${w.id}_${selectedMonth}.pdf`;
+
+            previewArea.innerHTML = `
+                <div id="printable-slip-sheet" class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden text-slate-900">
+                    <!-- Dark Executive Voucher Header -->
+                    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">OFFICIAL PAYSLIP</span>
+                                <h2 class="text-base sm:text-lg font-black text-white mt-1 leading-tight break-words">${comp.name}</h2>
+                                <p class="text-[10px] text-slate-300 mt-0.5">ID: ${comp.id} • Date: ${getToday()}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="inline-block bg-white text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-lg shadow-xs">माह: ${selectedMonth}</span>
+                                <div class="text-[9px] font-mono text-indigo-200 mt-1">${slipNo}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 space-y-3.5">
+                        <!-- Employee & Rate Info Box -->
+                        <div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/90">
+                            <div class="min-w-0">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">कर्मचारी (Employee)</div>
+                                <div class="font-extrabold text-slate-900 text-xs sm:text-sm truncate mt-0.5">${w.name}</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5 truncate">ID: <strong class="font-mono text-indigo-700">${w.id}</strong> • ${w.dept}</div>
+                            </div>
+                            <div class="text-right min-w-0">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">वेतन दर (Wage Rate)</div>
+                                <div class="font-extrabold text-indigo-700 text-xs sm:text-sm mt-0.5">${getWageTypeLabel(w)}</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">${formatWorkerRateSummary(w)}</div>
+                            </div>
+                        </div>
+
+                        <!-- Earnings & Deductions Breakdown -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                            <div class="bg-slate-100 px-3 py-2 flex items-center justify-between text-[10px] font-extrabold uppercase text-slate-600 border-b border-slate-200">
+                                <span>विवरण (Particulars)</span>
+                                <span>राशि (Amount)</span>
+                            </div>
+                            <div class="divide-y divide-slate-100">
+                                <div class="p-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-slate-800">मासिक कार्य हाज़िरी / उत्पादन</div>
+                                        <div class="text-[10px] text-slate-500 mt-0.5">${payCalc.attSummaryLabel}</div>
+                                    </div>
+                                    <div class="font-extrabold text-slate-900 text-sm shrink-0 whitespace-nowrap">₹${payCalc.grossPay.toLocaleString('en-IN')}</div>
+                                </div>
+                                <div class="p-3 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-rose-700">इस माह की एडवांस / किस्त कटौती</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Installment Deduction</div>
+                                    </div>
+                                    <div class="font-extrabold text-rose-600 text-sm shrink-0 whitespace-nowrap">- ₹${advStats.monthDeducted.toLocaleString('en-IN')}</div>
+                                </div>
+                            </div>
+                            <div class="bg-emerald-50 border-t border-emerald-200 px-3 py-3 flex items-center justify-between gap-2">
+                                <span class="font-black text-emerald-950 text-xs sm:text-sm">नेट देय सैलरी (Net Payable)</span>
+                                <span class="font-black text-emerald-700 text-base sm:text-lg shrink-0 whitespace-nowrap">₹${netPay.toLocaleString('en-IN')}</span>
+                            </div>
+                        </div>
+
+                        <!-- Advance Loan Summary Strip -->
+                        <div class="grid grid-cols-3 gap-2 text-center bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80">
+                            <div>
+                                <div class="text-[9px] text-slate-500 font-bold">कुल एडवांस लिया</div>
+                                <div class="text-xs font-extrabold text-slate-800 mt-0.5">₹${advStats.totalGiven.toLocaleString('en-IN')}</div>
+                            </div>
+                            <div>
+                                <div class="text-[9px] text-slate-500 font-bold">कुल किस्त जमा</div>
+                                <div class="text-xs font-extrabold text-emerald-700 mt-0.5">₹${advStats.totalDeducted.toLocaleString('en-IN')}</div>
+                            </div>
+                            <div>
+                                <div class="text-[9px] text-amber-800 font-bold">बकाया एडवांस शेष</div>
+                                <div class="text-xs font-black text-amber-900 mt-0.5">₹${advStats.remaining.toLocaleString('en-IN')}</div>
+                            </div>
+                        </div>
+
+                        <!-- Official Stamp & Signature Boxes -->
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="h-14 border border-dashed border-slate-300 rounded-xl flex flex-col justify-end items-center pb-1.5 bg-slate-50/50">
+                                <span class="text-[9px] text-slate-400 font-semibold">कर्मचारी हस्ताक्षर (Worker Sign)</span>
+                            </div>
+                            <div class="h-14 border border-dashed border-indigo-300 rounded-xl flex flex-col justify-end items-center pb-1.5 bg-indigo-50/30">
+                                <span class="text-[9px] text-indigo-700 font-bold">Authorized Signatory & Stamp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openModal('modal-salary-slip-pdf');
+        }
+
+        async function printOfficialSalarySlip() {
+            const slipEl = document.getElementById('printable-slip-sheet');
+            const previewArea = document.getElementById('salary-slip-preview-area');
+            const btn = document.getElementById('btn-download-slip-pdf');
+            if (!slipEl) return;
+
+            const fileName = previewArea?.dataset?.filename || `WorkTrack_Salary_Slip_${getToday()}.pdf`;
+            const origHtml = btn ? btn.innerHTML : '';
+
+            if (typeof html2pdf !== 'undefined') {
+                try {
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> PDF बन रहा है...';
+                    }
+                    const opt = {
+                        margin: [8, 8, 8, 8],
+                        filename: fileName,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                    };
+                    const worker = html2pdf().set(opt).from(slipEl);
+                    const pdfBlob = await worker.outputPdf('blob');
+                    const blobUrl = URL.createObjectURL(pdfBlob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+                    link.style.display = 'none';
+                    document.body.appendChild(link);
+                    link.click();
+                    setTimeout(() => {
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(blobUrl);
+                    }, 2500);
+                    showToast(`${fileName} डाउनलोड हो गई!`);
+                    return;
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                    }
+                }
+            }
+
+            window.print();
+        }
+
         async function saveWorkerAttendance(workerId) {
             const comp = db.companies.find(c => c.id === activeCompanyId);
             if (isCompanyAccountLocked(comp)) {
@@ -4846,12 +4878,6 @@
             a.download = `WorkTrack_Audit_Logs_${comp.id}_${today}.csv`;
             a.click();
             showToast('ऑडिट लॉग CSV रिपोर्ट डाउनलोड हो गई!');
-        }
-
-        function toggleSelectAllWorkers(checked) {
-            document.querySelectorAll('.ca-worker-checkbox:not(:disabled)').forEach(cb => {
-                cb.checked = checked;
-            });
         }
 
         async function markAllPresent() {
@@ -5292,4 +5318,4 @@
         }
     </script>
 </body>
-                        </html>
+                            </html>
