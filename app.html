@@ -773,7 +773,7 @@
                                     <th class="py-3.5 px-4" data-i18n="th_worker">वर्कर (Worker)</th>
                                     <th class="py-3.5 px-4" data-i18n="th_dept">विभाग</th>
                                     <th class="py-3.5 px-4" data-i18n="th_status">हाज़िरी (Status)</th>
-                                    <th class="py-3.5 px-4" data-i18n="th_ot">ओवरटाइम (OT घंटे)</th>
+                                    <th class="py-3.5 px-4">OT (घंटे) / पीस (Qty)</th>
                                     <th class="py-3.5 px-4 text-right" data-i18n="th_save">एक्शन</th>
                                 </tr>
                             </thead>
@@ -1479,9 +1479,17 @@
                     <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lbl_dept">विभाग (Department)</label>
                     <input type="text" id="new-w-dept" required placeholder="उदा. Production" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
                 </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">वेतन का प्रकार (Salary / Wage Type)</label>
+                    <select id="new-w-wage-type" onchange="updateWorkerRateLabels('new')" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold bg-indigo-50/40 text-slate-800">
+                        <option value="daily">Daily Wage (दिहाड़ी — ₹/दिन)</option>
+                        <option value="monthly">Monthly Fixed (मासिक फिक्स — ₹/माह)</option>
+                        <option value="piece">Piece Rate (प्रति पीस / ठेका — ₹/पीस)</option>
+                    </select>
+                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">दैनिक मज़दूरी (₹ / दिन)</label>
+                        <label id="new-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">दैनिक मज़दूरी (₹ / दिन)</label>
                         <input type="number" id="new-w-daily-rate" required min="0" value="500" placeholder="500" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono">
                     </div>
                     <div>
@@ -1586,9 +1594,17 @@
                     <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lbl_dept">विभाग (Department)</label>
                     <input type="text" id="edit-w-dept" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
                 </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">वेतन का प्रकार (Salary / Wage Type)</label>
+                    <select id="edit-w-wage-type" onchange="updateWorkerRateLabels('edit')" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold bg-indigo-50/40 text-slate-800">
+                        <option value="daily">Daily Wage (दिहाड़ी — ₹/दिन)</option>
+                        <option value="monthly">Monthly Fixed (मासिक फिक्स — ₹/माह)</option>
+                        <option value="piece">Piece Rate (प्रति पीस / ठेका — ₹/पीस)</option>
+                    </select>
+                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">दैनिक मज़दूरी (₹ / दिन)</label>
+                        <label id="edit-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">दैनिक मज़दूरी (₹ / दिन)</label>
                         <input type="number" id="edit-w-daily-rate" required min="0" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-bold text-indigo-700">
                     </div>
                     <div>
@@ -3636,13 +3652,21 @@
 
             tenantWorkers.forEach(w => {
                 const recordKey = `${activeCompanyId}_${w.id}_${selectedDate}`;
-                const record = db.attendance[recordKey] || { status: 'Not Marked', ot: 0 };
+                const record = db.attendance[recordKey] || { status: 'Not Marked', ot: 0, pieces: 0 };
+                const wType = w.wageType || 'daily';
 
                 if (record.status === 'Present' || record.status === 'Half Day') presentCount++;
                 else if (record.status === 'Absent' || record.status === 'Leave') absentCount++;
                 else unmarkedCount++;
 
                 totalOt += parseFloat(record.ot || 0);
+
+                const pieceInputHtml = wType === 'piece'
+                    ? `<div class="flex items-center gap-1 mt-1.5">
+                           <input type="number" step="1" min="0" id="att-pieces-${w.id}" value="${record.pieces || 0}" ${isLocked ? 'disabled' : ''} class="w-20 border border-amber-300 bg-amber-50/50 rounded-lg px-2 py-1 text-xs font-bold text-amber-900 focus:ring-2 focus:ring-amber-500">
+                           <span class="text-[11px] font-bold text-amber-700">pcs</span>
+                       </div>`
+                    : `<input type="hidden" id="att-pieces-${w.id}" value="0">`;
 
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/70 transition';
@@ -3655,7 +3679,7 @@
                             <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200">
                             <div>
                                 <div class="font-bold text-slate-800">${w.name}</div>
-                                <div class="text-xs text-slate-400 font-mono">${w.id}</div>
+                                <div class="text-xs text-slate-400 font-mono">${w.id} • <span class="text-indigo-600 font-semibold">${getWageTypeLabel(w)}</span></div>
                             </div>
                         </div>
                     </td>
@@ -3677,6 +3701,7 @@
                             <input type="number" step="0.5" min="0" max="16" id="att-ot-${w.id}" value="${record.ot}" ${isLocked ? 'disabled' : ''} class="w-20 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
                             <span class="text-xs text-slate-400">hrs</span>
                         </div>
+                        ${pieceInputHtml}
                     </td>
                     <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
                         <button type="button" onclick="saveWorkerAttendance('${w.id}')" ${isLocked ? 'disabled' : ''} class="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition">
@@ -3740,7 +3765,7 @@
                         </td>
                         <td class="py-3.5 px-5 text-slate-700 font-medium whitespace-nowrap">
                             <div>${w.dept}</div>
-                            <div class="text-[11px] text-slate-400">₹${w.dailyRate || 500}/दिन • OT ₹${w.otRate || 75}/hr</div>
+                            <div class="text-[11px] text-slate-400">${formatWorkerRateSummary(w)}</div>
                         </td>
                         <td class="py-3.5 px-5 text-slate-600 font-mono text-xs whitespace-nowrap">${w.phone}</td>
                         <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1.5">
@@ -3765,7 +3790,7 @@
                                     <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
                                     <div class="min-w-0">
                                         <div class="font-bold text-slate-900 text-sm truncate">${w.name}</div>
-                                        <div class="text-[11px] text-slate-500 truncate">${w.dept} • ₹${w.dailyRate || 500}/दिन • OT ₹${w.otRate || 75}/hr</div>
+                                        <div class="text-[11px] text-slate-500 truncate">${w.dept} • ${formatWorkerRateSummary(w)}</div>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
@@ -3816,25 +3841,13 @@
             }
 
             tenantWorkers.forEach(w => {
-                const dailyRate = parseFloat(w.dailyRate || 500);
-                const otRate = parseFloat(w.otRate || 75);
-                let mPresent = 0;
-                let mOt = 0;
-
-                Object.keys(db.attendance).forEach(k => {
-                    const rec = db.attendance[k];
-                    if (rec.companyId === activeCompanyId && rec.workerId === w.id && rec.date.startsWith(selectedMonth)) {
-                        if (rec.status === 'Present') mPresent += 1;
-                        if (rec.status === 'Half Day') mPresent += 0.5;
-                        mOt += parseFloat(rec.ot || 0);
-                    }
-                });
+                const payCalc = calculateWorkerMonthlyPay(activeCompanyId, w, selectedMonth);
+                const { mPresent, mOt, mPieces, grossPay, rateSubLabel, attSummaryLabel, slipRateNote } = payCalc;
 
                 const advStats = getWorkerAdvanceStats(activeCompanyId, w.id, selectedMonth);
                 const mDeducted = advStats.monthDeducted;
                 const remainingAdvance = advStats.remaining;
 
-                const grossPay = Math.round((mPresent * dailyRate) + (mOt * otRate));
                 const netPay = grossPay - mDeducted;
 
                 totalMonthAdvance += advStats.monthGiven;
@@ -3843,7 +3856,7 @@
                 if (payrollTable && isFullPlan) {
                     const netBadgeClass = netPay < 0 ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200';
                     const remBadgeClass = remainingAdvance > 0 ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-slate-500 bg-slate-50 border-slate-200';
-                    const slipMsg = `*${comp.name} - Salary Slip (${selectedMonth})*\nवर्कर: ${w.name} (${w.id})\nकुल हाज़िरी: ${mPresent} दिन (₹${dailyRate}/दिन)\nकुल OT: ${mOt} घंटे (₹${otRate}/hr)\nकुल कमाई: ₹${grossPay}\nइस माह किस्त कटौती: -₹${mDeducted}\n*नेट देय सैलरी: ₹${netPay}*\n----------------\nकुल एडवांस: ₹${advStats.totalGiven} | कुल जमा: ₹${advStats.totalDeducted}\n*बकाया एडवांस शेष: ₹${remainingAdvance}*`;
+                    const slipMsg = `*${comp.name} - Salary Slip (${selectedMonth})*\nवर्कर: ${w.name} (${w.id})\n${slipRateNote}\nकुल कमाई: ₹${grossPay}\nइस माह किस्त कटौती: -₹${mDeducted}\n*नेट देय सैलरी: ₹${netPay}*\n----------------\nकुल एडवांस: ₹${advStats.totalGiven} | कुल जमा: ₹${advStats.totalDeducted}\n*बकाया एडवांस शेष: ₹${remainingAdvance}*`;
 
                     payrollTable.innerHTML += `
                         <tr class="hover:bg-slate-50 transition">
@@ -3852,11 +3865,11 @@
                                     <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
                                     <div>
                                         <div class="font-bold text-slate-800">${w.name}</div>
-                                        <div class="text-[11px] text-slate-400">₹${dailyRate}/${t('unit_days')} • OT ₹${otRate}/hr</div>
+                                        <div class="text-[11px] text-slate-400">${rateSubLabel}</div>
                                     </div>
                                 </div>
                             </td>
-                            <td class="py-3.5 px-5 text-xs font-semibold text-slate-700 whitespace-nowrap">${mPresent} ${t('unit_days')} • ${mOt} hrs</td>
+                            <td class="py-3.5 px-5 text-xs font-semibold text-slate-700 whitespace-nowrap">${attSummaryLabel}</td>
                             <td class="py-3.5 px-5 text-xs font-bold text-slate-800 whitespace-nowrap">₹${grossPay.toLocaleString('en-IN')}</td>
                             <td class="py-3.5 px-5 text-xs font-bold text-rose-600 whitespace-nowrap">- ₹${mDeducted.toLocaleString('en-IN')}</td>
                             <td class="py-3.5 px-5 whitespace-nowrap">
@@ -3884,7 +3897,7 @@
                                         <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
                                         <div class="min-w-0">
                                             <div class="font-bold text-slate-900 text-sm truncate">${w.name}</div>
-                                            <div class="text-[11px] text-slate-500">₹${dailyRate}/${t('unit_days')} • OT ₹${otRate}/hr</div>
+                                            <div class="text-[11px] text-slate-500">${rateSubLabel}</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
@@ -4230,88 +4243,168 @@
 
             const type = document.getElementById('wk-req-type').value;
             const date = document.getElementById('wk-req-date').value || getToday();
-            const amount = type === 'advance' ? (parseFloat(document.getElementById('wk-req-amount').value) || 0) : 0;
+            const amount = type === 'advance' ? (Number(document.getElementById('wk-req-amount').value) || 0) : 0;
             const reason = document.getElementById('wk-req-reason').value.trim();
-            const compId = worker.companyId || activeCompanyId;
 
-            const tempId = 'REQ-' + Date.now();
+            if (type === 'advance' && amount <= 0) {
+                showToast('कृपया सही खर्ची/एडवांस राशि डालें!', true);
+                return;
+            }
+
+            const reqId = `REQ-${Date.now()}`;
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const reqObj = {
-                id: tempId,
-                companyId: compId,
+                id: reqId,
+                companyId: worker.companyId,
                 workerId: worker.id,
-                workerName: worker.name,
                 workerCode: worker.id,
+                workerName: worker.name,
                 type,
                 date,
                 amount,
                 reason,
                 status: 'pending',
-                createdAt: Date.now()
+                createdAt: Date.now(),
+                updatedAt: Date.now()
             };
 
-            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const mirrorLog = {
-                companyId: compId,
+            const existingLocal = getLocalRequestsFallback().filter(r => r.id !== reqId);
+            existingLocal.unshift(reqObj);
+            saveLocalRequestsFallback(existingLocal);
+            mergeRequestsList([reqObj]);
+
+            const logObj = {
+                companyId: worker.companyId,
                 time: `${date} (${nowTime})`,
                 text: `${worker.name} (${worker.id}) ने ${type === 'leave' ? 'छुट्टी (Leave)' : `₹${amount} खर्ची/एडवांस`} के लिए आवेदन भेजा`,
-                reqPayload: reqObj,
+                reqPayload: { ...reqObj },
                 createdAt: Date.now()
             };
-
-            if (firestore) {
-                await firestore.collection('wt_requests').doc(tempId).set(reqObj).catch(() => {});
-                await firestore.collection('wt_audit_logs').add(mirrorLog).catch(() => {});
-            }
-
-            const currentLocal = getLocalRequestsFallback().filter(r => r.id !== tempId);
-            currentLocal.unshift(reqObj);
-            saveLocalRequestsFallback(currentLocal);
-
-            db.auditLogs.unshift(mirrorLog);
-            db.requests = [reqObj, ...db.requests.filter(r => r.id !== tempId)];
+            db.auditLogs.unshift(logObj);
 
             closeModal('modal-worker-request');
-            e.target.reset();
             renderWorkerRequestsList();
             renderCompanyAdminRequestsBadge();
-            showToast(type === 'leave' ? 'छुट्टी का आवेदन Admin को भेज दिया गया!' : 'खर्ची का आवेदन Admin को भेज दिया गया!');
+            showToast('आपका आवेदन मालिक को भेज दिया गया है!');
+
+            if (firestore) {
+                firestore.collection('wt_requests').doc(reqId).set(reqObj).catch(() => {});
+                firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+            }
         }
 
         function renderWorkerRequestsList() {
+            mergeRequestsList([]);
             const listEl = document.getElementById('wd-my-requests-list');
             const badgeEl = document.getElementById('wd-req-count-badge');
             if (!listEl || !loggedInWorkerId) return;
-            const mine = db.requests.filter(r => r.workerId === loggedInWorkerId);
-            if (badgeEl) badgeEl.innerText = mine.length;
 
-            if (mine.length === 0) {
+            const myReqs = db.requests.filter(r => r.workerId === loggedInWorkerId);
+            if (badgeEl) badgeEl.innerText = myReqs.length;
+
+            if (myReqs.length === 0) {
                 listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-1">अभी कोई आवेदन नहीं भेजा गया है।</p>`;
                 return;
             }
 
-            listEl.innerHTML = mine.map(r => {
+            listEl.innerHTML = myReqs.map(r => {
                 const isLeave = r.type === 'leave';
-                const badge = r.status === 'approved'
-                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✅ Approved</span>`
+                const statusBadge = r.status === 'approved'
+                    ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">✅ Approved</span>`
                     : (r.status === 'rejected'
-                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">❌ Rejected</span>`
-                        : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">⏳ Pending</span>`);
+                        ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">❌ Rejected</span>`
+                        : `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">⏳ Pending</span>`);
                 return `
-                    <div class="p-2 rounded-xl border border-slate-200/80 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                         <div class="min-w-0">
-                            <div class="font-bold text-slate-800 truncate">${isLeave ? '🏖️ छुट्टी' : `💰 खर्ची ₹${r.amount}`} • <span class="font-mono text-[11px]">${r.date}</span></div>
-                            <div class="text-[10px] text-slate-500 truncate">${r.reason || ''}</div>
+                            <div class="font-bold text-slate-800 truncate">${isLeave ? '🏖️ छुट्टी' : `💰 ₹${r.amount} खर्ची`} • ${r.date}</div>
+                            <div class="text-[10px] text-slate-500 truncate">${r.reason || '-'}</div>
                         </div>
-                        ${badge}
+                        ${statusBadge}
                     </div>
                 `;
             }).join('');
         }
 
-        function toggleSelectAllWorkers(checked) {
-            document.querySelectorAll('.ca-worker-checkbox').forEach(cb => {
-                if (!cb.disabled) cb.checked = checked;
+        function getWageTypeLabel(w) {
+            const wt = w.wageType || 'daily';
+            if (wt === 'monthly') return 'Monthly Fixed';
+            if (wt === 'piece') return 'Piece-Rate';
+            return 'Daily Wage';
+        }
+
+        function formatWorkerRateSummary(w) {
+            const wt = w.wageType || 'daily';
+            const rate = parseFloat(w.dailyRate || 500);
+            const otRate = parseFloat(w.otRate || 75);
+            if (wt === 'monthly') return `₹${rate}/माह (Fixed) • OT ₹${otRate}/hr`;
+            if (wt === 'piece') return `₹${rate}/पीस • OT ₹${otRate}/hr`;
+            return `₹${rate}/दिन • OT ₹${otRate}/hr`;
+        }
+
+        function updateWorkerRateLabels(prefix) {
+            const typeSel = document.getElementById(`${prefix}-w-wage-type`);
+            const lbl = document.getElementById(`${prefix}-w-rate-label`);
+            const inp = document.getElementById(`${prefix}-w-daily-rate`);
+            if (!typeSel || !lbl) return;
+            const wt = typeSel.value;
+            if (wt === 'monthly') {
+                lbl.innerText = 'मासिक फिक्स सैलरी (₹ / माह)';
+                if (inp && prefix === 'new') inp.value = 15000;
+            } else if (wt === 'piece') {
+                lbl.innerText = 'प्रति पीस दर (₹ / पीस)';
+                if (inp && prefix === 'new') inp.value = 10;
+            } else {
+                lbl.innerText = 'दैनिक मज़दूरी (₹ / दिन)';
+                if (inp && prefix === 'new') inp.value = 500;
+            }
+        }
+
+        function calculateWorkerMonthlyPay(companyId, w, selectedMonth) {
+            const wt = w.wageType || 'daily';
+            const baseRate = parseFloat(w.dailyRate || 500);
+            const otRate = parseFloat(w.otRate || 75);
+            let mPresent = 0;
+            let mAbsent = 0;
+            let mOt = 0;
+            let mPieces = 0;
+
+            Object.keys(db.attendance).forEach(k => {
+                const rec = db.attendance[k];
+                if (rec.companyId === companyId && rec.workerId === w.id && (rec.date || '').startsWith(selectedMonth)) {
+                    if (rec.status === 'Present') mPresent += 1;
+                    else if (rec.status === 'Half Day') mPresent += 0.5;
+                    else if (rec.status === 'Absent') mAbsent += 1;
+                    mOt += parseFloat(rec.ot || 0);
+                    mPieces += parseFloat(rec.pieces || 0);
+                }
             });
+
+            let grossPay = 0;
+            let rateSubLabel = '';
+            let attSummaryLabel = '';
+            let slipRateNote = '';
+
+            if (wt === 'monthly') {
+                const perDayDeduction = baseRate / 30;
+                const earnedBase = Math.max(0, baseRate - (mAbsent * perDayDeduction));
+                grossPay = Math.round(earnedBase + (mOt * otRate));
+                rateSubLabel = `₹${baseRate}/माह (Fixed) • OT ₹${otRate}/hr`;
+                attSummaryLabel = `${mPresent} दिन हाज़िर (${mAbsent} Absent) • ${mOt} hrs OT`;
+                slipRateNote = `मासिक फिक्स सैलरी: ₹${baseRate}/माह (अनुपस्थित: ${mAbsent} दिन) • OT: ${mOt} घंटे (₹${otRate}/hr)`;
+            } else if (wt === 'piece') {
+                grossPay = Math.round((mPieces * baseRate) + (mOt * otRate));
+                rateSubLabel = `₹${baseRate}/पीस (ठेका) • OT ₹${otRate}/hr`;
+                attSummaryLabel = `${mPieces} पीस • ${mPresent} दिन • ${mOt} hrs OT`;
+                slipRateNote = `कुल पीस: ${mPieces} पीस (₹${baseRate}/पीस) • OT: ${mOt} घंटे (₹${otRate}/hr)`;
+            } else {
+                grossPay = Math.round((mPresent * baseRate) + (mOt * otRate));
+                rateSubLabel = `₹${baseRate}/${t('unit_days')} • OT ₹${otRate}/hr`;
+                attSummaryLabel = `${mPresent} ${t('unit_days')} • ${mOt} hrs`;
+                slipRateNote = `कुल हाज़िरी: ${mPresent} दिन (₹${baseRate}/दिन) • कुल OT: ${mOt} घंटे (₹${otRate}/hr)`;
+            }
+
+            return { mPresent, mAbsent, mOt, mPieces, grossPay, rateSubLabel, attSummaryLabel, slipRateNote };
         }
 
         async function saveWorkerAttendance(workerId) {
@@ -4323,16 +4416,18 @@
             const selectedDate = document.getElementById('ca-date-picker').value || today;
             const status = document.getElementById(`att-status-${workerId}`).value;
             const ot = parseFloat(document.getElementById(`att-ot-${workerId}`).value) || 0;
+            const pieces = parseFloat(document.getElementById(`att-pieces-${workerId}`)?.value) || 0;
 
             const recordKey = `${activeCompanyId}_${workerId}_${selectedDate}`;
             const worker = db.workers.find(w => w.id === workerId);
             const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            const attData = { companyId: activeCompanyId, workerId, date: selectedDate, status, ot };
+            const attData = { companyId: activeCompanyId, workerId, date: selectedDate, status, ot, pieces };
+            const pieceNote = (worker.wageType === 'piece' && pieces > 0) ? `, पीस = ${pieces}` : '';
             const logData = {
                 companyId: activeCompanyId,
                 time: `${selectedDate} (${nowTime})`,
-                text: `Admin ने ${worker.name} (${worker.id}) का रिकॉर्ड अपडेट किया: Status = ${status}, OT = ${ot} hrs`,
+                text: `Admin ने ${worker.name} (${worker.id}) का रिकॉर्ड अपडेट किया: Status = ${status}, OT = ${ot} hrs${pieceNote}`,
                 createdAt: Date.now()
             };
 
@@ -4343,7 +4438,7 @@
                 await firestore.collection('wt_audit_logs').add(logData).catch(() => {});
             }
             renderCompanyAdmin();
-            showToast(`${worker.name} की हाज़िरी और OT सेव हो गई!`);
+            showToast(`${worker.name} की हाज़िरी${pieceNote ? ', पीस' : ''} और OT सेव हो गई!`);
         }
 
         function openAddWorkerModal() {
@@ -4364,6 +4459,11 @@
                 phoneInput.value = '';
                 enforceTenDigitPhone(phoneInput);
             }
+            const wtSel = document.getElementById('new-w-wage-type');
+            if (wtSel) {
+                wtSel.value = 'daily';
+                updateWorkerRateLabels('new');
+            }
             autoGenerateWorkerCreds();
             openModal('modal-add-worker');
         }
@@ -4379,6 +4479,7 @@
             e.preventDefault();
             const name = document.getElementById('new-w-name').value.trim();
             const dept = document.getElementById('new-w-dept').value.trim();
+            const wageType = document.getElementById('new-w-wage-type')?.value || 'daily';
             const dailyRate = parseFloat(document.getElementById('new-w-daily-rate').value) || 500;
             const otRate = parseFloat(document.getElementById('new-w-ot-rate').value) || 75;
             const phone = document.getElementById('new-w-phone').value.replace(/\D/g, '').trim();
@@ -4400,7 +4501,7 @@
             const workerObj = {
                 id: newWorkerId,
                 companyId: activeCompanyId,
-                name, dept, role: '', phone, dailyRate, otRate,
+                name, dept, role: '', phone, wageType, dailyRate, otRate,
                 password: newWorkerPass,
                 photo: `https://placehold.co/100x100/4f46e5/ffffff?text=${initials}`
             };
@@ -4408,7 +4509,7 @@
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `नया वर्कर जोड़ा गया: ${name} (ID: ${newWorkerId})`,
+                text: `नया वर्कर जोड़ा गया: ${name} (ID: ${newWorkerId} • ${getWageTypeLabel(workerObj)})`,
                 createdAt: Date.now()
             };
 
@@ -4451,6 +4552,11 @@
             document.getElementById('edit-w-id-badge').innerText = `Worker ID: ${worker.id}`;
             document.getElementById('edit-w-name').value = worker.name || '';
             document.getElementById('edit-w-dept').value = worker.dept || '';
+            const editWt = document.getElementById('edit-w-wage-type');
+            if (editWt) {
+                editWt.value = worker.wageType || 'daily';
+                updateWorkerRateLabels('edit');
+            }
             document.getElementById('edit-w-daily-rate').value = worker.dailyRate !== undefined ? worker.dailyRate : 500;
             document.getElementById('edit-w-ot-rate').value = worker.otRate !== undefined ? worker.otRate : 75;
             document.getElementById('edit-w-pass').value = worker.password || '';
@@ -4470,6 +4576,7 @@
 
             const name = document.getElementById('edit-w-name').value.trim();
             const dept = document.getElementById('edit-w-dept').value.trim();
+            const wageType = document.getElementById('edit-w-wage-type')?.value || 'daily';
             const dailyRate = parseFloat(document.getElementById('edit-w-daily-rate').value) || 0;
             const otRate = parseFloat(document.getElementById('edit-w-ot-rate').value) || 0;
             const phone = document.getElementById('edit-w-phone').value.replace(/\D/g, '').trim();
@@ -4485,6 +4592,7 @@
             const updatedFields = {
                 name,
                 dept,
+                wageType,
                 dailyRate,
                 otRate,
                 phone,
@@ -4495,7 +4603,7 @@
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin ने वर्कर ${name} (${workerId}) की डिटेल अपडेट की: ₹${dailyRate}/दिन, OT ₹${otRate}/hr, विभाग: ${dept}`,
+                text: `Admin ने वर्कर ${name} (${workerId}) की डिटेल अपडेट की: ${formatWorkerRateSummary(updatedFields)}, विभाग: ${dept}`,
                 createdAt: Date.now()
             };
 
@@ -4889,10 +4997,8 @@
             if (cardId) cardId.innerText = worker.id;
             const cardPhone = document.getElementById('wd-card-phone');
             if (cardPhone) cardPhone.innerText = worker.phone;
-            const dailyRate = parseFloat(worker.dailyRate || 500);
-            const otRate = parseFloat(worker.otRate || 75);
             const cardRates = document.getElementById('wd-card-rates');
-            if (cardRates) cardRates.innerText = `₹${dailyRate}/day • ₹${otRate}/hr`;
+            if (cardRates) cardRates.innerText = formatWorkerRateSummary(worker);
 
             const todayRec = db.attendance[`${worker.companyId}_${worker.id}_${today}`];
             const todayBadge = document.getElementById('wd-today-status-badge');
@@ -4951,7 +5057,7 @@
                     <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
                         <div>
                             <div class="text-xs font-bold text-slate-800">${rec.date}</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">OT: <strong class="text-slate-700">${rec.ot} घंटे</strong></div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">OT: <strong class="text-slate-700">${rec.ot} घंटे</strong>${(worker.wageType === 'piece' && rec.pieces) ? ` • पीस: <strong class="text-amber-700">${rec.pieces} pcs</strong>` : ''}</div>
                         </div>
                         <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeClass}">
                             ${rec.status}
@@ -4985,8 +5091,8 @@
 
             const monthPresent = totalPresent;
             const monthOt = totalOt;
-
-            const monthGrossEarnings = Math.round((monthPresent * dailyRate) + (monthOt * otRate));
+            const wPayCalc = calculateWorkerMonthlyPay(worker.companyId, worker, selectedMonthPrefix);
+            const monthGrossEarnings = wPayCalc.grossPay;
             const monthNetBalance = monthGrossEarnings - advStats.monthDeducted;
 
             const netBalEl = document.getElementById('wd-net-balance');
@@ -4995,13 +5101,13 @@
                 netBalEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
                 netBalEl.className = monthNetBalance < 0 ? 'text-2xl font-extrabold text-rose-600' : 'text-2xl font-extrabold text-emerald-600';
             }
-            if (rateInfoEl) rateInfoEl.innerText = `दैनिक दर: ₹${dailyRate} • OT: ₹${otRate}/hr`;
+            if (rateInfoEl) rateInfoEl.innerText = formatWorkerRateSummary(worker);
 
             const calcDaysEl = document.getElementById('wd-calc-days-badge');
             const calcGrossEl = document.getElementById('wd-calc-gross');
             const calcAdvEl = document.getElementById('wd-calc-adv');
             const calcNetEl = document.getElementById('wd-calc-net');
-            if (calcDaysEl) calcDaysEl.innerText = `${monthPresent} ${t('unit_days')} • ${monthOt} OT`;
+            if (calcDaysEl) calcDaysEl.innerText = wPayCalc.attSummaryLabel;
             if (calcGrossEl) calcGrossEl.innerText = `₹${monthGrossEarnings.toLocaleString('en-IN')}`;
             if (calcAdvEl) calcAdvEl.innerText = `- ₹${advStats.monthDeducted.toLocaleString('en-IN')}`;
             if (calcNetEl) calcNetEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
@@ -5037,4 +5143,4 @@
         }
     </script>
 </body>
-    </html>
+                                </html>
