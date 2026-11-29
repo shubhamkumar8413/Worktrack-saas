@@ -156,37 +156,77 @@
             </button>
         </div>
 
-        <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 mt-4">
-            <div class="text-center mb-6">
-                <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md mb-3 border border-slate-200">
-                <span class="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-2">
-                    <i class="fa-solid fa-lock mr-1"></i> OWNER ACCESS ONLY
-                </span>
-                <h2 class="text-xl font-bold text-slate-900" data-i18n="sa_login_title">Super Admin सुरक्षा लॉगिन</h2>
-                <p class="text-xs text-slate-500 mt-1" data-i18n="sa_login_sub">नियंत्रण केंद्र खोलने के लिए अपना मास्टर पासवर्ड डालें</p>
+        <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] overflow-hidden mt-3">
+            <!-- Rich Royal Dark Gold Owner Hero Banner -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white px-6 pt-7 pb-6 text-center">
+                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amber-400/25 blur-2xl"></div>
+                <div class="pointer-events-none absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-indigo-500/20 blur-2xl"></div>
+
+                <div class="relative inline-block mb-3">
+                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-white">
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                        <i class="fa-solid fa-crown"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <span class="inline-flex items-center gap-1 bg-amber-400/20 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
+                        <i class="fa-solid fa-lock text-[9px]"></i> OWNER ACCESS ONLY
+                    </span>
+                </div>
+                <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="sa_login_title">Super Admin सुरक्षा लॉगिन</h2>
+                <p class="relative text-xs text-amber-100/80 mt-1" data-i18n="sa_login_sub">नियंत्रण केंद्र खोलने के लिए अपना मास्टर पासवर्ड डालें</p>
+
+                <div class="relative mt-4 inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-semibold text-amber-200 backdrop-blur-sm">
+                    <span><i class="fa-solid fa-building text-amber-300 mr-1"></i>Tenants</span>
+                    <span class="text-white/30">•</span>
+                    <span><i class="fa-solid fa-indian-rupee-sign text-emerald-300 mr-1"></i>MRR & ARR</span>
+                    <span class="text-white/30">•</span>
+                    <span><i class="fa-solid fa-shield-halved text-sky-300 mr-1"></i>Master Vault</span>
+                </div>
             </div>
 
-            <div id="sa-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
+            <div class="p-6 sm:p-7">
+                <div id="sa-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
-            <form onsubmit="handleSuperAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Super Admin Password</label>
-                    <div class="relative">
-                        <input type="password" id="sa-login-pass" required placeholder="••••••••" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 pr-10">
-                        <button type="button" onclick="togglePasswordVisibility('sa-login-pass', this)" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
+                <form onsubmit="handleSuperAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Super Admin Master Password</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-3 text-amber-600 text-sm"><i class="fa-solid fa-key"></i></span>
+                            <input type="password" id="sa-login-pass" required placeholder="••••••••" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-11 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            <button type="button" onclick="togglePasswordVisibility('sa-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-amber-600 transition">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <button type="submit" id="sa-login-submit-btn" class="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white font-semibold py-3 rounded-xl shadow-sm transition text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock-keyhole text-amber-400"></i> <span data-i18n="sa_unlock_btn">कंट्रोल सेंटर अनलॉक करें</span>
-                </button>
-            </form>
+                    <button type="submit" id="sa-login-submit-btn" class="w-full bg-gradient-to-r from-slate-900 via-slate-800 to-amber-950 hover:from-slate-800 hover:to-amber-900 disabled:bg-slate-400 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-slate-900/25 border border-amber-400/20 transition text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-unlock-keyhole text-amber-400"></i> <span data-i18n="sa_unlock_btn">कंट्रोल सेंटर अनलॉक करें</span>
+                    </button>
+                </form>
 
-            <div id="sa-back-btn-box" class="mt-4 text-center">
-                <button type="button" onclick="switchRole('company_admin')" class="text-xs text-slate-500 hover:text-indigo-600 font-medium">
-                    ← वापस Login पर जाएं
-                </button>
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk" download="WT-Owner.apk" target="_blank" rel="noopener noreferrer" onclick="showToast('WT Owner App डाउनलोड शुरू हो गया है!')" class="group w-full bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 hover:opacity-95 text-white p-3.5 rounded-2xl shadow-md border border-amber-400/25 transition flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/35 text-amber-300 flex items-center justify-center text-base shrink-0">
+                                <i class="fa-brands fa-android"></i>
+                            </span>
+                            <div class="text-left">
+                                <div class="text-xs font-extrabold text-white">WorkTrack Owner App</div>
+                                <div class="text-[10px] text-amber-200/80">Founder Android APK सीधा डाउनलोड करें</div>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-white/20 flex items-center justify-center text-xs text-amber-300 shrink-0 transition">
+                            <i class="fa-solid fa-download"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <div id="sa-back-btn-box" class="mt-4 text-center">
+                    <button type="button" onclick="switchRole('company_admin')" class="text-xs text-slate-500 hover:text-indigo-600 font-semibold">
+                        ← वापस Company Admin पर जाएं
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -988,14 +1028,14 @@
     <!-- ========================================== -->
     <div id="view-worker" class="role-view hidden max-w-md mx-auto p-4 sm:py-6 fade-in">
         
-        <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(6,78,59,0.2)] overflow-hidden">
+        <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(6,78,59,0.25)] overflow-hidden mt-3">
             <!-- Rich Emerald Executive Header Banner -->
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-400/25 blur-2xl"></div>
                 <div class="pointer-events-none absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-teal-400/20 blur-2xl"></div>
 
                 <div class="relative inline-block mb-3">
-                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/50 bg-white">
+                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-white">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-check"></i>
                     </span>
@@ -2758,7 +2798,7 @@
 
                 if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 text-white shadow-md px-4 py-3 sticky top-0 z-50 border-b border-amber-500/20';
                 if (headerIcon) headerIcon.src = 'icon-owner.png';
-                if (headerTitle) headerTitle.innerText = 'WorkTrack Owner';
+                if (headerTitle) headerTitle.innerText = 'WT Owner';
                 if (headerSub) headerSub.innerText = 'SaaS Control Center';
                 if (rolePill) {
                     rolePill.innerText = 'OWNER';
@@ -5455,4 +5495,4 @@
         }
     </script>
 </body>
-    </html>
+                        </html>
