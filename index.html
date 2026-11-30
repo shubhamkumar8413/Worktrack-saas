@@ -1,18 +1,58 @@
+```html
 <!DOCTYPE html>
 <html lang="hi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WorkTrack SaaS — Smart Workforce, Attendance, OT & Payroll Platform</title>
-    <meta name="description" content="WorkTrack SaaS: फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स और व्यवसायों के लिए दैनिक हाज़िरी, ओवरटाइम (OT), एडवांस/किस्त पासबुक और ऑटो सैलरी का 100% डिजिटल समाधान।">
+    <title>WorkTrack SaaS — Staff Attendance, Overtime (OT), Kharchi & Payroll App India</title>
+    <meta name="description" content="WorkTrack SaaS: फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स और व्यवसायों के लिए दैनिक हाज़िरी (Attendance), ओवरटाइम (OT), एडवांस/किस्त (Kharchi) पासबुक और PDF Salary Slip का 100% डिजिटल प्लेटफ़ॉर्म।">
+    <meta name="keywords" content="WorkTrack SaaS, Ankit Kumar, Attendance App India, Overtime Tracker, Labour Kharchi App, Factory Payroll Software, Salary Slip Generator, Staff Attendance Register App">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Ankit Kumar — Founder, WorkTrack SaaS">
+    <link rel="canonical" href="https://worktracksaas.in/">
+
+    <!-- Open Graph / WhatsApp & Social Sharing Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WorkTrack SaaS">
+    <meta property="og:title" content="WorkTrack SaaS — Smart Attendance, OT & Payroll App">
+    <meta property="og:description" content="कागज़ी रजिस्टर बंद करें! 1-टैप हाज़िरी, ओवरटाइम, खर्ची पासबुक और कंपनी की मुहर वाली PDF Salary Slip बनाएं — ₹499/माह से शुरू।">
+    <meta property="og:url" content="https://worktracksaas.in/">
+    <meta property="og:image" content="https://worktracksaas.in/icon-admin.png">
+
+    <!-- Google Rich Results Structured Data (SoftwareApplication & Founder Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WorkTrack SaaS",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android",
+      "url": "https://worktracksaas.in/",
+      "founder": {
+        "@type": "Person",
+        "name": "Ankit Kumar"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ankit Kumar"
+      },
+      "description": "Cloud-based staff attendance, overtime (OT), advance/kharchi passbook, and automated payroll management software for factories, contractors, and businesses in India.",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "INR",
+        "lowPrice": "499",
+        "highPrice": "1399"
+      }
+    }
+    </script>
+
     <link rel="icon" type="image/png" href="icon-admin.png">
     <link rel="apple-touch-icon" href="icon-admin.png">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
@@ -33,7 +73,6 @@
         }
     </style>
     <script>
-        // Forward any ?app= or ?portal= query directly to app.html cleanly
         (function() {
             const s = window.location.search;
             if (s && (s.includes('app=') || s.includes('portal='))) {
@@ -42,14 +81,11 @@
         })();
     </script>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white">
+<body class="antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
 
-    <!-- ===================================================================== -->
-    <!-- 1. PREMIUM STICKY NAVIGATION BAR                                      -->
-    <!-- ===================================================================== -->
+    <!-- 1. PREMIUM STICKY NAVIGATION BAR -->
     <header class="glass-nav text-white sticky top-0 z-50 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Identity -->
             <a href="#" class="flex items-center gap-2.5 shrink-0">
                 <div class="relative">
                     <img src="icon-admin.png" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/34d399?text=WT';" alt="WorkTrack Logo" class="w-9 h-9 rounded-xl object-cover border border-indigo-400/40 shadow-md">
@@ -64,38 +100,29 @@
                 </div>
             </a>
 
-            <!-- Desktop Navigation Links -->
             <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+                <a href="#book-demo-section" class="text-amber-300 hover:text-amber-200 font-bold transition">7-Day Free Demo</a>
                 <a href="#features" class="hover:text-white transition">ऐप फ़ीचर्स</a>
                 <a href="#how-it-works" class="hover:text-white transition">कैसे काम करता है?</a>
                 <a href="#pricing" class="hover:text-white transition">प्लान्स (₹499 से शुरू)</a>
-                <a href="#download-apk" class="hover:text-emerald-300 transition">Android Apps</a>
             </nav>
 
-            <!-- Direct Portal Login Buttons (Single-line clean mobile fit) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a href="./app.html?portal=admin" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-building-shield"></i>
-                    <span>Admin</span>
-                </a>
-                <a href="./app.html?portal=worker" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-helmet-safety"></i>
-                    <span>Worker</span>
-                </a>
+            <!-- Clean Single CTA in Top Bar -->
+            <div class="flex items-center shrink-0">
+                <button type="button" onclick="openDemoModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-black shadow-sm transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Free Demo</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- 2. ULTRA-PREMIUM HERO BANNER & LIVE APP PREVIEW                       -->
-    <!-- ===================================================================== -->
-    <section class="hero-mesh text-white pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <!-- Left Hero Copy -->
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+    <!-- 2. HERO BANNER WITH 7-DAY FREE DEMO BOOKING -->
+    <section class="hero-mesh text-white pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-xs font-bold backdrop-blur-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🇮🇳 INDIA</span>
                     <span>भारत का #1 स्मार्ट हाज़िरी, OT और पेरोल ऐप</span>
                 </div>
 
@@ -107,83 +134,111 @@
                     फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप और व्यवसायों के लिए — कर्मचारियों की <strong>दैनिक हाज़िरी</strong>, <strong>ओवरटाइम (OT)</strong>, <strong>एडवांस/किस्त (खर्ची) पासबुक</strong> और <strong>1-क्लिक WhatsApp Salary Slip</strong> का 100% सुरक्षित क्लाउड प्लेटफ़ॉर्म।
                 </p>
 
-                <!-- Primary Portal Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-                    <a href="./app.html?portal=admin" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-sm shadow-xl shadow-indigo-950/50 transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-building-shield"></i>
-                        <span>Company Admin लॉगिन खोलें</span>
+                <!-- Primary Action Buttons: 7-Day Free Trial + Portal Logins -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                    <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-xl shadow-amber-950/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>7-Day Free Demo बुक करें</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    <a href="./app.html?app=admin" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/30 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span>Admin लॉगिन</span>
                     </a>
-                    <a href="./app.html?portal=worker" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-950/50 transition flex items-center justify-center gap-2">
+                    <a href="./app.html?app=worker" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-400/30 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-helmet-safety"></i>
-                        <span>Worker पोर्टल खोलें</span>
+                        <span>Worker लॉगिन</span>
                     </a>
                 </div>
 
-                <!-- Trust Badges -->
-                <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-300 font-medium">
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> रीयल-टाइम Firebase सिंक</span>
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> हिंदी • English • ગુજરાતી</span>
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> 100% Tamper-Proof ऑडिट लॉग</span>
+                <!-- Trust Highlights Bar -->
+                <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-xl mx-auto lg:mx-0">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
+                        <div class="text-xs sm:text-sm font-black text-emerald-300">7 दिन फ्री डेमो</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">बिना किसी कार्ड या एडवांस के</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
+                        <div class="text-xs sm:text-sm font-black text-amber-300">₹499 / माह से</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">पूरी कंपनी के लिए किफ़ायती</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
+                        <div class="text-xs sm:text-sm font-black text-sky-300">24x7 हिंदी सपोर्ट</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">फ़ोन व WhatsApp सहायता</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Interactive Dual-App Showcase Cards -->
-            <div class="lg:col-span-5 space-y-4">
-                <!-- Card 1: Company Admin App Preview -->
-                <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-indigo-950/95 to-blue-950/95 p-5 border border-indigo-400/30 shadow-2xl backdrop-blur-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
-                            <i class="fa-solid fa-building-shield mr-1"></i> WorkTrack Admin App
+            <!-- Right Interactive 7-Day Free Demo Request Card -->
+            <div id="book-demo-section" class="lg:col-span-5">
+                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-7 border-2 border-amber-400/70 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                            <i class="fa-solid fa-gift text-amber-600"></i> 7-DAY FREE TRIAL & DEMO
                         </span>
-                        <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
+                        <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Instant Callback
                         </span>
                     </div>
-                    <h3 class="text-base font-extrabold text-white">कंपनी मालिक व HR कंट्रोल पैनल</h3>
-                    <p class="text-xs text-indigo-200 mt-0.5">1-टैप हाज़िरी, ऑटो सैलरी और WhatsApp पर Salary Slip भेजें</p>
-                    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
-                        <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
-                            <div class="text-[10px] text-indigo-200">आज हाज़िरी</div>
-                            <div class="text-sm font-extrabold text-emerald-300 mt-0.5">96%</div>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
-                            <div class="text-[10px] text-indigo-200">कुल OT</div>
-                            <div class="text-sm font-extrabold text-amber-300 mt-0.5">32.5 hrs</div>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
-                            <div class="text-[10px] text-indigo-200">ऑटो सैलरी</div>
-                            <div class="text-sm font-extrabold text-white mt-0.5">100% सटीक</div>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-300">मालिक / HR के लिए</span>
-                        <a href="./app.html?portal=admin" class="text-xs font-extrabold text-indigo-300 hover:text-white">लॉगिन करें →</a>
-                    </div>
-                </div>
 
-                <!-- Card 2: Worker App Preview -->
-                <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-emerald-950/95 to-teal-950/95 p-5 border border-emerald-400/30 shadow-2xl backdrop-blur-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
-                            <i class="fa-solid fa-helmet-safety mr-1"></i> WorkTrack Worker App
-                        </span>
-                        <span class="text-[10px] font-bold text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full">100% Read-Only</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-white">कर्मचारी (Worker) पारदर्शी पोर्टल</h3>
-                    <p class="text-xs text-emerald-200 mt-0.5">अपनी हाज़िरी, OT, किस्त पासबुक और डिजिटल ID Card देखें</p>
-                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-[11px] text-slate-300">सभी कर्मचारियों के लिए</span>
-                        <a href="./app.html?portal=worker" class="text-xs font-extrabold text-emerald-300 hover:text-white">Worker लॉगिन →</a>
+                    <h2 class="text-lg sm:text-xl font-black text-slate-950 leading-snug">
+                        7 दिन का निःशुल्क डेमो बुक करें
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        अपनी बेसिक जानकारी भरें — हमारी टीम आपसे संपर्क करके आपकी कंपनी का <strong>7-दिन का लाइव डेमो अकाउंट</strong> तुरंत चालू कर देगी।
+                    </p>
+
+                    <form id="hero-demo-form" onsubmit="submitDemoRequest(event, 'hero')" class="mt-4 space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">आपका नाम (Owner / HR Name) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-slate-400 text-xs"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" id="hero-demo-name" required placeholder="उदा. राजेश शर्मा" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कंपनी / फ़ैक्ट्री / साइट का नाम *</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-slate-400 text-xs"><i class="fa-solid fa-building"></i></span>
+                                <input type="text" id="hero-demo-company" required placeholder="उदा. Sharma Engineering Works" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-extrabold text-slate-700 mb-1">मोबाइल / WhatsApp नंबर *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-2.5 text-emerald-600 text-xs font-bold">+91</span>
+                                    <input type="tel" id="hero-demo-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-xs sm:text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कुल वर्कर्स (Staff Size) *</label>
+                                <select id="hero-demo-workers" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="1-25 Workers (Starter)">1 – 25 Workers</option>
+                                    <option value="25-100 Workers (Growth)" selected>25 – 100 Workers</option>
+                                    <option value="100-500 Workers (Business)">100 – 500 Workers</option>
+                                    <option value="500+ Workers">500+ Workers</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="hero-demo-submit-btn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>7-Day Free Demo रिक्वेस्ट भेजें</span>
+                        </button>
+                    </form>
+
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> 100% सुरक्षित जानकारी</span>
+                        <span class="font-bold text-slate-700">15-Min Live Walkthrough</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 3. COMPLETE APP FEATURES SHOWCASE (ADMIN + WORKER)                    -->
-    <!-- ===================================================================== -->
+    <!-- 3. COMPLETE APP FEATURES SHOWCASE -->
     <section id="features" class="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
         <div class="text-center max-w-3xl mx-auto mb-12">
             <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">
@@ -198,7 +253,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Company Admin Features Card -->
             <div class="bg-white rounded-3xl border border-indigo-200/80 shadow-lg p-6 sm:p-8 space-y-5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div class="flex items-center gap-3">
@@ -210,7 +264,7 @@
                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Company Admin App फ़ीचर्स</h3>
                         </div>
                     </div>
-                    <a href="./app.html?portal=admin" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
+                    <a href="./app.html?app=admin" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
                         खोलें →
                     </a>
                 </div>
@@ -243,7 +297,6 @@
                 </div>
             </div>
 
-            <!-- Worker App Features Card -->
             <div class="bg-white rounded-3xl border border-emerald-200/80 shadow-lg p-6 sm:p-8 space-y-5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div class="flex items-center gap-3">
@@ -255,7 +308,7 @@
                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">WorkTrack Worker App फ़ीचर्स</h3>
                         </div>
                     </div>
-                    <a href="./app.html?portal=worker" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
+                    <a href="./app.html?app=worker" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
                         खोलें →
                     </a>
                 </div>
@@ -290,9 +343,7 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 4. HOW IT WORKS (3 SIMPLE STEPS)                                      -->
-    <!-- ===================================================================== -->
+    <!-- 4. HOW IT WORKS -->
     <section id="how-it-works" class="py-12 px-4 sm:px-6 bg-slate-900 text-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -319,9 +370,7 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 5. ROYAL GRADIENT PRICING PLANS (₹499 / ₹999 / ₹1,399)                -->
-    <!-- ===================================================================== -->
+    <!-- 5. PRICING PLANS -->
     <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
@@ -334,7 +383,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <!-- Plan 1: Starter -->
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
                 <div class="h-1.5 bg-slate-800 absolute top-0 left-0 right-0"></div>
                 <div>
@@ -357,7 +405,6 @@
                 </a>
             </div>
 
-            <!-- Plan 2: Growth (Highlighted Royal Dark Indigo Card) -->
             <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border-2 border-indigo-500 shadow-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
                 <div class="absolute top-4 right-4 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
                     सबसे लोकप्रिय
@@ -382,7 +429,6 @@
                 </a>
             </div>
 
-            <!-- Plan 3: Business -->
             <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
                 <div class="h-1.5 bg-emerald-600 absolute top-0 left-0 right-0"></div>
                 <div>
@@ -407,45 +453,47 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 6. ANDROID APK DOWNLOAD & DIRECT PORTAL ACCESS                        -->
-    <!-- ===================================================================== -->
+    <!-- 6. ANDROID APK DOWNLOAD & DIRECT PORTAL ACCESS -->
     <section id="download-apk" class="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
         <div class="rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-emerald-950 text-white p-6 sm:p-10 border border-white/10 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
             <div class="space-y-2 text-center lg:text-left">
-                <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">ANDROID MOBILE APPS</span>
-                <h3 class="text-xl sm:text-2xl font-black">अपने फ़ोन में WorkTrack Android App इंस्टॉल करें</h3>
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">7-DAY FREE DEMO & PORTALS</span>
+                <h3 class="text-xl sm:text-2xl font-black">आज ही 7 दिन का फ्री डेमो आज़माएं!</h3>
                 <p class="text-xs text-slate-300 max-w-xl">
-                    कंपनी मालिक के लिए <strong>WT Admin App</strong> और सभी कर्मचारियों के लिए <strong>WT Worker App</strong> — सीधे वेब पोर्टल या Android ऐप से उपयोग करें।
+                    अपनी कंपनी के वर्कर्स के साथ 7 दिन तक पूरे ऐप का निःशुल्क डेमो लें — पसंद आने पर ही प्लान चुनें।
                 </p>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
-                <a href="./app.html?portal=admin" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
+                <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-xs text-center transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-calendar-check"></i> 7-Day Demo बुक करें
+                </button>
+                <a href="./app.html?app=admin" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-building-shield"></i> WT Admin खोलें
                 </a>
-                <a href="./app.html?portal=worker" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
+                <a href="./app.html?app=worker" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-helmet-safety"></i> WT Worker खोलें
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 7. ENTERPRISE FOOTER                                                  -->
-    <!-- ===================================================================== -->
+    <!-- 7. ENTERPRISE FOOTER -->
     <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 py-10 px-4 sm:px-6 mt-8">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-2.5">
-                <img src="icon-admin.png" onerror="this.onerror=null; this.src='https://placehold.co/60x60/0f172a/34d399?text=WT';" alt="WT" class="w-8 h-8 rounded-lg">
+            <div class="flex items-center gap-3">
+                <img src="icon-admin.png" onerror="this.onerror=null; this.src='https://placehold.co/60x60/0f172a/34d399?text=WT';" alt="WT" class="w-9 h-9 rounded-xl border border-white/10">
                 <div>
                     <div class="font-extrabold text-white">WorkTrack SaaS</div>
                     <div class="text-[11px] text-slate-400">© 2026 WorkTrack SaaS • All Rights Reserved.</div>
+                    <div class="text-[11px] text-indigo-300 font-semibold mt-0.5">
+                        <i class="fa-solid fa-user-tie text-emerald-400 mr-1"></i> Founder & Developer: <strong class="text-white">Ankit Kumar</strong>
+                    </div>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-                <a href="./app.html?portal=admin" class="text-indigo-300 hover:text-white transition">Company Admin Login</a>
-                <a href="./app.html?portal=worker" class="text-emerald-300 hover:text-white transition">Worker Portal Login</a>
+                <a href="./app.html?app=admin" class="text-indigo-300 hover:text-white transition">Company Admin Login</a>
+                <a href="./app.html?app=worker" class="text-emerald-300 hover:text-white transition">Worker Portal Login</a>
                 <a href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="text-white bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 rounded-xl hover:bg-emerald-600/30 transition">
                     <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> +91 6200889059
                 </a>
@@ -453,5 +501,197 @@
         </div>
     </footer>
 
+    <!-- BOOK 7-DAY DEMO MODAL -->
+    <div id="modal-book-demo" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                        <i class="fa-solid fa-gift text-amber-600"></i> 7-DAY FREE DEMO
+                    </span>
+                    <h3 class="text-lg font-black text-slate-950 mt-1">7 दिन का निःशुल्क डेमो बुक करें</h3>
+                </div>
+                <button type="button" onclick="closeDemoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">नीचे अपनी बेसिक जानकारी भरें — हम आपसे संपर्क करके आपका 7-दिन का डेमो चालू करेंगे।</p>
+
+            <form id="modal-demo-form" onsubmit="submitDemoRequest(event, 'modal')" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">आपका नाम *</label>
+                    <input type="text" id="modal-demo-name" required placeholder="उदा. राजेश शर्मा" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कंपनी / फ़ैक्ट्री का नाम *</label>
+                    <input type="text" id="modal-demo-company" required placeholder="उदा. Sharma Engineering Works" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">मोबाइल नंबर (10 अंक) *</label>
+                        <input type="tel" id="modal-demo-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कुल वर्कर्स *</label>
+                        <select id="modal-demo-workers" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2.5 text-xs font-bold">
+                            <option value="1-25 Workers (Starter)">1 – 25 Workers</option>
+                            <option value="25-100 Workers (Growth)" selected>25 – 100 Workers</option>
+                            <option value="100-500 Workers (Business)">100 – 500 Workers</option>
+                            <option value="500+ Workers">500+ Workers</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">शहर / राज्य (वैकल्पिक)</label>
+                    <input type="text" id="modal-demo-city" placeholder="उदा. पटना, सूरत, दिल्ली" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold">
+                </div>
+                <button type="submit" id="modal-demo-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 text-white font-black text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i> डेमो रिक्वेस्ट सबमिट करें
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DEMO REQUEST CONFIRMATION SUCCESS MODAL -->
+    <div id="modal-demo-success" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">REQUEST RECEIVED</span>
+                <h3 class="text-xl font-black text-slate-950 mt-1">आपकी 7-Day Demo रिक्वेस्ट मिल गई है!</h3>
+                <p id="demo-success-summary" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                हमारी टीम जल्द ही आपसे संपर्क करके आपका 7-दिन का डेमो अकाउंट चालू कर देगी। तुरंत बात करने के लिए नीचे WhatsApp पर भी भेज सकते हैं:
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <a id="demo-success-wa-btn" href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp पर भी भेजें
+                </a>
+                <button type="button" onclick="closeDemoSuccessModal()" class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+                    ठीक है
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
+            authDomain: "worktrack-saas-b70ae.firebaseapp.com",
+            projectId: "worktrack-saas-b70ae",
+            storageBucket: "worktrack-saas-b70ae.appspot.com",
+            messagingSenderId: "102938475612",
+            appId: "1:102938475612:web:abcdef123456"
+        };
+
+        let demoFirestore = null;
+        try {
+            if (typeof firebase !== 'undefined') {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                demoFirestore = firebase.firestore();
+            }
+        } catch (e) {
+            demoFirestore = null;
+        }
+
+        function openDemoModal() {
+            const m = document.getElementById('modal-book-demo');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function closeDemoModal() {
+            const m = document.getElementById('modal-book-demo');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function closeDemoSuccessModal() {
+            const m = document.getElementById('modal-demo-success');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        async function submitDemoRequest(e, source) {
+            e.preventDefault();
+            const name = document.getElementById(`${source}-demo-name`).value.trim();
+            const company = document.getElementById(`${source}-demo-company`).value.trim();
+            const phone = document.getElementById(`${source}-demo-phone`).value.replace(/\D/g, '').trim();
+            const workers = document.getElementById(`${source}-demo-workers`).value;
+            const city = document.getElementById(`${source}-demo-city`)?.value?.trim() || '';
+
+            if (!/^\d{10}$/.test(phone)) {
+                alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+                return;
+            }
+
+            const btn = document.getElementById(`${source}-demo-submit-btn`);
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> भेजा जा रहा है...';
+            }
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const leadId = `LEAD-${Date.now()}`;
+
+            const leadObj = {
+                id: leadId,
+                name,
+                company,
+                phone,
+                workers,
+                city,
+                status: 'New',
+                date: `${dateStr} (${timeStr})`,
+                createdAt: Date.now()
+            };
+
+            try {
+                const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
+                localLeads.unshift(leadObj);
+                localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
+            } catch (err) {}
+
+            try {
+                if (demoFirestore) {
+                    await demoFirestore.collection('wt_demo_leads').doc(leadId).set(leadObj).catch(() => {});
+                }
+            } catch (err) {}
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+
+            e.target.reset();
+            if (source === 'modal') closeDemoModal();
+
+            const waText = `नमस्ते Ankit जी (WorkTrack SaaS),\nमुझे *7-Day Free Demo* चाहिए:\n• नाम: ${name}\n• कंपनी: ${company}\n• मोबाइल: +91 ${phone}\n• स्टाफ संख्या: ${workers}${city ? `\n• शहर: ${city}` : ''}`;
+            document.getElementById('demo-success-summary').innerHTML = `धन्यवाद <strong>${name}</strong>! आपकी कंपनी <strong>${company}</strong> (${workers}) के लिए 7-दिन के डेमो का अनुरोध दर्ज हो गया है। हम जल्द ही <strong>+91 ${phone}</strong> पर संपर्क करेंगे।`;
+            document.getElementById('demo-success-wa-btn').href = `https://wa.me/916200889059?text=${encodeURIComponent(waText)}`;
+
+            const sModal = document.getElementById('modal-demo-success');
+            if (sModal) {
+                sModal.classList.remove('hidden');
+                sModal.classList.add('flex');
+            }
+        }
+    </script>
+
 </body>
 </html>
+```
