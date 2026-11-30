@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="hi" class="scroll-smooth">
 <head>
@@ -564,14 +564,11 @@
                 <p id="demo-success-summary" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
             </div>
             <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
-                हमारी टीम जल्द ही आपसे संपर्क करके आपका 7-दिन का डेमो अकाउंट चालू कर देगी। तुरंत बात करने के लिए नीचे WhatsApp पर भी भेज सकते हैं:
+                आपका विवरण सीधे <strong>WorkTrack Owner Portal</strong> में दर्ज हो गया है। हमारी टीम जल्द ही आपसे संपर्क करके आपका 7-दिन का डेमो अकाउंट चालू कर देगी।
             </div>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <a id="demo-success-wa-btn" href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5">
-                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp पर भी भेजें
-                </a>
-                <button type="button" onclick="closeDemoSuccessModal()" class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-                    ठीक है
+            <div class="flex justify-center">
+                <button type="button" onclick="closeDemoSuccessModal()" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow-md cursor-pointer">
+                    ठीक है (Done)
                 </button>
             </div>
         </div>
@@ -680,9 +677,7 @@
             e.target.reset();
             if (source === 'modal') closeDemoModal();
 
-            const waText = `नमस्ते Ankit जी (WorkTrack SaaS),\nमुझे *7-Day Free Demo* चाहिए:\n• नाम: ${name}\n• कंपनी: ${company}\n• मोबाइल: +91 ${phone}\n• स्टाफ संख्या: ${workers}${city ? `\n• शहर: ${city}` : ''}`;
-            document.getElementById('demo-success-summary').innerHTML = `धन्यवाद <strong>${name}</strong>! आपकी कंपनी <strong>${company}</strong> (${workers}) के लिए 7-दिन के डेमो का अनुरोध दर्ज हो गया है। हम जल्द ही <strong>+91 ${phone}</strong> पर संपर्क करेंगे।`;
-            document.getElementById('demo-success-wa-btn').href = `https://wa.me/916200889059?text=${encodeURIComponent(waText)}`;
+            document.getElementById('demo-success-summary').innerHTML = `धन्यवाद <strong>${name}</strong>! आपकी कंपनी <strong>${company}</strong> (${workers}) के लिए 7-दिन के डेमो का अनुरोध सीधे <strong>WorkTrack Owner Portal</strong> में भेज दिया गया है। हमारी टीम जल्द ही <strong>+91 ${phone}</strong> पर संपर्क करेगी।`;
 
             const sModal = document.getElementById('modal-demo-success');
             if (sModal) {
@@ -694,4 +689,3 @@
 
 </body>
 </html>
-```
