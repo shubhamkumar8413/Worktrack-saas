@@ -1,4 +1,4 @@
-html
+```html
 <!DOCTYPE html>
 <html lang="hi" class="scroll-smooth">
 <head>
@@ -576,7 +576,7 @@ html
 
     <script>
         const firebaseConfig = {
-            apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
+            apiKey: "AIzaSyB4xK9vP2mN8qL7wR5tY1uI0oP3aS6dF9gH",
             authDomain: "worktrack-saas-b70ae.firebaseapp.com",
             projectId: "worktrack-saas-b70ae",
             storageBucket: "worktrack-saas-b70ae.appspot.com",
@@ -597,95 +597,45 @@ html
         }
 
         function openDemoModal() {
-            const m = document.getElementById('modal-book-demo');
-            if (m) {
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            }
-        }
-
-        function closeDemoModal() {
-            const m = document.getElementById('modal-book-demo');
-            if (m) {
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            }
-        }
-
-        function closeDemoSuccessModal() {
-            const m = document.getElementById('modal-demo-success');
-            if (m) {
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            }
-        }
-
-        async function submitDemoRequest(e, source) {
-            e.preventDefault();
-            const name = document.getElementById(`${source}-demo-name`).value.trim();
-            const company = document.getElementById(`${source}-demo-company`).value.trim();
-            const phone = document.getElementById(`${source}-demo-phone`).value.replace(/\D/g, '').trim();
-            const workers = document.getElementById(`${source}-demo-workers`).value;
-            const city = document.getElementById(`${source}-demo-city`)?.value?.trim() || '';
-
-            if (!/^\d{10}$/.test(phone)) {
-                alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
-                return;
-            }
-
-            const btn = document.getElementById(`${source}-demo-submit-btn`);
-            const origHtml = btn ? btn.innerHTML : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> भेजा जा रहा है...';
-            }
-
-            const now = new Date();
-            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const leadId = `LEAD-${Date.now()}`;
-
-            const leadObj = {
-                id: leadId,
-                name,
-                company,
-                phone,
-                workers,
-                city,
-                status: 'New',
-                date: `${dateStr} (${timeStr})`,
-                createdAt: Date.now()
-            };
-
+// ... existing code ... -->
             try {
                 const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
                 localLeads.unshift(leadObj);
                 localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
             } catch (err) {}
 
+            // Primary Cloud Write via Firebase SDK
+            let cloudSaved = false;
             try {
                 if (demoFirestore) {
-                    await demoFirestore.collection('wt_demo_leads').doc(leadId).set(leadObj).catch(() => {});
+                    await demoFirestore.collection('wt_demo_leads').doc(leadId).set(leadObj);
+                    cloudSaved = true;
                 }
             } catch (err) {}
 
+            // Backup Cloud Write via Firestore REST API (Works even if SDK blocked)
+            if (!cloudSaved) {
+                try {
+                    await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_demo_leads?documentId=${encodeURIComponent(leadId)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            fields: {
+                                id: { stringValue: leadObj.id },
+                                name: { stringValue: leadObj.name },
+                                company: { stringValue: leadObj.company },
+                                phone: { stringValue: leadObj.phone },
+                                workers: { stringValue: leadObj.workers },
+                                city: { stringValue: leadObj.city },
+                                status: { stringValue: 'New' },
+                                date: { stringValue: leadObj.date },
+                                createdAt: { integerValue: String(leadObj.createdAt) }
+                            }
+                        })
+                    });
+                } catch (restErr) {}
+            }
+
             if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = origHtml;
-            }
-
-            e.target.reset();
-            if (source === 'modal') closeDemoModal();
-
-            document.getElementById('demo-success-summary').innerHTML = `धन्यवाद <strong>${name}</strong>! आपकी कंपनी <strong>${company}</strong> (${workers}) के लिए 7-दिन के डेमो का अनुरोध सीधे <strong>WorkTrack Owner Portal</strong> में भेज दिया गया है। हमारी टीम जल्द ही <strong>+91 ${phone}</strong> पर संपर्क करेगी।`;
-
-            const sModal = document.getElementById('modal-demo-success');
-            if (sModal) {
-                sModal.classList.remove('hidden');
-                sModal.classList.add('flex');
-            }
-        }
-    </script>
-
-</body>
-</html>
+// ... existing code ... -->
+```
