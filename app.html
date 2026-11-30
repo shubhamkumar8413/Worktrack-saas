@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -574,7 +575,26 @@
                     </button>
                 </form>
 
-                <div id="ca-download-box" class="mt-6 pt-5 border-t border-slate-100">
+                <!-- 24x7 Support / Help Box on Company Admin Login -->
+                <div class="mt-5 rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            लॉगिन या पासवर्ड में मदद चाहिए?
+                        </span>
+                        <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">24x7 Support</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Support%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Company%20Admin%20%E0%A4%B2%E0%A5%89%E0%A4%97%E0%A4%BF%E0%A4%A8%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" onclick="handleSupportAction(event, 'whatsapp')" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Help
+                        </a>
+                        <a href="tel:+916200889059" onclick="handleSupportAction(event, 'call')" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-phone text-indigo-600 text-xs"></i> Call Support
+                        </a>
+                    </div>
+                </div>
+
+                <div id="ca-download-box" class="mt-4 pt-4 border-t border-slate-100">
                     <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT-Admin.apk" target="_blank" rel="noopener noreferrer" onclick="showToast('WT Admin App डाउनलोड शुरू हो गया है!')" class="group w-full bg-gradient-to-r from-slate-900 to-indigo-950 hover:from-slate-800 hover:to-indigo-900 text-white p-3.5 rounded-2xl shadow-md border border-indigo-500/20 transition flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-base shrink-0">
@@ -1838,6 +1858,41 @@
                     <i class="fa-solid fa-file-arrow-down"></i> Download PDF
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- 24x7 SUPPORT HELPDESK MODAL (WORKS IN PREVIEW & LIVE APP) -->
+    <div id="modal-support-help" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in text-center">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 mb-1">24x7 CUSTOMER SUPPORT</span>
+            <h3 class="text-lg font-black text-slate-900">WorkTrack सहायता केंद्र</h3>
+            <p class="text-xs text-slate-500 mt-1">लॉगिन ID, पासवर्ड रीसेट या किसी भी सहायता के लिए सीधे संपर्क करें:</p>
+
+            <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="text-left">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase block">Helpline & WhatsApp</span>
+                    <span class="text-sm font-mono font-black text-slate-900">+91 6200889059</span>
+                </div>
+                <button type="button" onclick="copyRawText('+916200889059', 'सपोर्ट नंबर')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Support%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Company%20Admin%20%E0%A4%B2%E0%A5%89%E0%A4%97%E0%A4%BF%E0%A4%A8%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Open WhatsApp
+                </a>
+                <a href="tel:+916200889059" class="bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-phone text-xs"></i> Direct Call
+                </a>
+            </div>
+
+            <button type="button" onclick="closeModal('modal-support-help')" class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                बंद करें
+            </button>
         </div>
     </div>
 
@@ -4233,6 +4288,18 @@
             }
         }
 
+        function handleSupportAction(e, mode) {
+            if (e) e.preventDefault();
+            openModal('modal-support-help');
+            const msg = 'नमस्ते WorkTrack Support, मुझे Company Admin लॉगिन में सहायता चाहिए।';
+            const targetUrl = mode === 'whatsapp'
+                ? `https://wa.me/916200889059?text=${encodeURIComponent(msg)}`
+                : 'tel:+916200889059';
+            try {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            } catch (err) {}
+        }
+
         function renderCompanyAdminRequestsBadge() {
             mergeRequestsList([]);
             const badgeEl = document.getElementById('ca-pending-req-badge');
@@ -5502,4 +5569,4 @@
         }
     </script>
 </body>
-    </html>
+</html>
