@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi" class="scroll-smooth">
 <head>
@@ -18,8 +17,35 @@
     <meta property="og:url" content="https://worktracksaas.in/">
     <meta property="og:image" content="https://worktracksaas.in/icon-admin.png">
 
-    <link rel="icon" type="image/png" href="icon-admin.png">
-    <link rel="apple-touch-icon" href="icon-admin.png">
+    <!-- Google Search Official Favicon Tags (48x48, 96x96, 192x192) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://worktracksaas.in/icon-admin.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://worktracksaas.in/icon-admin.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://worktracksaas.in/icon-admin.png">
+    <link rel="shortcut icon" href="https://worktracksaas.in/icon-admin.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://worktracksaas.in/icon-admin.png">
+
+    <!-- Google Organization & Logo Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WorkTrack SaaS",
+      "url": "https://worktracksaas.in/",
+      "logo": "https://worktracksaas.in/icon-admin.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Ankit Kumar"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-6200889059",
+        "contactType": "customer support",
+        "areaServed": "IN"
+      }
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -536,14 +562,12 @@
             const dateStr = new Date().toLocaleString('hi-IN');
             const leadObj = { id: leadId, name, company, phone, workers, city, status: 'New', date: dateStr, createdAt };
 
-            // 1. LocalStorage Backup (Same-device immediate sync)
             try {
                 const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
                 localLeads.unshift(leadObj);
                 localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
             } catch (err) {}
 
-            // 2. Direct Firestore REST API Write to wt_demo_leads (Works across all phones & APKs without API key failure)
             let cloudOk = false;
             try {
                 const res = await fetch(`${FIRESTORE_BASE}/wt_demo_leads/${encodeURIComponent(leadId)}`, {
@@ -566,7 +590,6 @@
                 if (res.ok) cloudOk = true;
             } catch (err) {}
 
-            // 3. Mirror into wt_audit_logs as secondary cloud channel
             try {
                 await fetch(`${FIRESTORE_BASE}/wt_audit_logs/${encodeURIComponent(leadId)}`, {
                     method: 'PATCH',
