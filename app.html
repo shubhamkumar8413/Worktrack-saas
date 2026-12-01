@@ -1589,36 +1589,86 @@
                 </div>
             </div>
 
+            <!-- UPDATED PROFESSIONAL WORKER ID CARD -->
             <div id="w-content-idcard" class="w-tab-content hidden fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emerald-800 via-teal-900 to-slate-950 text-white p-6 shadow-xl border border-emerald-400/30 text-center">
-                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 mb-1" id="wd-card-company">WORKTRACK VERIFIED STAFF</div>
-                    <div class="text-[11px] text-slate-300 mb-4">डिजिटल कर्मचारी पहचान पत्र (Digital Staff ID)</div>
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emerald-800 via-teal-900 to-slate-950 text-white p-5 sm:p-6 shadow-xl border border-emerald-400/30">
+                    <!-- Top Header Row (No Clipping) -->
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 shrink-0">
+                            <i class="fa-solid fa-shield-check text-emerald-300 text-[10px]"></i>
+                            <span>Verified Staff Pass</span>
+                        </span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 shrink-0">
+                            ID Card
+                        </span>
+                    </div>
 
-                    <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="w-24 h-24 rounded-3xl object-cover mx-auto border-4 border-emerald-400/50 shadow-xl bg-white mb-3">
-                    <h3 id="wd-card-name" class="text-xl font-extrabold text-white">Worker Name</h3>
-                    <p id="wd-card-dept" class="text-xs text-emerald-200 font-semibold mt-0.5">Department</p>
-
-                    <div class="mt-5 bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 text-left space-y-2 text-xs">
-                        <div class="flex justify-between">
-                            <span class="text-slate-300">Employee ID:</span>
-                            <span id="wd-card-id" class="font-mono font-extrabold text-emerald-300">W-101</span>
+                    <!-- Company Name -->
+                    <div class="mt-3 text-left">
+                        <div id="wd-card-company" class="text-sm sm:text-base font-black tracking-wide text-white uppercase truncate">
+                            WORKTRACK VERIFIED STAFF
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-300">Mobile No:</span>
-                            <span id="wd-card-phone" class="font-mono font-bold text-white">9876543210</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-300">Daily Wage / OT:</span>
-                            <span id="wd-card-rates" class="font-mono font-bold text-amber-300">₹500/day • ₹75/hr</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-300">Verification:</span>
-                            <span class="font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Active Staff</span>
+                        <div class="text-[11px] text-emerald-200/80 mt-0.5">
+                            डिजिटल कर्मचारी पहचान पत्र (Digital Staff ID)
                         </div>
                     </div>
 
-                    <button type="button" onclick="logoutWorker()" class="mt-5 w-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 py-2.5 rounded-xl text-xs font-bold transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> पोर्टल से लॉगआउट करें
+                    <!-- Avatar & Worker Identity -->
+                    <div class="mt-5 flex flex-col items-center text-center">
+                        <div class="relative mb-3">
+                            <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="hidden w-24 h-24 rounded-3xl object-cover border-4 border-emerald-400/50 shadow-xl bg-white">
+                            <div id="wd-card-initials" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-3xl font-black flex items-center justify-center border-4 border-emerald-400/40 shadow-xl select-none">
+                                WK
+                            </div>
+                            <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 text-xs flex items-center justify-center ring-2 ring-slate-900 shadow-md absolute -bottom-1 -right-1">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                        </div>
+                        <h3 id="wd-card-name" class="text-xl font-extrabold text-white tracking-tight">Worker Name</h3>
+                        <span id="wd-card-dept" class="mt-1 inline-block text-xs text-emerald-200 font-semibold bg-white/10 px-3 py-0.5 rounded-full border border-white/10">
+                            Department
+                        </span>
+                    </div>
+
+                    <!-- Structured Details List -->
+                    <div class="mt-5 bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/15 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-slate-300 shrink-0">
+                                <i class="fa-solid fa-id-badge text-emerald-300 mr-1.5"></i>Employee ID
+                            </span>
+                            <span id="wd-card-id" class="font-mono font-extrabold text-emerald-300 text-right">W-101</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+                            <span class="text-slate-300 shrink-0">
+                                <i class="fa-solid fa-phone text-emerald-300 mr-1.5"></i>Mobile No
+                            </span>
+                            <span id="wd-card-phone" class="font-mono font-bold text-white text-right">9876543210</span>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-3 pt-2 border-t border-white/10">
+                            <span class="text-slate-300 shrink-0">
+                                <i class="fa-solid fa-indian-rupee-sign text-amber-300 mr-1.5"></i>Wage / OT
+                            </span>
+                            <span id="wd-card-rates" class="font-mono font-bold text-amber-300 text-right leading-snug break-words max-w-[66%]">
+                                ₹500/day • ₹75/hr
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+                            <span class="text-slate-300 shrink-0">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Verification
+                            </span>
+                            <span class="font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full text-[11px] shrink-0">
+                                ● Active Staff
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Logout Button -->
+                    <button type="button" onclick="logoutWorker()" class="mt-5 w-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>पोर्टल से लॉगआउट करें</span>
                     </button>
                 </div>
             </div>
@@ -5645,7 +5695,26 @@
             document.getElementById('wd-phone').innerText = worker.phone;
 
             const cardPhoto = document.getElementById('wd-card-photo');
-            if (cardPhoto) cardPhoto.src = worker.photo;
+            const cardInitials = document.getElementById('wd-card-initials');
+            const nameParts = (worker.name || 'WK').trim().split(/\s+/);
+            const initials = nameParts.length > 1
+                ? `${nameParts[0][0] || ''}${nameParts[nameParts.length - 1][0] || ''}`.toUpperCase()
+                : (worker.name || 'WK').slice(0, 2).toUpperCase();
+
+            if (cardInitials) {
+                cardInitials.textContent = initials || 'WK';
+            }
+            if (cardPhoto) {
+                if (worker.photo && !worker.photo.includes('placehold.co')) {
+                    cardPhoto.src = worker.photo;
+                    cardPhoto.classList.remove('hidden');
+                    if (cardInitials) cardInitials.classList.add('hidden');
+                } else {
+                    cardPhoto.classList.add('hidden');
+                    if (cardInitials) cardInitials.classList.remove('hidden');
+                }
+            }
+
             const cardComp = document.getElementById('wd-card-company');
             if (cardComp) cardComp.innerText = compName.toUpperCase();
             const cardName = document.getElementById('wd-card-name');
@@ -5976,4 +6045,4 @@
         })();
     </script>
 </body>
-                    </html>
+                            </html>
