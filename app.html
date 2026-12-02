@@ -1,10 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="hi" style="background-color:#0f172a;">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <title>WorkTrack - Multi-Company Attendance & OT SaaS</title>
-    <style>html,body{background-color:#0f172a;margin:0;padding:0;}</style>
+    <style>
+        html, body {
+            background-color: #0f172a;
+            margin: 0;
+            padding: 0;
+            touch-action: pan-x pan-y;
+            overscroll-behavior-y: none;
+            -webkit-text-size-adjust: 100%;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        @media (min-width: 640px) {
+            input, select, textarea {
+                font-size: inherit !important;
+            }
+        }
+    </style>
     <link id="dynamic-manifest" rel="manifest" href="manifest.json">
     <meta id="dynamic-theme" name="theme-color" content="#4f46e5">
     <link id="dynamic-favicon" rel="icon" type="image/png" href="app-icon.png">
@@ -1589,86 +1607,84 @@
                 </div>
             </div>
 
-            <!-- UPDATED PROFESSIONAL WORKER ID CARD -->
+            <!-- Professional Corporate Worker ID Card -->
             <div id="w-content-idcard" class="w-tab-content hidden fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emerald-800 via-teal-900 to-slate-950 text-white p-5 sm:p-6 shadow-xl border border-emerald-400/30">
-                    <!-- Top Header Row (No Clipping) -->
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 shrink-0">
-                            <i class="fa-solid fa-shield-check text-emerald-300 text-[10px]"></i>
-                            <span>Verified Staff Pass</span>
-                        </span>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 shrink-0">
-                            ID Card
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white p-5 sm:p-6 shadow-2xl border border-emerald-400/30">
+                    <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-emerald-400/20 blur-2xl"></div>
+                    <div class="pointer-events-none absolute -bottom-14 -left-10 w-36 h-36 rounded-full bg-teal-400/15 blur-2xl"></div>
+
+                    <!-- Organization Header -->
+                    <div class="relative flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                                <i class="fa-solid fa-shield-check text-[9px]"></i> VERIFIED STAFF PASS
+                            </span>
+                            <div id="wd-card-company" class="text-sm sm:text-base font-black text-white tracking-tight mt-1 truncate">WORKTRACK VERIFIED STAFF</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-extrabold text-emerald-200 shrink-0">
+                            ID CARD
                         </span>
                     </div>
 
-                    <!-- Company Name -->
-                    <div class="mt-3 text-left">
-                        <div id="wd-card-company" class="text-sm sm:text-base font-black tracking-wide text-white uppercase truncate">
-                            WORKTRACK VERIFIED STAFF
-                        </div>
-                        <div class="text-[11px] text-emerald-200/80 mt-0.5">
-                            डिजिटल कर्मचारी पहचान पत्र (Digital Staff ID)
-                        </div>
-                    </div>
-
-                    <!-- Avatar & Worker Identity -->
-                    <div class="mt-5 flex flex-col items-center text-center">
+                    <!-- Avatar & Name -->
+                    <div class="relative flex flex-col items-center text-center pt-5 pb-4">
                         <div class="relative mb-3">
-                            <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="hidden w-24 h-24 rounded-3xl object-cover border-4 border-emerald-400/50 shadow-xl bg-white">
-                            <div id="wd-card-initials" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-3xl font-black flex items-center justify-center border-4 border-emerald-400/40 shadow-xl select-none">
-                                WK
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-indigo-700 text-white flex items-center justify-center text-3xl font-black tracking-wide shadow-xl ring-4 ring-emerald-400/35 overflow-hidden">
+                                <span id="wd-card-initials">WK</span>
+                                <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="hidden w-full h-full object-cover">
                             </div>
-                            <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 text-xs flex items-center justify-center ring-2 ring-slate-900 shadow-md absolute -bottom-1 -right-1">
+                            <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-xs font-black ring-2 ring-slate-950 shadow-md" title="Active Staff">
                                 <i class="fa-solid fa-check"></i>
                             </span>
                         </div>
-                        <h3 id="wd-card-name" class="text-xl font-extrabold text-white tracking-tight">Worker Name</h3>
-                        <span id="wd-card-dept" class="mt-1 inline-block text-xs text-emerald-200 font-semibold bg-white/10 px-3 py-0.5 rounded-full border border-white/10">
+
+                        <h3 id="wd-card-name" class="text-xl font-black text-white tracking-tight">Worker Name</h3>
+                        <span id="wd-card-dept" class="mt-1 inline-block px-3 py-0.5 rounded-full bg-white/10 text-emerald-200 text-xs font-bold">
                             Department
                         </span>
                     </div>
 
-                    <!-- Structured Details List -->
-                    <div class="mt-5 bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/15 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-slate-300 shrink-0">
-                                <i class="fa-solid fa-id-badge text-emerald-300 mr-1.5"></i>Employee ID
+                    <!-- Details Grid -->
+                    <div class="relative rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-id-badge text-emerald-400"></i> Employee ID
                             </span>
-                            <span id="wd-card-id" class="font-mono font-extrabold text-emerald-300 text-right">W-101</span>
+                            <span id="wd-card-id" class="font-mono font-black text-emerald-300 bg-slate-950/50 px-2.5 py-0.5 rounded-lg border border-emerald-400/20">
+                                W-101
+                            </span>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
-                            <span class="text-slate-300 shrink-0">
-                                <i class="fa-solid fa-phone text-emerald-300 mr-1.5"></i>Mobile No
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-sky-400"></i> Mobile No
                             </span>
-                            <span id="wd-card-phone" class="font-mono font-bold text-white text-right">9876543210</span>
+                            <span id="wd-card-phone" class="font-mono font-bold text-white">
+                                9876543210
+                            </span>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3 pt-2 border-t border-white/10">
-                            <span class="text-slate-300 shrink-0">
-                                <i class="fa-solid fa-indian-rupee-sign text-amber-300 mr-1.5"></i>Wage / OT
+                        <div class="flex items-start justify-between gap-3 pb-2 border-b border-white/10">
+                            <span class="text-slate-300 font-semibold flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i> Wage / OT
                             </span>
-                            <span id="wd-card-rates" class="font-mono font-bold text-amber-300 text-right leading-snug break-words max-w-[66%]">
+                            <span id="wd-card-rates" class="font-bold text-amber-300 text-right leading-snug">
                                 ₹500/day • ₹75/hr
                             </span>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
-                            <span class="text-slate-300 shrink-0">
-                                <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Verification
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i> Verification
                             </span>
-                            <span class="font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full text-[11px] shrink-0">
-                                ● Active Staff
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active Staff
                             </span>
                         </div>
                     </div>
 
-                    <!-- Logout Button -->
-                    <button type="button" onclick="logoutWorker()" class="mt-5 w-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>पोर्टल से लॉगआउट करें</span>
+                    <button type="button" onclick="logoutWorker()" class="relative mt-4 w-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> पोर्टल से लॉगआउट करें
                     </button>
                 </div>
             </div>
@@ -2784,7 +2800,7 @@
                 adv_date_lbl: "તારીખ",
                 adv_note_lbl: "વિગત / હપ્તા નોંધ (વૈકલ્પિક)",
                 adv_note_ph: "દા.ત. ₹20,000 એડવાન્સ અથવા પ્રથમ હપ્તો",
-                adv_save_give: "નવો એડવાન્સ સેવ કરો",
+                adv_save_give: "નવો એડવાंस सेव करें",
                 adv_save_ded: "હપ્તા કપાત સેવ કરો",
                 modal_add_w_title: "નવો વર્કર (Worker) ઉમેરો",
                 modal_edit_w_title: "વર્કરની વિગતો એડિટ કરો",
@@ -5700,10 +5716,7 @@
             const initials = nameParts.length > 1
                 ? `${nameParts[0][0] || ''}${nameParts[nameParts.length - 1][0] || ''}`.toUpperCase()
                 : (worker.name || 'WK').slice(0, 2).toUpperCase();
-
-            if (cardInitials) {
-                cardInitials.textContent = initials || 'WK';
-            }
+            if (cardInitials) cardInitials.textContent = initials || 'WK';
             if (cardPhoto) {
                 if (worker.photo && !worker.photo.includes('placehold.co')) {
                     cardPhoto.src = worker.photo;
@@ -5716,156 +5729,17 @@
             }
 
             const cardComp = document.getElementById('wd-card-company');
-            if (cardComp) cardComp.innerText = compName.toUpperCase();
+            if (cardComp) cardComp.textContent = compName.toUpperCase();
             const cardName = document.getElementById('wd-card-name');
-            if (cardName) cardName.innerText = worker.name;
+            if (cardName) cardName.textContent = worker.name || 'Worker Name';
             const cardDept = document.getElementById('wd-card-dept');
-            if (cardDept) cardDept.innerText = `${worker.dept}${worker.role ? ` • ${worker.role}` : ''}`;
+            if (cardDept) cardDept.textContent = worker.dept || 'Department';
             const cardId = document.getElementById('wd-card-id');
-            if (cardId) cardId.innerText = worker.id;
+            if (cardId) cardId.textContent = worker.id || 'W-101';
             const cardPhone = document.getElementById('wd-card-phone');
-            if (cardPhone) cardPhone.innerText = worker.phone;
+            if (cardPhone) cardPhone.textContent = worker.phone || '';
             const cardRates = document.getElementById('wd-card-rates');
-            if (cardRates) cardRates.innerText = formatWorkerRateSummary(worker);
-
-            const todayRec = db.attendance[`${worker.companyId}_${worker.id}_${today}`];
-            const todayBadge = document.getElementById('wd-today-status-badge');
-            if (todayBadge) {
-                if (!todayRec || todayRec.status === 'Not Marked') {
-                    todayBadge.innerText = 'अभी दर्ज नहीं (Pending)';
-                    todayBadge.className = 'font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200 text-[11px]';
-                } else if (todayRec.status === 'Present') {
-                    todayBadge.innerText = `✅ Present${todayRec.ot > 0 ? ` (+${todayRec.ot}h OT)` : ''}`;
-                    todayBadge.className = 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-300/30 text-[11px]';
-                } else {
-                    todayBadge.innerText = todayRec.status;
-                    todayBadge.className = 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/30 text-[11px]';
-                }
-            }
-
-            const historyContainer = document.getElementById('wd-history-list');
-            historyContainer.innerHTML = '';
-
-            const selectedMonthPrefix = document.getElementById('wd-month-picker')?.value || today.slice(0, 7);
-            const homeMonthBadge = document.getElementById('wd-home-month-badge');
-            if (homeMonthBadge) homeMonthBadge.innerText = selectedMonthPrefix;
-
-            let totalPresent = 0;
-            let totalAbsent = 0;
-            let totalOt = 0;
-
-            const prefix = `${worker.companyId}_${worker.id}_`;
-            const allRecords = Object.keys(db.attendance)
-                .filter(k => k.startsWith(prefix))
-                .map(k => ({ date: k.replace(prefix, ''), ...db.attendance[k] }))
-                .filter(rec => (rec.date || '').startsWith(selectedMonthPrefix))
-                .sort((a, b) => b.date.localeCompare(a.date));
-
-            allRecords.forEach(rec => {
-                if (rec.status === 'Present') totalPresent += 1;
-                if (rec.status === 'Half Day') totalPresent += 0.5;
-                if (rec.status === 'Absent' || rec.status === 'Leave') totalAbsent += 1;
-                totalOt += parseFloat(rec.ot || 0);
-            });
-
-            const attFilter = document.getElementById('wd-att-filter')?.value || 'ALL';
-            const filteredRecords = allRecords.filter(rec => attFilter === 'ALL' || rec.status === attFilter);
-
-            if (filteredRecords.length === 0) {
-                historyContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${selectedMonthPrefix} के लिए कोई हाज़िरी रिकॉर्ड नहीं मिला।</p>`;
-            }
-
-            filteredRecords.forEach(rec => {
-                let badgeClass = 'bg-slate-100 text-slate-600';
-                if (rec.status === 'Present') badgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
-                if (rec.status === 'Half Day') badgeClass = 'bg-amber-50 text-amber-700 border border-amber-200';
-                if (rec.status === 'Absent' || rec.status === 'Leave') badgeClass = 'bg-rose-50 text-rose-700 border border-rose-200';
-
-                historyContainer.innerHTML += `
-                    <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
-                        <div>
-                            <div class="text-xs font-bold text-slate-800">${rec.date}</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">OT: <strong class="text-slate-700">${rec.ot} घंटे</strong>${(worker.wageType === 'piece' && rec.pieces) ? ` • पीस: <strong class="text-amber-700">${rec.pieces} pcs</strong>` : ''}</div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeClass}">
-                            ${rec.status}
-                        </span>
-                    </div>
-                `;
-            });
-
-            document.getElementById('wd-stat-present').innerText = totalPresent;
-            document.getElementById('wd-stat-absent').innerText = totalAbsent;
-            document.getElementById('wd-stat-ot').innerText = totalOt;
-
-            const advStats = getWorkerAdvanceStats(worker.companyId, worker.id, selectedMonthPrefix);
-
-            const advStatEl = document.getElementById('wd-stat-advance');
-            if (advStatEl) advStatEl.innerText = `₹${advStats.remaining.toLocaleString('en-IN')}`;
-
-            const totalTakenEl = document.getElementById('wd-adv-total-taken');
-            const totalPaidEl = document.getElementById('wd-adv-total-paid');
-            const remAdvEl = document.getElementById('wd-adv-remaining');
-            const advPctEl = document.getElementById('wd-adv-progress-pct');
-            const advBarEl = document.getElementById('wd-adv-progress-bar');
-
-            if (totalTakenEl) totalTakenEl.innerText = `₹${advStats.totalGiven.toLocaleString('en-IN')}`;
-            if (totalPaidEl) totalPaidEl.innerText = `₹${advStats.totalDeducted.toLocaleString('en-IN')}`;
-            if (remAdvEl) remAdvEl.innerText = `₹${advStats.remaining.toLocaleString('en-IN')}`;
-
-            const paidPct = advStats.totalGiven > 0 ? Math.min(100, Math.round((advStats.totalDeducted / advStats.totalGiven) * 100)) : 100;
-            if (advPctEl) advPctEl.innerText = advStats.totalGiven > 0 ? `${paidPct}% चुकता` : 'कोई बकाया नहीं';
-            if (advBarEl) advBarEl.style.width = `${advStats.totalGiven > 0 ? paidPct : 0}%`;
-
-            const wPayCalc = calculateWorkerMonthlyPay(worker.companyId, worker, selectedMonthPrefix);
-            const monthGrossEarnings = wPayCalc.grossPay;
-            const monthNetBalance = monthGrossEarnings - advStats.monthDeducted;
-
-            const netBalEl = document.getElementById('wd-net-balance');
-            const rateInfoEl = document.getElementById('wd-rate-info');
-            if (netBalEl) {
-                netBalEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
-                netBalEl.className = monthNetBalance < 0 ? 'text-2xl font-extrabold text-rose-600' : 'text-2xl font-extrabold text-emerald-600';
-            }
-            if (rateInfoEl) rateInfoEl.innerText = formatWorkerRateSummary(worker);
-
-            const calcDaysEl = document.getElementById('wd-calc-days-badge');
-            const calcGrossEl = document.getElementById('wd-calc-gross');
-            const calcAdvEl = document.getElementById('wd-calc-adv');
-            const calcNetEl = document.getElementById('wd-calc-net');
-            if (calcDaysEl) calcDaysEl.innerText = wPayCalc.attSummaryLabel;
-            if (calcGrossEl) calcGrossEl.innerText = `₹${monthGrossEarnings.toLocaleString('en-IN')}`;
-            if (calcAdvEl) calcAdvEl.innerText = `- ₹${advStats.monthDeducted.toLocaleString('en-IN')}`;
-            if (calcNetEl) calcNetEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
-
-            const workerAdvances = [...advStats.entries].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-            const advListEl = document.getElementById('wd-advance-list');
-            if (advListEl) {
-                if (workerAdvances.length === 0) {
-                    advListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">—</p>`;
-                } else {
-                    advListEl.innerHTML = workerAdvances.map(a => {
-                        const isDeduction = (a.type || 'GIVEN') === 'DEDUCTED';
-                        const rowStyle = isDeduction ? 'border-emerald-200/80 bg-emerald-50/40' : 'border-rose-200/80 bg-rose-50/40';
-                        const badgeStyle = isDeduction ? 'text-emerald-700 bg-white border-emerald-200' : 'text-rose-600 bg-white border-rose-200';
-                        const typeLabel = isDeduction ? t('w_pb_paid') : t('w_pb_taken');
-                        const sign = isDeduction ? '- ' : '+ ';
-
-                        return `
-                            <div class="flex items-center justify-between p-3 rounded-2xl border ${rowStyle}">
-                                <div>
-                                    <div class="text-[11px] font-extrabold ${isDeduction ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel}</div>
-                                    <div class="text-xs font-bold text-slate-800 mt-0.5">${a.date}</div>
-                                    ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${a.note}</div>` : ''}
-                                </div>
-                                <span class="text-xs font-extrabold ${badgeStyle} px-3 py-1.5 rounded-xl border shrink-0">
-                                    ${sign}₹${parseFloat(a.amount || 0).toLocaleString('en-IN')}
-                                </span>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
+            if (cardRates) cardRates.textContent = formatWorkerRateSummary(worker);
         }
 
         function toggleSelectAllWorkers(isChecked) {
@@ -6043,6 +5917,50 @@
             fetchDemoLeadsNow(false);
             setInterval(() => fetchDemoLeadsNow(false), 15000);
         })();
+
+        // Prevent pinch-to-zoom, multi-touch zoom, Ctrl+wheel zoom, and double-tap zoom
+        (function lockAppZoom() {
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            document.addEventListener('touchmove', function(e) {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+
+            document.addEventListener('gesturestart', function(e) {
+                e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('gesturechange', function(e) {
+                e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('wheel', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+                    e.preventDefault();
+                }
+            });
+        })();
     </script>
 </body>
-                            </html>
+</html>
