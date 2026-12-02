@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="hi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <title>WorkTrack SaaS — Staff Attendance, Overtime (OT), Kharchi & Payroll App India</title>
     <meta name="description" content="WorkTrack SaaS: फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स और व्यवसायों के लिए दैनिक हाज़िरी (Attendance), ओवरटाइम (OT), एडवांस/किस्त (Kharchi) पासबुक और PDF Salary Slip का 100% डिजिटल प्लेटफ़ॉर्म।">
     <meta name="keywords" content="WorkTrack SaaS, Ankit Kumar, Attendance App India, Overtime Tracker, Labour Kharchi App, Factory Payroll Software, Salary Slip Generator, Staff Attendance Register App">
@@ -17,35 +18,8 @@
     <meta property="og:url" content="https://worktracksaas.in/">
     <meta property="og:image" content="https://worktracksaas.in/icon-admin.png">
 
-    <!-- Google Search Official Favicon Tags (48x48, 96x96, 192x192) -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="48x48" href="https://worktracksaas.in/icon-admin.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="https://worktracksaas.in/icon-admin.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://worktracksaas.in/icon-admin.png">
-    <link rel="shortcut icon" href="https://worktracksaas.in/icon-admin.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://worktracksaas.in/icon-admin.png">
-
-    <!-- Google Organization & Logo Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "WorkTrack SaaS",
-      "url": "https://worktracksaas.in/",
-      "logo": "https://worktracksaas.in/icon-admin.png",
-      "founder": {
-        "@type": "Person",
-        "name": "Ankit Kumar"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-6200889059",
-        "contactType": "customer support",
-        "areaServed": "IN"
-      }
-    }
-    </script>
-
+    <link rel="icon" type="image/png" href="icon-admin.png">
+    <link rel="apple-touch-icon" href="icon-admin.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -54,6 +28,16 @@
             font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        @media (min-width: 640px) {
+            input, select, textarea {
+                font-size: inherit !important;
+            }
         }
         .glass-nav {
             background: rgba(2, 6, 23, 0.92);
@@ -562,12 +546,14 @@
             const dateStr = new Date().toLocaleString('hi-IN');
             const leadObj = { id: leadId, name, company, phone, workers, city, status: 'New', date: dateStr, createdAt };
 
+            // 1. LocalStorage Backup (Same-device immediate sync)
             try {
                 const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
                 localLeads.unshift(leadObj);
                 localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
             } catch (err) {}
 
+            // 2. Direct Firestore REST API Write to wt_demo_leads (Works across all phones & APKs without API key failure)
             let cloudOk = false;
             try {
                 const res = await fetch(`${FIRESTORE_BASE}/wt_demo_leads/${encodeURIComponent(leadId)}`, {
@@ -590,6 +576,7 @@
                 if (res.ok) cloudOk = true;
             } catch (err) {}
 
+            // 3. Mirror into wt_audit_logs as secondary cloud channel
             try {
                 await fetch(`${FIRESTORE_BASE}/wt_audit_logs/${encodeURIComponent(leadId)}`, {
                     method: 'PATCH',
@@ -635,6 +622,23 @@
             const succModal = document.getElementById('modal-demo-success');
             if (succModal) { succModal.classList.remove('hidden'); succModal.classList.add('flex'); }
         }
+
+        // Disable pinch zoom & double-tap zoom
+        (function lockLandingZoom() {
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches && e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+            document.addEventListener('touchmove', function(e) {
+                if (e.touches && e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) e.preventDefault();
+                lastTouchEnd = now;
+            }, { passive: false });
+            document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
+        })();
     </script>
 </body>
 </html>
