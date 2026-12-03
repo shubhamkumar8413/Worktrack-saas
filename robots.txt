@@ -1,0 +1,6 @@
+   User-agent: *
+   Allow: /
+   Disallow: /leads.html
+
+   Sitemap: https://worktracksaas.in/sitemap.xml
+   
