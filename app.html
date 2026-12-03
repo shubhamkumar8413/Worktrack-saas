@@ -3745,59 +3745,67 @@
                             : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">● Active</span>');
 
                     cardsContainer.innerHTML += `
-                        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
-                            <div class="flex items-start justify-between gap-2">
+                        <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-md hover:shadow-lg transition space-y-3.5">
+                            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
                                 <div class="min-w-0">
-                                    <div class="font-extrabold text-slate-900 text-sm truncate">${comp.name}</div>
-                                    <div class="text-[11px] text-slate-500 font-mono mt-0.5">ID: ${comp.adminId} • Pass: ${comp.adminPass}</div>
+                                    <div class="font-black text-slate-900 text-base truncate">${comp.name}</div>
+                                    <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">ID: ${comp.adminId} • Pass: <strong class="text-slate-700">${comp.adminPass}</strong></div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <button type="button" onclick="openEditCompanyModal('${comp.id}')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                                    <button type="button" onclick="openEditCompanyModal('${comp.id}')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-2.5 py-1 rounded-xl transition flex items-center gap-1 cursor-pointer">
                                         <i class="fa-solid fa-pen-to-square"></i> Edit
                                     </button>
                                     ${statusBadge}
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block font-semibold">प्लान बदलें:</span>
-                                    <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="mt-0.5 w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                                        <option value="Starter" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter (₹499)</option>
-                                        <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth (₹999)</option>
-                                        <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business (₹1,399)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block font-semibold">एक्सपायरी डेट:</span>
-                                    <input type="date" value="${exp.expStr}" onchange="changeCompanyExpiry('${comp.id}', this.value)" class="mt-0.5 w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-                                </div>
-                            </div>
+                            <!-- Premium Plan & Expiry Control Block (Zero Text Clipping on Mobile) -->
+                            <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-3.5 text-white shadow-inner border border-slate-700/80 space-y-2.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
+                                        <label class="flex items-center gap-1.5 text-[10px] text-amber-300 font-extrabold uppercase tracking-wider mb-1">
+                                            <i class="fa-solid fa-crown text-[9px]"></i> सब्सक्रिप्शन प्लान बदलें
+                                        </label>
+                                        <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="w-full bg-slate-900/90 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-white focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+                                            <option value="Starter" class="bg-slate-900 text-white" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter • ₹499/माह</option>
+                                            <option value="Growth" class="bg-slate-900 text-white" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth • ₹999/माह</option>
+                                            <option value="Business" class="bg-slate-900 text-white" ${comp.plan === 'Business' ? 'selected' : ''}>Business • ₹1,399/माह</option>
+                                        </select>
+                                    </div>
 
-                            <div class="flex items-center justify-between gap-2 bg-slate-50/70 px-3 py-2 rounded-xl border border-slate-100">
-                                <div>${countdownBadge}</div>
-                                <button type="button" onclick="renewCompanyPlan30Days('${comp.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-1 rounded-lg shadow-xs transition">
-                                    <i class="fa-solid fa-rotate mr-1"></i> +30 दिन Renew
-                                </button>
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
+                                        <label class="flex items-center gap-1.5 text-[10px] text-emerald-300 font-extrabold uppercase tracking-wider mb-1">
+                                            <i class="fa-regular fa-calendar-check text-[10px]"></i> एक्सपायरी डेट (Expiry)
+                                        </label>
+                                        <input type="date" value="${exp.expStr}" onchange="changeCompanyExpiry('${comp.id}', this.value)" class="w-full bg-slate-900/90 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer [color-scheme:dark]">
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                                    <div>${countdownBadge}</div>
+                                    <button type="button" onclick="renewCompanyPlan30Days('${comp.id}')" class="bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-[11px] font-black px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                        <i class="fa-solid fa-rotate"></i> +30 दिन Renew
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${comp.name} का Admin Link")' class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${comp.name} का Admin Link")' class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-regular fa-copy"></i> Admin Link
                                 </button>
-                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${comp.name} का Worker Link")' class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${comp.name} का Worker Link")' class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-regular fa-copy"></i> Worker Link
                                 </button>
                             </div>
 
                             <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
-                                <button type="button" onclick="inspectCompany('${comp.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold transition">
+                                <button type="button" onclick="inspectCompany('${comp.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold transition cursor-pointer">
                                     पैनल खोलें
                                 </button>
-                                <button type="button" onclick="toggleCompanyStatus('${comp.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border ${comp.status === 'Active' ? 'border-amber-200 text-amber-700 bg-amber-50/50' : 'border-emerald-200 text-emerald-700 bg-emerald-50/50'}">
+                                <button type="button" onclick="toggleCompanyStatus('${comp.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border cursor-pointer ${comp.status === 'Active' ? 'border-amber-200 text-amber-700 bg-amber-50/50' : 'border-emerald-200 text-emerald-700 bg-emerald-50/50'}">
                                     ${comp.status === 'Active' ? 'Suspend' : 'Activate'}
                                 </button>
-                                <button type="button" onclick="openDeleteCompanyModal('${comp.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 hover:bg-rose-100 transition" title="Delete Company">
+                                <button type="button" onclick="openDeleteCompanyModal('${comp.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 hover:bg-rose-100 transition cursor-pointer" title="Delete Company">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button>
                             </div>
