@@ -5740,6 +5740,150 @@
             if (cardPhone) cardPhone.textContent = worker.phone || '';
             const cardRates = document.getElementById('wd-card-rates');
             if (cardRates) cardRates.textContent = formatWorkerRateSummary(worker);
+
+            const todayRec = db.attendance[`${worker.companyId}_${worker.id}_${today}`];
+            const todayBadge = document.getElementById('wd-today-status-badge');
+            if (todayBadge) {
+                if (!todayRec || todayRec.status === 'Not Marked') {
+                    todayBadge.innerText = 'अभी दर्ज नहीं (Pending)';
+                    todayBadge.className = 'font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200 text-[11px]';
+                } else if (todayRec.status === 'Present') {
+                    todayBadge.innerText = `✅ Present${todayRec.ot > 0 ? ` (+${todayRec.ot}h OT)` : ''}`;
+                    todayBadge.className = 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-300/30 text-[11px]';
+                } else {
+                    todayBadge.innerText = todayRec.status;
+                    todayBadge.className = 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/30 text-[11px]';
+                }
+            }
+
+            const historyContainer = document.getElementById('wd-history-list');
+            if (historyContainer) historyContainer.innerHTML = '';
+
+            const selectedMonthPrefix = document.getElementById('wd-month-picker')?.value || today.slice(0, 7);
+            const homeMonthBadge = document.getElementById('wd-home-month-badge');
+            if (homeMonthBadge) homeMonthBadge.innerText = selectedMonthPrefix;
+
+            let totalPresent = 0;
+            let totalAbsent = 0;
+            let totalOt = 0;
+
+            const prefix = `${worker.companyId}_${worker.id}_`;
+            const allRecords = Object.keys(db.attendance)
+                .filter(k => k.startsWith(prefix))
+                .map(k => ({ date: k.replace(prefix, ''), ...db.attendance[k] }))
+                .filter(rec => (rec.date || '').startsWith(selectedMonthPrefix))
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            allRecords.forEach(rec => {
+                if (rec.status === 'Present') totalPresent += 1;
+                if (rec.status === 'Half Day') totalPresent += 0.5;
+                if (rec.status === 'Absent' || rec.status === 'Leave') totalAbsent += 1;
+                totalOt += parseFloat(rec.ot || 0);
+            });
+
+            const attFilter = document.getElementById('wd-att-filter')?.value || 'ALL';
+            const filteredRecords = allRecords.filter(rec => attFilter === 'ALL' || rec.status === attFilter);
+
+            if (historyContainer) {
+                if (filteredRecords.length === 0) {
+                    historyContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${selectedMonthPrefix} के लिए कोई हाज़िरी रिकॉर्ड नहीं मिला।</p>`;
+                }
+
+                filteredRecords.forEach(rec => {
+                    let badgeClass = 'bg-slate-100 text-slate-600';
+                    if (rec.status === 'Present') badgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    if (rec.status === 'Half Day') badgeClass = 'bg-amber-50 text-amber-700 border border-amber-200';
+                    if (rec.status === 'Absent' || rec.status === 'Leave') badgeClass = 'bg-rose-50 text-rose-700 border border-rose-200';
+
+                    historyContainer.innerHTML += `
+                        <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">${rec.date}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">OT: <strong class="text-slate-700">${rec.ot} घंटे</strong>${(worker.wageType === 'piece' && rec.pieces) ? ` • पीस: <strong class="text-amber-700">${rec.pieces} pcs</strong>` : ''}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeClass}">
+                                ${rec.status}
+                            </span>
+                        </div>
+                    `;
+                });
+            }
+
+            const statPresentEl = document.getElementById('wd-stat-present');
+            const statAbsentEl = document.getElementById('wd-stat-absent');
+            const statOtEl = document.getElementById('wd-stat-ot');
+            if (statPresentEl) statPresentEl.innerText = totalPresent;
+            if (statAbsentEl) statAbsentEl.innerText = totalAbsent;
+            if (statOtEl) statOtEl.innerText = totalOt;
+
+            const advStats = getWorkerAdvanceStats(worker.companyId, worker.id, selectedMonthPrefix);
+
+            const advStatEl = document.getElementById('wd-stat-advance');
+            if (advStatEl) advStatEl.innerText = `₹${advStats.remaining.toLocaleString('en-IN')}`;
+
+            const totalTakenEl = document.getElementById('wd-adv-total-taken');
+            const totalPaidEl = document.getElementById('wd-adv-total-paid');
+            const remAdvEl = document.getElementById('wd-adv-remaining');
+            const advPctEl = document.getElementById('wd-adv-progress-pct');
+            const advBarEl = document.getElementById('wd-adv-progress-bar');
+
+            if (totalTakenEl) totalTakenEl.innerText = `₹${advStats.totalGiven.toLocaleString('en-IN')}`;
+            if (totalPaidEl) totalPaidEl.innerText = `₹${advStats.totalDeducted.toLocaleString('en-IN')}`;
+            if (remAdvEl) remAdvEl.innerText = `₹${advStats.remaining.toLocaleString('en-IN')}`;
+
+            const paidPct = advStats.totalGiven > 0 ? Math.min(100, Math.round((advStats.totalDeducted / advStats.totalGiven) * 100)) : 100;
+            if (advPctEl) advPctEl.innerText = advStats.totalGiven > 0 ? `${paidPct}% चुकता` : 'कोई बकाया नहीं';
+            if (advBarEl) advBarEl.style.width = `${advStats.totalGiven > 0 ? paidPct : 0}%`;
+
+            const wPayCalc = calculateWorkerMonthlyPay(worker.companyId, worker, selectedMonthPrefix);
+            const monthGrossEarnings = wPayCalc.grossPay;
+            const monthNetBalance = monthGrossEarnings - advStats.monthDeducted;
+
+            const netBalEl = document.getElementById('wd-net-balance');
+            const rateInfoEl = document.getElementById('wd-rate-info');
+            if (netBalEl) {
+                netBalEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
+                netBalEl.className = monthNetBalance < 0 ? 'text-2xl font-extrabold text-rose-600' : 'text-2xl font-extrabold text-emerald-600';
+            }
+            if (rateInfoEl) rateInfoEl.innerText = formatWorkerRateSummary(worker);
+
+            const calcDaysEl = document.getElementById('wd-calc-days-badge');
+            const calcGrossEl = document.getElementById('wd-calc-gross');
+            const calcAdvEl = document.getElementById('wd-calc-adv');
+            const calcNetEl = document.getElementById('wd-calc-net');
+            if (calcDaysEl) calcDaysEl.innerText = wPayCalc.attSummaryLabel;
+            if (calcGrossEl) calcGrossEl.innerText = `₹${monthGrossEarnings.toLocaleString('en-IN')}`;
+            if (calcAdvEl) calcAdvEl.innerText = `- ₹${advStats.monthDeducted.toLocaleString('en-IN')}`;
+            if (calcNetEl) calcNetEl.innerText = `₹${monthNetBalance.toLocaleString('en-IN')}`;
+
+            const workerAdvances = [...advStats.entries].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const advListEl = document.getElementById('wd-advance-list');
+            if (advListEl) {
+                if (workerAdvances.length === 0) {
+                    advListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">—</p>`;
+                } else {
+                    advListEl.innerHTML = workerAdvances.map(a => {
+                        const isDeduction = (a.type || 'GIVEN') === 'DEDUCTED';
+                        const rowStyle = isDeduction ? 'border-emerald-200/80 bg-emerald-50/40' : 'border-rose-200/80 bg-rose-50/40';
+                        const badgeStyle = isDeduction ? 'text-emerald-700 bg-white border-emerald-200' : 'text-rose-600 bg-white border-rose-200';
+                        const typeLabel = isDeduction ? t('w_pb_paid') : t('w_pb_taken');
+                        const sign = isDeduction ? '- ' : '+ ';
+
+                        return `
+                            <div class="flex items-center justify-between p-3 rounded-2xl border ${rowStyle}">
+                                <div>
+                                    <div class="text-[11px] font-extrabold ${isDeduction ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel}</div>
+                                    <div class="text-xs font-bold text-slate-800 mt-0.5">${a.date}</div>
+                                    ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${a.note}</div>` : ''}
+                                </div>
+                                <span class="text-xs font-extrabold ${badgeStyle} px-3 py-1.5 rounded-xl border shrink-0">
+                                    ${sign}₹${parseFloat(a.amount || 0).toLocaleString('en-IN')}
+                                </span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         function toggleSelectAllWorkers(isChecked) {
