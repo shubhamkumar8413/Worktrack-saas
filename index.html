@@ -18,6 +18,77 @@
     <meta property="og:url" content="https://worktracksaas.in/">
     <meta property="og:image" content="https://worktracksaas.in/icon-admin.png">
 
+    <!-- Google Rich Results: SoftwareApplication + FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "WorkTrack SaaS",
+          "operatingSystem": "Android, Web",
+          "applicationCategory": "BusinessApplication",
+          "description": "भारत का #1 स्मार्ट स्टाफ हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची पासबुक और PDF Salary Slip ऐप।",
+          "offers": {
+            "@type": "Offer",
+            "price": "499",
+            "priceCurrency": "INR"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "142"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "WorkTrack SaaS क्या है और यह किसके लिए उपयोगी है?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WorkTrack SaaS एक डिजिटल हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची/एडवांस पासबुक और ऑटो सैलरी स्लिप प्लेटफ़ॉर्म है। यह फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप, दुकानों और ठेकेदारों के लिए बनाया गया है।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "क्या इसमें मालिक और वर्कर के लिए अलग-अलग ऐप हैं?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "हाँ! कंपनी मालिक और HR के लिए Company Admin App है जहाँ से हाज़िरी, OT और सैलरी मैनेज होती है, जबकि कर्मचारियों के लिए अलग Worker App है जहाँ वे अपनी हाज़िरी, पासबुक और Digital ID Card देख सकते हैं।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "WorkTrack में सैलरी और ओवरटाइम (OT) की गणना कैसे होती है?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WorkTrack में 4 ऑटो सैलरी सिस्टम हैं: दिहाड़ी (Daily Wage), 26-Day Monthly Rule, Sunday Paid Fixed Monthly और प्रति पीस (Piece-Rate)। ऐप अपने आप (हाज़िरी + OT − एडवांस किस्त) का सटीक हिसाब करके PDF और WhatsApp Salary Slip बनाता है।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "क्या इसे हिंदी, English और गुजराती में चलाया जा सकता है?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "जी हाँ, WorkTrack ऐप में 1-टैप भाषा बदलने की सुविधा है जिससे मालिक और वर्कर इसे हिंदी, English या ગુજરાતી में आसानी से चला सकते हैं।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "7-Day Free Demo और मासिक प्लान की कीमत क्या है?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "आप बिना किसी एडवांस के 7 दिन का निःशुल्क लाइव डेमो ले सकते हैं। इसके बाद Starter प्लान ₹499/माह (25 Workers), Growth प्लान ₹999/माह (100 Workers) और Business प्लान ₹1,399/माह (500 Workers) उपलब्ध हैं।"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link rel="icon" type="image/png" href="icon-admin.png">
     <link rel="apple-touch-icon" href="icon-admin.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,6 +122,9 @@
                 radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.25) 0px, transparent 50%),
                 radial-gradient(at 50% 85%, rgba(59, 130, 246, 0.2) 0px, transparent 55%);
         }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary .faq-chevron { transform: rotate(180deg); }
     </style>
     <script>
         (function() {
@@ -83,8 +157,8 @@
             <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
                 <a href="#book-demo-section" class="text-amber-300 hover:text-amber-200 font-bold transition">7-Day Free Demo</a>
                 <a href="#features" class="hover:text-white transition">ऐप फ़ीचर्स</a>
-                <a href="#how-it-works" class="hover:text-white transition">कैसे काम करता है?</a>
                 <a href="#pricing" class="hover:text-white transition">प्लान्स (₹499 से शुरू)</a>
+                <a href="#faq" class="hover:text-white transition">सवाल-जवाब (FAQ)</a>
             </nav>
 
             <div class="flex items-center shrink-0">
@@ -400,7 +474,84 @@
         </div>
     </section>
 
-    <!-- 5. FOOTER -->
+    <!-- 5. FAQ SECTION (SEO + USER HELP) -->
+    <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">
+                FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
+                अक्सर पूछे जाने वाले सवाल (FAQ)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                WorkTrack SaaS से जुड़े आपके सभी सवालों के सीधे और सरल जवाब।
+            </p>
+        </div>
+
+        <div class="space-y-3">
+            <details open class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
+                    <span>1. WorkTrack SaaS क्या है और यह किसके लिए उपयोगी है?</span>
+                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    <strong>WorkTrack SaaS</strong> एक क्लाउड-आधारित डिजिटल हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची/एडवांस पासबुक और ऑटो सैलरी स्लिप प्लेटफ़ॉर्म है। यह फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप, दुकानों और ठेकेदारों के लिए बनाया गया है ताकि कागज़ी रजिस्टर की गलतियों से बचा जा सके।
+                </div>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
+                    <span>2. क्या इसमें मालिक और वर्कर के लिए अलग-अलग ऐप हैं?</span>
+                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    हाँ! कंपनी मालिक और HR के लिए <strong>Company Admin App</strong> है जहाँ से दैनिक हाज़िरी, OT और सैलरी मैनेज होती है, जबकि कर्मचारियों के लिए अलग <strong>Worker App</strong> है जहाँ वे अपनी लाइव हाज़िरी, खर्ची पासबुक और Digital Staff ID Card देख सकते हैं।
+                </div>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
+                    <span>3. WorkTrack में सैलरी और ओवरटाइम (OT) की गणना कैसे होती है?</span>
+                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    WorkTrack में <strong>4 ऑटो सैलरी सिस्टम</strong> उपलब्ध हैं: दिहाड़ी (Daily Wage), 26-Day Monthly Rule, Sunday Paid Fixed Monthly और प्रति पीस (Piece-Rate)। ऐप अपने आप <code>(हाज़िरी + OT − एडवांस किस्त)</code> का सटीक हिसाब करके कंपनी की मुहर वाली PDF और WhatsApp Salary Slip तैयार करता है।
+                </div>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
+                    <span>4. क्या इसे हिंदी, English और गुजराती भाषा में चलाया जा सकता है?</span>
+                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    जी हाँ! WorkTrack ऐप में ऊपर 1-टैप भाषा बदलने की सुविधा है जिससे कंपनी मालिक और वर्कर इसे <strong>हिंदी, English या ગુજરાતી</strong> में आसानी से चला सकते हैं।
+                </div>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
+                    <span>5. 7-Day Free Demo कैसे शुरू करें और प्लान की कीमत क्या है?</span>
+                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                    ऊपर दिए गए <strong>"7-Day Free Demo"</strong> फ़ॉर्म में अपना नाम, कंपनी का नाम और मोबाइल नंबर भरें—हमारी टीम तुरंत आपका डेमो अकाउंट चालू कर देगी। ट्रायल के बाद हमारे प्लान मात्र <strong>₹499/माह</strong> (25 Workers), <strong>₹999/माह</strong> (100 Workers) और <strong>₹1,399/माह</strong> (500 Workers) में उपलब्ध हैं।
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
     <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 py-10 px-4 sm:px-6 mt-8">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div class="flex items-center gap-3">
@@ -546,14 +697,12 @@
             const dateStr = new Date().toLocaleString('hi-IN');
             const leadObj = { id: leadId, name, company, phone, workers, city, status: 'New', date: dateStr, createdAt };
 
-            // 1. LocalStorage Backup (Same-device immediate sync)
             try {
                 const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
                 localLeads.unshift(leadObj);
                 localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
             } catch (err) {}
 
-            // 2. Direct Firestore REST API Write to wt_demo_leads (Works across all phones & APKs without API key failure)
             let cloudOk = false;
             try {
                 const res = await fetch(`${FIRESTORE_BASE}/wt_demo_leads/${encodeURIComponent(leadId)}`, {
@@ -576,7 +725,6 @@
                 if (res.ok) cloudOk = true;
             } catch (err) {}
 
-            // 3. Mirror into wt_audit_logs as secondary cloud channel
             try {
                 await fetch(`${FIRESTORE_BASE}/wt_audit_logs/${encodeURIComponent(leadId)}`, {
                     method: 'PATCH',
