@@ -291,39 +291,39 @@
     </script>
 
     <!-- Premium Rich Branded App Top Header -->
-    <header id="demo-top-bar" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md px-4 py-3 sticky top-0 z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
-            <div class="flex items-center gap-3 min-w-0">
+    <header id="demo-top-bar" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <div class="relative shrink-0">
-                    <img id="header-brand-icon" src="app-icon.png" alt="WorkTrack" onerror="this.onerror=null; this.src='icon-admin.png';" class="w-10 h-10 rounded-xl object-cover shadow-md ring-2 ring-white/20">
-                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
+                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/34d399?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-white">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
                 </div>
-                <div class="truncate">
+                <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <span id="header-brand-title" class="font-extrabold text-xs sm:text-base text-white tracking-tight">WorkTrack</span>
-                        <span id="header-role-pill" class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 shrink-0">PRO</span>
+                        <span id="header-brand-title" class="font-extrabold text-xs sm:text-base text-white tracking-tight truncate">WorkTrack</span>
+                        <span id="header-role-pill" class="hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 shrink-0">PRO</span>
                     </div>
-                    <span id="header-portal-subtitle" class="text-[10px] sm:text-[11px] text-slate-300/90 font-medium block truncate">Attendance & Payroll App</span>
+                    <span id="header-portal-subtitle" class="hidden sm:block text-[11px] text-slate-300/90 font-medium truncate">Attendance & Payroll App</span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <div id="portal-quick-tabs" class="flex items-center bg-white/10 backdrop-blur-sm p-0.5 rounded-xl border border-white/15">
-                    <button type="button" onclick="switchRole('company_admin')" id="btn-role-company" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-indigo-950 shadow-xs">
+                    <button type="button" onclick="switchRole('company_admin')" id="btn-role-company" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-indigo-950 shadow-xs whitespace-nowrap">
                         <span data-i18n="role_company">Company Admin</span>
                     </button>
-                    <button type="button" onclick="switchRole('worker')" id="btn-role-worker" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-200 hover:text-white">
+                    <button type="button" onclick="switchRole('worker')" id="btn-role-worker" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-200 hover:text-white whitespace-nowrap">
                         <span data-i18n="role_worker">Worker</span>
                     </button>
                 </div>
 
                 <a id="header-support-btn" href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Support%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold transition" title="WhatsApp Support">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span class="hidden xs:inline">Help</span>
+                    <span class="hidden sm:inline">Help</span>
                 </a>
 
-                <div class="flex items-center bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2.5 py-1.5">
-                    <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1.5"></i>
+                <div class="flex items-center bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2 py-1.5">
+                    <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1"></i>
                     <select onchange="setAppLanguage(this.value)" class="lang-selector bg-transparent text-white text-[11px] font-bold focus:outline-none cursor-pointer">
                         <option value="hi" class="text-slate-900">हिंदी</option>
                         <option value="en" class="text-slate-900">EN</option>
@@ -397,14 +397,6 @@
                 </div>
                 <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="sa_login_title">Super Admin सुरक्षा लॉगिन</h2>
                 <p class="relative text-xs text-amber-100/80 mt-1" data-i18n="sa_login_sub">नियंत्रण केंद्र खोलने के लिए अपना मास्टर पासवर्ड डालें</p>
-
-                <div class="relative mt-4 inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-semibold text-amber-200 backdrop-blur-sm">
-                    <span><i class="fa-solid fa-building text-amber-300 mr-1"></i>Tenants</span>
-                    <span class="text-white/30">•</span>
-                    <span><i class="fa-solid fa-indian-rupee-sign text-emerald-300 mr-1"></i>MRR & ARR</span>
-                    <span class="text-white/30">•</span>
-                    <span><i class="fa-solid fa-shield-halved text-sky-300 mr-1"></i>Master Vault</span>
-                </div>
             </div>
 
             <div class="p-6 sm:p-7">
@@ -426,23 +418,6 @@
                     </button>
                 </form>
 
-                <div class="mt-6 pt-5 border-t border-slate-100">
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk" download="WT-Owner.apk" target="_blank" rel="noopener noreferrer" onclick="showToast('WT Owner App डाउनलोड शुरू हो गया है!')" class="group w-full bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 hover:opacity-95 text-white p-3.5 rounded-2xl shadow-md border border-amber-400/25 transition flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/35 text-amber-300 flex items-center justify-center text-base shrink-0">
-                                <i class="fa-brands fa-android"></i>
-                            </span>
-                            <div class="text-left">
-                                <div class="text-xs font-extrabold text-white">WorkTrack Owner App</div>
-                                <div class="text-[10px] text-amber-200/80">Founder Android APK सीधा डाउनलोड करें</div>
-                            </div>
-                        </div>
-                        <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-white/20 flex items-center justify-center text-xs text-amber-300 shrink-0 transition">
-                            <i class="fa-solid fa-download"></i>
-                        </span>
-                    </a>
-                </div>
-
                 <div id="sa-back-btn-box" class="mt-4 text-center">
                     <button type="button" onclick="switchRole('company_admin')" class="text-xs text-slate-500 hover:text-indigo-600 font-semibold">
                         ← वापस Company Admin पर जाएं
@@ -454,9 +429,6 @@
         <div id="sa-dashboard-wrapper" class="hidden pb-24">
             <div id="sa-content-home" class="sa-tab-content fade-in space-y-4">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-5 sm:p-6 shadow-xl border border-amber-400/25">
-                    <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amber-500/20 blur-2xl"></div>
-                    <div class="pointer-events-none absolute -bottom-14 -left-10 w-36 h-36 rounded-full bg-indigo-500/15 blur-2xl"></div>
-
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='app-icon.png';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40">
@@ -498,14 +470,14 @@
                     </div>
                 </div>
 
-                <!-- 7-Day Free Demo Leads Card (Owner Panel Home) -->
+                <!-- 7-Day Free Demo Leads Card -->
                 <div id="sa-demo-leads-card" class="bg-white rounded-3xl border-2 border-amber-300/90 p-4 sm:p-5 shadow-md space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
                                 <i class="fa-solid fa-gift text-amber-600"></i> 7-Day Free Demo अनुरोध
                             </h3>
-                            <p class="text-[11px] text-slate-500">वेबसाइट (index.html) से आने वाली डेमो रिक्वेस्ट लाइव यहाँ दिखती हैं</p>
+                            <p class="text-[11px] text-slate-500">वेबसाइट से आने वाली डेमो रिक्वेस्ट लाइव यहाँ दिखती हैं</p>
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span id="sa-demo-cloud-status" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-full border border-slate-200">Syncing...</span>
@@ -784,13 +756,10 @@
     <!-- ========================================== -->
     <!-- 2. COMPANY ADMIN PANEL VIEW                -->
     <!-- ========================================== -->
-    <div id="view-company_admin" class="role-view hidden max-w-7xl mx-auto p-4 sm:p-6 fade-in">
+    <div id="view-company_admin" class="role-view hidden max-w-7xl mx-auto p-3.5 sm:p-6 fade-in">
 
         <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(30,27,75,0.18)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white px-6 pt-7 pb-6 text-center">
-                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-indigo-500/25 blur-2xl"></div>
-                <div class="pointer-events-none absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-blue-400/20 blur-2xl"></div>
-
                 <div class="relative inline-block mb-3">
                     <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-white">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
@@ -848,23 +817,6 @@
                         </a>
                     </div>
                 </div>
-
-                <div id="ca-download-box" class="mt-4 pt-4 border-t border-slate-100">
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT-Admin.apk" target="_blank" rel="noopener noreferrer" onclick="showToast('WT Admin App डाउनलोड शुरू हो गया है!')" class="group w-full bg-gradient-to-r from-slate-900 to-indigo-950 hover:from-slate-800 hover:to-indigo-900 text-white p-3.5 rounded-2xl shadow-md border border-indigo-500/20 transition flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-base shrink-0">
-                                <i class="fa-brands fa-android"></i>
-                            </span>
-                            <div class="text-left">
-                                <div class="text-xs font-extrabold text-white">WorkTrack Admin App</div>
-                                <div class="text-[10px] text-indigo-200/80">Android APK सीधा डाउनलोड करें</div>
-                            </div>
-                        </div>
-                        <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-white/20 flex items-center justify-center text-xs text-emerald-300 shrink-0 transition">
-                            <i class="fa-solid fa-download"></i>
-                        </span>
-                    </a>
-                </div>
             </div>
         </div>
 
@@ -881,9 +833,6 @@
 
             <div id="ca-content-home" class="ca-tab-content fade-in space-y-4">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-5 sm:p-6 shadow-xl border border-indigo-400/20">
-                    <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-indigo-500/20 blur-2xl"></div>
-                    <div class="pointer-events-none absolute -bottom-14 -left-10 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl"></div>
-
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <div id="ca-company-logo" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400 to-blue-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg shrink-0 ring-2 ring-white/25">
@@ -1086,40 +1035,55 @@
             </div>
 
             <div id="ca-main-card" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <!-- TAB 1: ATTENDANCE & OT (MOBILE CARDS + DESKTOP TABLE) -->
                 <div id="ca-content-attendance" class="ca-tab-content fade-in">
-                    <div class="p-4 sm:p-5 bg-slate-50/50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <label class="text-xs font-bold text-slate-600 uppercase" data-i18n="select_date">तारीख चुनें:</label>
-                            <input type="date" id="ca-date-picker" onchange="renderCompanyAdmin()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="p-4 sm:p-5 bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-50 border-b border-slate-200/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-2xs">
+                                <i class="fa-regular fa-calendar-check text-indigo-600 text-xs"></i>
+                                <label class="text-[11px] font-bold text-slate-500 uppercase" data-i18n="select_date">तारीख:</label>
+                                <input type="date" id="ca-date-picker" onchange="renderCompanyAdmin()" class="text-xs sm:text-sm font-extrabold text-slate-900 bg-transparent focus:outline-none cursor-pointer">
+                            </div>
+
+                            <label class="md:hidden inline-flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 shadow-2xs cursor-pointer">
+                                <input type="checkbox" id="ca-select-all-mobile" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span>सभी चुनें (Select All)</span>
+                            </label>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="markAllPresent()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
-                                <i class="fa-solid fa-check-double mr-1"></i> <span data-i18n="btn_mark_all">चुने हुए Present करें</span>
+
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                            <button type="button" onclick="markAllPresent()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-check-double"></i> <span data-i18n="btn_mark_all">चुने हुए Present करें</span>
                             </button>
-                            <button type="button" onclick="exportCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
-                                <i class="fa-solid fa-file-excel text-emerald-600 mr-1"></i> <span data-i18n="btn_export">दैनिक CSV</span>
+                            <button type="button" onclick="openAddWorkerModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2.5 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_worker">नया Worker जोड़ें</span>
                             </button>
-                            <button type="button" onclick="exportMonthlyCSV()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
-                                <i class="fa-solid fa-calendar-days mr-1"></i> <span data-i18n="btn_export_month">मासिक CSV</span>
+                            <button type="button" onclick="exportCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-excel text-emerald-600"></i> <span data-i18n="btn_export">दैनिक CSV</span>
                             </button>
-                            <button type="button" onclick="openAddWorkerModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition">
-                                <i class="fa-solid fa-user-plus mr-1"></i> <span data-i18n="btn_add_worker">नया Worker जोड़ें</span>
+                            <button type="button" onclick="exportMonthlyCSV()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days"></i> <span data-i18n="btn_export_month">मासिक CSV</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto">
+                    <!-- Clean Premium Mobile Cards for Attendance & OT -->
+                    <div id="ca-attendance-cards" class="md:hidden p-3.5 space-y-3 bg-slate-100/70"></div>
+
+                    <!-- Desktop Table for Attendance & OT -->
+                    <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
                                     <th class="py-3.5 px-3 w-10 text-center">
                                         <input type="checkbox" id="ca-select-all-workers" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
                                     </th>
-                                    <th class="py-3.5 px-4" data-i18n="th_worker">वर्कर (Worker)</th>
-                                    <th class="py-3.5 px-4" data-i18n="th_dept">विभाग</th>
-                                    <th class="py-3.5 px-4" data-i18n="th_status">हाज़िरी (Status)</th>
-                                    <th class="py-3.5 px-4">OT (घंटे) / पीस (Qty)</th>
-                                    <th class="py-3.5 px-4 text-right" data-i18n="th_save">एक्शन</th>
+                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_worker">वर्कर (Worker)</th>
+                                    <th class="py-3.5 px-4 whitespace-nowrap">मासिक सारांश</th>
+                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_dept">विभाग</th>
+                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_status">हाज़िरी (Status)</th>
+                                    <th class="py-3.5 px-4 whitespace-nowrap">OT (घंटे) / पीस</th>
+                                    <th class="py-3.5 px-4 text-right whitespace-nowrap" data-i18n="th_save">एक्शन</th>
                                 </tr>
                             </thead>
                             <tbody id="ca-attendance-list" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -1127,15 +1091,22 @@
                     </div>
                 </div>
 
+                <!-- TAB 2: WORKERS LIST -->
                 <div id="ca-content-workers" class="ca-tab-content hidden fade-in p-4 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
                             <h3 class="font-bold text-slate-900" data-i18n="workers_dir_title">रजिस्टर्ड कर्मचारियों की सूची</h3>
                             <p class="text-xs text-slate-500" data-i18n="workers_dir_sub">सभी वर्कर्स की लॉगिन ID, पासवर्ड और प्रोफ़ाइल विवरण</p>
                         </div>
-                        <button type="button" onclick="openAddWorkerModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm self-start sm:self-auto">
-                            <i class="fa-solid fa-plus mr-1"></i> <span data-i18n="btn_add_worker">नया Worker जोड़ें</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                            <div class="flex items-center bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1.5">
+                                <i class="fa-regular fa-calendar text-indigo-600 text-xs mr-1.5"></i>
+                                <input type="month" id="ca-workers-month-picker" onchange="syncCompanyAdminMonth(this.value)" class="bg-transparent text-xs font-extrabold text-indigo-700 focus:outline-none cursor-pointer">
+                            </div>
+                            <button type="button" onclick="openAddWorkerModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+                                <i class="fa-solid fa-plus mr-1"></i> <span data-i18n="btn_add_worker">नया Worker जोड़ें</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div id="ca-workers-cards" class="md:hidden space-y-3"></div>
@@ -1145,6 +1116,7 @@
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_name_photo">नाम व फोटो</th>
+                                    <th class="py-3 px-5 whitespace-nowrap">मासिक हाज़िरी व OT सारांश</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_id_pass">Worker ID व Password</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_dept">विभाग / दर</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_mobile">मोबाइल नंबर</th>
@@ -1156,6 +1128,7 @@
                     </div>
                 </div>
 
+                <!-- TAB 3: PAYROLL -->
                 <div id="ca-content-payroll" class="ca-tab-content hidden fade-in p-4 sm:p-6">
                     <div id="payroll-plan-lock" class="hidden text-center py-10 px-4">
                         <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 border border-amber-200">
@@ -1179,7 +1152,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2.5 border-t border-slate-200/70">
                                 <div class="flex items-center bg-white border border-slate-300 rounded-xl px-3 py-2 shadow-2xs">
                                     <i class="fa-regular fa-calendar text-indigo-600 text-xs mr-2 shrink-0"></i>
-                                    <input type="month" id="ca-month-picker" onchange="renderCompanyAdmin()" class="w-full min-w-[145px] bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none cursor-pointer">
+                                    <input type="month" id="ca-month-picker" onchange="syncCompanyAdminMonth(this.value)" class="w-full min-w-[145px] bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none cursor-pointer">
                                 </div>
                                 <button type="button" onclick="openAdvanceModal('GIVEN')" class="w-full justify-center bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
                                     <i class="fa-solid fa-hand-holding-dollar"></i> <span data-i18n="btn_adv_manage">एडवांस दें / किस्त काटें</span>
@@ -1208,6 +1181,7 @@
                     </div>
                 </div>
 
+                <!-- TAB 4: AUDIT LOGS -->
                 <div id="ca-content-audit" class="ca-tab-content hidden fade-in">
                     <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 border-b border-slate-800">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1306,9 +1280,6 @@
 
         <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(6,78,59,0.25)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white px-6 pt-7 pb-6 text-center">
-                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-400/25 blur-2xl"></div>
-                <div class="pointer-events-none absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-teal-400/20 blur-2xl"></div>
-
                 <div class="relative inline-block mb-3">
                     <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='app-icon.png';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-white">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
@@ -1321,12 +1292,6 @@
                 </div>
                 <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="w_login_title">Worker पोर्टल लॉगिन</h2>
                 <p class="relative text-xs text-emerald-200/90 mt-1" data-i18n="w_login_sub">अपनी हाज़िरी और ओवरटाइम देखने के लिए लॉगिन करें</p>
-
-                <div class="relative mt-4 inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-semibold text-emerald-100 backdrop-blur-sm">
-                    <span><i class="fa-solid fa-calendar-check text-emerald-300 mr-1"></i>लाइव हाज़िरी</span>
-                    <span class="text-white/30">•</span>
-                    <span><i class="fa-solid fa-wallet text-amber-300 mr-1"></i>सैलरी व खर्ची</span>
-                </div>
             </div>
 
             <div class="p-6 sm:p-7">
@@ -1354,32 +1319,12 @@
                         <span data-i18n="w_login_btn">लॉगिन करें</span> <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </form>
-
-                <div id="w-download-box" class="mt-6 pt-5 border-t border-slate-100">
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk" download="WT-Worker.apk" target="_blank" rel="noopener noreferrer" onclick="showToast('WT Worker App डाउनलोड शुरू हो गया है!')" class="group w-full bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-950 hover:opacity-95 text-white p-3.5 rounded-2xl shadow-md border border-emerald-500/25 transition flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-base shrink-0">
-                                <i class="fa-brands fa-android"></i>
-                            </span>
-                            <div class="text-left">
-                                <div class="text-xs font-extrabold text-white">WorkTrack Worker App</div>
-                                <div class="text-[10px] text-emerald-200/80">Android APK सीधा डाउनलोड करें</div>
-                            </div>
-                        </div>
-                        <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-white/20 flex items-center justify-center text-xs text-emerald-300 shrink-0 transition">
-                            <i class="fa-solid fa-download"></i>
-                        </span>
-                    </a>
-                </div>
             </div>
         </div>
 
         <div id="worker-dashboard-box" class="hidden pb-24">
             <div id="w-content-home" class="w-tab-content fade-in space-y-4">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-5 shadow-xl border border-emerald-400/25">
-                    <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-400/20 blur-2xl"></div>
-                    <div class="pointer-events-none absolute -bottom-12 -left-8 w-32 h-32 rounded-full bg-teal-400/15 blur-2xl"></div>
-
                     <div class="relative flex items-center justify-between mb-4">
                         <span id="wd-company" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full backdrop-blur-sm border border-white/15">
                             <i class="fa-solid fa-building text-emerald-300"></i> Company
@@ -1510,20 +1455,6 @@
                         <span class="text-[11px] font-semibold text-rose-700 block mt-0.5" data-i18n="w_rem_adv_lbl">बकाया एडवांस (Remaining)</span>
                     </div>
                 </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="switchWTab('idcard')" class="bg-white hover:bg-slate-50 border border-slate-200/90 p-3 rounded-2xl text-xs font-bold text-slate-800 shadow-sm flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-id-card text-emerald-600 text-sm"></i> <span data-i18n="w_view_id_btn">मेरा ID Card देखें</span>
-                    </button>
-                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Support%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BF%E0%A4%B0%E0%A5%80%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-3 rounded-2xl text-xs font-bold text-emerald-800 shadow-sm flex items-center justify-center gap-2 transition">
-                        <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i> <span data-i18n="w_help_btn">हेल्प / सपोर्ट</span>
-                    </a>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 flex items-center gap-2.5 text-[11px] text-amber-800">
-                    <i class="fa-solid fa-lock text-amber-600 shrink-0"></i>
-                    <span data-i18n="w_readonly_note">यह रिकॉर्ड Read-Only है। किसी त्रुटि के लिए अपने Company Admin से संपर्क करें।</span>
-                </div>
             </div>
 
             <div id="w-content-attendance" class="w-tab-content hidden fade-in space-y-4">
@@ -1607,13 +1538,8 @@
                 </div>
             </div>
 
-            <!-- Professional Corporate Worker ID Card -->
             <div id="w-content-idcard" class="w-tab-content hidden fade-in space-y-4">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white p-5 sm:p-6 shadow-2xl border border-emerald-400/30">
-                    <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-emerald-400/20 blur-2xl"></div>
-                    <div class="pointer-events-none absolute -bottom-14 -left-10 w-36 h-36 rounded-full bg-teal-400/15 blur-2xl"></div>
-
-                    <!-- Organization Header -->
                     <div class="relative flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                         <div class="min-w-0">
                             <span class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
@@ -1626,14 +1552,13 @@
                         </span>
                     </div>
 
-                    <!-- Avatar & Name -->
                     <div class="relative flex flex-col items-center text-center pt-5 pb-4">
                         <div class="relative mb-3">
                             <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-indigo-700 text-white flex items-center justify-center text-3xl font-black tracking-wide shadow-xl ring-4 ring-emerald-400/35 overflow-hidden">
                                 <span id="wd-card-initials">WK</span>
                                 <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="hidden w-full h-full object-cover">
                             </div>
-                            <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-xs font-black ring-2 ring-slate-950 shadow-md" title="Active Staff">
+                            <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-xs font-black ring-2 ring-slate-950 shadow-md">
                                 <i class="fa-solid fa-check"></i>
                             </span>
                         </div>
@@ -1644,7 +1569,6 @@
                         </span>
                     </div>
 
-                    <!-- Details Grid -->
                     <div class="relative rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2.5 text-xs">
                         <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
                             <span class="text-slate-300 font-semibold flex items-center gap-1.5">
@@ -2447,7 +2371,7 @@
                 tab_workers: "वर्कर्स लिस्ट",
                 tab_payroll: "सैलरी व खर्ची",
                 tab_audit: "ऑडिट लॉग",
-                select_date: "तारीख चुनें:",
+                select_date: "तारीख:",
                 btn_mark_all: "चुने हुए Present करें",
                 btn_export: "दैनिक CSV",
                 btn_export_month: "मासिक CSV",
@@ -2580,7 +2504,7 @@
                 tab_workers: "Workers",
                 tab_payroll: "Payroll",
                 tab_audit: "Audit Log",
-                select_date: "Select Date:",
+                select_date: "Date:",
                 btn_mark_all: "Mark Selected Present",
                 btn_export: "Daily CSV",
                 btn_export_month: "Monthly CSV",
@@ -2713,7 +2637,7 @@
                 tab_workers: "વર્કર્સ લિસ્ટ",
                 tab_payroll: "પગાર અને ખર્ચી",
                 tab_audit: "ઓડિટ લોગ",
-                select_date: "તારીખ પસંદ કરો:",
+                select_date: "તારીખ:",
                 btn_mark_all: "પસંદ કરેલ Present કરો",
                 btn_export: "દૈનિક CSV",
                 btn_export_month: "માસિક CSV",
@@ -2800,7 +2724,7 @@
                 adv_date_lbl: "તારીખ",
                 adv_note_lbl: "વિગત / હપ્તા નોંધ (વૈકલ્પિક)",
                 adv_note_ph: "દા.ત. ₹20,000 એડવાન્સ અથવા પ્રથમ હપ્તો",
-                adv_save_give: "નવો એડવાंस सेव करें",
+                adv_save_give: "નવો એડવાન્સ સેવ કરો",
                 adv_save_ded: "હપ્તા કપાત સેવ કરો",
                 modal_add_w_title: "નવો વર્કર (Worker) ઉમેરો",
                 modal_edit_w_title: "વર્કરની વિગતો એડિટ કરો",
@@ -3148,13 +3072,13 @@
                 const isDesktopOS = /Windows NT|Macintosh|X11|CrOS/i.test(ua) && !isMobileAndroid;
                 const isWideDesktopScreen = window.innerWidth > 900 && !('ontouchstart' in window);
 
-                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 text-white shadow-md px-4 py-3 sticky top-0 z-50 border-b border-amber-500/20';
+                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-amber-500/20';
                 if (headerIcon) headerIcon.src = 'icon-owner.png';
                 if (headerTitle) headerTitle.innerText = 'WT Owner';
                 if (headerSub) headerSub.innerText = 'SaaS Control Center';
                 if (rolePill) {
                     rolePill.innerText = 'OWNER';
-                    rolePill.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0';
+                    rolePill.className = 'hidden sm:inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0';
                 }
                 const backBtn = document.getElementById('sa-back-btn-box');
                 if (backBtn) backBtn.classList.add('hidden');
@@ -3171,24 +3095,24 @@
                 switchRole('super_admin');
                 return true;
             } else if (appMode === 'admin') {
-                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-md px-4 py-3 sticky top-0 z-50 border-b border-indigo-400/20';
+                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-indigo-400/20';
                 if (headerIcon) headerIcon.src = 'icon-admin.png';
                 if (headerTitle) headerTitle.innerText = 'WT Admin';
                 if (headerSub) headerSub.innerText = 'Company Management';
                 if (rolePill) {
                     rolePill.innerText = 'ADMIN';
-                    rolePill.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-400/20 text-indigo-200 border border-indigo-400/30 shrink-0';
+                    rolePill.className = 'hidden sm:inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-400/20 text-indigo-200 border border-indigo-400/30 shrink-0';
                 }
                 switchRole('company_admin');
                 return true;
             } else if (appMode === 'worker') {
-                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-950 text-white shadow-md px-4 py-3 sticky top-0 z-50 border-b border-emerald-400/20';
+                if (headerBar) headerBar.className = 'bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-950 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-emerald-400/20';
                 if (headerIcon) headerIcon.src = 'icon-worker.png';
                 if (headerTitle) headerTitle.innerText = 'WT Worker';
                 if (headerSub) headerSub.innerText = 'Staff Attendance Portal';
                 if (rolePill) {
                     rolePill.innerText = 'STAFF';
-                    rolePill.className = 'text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 shrink-0';
+                    rolePill.className = 'hidden sm:inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 shrink-0';
                 }
                 switchRole('worker');
                 return true;
@@ -3199,6 +3123,7 @@
         function initApp() {
             const datePicker = document.getElementById('ca-date-picker');
             const monthPicker = document.getElementById('ca-month-picker');
+            const workersMonthPicker = document.getElementById('ca-workers-month-picker');
             const saMonthPicker = document.getElementById('sa-month-picker');
             const wdMonthPicker = document.getElementById('wd-month-picker');
             const wdAttMonthPicker = document.getElementById('wd-att-month-picker');
@@ -3209,6 +3134,7 @@
 
             if (datePicker) datePicker.value = today;
             if (monthPicker) monthPicker.value = currentMonth;
+            if (workersMonthPicker) workersMonthPicker.value = currentMonth;
             if (saMonthPicker) saMonthPicker.value = currentMonth;
             if (wdMonthPicker) wdMonthPicker.value = currentMonth;
             if (wdAttMonthPicker) wdAttMonthPicker.value = currentMonth;
@@ -4068,6 +3994,58 @@
             return comp.status === 'Suspended' || exp.isExpired;
         }
 
+        function syncCompanyAdminMonth(monthVal) {
+            if (!monthVal) return;
+            ['ca-month-picker', 'ca-workers-month-picker'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== monthVal) el.value = monthVal;
+            });
+            renderCompanyAdmin();
+        }
+
+        function getWorkerMonthlyStatsBreakdown(companyId, workerId, monthPrefix) {
+            let present = 0;
+            let halfDay = 0;
+            let absent = 0;
+            let leave = 0;
+            let ot = 0;
+
+            Object.keys(db.attendance).forEach(k => {
+                const rec = db.attendance[k];
+                if (rec && rec.companyId === companyId && rec.workerId === workerId && (rec.date || '').startsWith(monthPrefix)) {
+                    if (rec.status === 'Present') present += 1;
+                    else if (rec.status === 'Half Day') halfDay += 1;
+                    else if (rec.status === 'Absent') absent += 1;
+                    else if (rec.status === 'Leave') leave += 1;
+                    ot += parseFloat(rec.ot || 0);
+                }
+            });
+
+            const totalEffectivePresent = present + (halfDay * 0.5);
+            return { present, halfDay, totalEffectivePresent, absent, leave, ot };
+        }
+
+        function saveWorkerAttendanceFromMobile(workerId) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (isCompanyAccountLocked(comp)) {
+                showToast('आपका प्लान एक्सपायर या Suspended है! कृपया पहले Renew करें।', true);
+                return;
+            }
+            const statusEl = document.getElementById(`m-att-status-${workerId}`);
+            const otEl = document.getElementById(`m-att-ot-${workerId}`);
+            const piecesEl = document.getElementById(`m-att-pieces-${workerId}`);
+            if (!statusEl) return;
+
+            const dStatus = document.getElementById(`att-status-${workerId}`);
+            const dOt = document.getElementById(`att-ot-${workerId}`);
+            const dPieces = document.getElementById(`att-pieces-${workerId}`);
+            if (dStatus) dStatus.value = statusEl.value;
+            if (dOt && otEl) dOt.value = otEl.value;
+            if (dPieces && piecesEl) dPieces.value = piecesEl.value;
+
+            saveWorkerAttendance(workerId);
+        }
+
         function renderCompanyAdmin() {
             const loginBox = document.getElementById('ca-login-box');
             const dashWrapper = document.getElementById('ca-dashboard-wrapper');
@@ -4135,6 +4113,9 @@
 
             const tenantWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
             const selectedDate = document.getElementById('ca-date-picker').value || today;
+            const activeMonthForSummary = document.getElementById('ca-workers-month-picker')?.value
+                || document.getElementById('ca-month-picker')?.value
+                || selectedDate.slice(0, 7);
 
             const homeDateEl = document.getElementById('ca-home-date-label');
             if (homeDateEl) homeDateEl.innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${selectedDate}`;
@@ -4151,18 +4132,25 @@
             let totalOt = 0;
 
             const attBody = document.getElementById('ca-attendance-list');
+            const attCards = document.getElementById('ca-attendance-cards');
             attBody.innerHTML = '';
+            if (attCards) attCards.innerHTML = '';
+
             const selectAllCb = document.getElementById('ca-select-all-workers');
+            const selectAllMobileCb = document.getElementById('ca-select-all-mobile');
             if (selectAllCb) selectAllCb.checked = false;
+            if (selectAllMobileCb) selectAllMobileCb.checked = false;
 
             if (tenantWorkers.length === 0) {
-                attBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-sm">इस कंपनी में अभी कोई वर्कर नहीं है। "+ नया Worker जोड़ें" पर क्लिक करें।</td></tr>`;
+                attBody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-sm">इस कंपनी में अभी कोई वर्कर नहीं है। "+ नया Worker जोड़ें" पर क्लिक करें।</td></tr>`;
+                if (attCards) attCards.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs">इस कंपनी में अभी कोई वर्कर नहीं है। ऊपर "+ नया Worker जोड़ें" पर क्लिक करें।</div>`;
             }
 
             tenantWorkers.forEach(w => {
                 const recordKey = `${activeCompanyId}_${w.id}_${selectedDate}`;
                 const record = db.attendance[recordKey] || { status: 'Not Marked', ot: 0, pieces: 0 };
                 const wType = w.wageType || 'daily';
+                const wMonthStats = getWorkerMonthlyStatsBreakdown(activeCompanyId, w.id, activeMonthForSummary);
 
                 if (record.status === 'Present' || record.status === 'Half Day') presentCount++;
                 else if (record.status === 'Absent' || record.status === 'Leave') absentCount++;
@@ -4170,6 +4158,101 @@
 
                 totalOt += parseFloat(record.ot || 0);
 
+                // Status badge pill for mobile card header
+                let statusPillHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Pending</span>`;
+                if (record.status === 'Present') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Present</span>`;
+                else if (record.status === 'Half Day') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-700 border border-amber-200">🌗 Half Day</span>`;
+                else if (record.status === 'Absent') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">❌ Absent</span>`;
+                else if (record.status === 'Leave') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">📅 Leave</span>`;
+
+                // 1. Mobile Card Render (Clean, Premium, Zero Squish)
+                if (attCards) {
+                    const mobilePieceBlock = wType === 'piece'
+                        ? `<div class="col-span-2 bg-amber-50/70 border border-amber-200 rounded-xl p-2 flex items-center justify-between">
+                               <span class="text-[11px] font-bold text-amber-900">आज के पीस (Piece Qty):</span>
+                               <div class="flex items-center gap-1.5">
+                                   <input type="number" step="1" min="0" id="m-att-pieces-${w.id}" value="${record.pieces || 0}" ${isLocked ? 'disabled' : ''} class="w-20 bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-xs font-extrabold text-amber-950 text-center">
+                                   <span class="text-[11px] font-bold text-amber-800">pcs</span>
+                               </div>
+                           </div>`
+                        : `<input type="hidden" id="m-att-pieces-${w.id}" value="0">`;
+
+                    attCards.innerHTML += `
+                        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm space-y-3">
+                            <!-- Card Top: Checkbox + Avatar + Name/ID/Dept + Today Pill -->
+                            <div class="flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <input type="checkbox" value="${w.id}" class="ca-worker-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" ${isLocked ? 'disabled' : ''}>
+                                    <img src="${w.photo}" alt="${w.name}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
+                                        <div class="text-[11px] text-slate-500 truncate">
+                                            <span class="font-mono font-bold text-indigo-600">${w.id}</span> • ${w.dept} • ${getWageTypeLabel(w)}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="shrink-0">${statusPillHtml}</div>
+                            </div>
+
+                            <!-- 4-Column Monthly Summary Grid -->
+                            <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50 p-1.5 rounded-xl border border-slate-200/70">
+                                <div class="bg-emerald-50/90 rounded-lg py-1.5 px-1 border border-emerald-200/70">
+                                    <span class="text-[9.5px] font-bold text-emerald-700 block">Present</span>
+                                    <span class="text-xs font-black text-emerald-800 mt-0.5 block">${wMonthStats.totalEffectivePresent}d</span>
+                                </div>
+                                <div class="bg-rose-50/90 rounded-lg py-1.5 px-1 border border-rose-200/70">
+                                    <span class="text-[9.5px] font-bold text-rose-600 block">Absent</span>
+                                    <span class="text-xs font-black text-rose-700 mt-0.5 block">${wMonthStats.absent}d</span>
+                                </div>
+                                <div class="bg-sky-50/90 rounded-lg py-1.5 px-1 border border-sky-200/70">
+                                    <span class="text-[9.5px] font-bold text-sky-600 block">Leave</span>
+                                    <span class="text-xs font-black text-sky-700 mt-0.5 block">${wMonthStats.leave}d</span>
+                                </div>
+                                <div class="bg-amber-50/90 rounded-lg py-1.5 px-1 border border-amber-200/70">
+                                    <span class="text-[9.5px] font-bold text-amber-700 block">Total OT</span>
+                                    <span class="text-xs font-black text-amber-800 mt-0.5 block">${wMonthStats.ot}h</span>
+                                </div>
+                            </div>
+
+                            <!-- Controls: Status Dropdown + OT Input -->
+                            <div class="grid grid-cols-12 gap-2 items-center">
+                                <div class="col-span-7">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">आज की हाज़िरी</label>
+                                    <select id="m-att-status-${w.id}" ${isLocked ? 'disabled' : ''} class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500">
+                                        <option value="Not Marked" ${record.status === 'Not Marked' ? 'selected' : ''}>-- चुनें --</option>
+                                        <option value="Present" ${record.status === 'Present' ? 'selected' : ''}>✅ Present</option>
+                                        <option value="Half Day" ${record.status === 'Half Day' ? 'selected' : ''}>🌗 Half Day</option>
+                                        <option value="Absent" ${record.status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
+                                        <option value="Leave" ${record.status === 'Leave' ? 'selected' : ''}>📅 Leave</option>
+                                    </select>
+                                </div>
+                                <div class="col-span-5">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">आज OT (घंटे)</label>
+                                    <div class="relative">
+                                        <input type="number" step="0.5" min="0" max="16" id="m-att-ot-${w.id}" value="${record.ot}" ${isLocked ? 'disabled' : ''} class="w-full border border-slate-300 rounded-xl pl-2.5 pr-8 py-2 text-xs font-extrabold text-slate-900 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500">
+                                        <span class="absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400">hrs</span>
+                                    </div>
+                                </div>
+                                ${mobilePieceBlock}
+                            </div>
+
+                            <!-- Card Footer: Save + WhatsApp + Delete -->
+                            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                                <button type="button" onclick="saveWorkerAttendanceFromMobile('${w.id}')" ${isLocked ? 'disabled' : ''} class="flex-1 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save करें
+                                </button>
+                                <button type="button" onclick="sendWhatsAppAttendance('${w.id}')" class="w-10 h-10 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center text-base shrink-0 transition" title="WhatsApp पर भेजें">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </button>
+                                <button type="button" onclick="openDeleteWorkerModal('${w.id}')" ${isLocked ? 'disabled' : ''} class="w-10 h-10 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center text-xs shrink-0 transition" title="Delete Worker">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. Desktop Table Row Render
                 const pieceInputHtml = wType === 'piece'
                     ? `<div class="flex items-center gap-1 mt-1.5">
                            <input type="number" step="1" min="0" id="att-pieces-${w.id}" value="${record.pieces || 0}" ${isLocked ? 'disabled' : ''} class="w-20 border border-amber-300 bg-amber-50/50 rounded-lg px-2 py-1 text-xs font-bold text-amber-900 focus:ring-2 focus:ring-amber-500">
@@ -4183,20 +4266,28 @@
                     <td class="py-3.5 px-3 text-center">
                         <input type="checkbox" value="${w.id}" class="ca-worker-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" ${isLocked ? 'disabled' : ''}>
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
                         <div class="flex items-center gap-3">
-                            <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200">
+                            <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
                             <div>
                                 <div class="font-bold text-slate-800">${w.name}</div>
                                 <div class="text-xs text-slate-400 font-mono">${w.id} • <span class="text-indigo-600 font-semibold">${getWageTypeLabel(w)}</span></div>
                             </div>
                         </div>
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-1 text-[10px] font-extrabold">
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">P: ${wMonthStats.totalEffectivePresent}d</span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">A: ${wMonthStats.absent}d</span>
+                            <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">L: ${wMonthStats.leave}d</span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">OT: ${wMonthStats.ot}h</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
                         <div class="text-slate-700 font-medium">${w.dept}</div>
                         ${w.role ? `<div class="text-xs text-slate-400">${w.role}</div>` : ''}
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
                         <select id="att-status-${w.id}" ${isLocked ? 'disabled' : ''} class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white focus:ring-2 focus:ring-indigo-500">
                             <option value="Not Marked" ${record.status === 'Not Marked' ? 'selected' : ''}>-- चुनें --</option>
                             <option value="Present" ${record.status === 'Present' ? 'selected' : ''}>✅ Present (हाज़िर)</option>
@@ -4205,7 +4296,7 @@
                             <option value="Leave" ${record.status === 'Leave' ? 'selected' : ''}>📅 Leave (छुट्टी)</option>
                         </select>
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
                             <input type="number" step="0.5" min="0" max="16" id="att-ot-${w.id}" value="${record.ot}" ${isLocked ? 'disabled' : ''} class="w-20 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
                             <span class="text-xs text-slate-400">hrs</span>
@@ -4256,6 +4347,7 @@
 
             tenantWorkers.forEach(w => {
                 const shareMsg = `WorkTrack Login (${comp.name})\nLink: ${workerPortalUrl}\nWorker ID: ${w.id}\nPassword: ${w.password}`;
+                const st = getWorkerMonthlyStatsBreakdown(activeCompanyId, w.id, activeMonthForSummary);
 
                 wTable.innerHTML += `
                     <tr class="hover:bg-slate-50 transition">
@@ -4263,6 +4355,14 @@
                             <div class="flex items-center gap-3">
                                 <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
                                 <span class="font-bold text-slate-800 whitespace-nowrap">${w.name}</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 whitespace-nowrap">
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+                                <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Present: ${st.totalEffectivePresent} दिन</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">❌ Absent: ${st.absent} दिन</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">📅 Leave: ${st.leave} दिन</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">⏰ OT: ${st.ot} hrs</span>
                             </div>
                         </td>
                         <td class="py-3.5 px-5 whitespace-nowrap">
@@ -4293,7 +4393,7 @@
 
                 if (wCards) {
                     wCards.innerHTML += `
-                        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm space-y-2.5">
                             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
@@ -4314,7 +4414,27 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between gap-2 pt-2.5 text-xs">
+
+                            <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50/90 p-2 rounded-xl border border-slate-200/70">
+                                <div class="bg-emerald-50/80 rounded-lg py-1.5 px-1 border border-emerald-200/80">
+                                    <span class="text-[9.5px] font-bold text-emerald-700 block">Present</span>
+                                    <span class="text-xs font-black text-emerald-800 mt-0.5 block">${st.totalEffectivePresent} दिन</span>
+                                </div>
+                                <div class="bg-rose-50/80 rounded-lg py-1.5 px-1 border border-rose-200/80">
+                                    <span class="text-[9.5px] font-bold text-rose-600 block">Absent</span>
+                                    <span class="text-xs font-black text-rose-700 mt-0.5 block">${st.absent} दिन</span>
+                                </div>
+                                <div class="bg-sky-50/80 rounded-lg py-1.5 px-1 border border-sky-200/80">
+                                    <span class="text-[9.5px] font-bold text-sky-600 block">Leave</span>
+                                    <span class="text-xs font-black text-sky-700 mt-0.5 block">${st.leave} दिन</span>
+                                </div>
+                                <div class="bg-amber-50/80 rounded-lg py-1.5 px-1 border border-amber-200/80">
+                                    <span class="text-[9.5px] font-bold text-amber-700 block">OT</span>
+                                    <span class="text-xs font-black text-amber-800 mt-0.5 block">${st.ot} hrs</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 pt-1 text-xs">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono font-bold px-2 py-0.5 rounded-md whitespace-nowrap">${w.id}</span>
                                     <span class="bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded-md whitespace-nowrap">Pass: <strong>${w.password}</strong></span>
@@ -4855,10 +4975,10 @@
 
         function getWageTypeLabel(w) {
             const wt = w.wageType || 'daily';
-            if (wt === 'monthly') return 'Monthly (26-Day Rule)';
-            if (wt === 'fixed_calendar') return 'Monthly Fixed (Sunday Paid)';
-            if (wt === 'piece') return 'Piece-Rate';
-            return 'Daily Wage';
+            if (wt === 'monthly') return '26-Day';
+            if (wt === 'fixed_calendar') return 'Fixed';
+            if (wt === 'piece') return 'Piece';
+            return 'Daily';
         }
 
         function formatWorkerRateSummary(w) {
@@ -5434,8 +5554,10 @@
                 showToast('आपका प्लान एक्सपायर या Suspended है! कृपया पहले Renew करें।', true);
                 return;
             }
-            const checkedBoxes = Array.from(document.querySelectorAll('.ca-worker-checkbox:checked'));
-            if (checkedBoxes.length === 0) {
+            const checkedIds = Array.from(new Set(
+                Array.from(document.querySelectorAll('.ca-worker-checkbox:checked')).map(cb => cb.value)
+            ));
+            if (checkedIds.length === 0) {
                 showToast('कृपया पहले बाईं तरफ बॉक्स (☑️) में उन वर्कर्स को चुनें जिन्हें Present करना है!', true);
                 return;
             }
@@ -5443,8 +5565,7 @@
             const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const selectedNames = [];
 
-            for (const cb of checkedBoxes) {
-                const wId = cb.value;
+            for (const wId of checkedIds) {
                 const worker = db.workers.find(w => w.id === wId);
                 if (worker) selectedNames.push(`${worker.name} (${wId})`);
 
@@ -5461,7 +5582,7 @@
             const logData = {
                 companyId: activeCompanyId,
                 time: `${selectedDate} (${nowTime})`,
-                text: `Admin ने चुने हुए ${checkedBoxes.length} वर्कर्स को Present मार्क किया: ${selectedNames.join(', ')}`,
+                text: `Admin ने चुने हुए ${checkedIds.length} वर्कर्स को Present मार्क किया: ${selectedNames.join(', ')}`,
                 createdAt: Date.now()
             };
 
@@ -5471,7 +5592,7 @@
             }
 
             renderCompanyAdmin();
-            showToast(`चुने गए ${checkedBoxes.length} वर्कर्स की हाज़िरी Present सेव हो गई!`);
+            showToast(`चुने गए ${checkedIds.length} वर्कर्स की हाज़िरी Present सेव हो गई!`);
         }
 
         function sendWhatsAppAttendance(workerId) {
@@ -5482,8 +5603,8 @@
             }
             const w = db.workers.find(x => x.id === workerId);
             const selectedDate = document.getElementById('ca-date-picker').value || today;
-            const status = document.getElementById(`att-status-${workerId}`).value;
-            const ot = document.getElementById(`att-ot-${workerId}`).value || 0;
+            const status = document.getElementById(`m-att-status-${workerId}`)?.value || document.getElementById(`att-status-${workerId}`)?.value || 'Present';
+            const ot = document.getElementById(`m-att-ot-${workerId}`)?.value || document.getElementById(`att-ot-${workerId}`)?.value || 0;
             const msg = `नमस्ते ${w.name} (${w.id}),\n*${comp.name}* में आपकी तारीख ${selectedDate} की हाज़िरी दर्ज हुई है:\n• Status: *${status}*\n• Overtime: *${ot} घंटे*`;
             window.open(`https://wa.me/91${w.phone}?text=${encodeURIComponent(msg)}`, '_blank');
         }
@@ -5890,15 +6011,23 @@
             document.querySelectorAll('.ca-worker-checkbox:not(:disabled)').forEach(cb => {
                 cb.checked = !!isChecked;
             });
+            const dCb = document.getElementById('ca-select-all-workers');
+            const mCb = document.getElementById('ca-select-all-mobile');
+            if (dCb) dCb.checked = !!isChecked;
+            if (mCb) mCb.checked = !!isChecked;
         }
 
         document.addEventListener('change', function(e) {
             if (e.target && e.target.classList && e.target.classList.contains('ca-worker-checkbox')) {
+                const wId = e.target.value;
+                const state = e.target.checked;
+                document.querySelectorAll(`.ca-worker-checkbox[value="${wId}"]`).forEach(cb => cb.checked = state);
                 const allBoxes = Array.from(document.querySelectorAll('.ca-worker-checkbox:not(:disabled)'));
+                const allChecked = allBoxes.length > 0 && allBoxes.every(cb => cb.checked);
                 const selectAllCb = document.getElementById('ca-select-all-workers');
-                if (selectAllCb && allBoxes.length > 0) {
-                    selectAllCb.checked = allBoxes.every(cb => cb.checked);
-                }
+                const selectAllMobileCb = document.getElementById('ca-select-all-mobile');
+                if (selectAllCb) selectAllCb.checked = allChecked;
+                if (selectAllMobileCb) selectAllMobileCb.checked = allChecked;
             }
         });
 
