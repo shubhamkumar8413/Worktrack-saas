@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>WorkTrack - Multi-Company Attendance & OT SaaS</title>
     <style>
         html, body {
@@ -403,6 +405,8 @@
                 <div id="sa-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleSuperAdminLogin(event)" class="space-y-4">
+                    <!-- Invisible Anti-Bot Honeypot -->
+                    <input type="text" id="sa-hp-trap" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Super Admin Master Password</label>
                         <div class="relative">
@@ -453,7 +457,7 @@
                                 </span>
                                 <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-1 truncate">WorkTrack Control Center</h1>
                                 <p class="text-[11px] text-slate-300/90 mt-0.5 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync • All Systems Active
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync • Security Shield Active
                                 </p>
                             </div>
                         </div>
@@ -793,6 +797,8 @@
                 <div id="ca-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleCompanyAdminLogin(event)" class="space-y-4">
+                    <!-- Invisible Anti-Bot Honeypot -->
+                    <input type="text" id="ca-hp-trap" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Admin ID</label>
                         <div class="relative">
@@ -1072,7 +1078,6 @@
                         <div class="pointer-events-none absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl"></div>
 
                         <div class="relative space-y-3.5">
-                            <!-- Top Row: Title + Quick Export Pills -->
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-indigo-300 flex items-center justify-center text-sm shrink-0 shadow-inner">
@@ -1084,7 +1089,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Compact Export Action Group -->
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="exportCSV()" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/15 px-2.5 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-sm transition flex items-center gap-1.5 cursor-pointer" title="Daily CSV Export">
                                         <i class="fa-solid fa-file-excel text-emerald-400"></i>
@@ -1097,7 +1101,6 @@
                                 </div>
                             </div>
 
-                            <!-- Control Bar: Date Picker Card + Mobile Select All Pill -->
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
                                 <div class="sm:col-span-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-inner">
                                     <div class="flex items-center gap-2.5 min-w-0">
@@ -1123,7 +1126,6 @@
                                 </label>
                             </div>
 
-                            <!-- Primary Action Buttons: Mark Selected Present & Add New Worker -->
                             <div class="grid grid-cols-2 gap-2.5 pt-0.5">
                                 <button type="button" onclick="markAllPresent()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 active:scale-[0.98] text-white px-3.5 py-3 rounded-2xl text-xs font-extrabold shadow-lg shadow-emerald-950/40 border border-emerald-300/30 transition flex items-center justify-center gap-2 cursor-pointer">
                                     <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-[11px] shrink-0">
@@ -1142,10 +1144,8 @@
                         </div>
                     </div>
 
-                    <!-- Clean Premium Mobile Cards for Attendance & OT -->
                     <div id="ca-attendance-cards" class="md:hidden p-3.5 space-y-3 bg-slate-100/70"></div>
 
-                    <!-- Desktop Table for Attendance & OT -->
                     <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
@@ -1373,6 +1373,8 @@
                 <div id="w-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleWorkerLogin(event)" class="space-y-4">
+                    <!-- Invisible Anti-Bot Honeypot -->
+                    <input type="text" id="w-hp-trap" name="staff_homepage" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
                         <div class="relative">
@@ -1739,7 +1741,7 @@
     </main>
 
     <footer id="app-footer" class="py-4 px-4 text-center text-[11px] text-slate-400">
-        <span>© 2026 WorkTrack SaaS • Enterprise Cloud Security</span>
+        <span>© 2026 WorkTrack SaaS • Enterprise Cloud Security & Anti-Bot Protected</span>
     </footer>
 
     <!-- MODALS -->
@@ -1755,8 +1757,8 @@
                     <input type="password" id="sa-old-pass" required placeholder="••••••" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">नया पासवर्ड (New Password)</label>
-                    <input type="text" id="sa-new-pass" required minlength="4" placeholder="कम से कम 4 अक्षर/अंक" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">नया पासवर्ड (कम से कम 6 अक्षर/अंक)</label>
+                    <input type="text" id="sa-new-pass" required minlength="6" placeholder="उदा. Wt@Owner2026" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('modal-change-sa-pass')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करें</button>
@@ -2200,6 +2202,52 @@
     </div>
 
     <script>
+        // ==========================================
+        // SECURITY & ANTI-BOT HARDENING LAYER
+        // ==========================================
+        function sanitizeInput(str, maxLen = 120) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/<[^>]*>?/gm, '')
+                .replace(/[<>"'`\\]/g, '')
+                .replace(/javascript:/gi, '')
+                .replace(/on\w+=/gi, '')
+                .trim()
+                .slice(0, maxLen);
+        }
+
+        let lastActionTimestamp = 0;
+        function isRateLimited(cooldownMs = 1200) {
+            const now = Date.now();
+            if (now - lastActionTimestamp < cooldownMs) {
+                return true;
+            }
+            lastActionTimestamp = now;
+            return false;
+        }
+
+        const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes auto-lock
+        let idleTimer = null;
+        function resetIdleSecurityTimer() {
+            if (idleTimer) clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                if (isSuperAdminUnlocked) {
+                    logoutSuperAdmin();
+                    showToast('सुरक्षा: 30 मिनट निष्क्रिय रहने के कारण Owner पैनल लॉक कर दिया गया है।', true);
+                } else if (isCompanyAdminLoggedIn) {
+                    logoutCompanyAdmin();
+                    showToast('सुरक्षा: 30 मिनट निष्क्रिय रहने के कारण Admin सत्र लॉगआउट हो गया है।', true);
+                } else if (loggedInWorkerId) {
+                    logoutWorker();
+                    showToast('सुरक्षा: 30 मिनट निष्क्रिय रहने के कारण Worker सत्र लॉगआउट हो गया है।', true);
+                }
+            }, IDLE_TIMEOUT_MS);
+        }
+        ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, resetIdleSecurityTimer, { passive: true });
+        });
+        resetIdleSecurityTimer();
+
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
             authDomain: "worktrack-saas-b70ae.firebaseapp.com",
@@ -2407,7 +2455,7 @@
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin ने वर्कर ${worker.name} (${worker.id}) को हटाया (Deleted)`,
+                text: `Admin ने वर्कर ${sanitizeInput(worker.name)} (${sanitizeInput(worker.id)}) को हटाया (Deleted)`,
                 createdAt: Date.now()
             };
             try {
@@ -3327,6 +3375,12 @@
 
         function handleSuperAdminLogin(e) {
             e.preventDefault();
+            if (isRateLimited(1200)) return;
+            const hp = document.getElementById('sa-hp-trap');
+            if (hp && hp.value.trim() !== '') {
+                showToast('Automated Bot Blocked!', true);
+                return;
+            }
             const lockStatus = checkLoginLockout('sa');
             if (lockStatus.locked) {
                 updateLockoutUI('sa');
@@ -3346,6 +3400,7 @@
             isSuperAdminUnlocked = true;
             try { sessionStorage.setItem('wt_sa_unlocked', 'true'); } catch (err) {}
             document.getElementById('sa-login-pass').value = '';
+            resetIdleSecurityTimer();
             switchSaTab('home');
             renderSuperAdmin();
             showToast('Super Admin कंट्रोल सेंटर अनलॉक हो गया!');
@@ -3368,6 +3423,10 @@
 
             if (oldPass !== superAdminPassword) {
                 showToast('पुराना पासवर्ड गलत है!', true);
+                return;
+            }
+            if (newPass.length < 6) {
+                showToast('सुरक्षा के लिए नया पासवर्ड कम से कम 6 अक्षरों का रखें!', true);
                 return;
             }
 
@@ -3450,7 +3509,7 @@
             document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
 
             if (role === 'admin') {
-                document.getElementById('shared-link-label').innerHTML = `<i class="fa-solid fa-building-shield mr-1.5 text-indigo-400"></i> <strong>${comp.name}</strong> — Company Admin Portal`;
+                document.getElementById('shared-link-label').innerHTML = `<i class="fa-solid fa-building-shield mr-1.5 text-indigo-400"></i> <strong>${sanitizeInput(comp.name)}</strong> — Company Admin Portal`;
                 isCompanyAdminLoggedIn = false;
                 document.getElementById('view-company_admin').classList.remove('hidden');
                 document.getElementById('ca-login-comp-badge').innerText = comp.name;
@@ -3458,7 +3517,7 @@
                 switchCaTab('home');
                 renderCompanyAdmin();
             } else if (role === 'worker') {
-                document.getElementById('shared-link-label').innerHTML = `<i class="fa-solid fa-helmet-safety mr-1.5 text-emerald-400"></i> <strong>${comp.name}</strong> — Worker Portal`;
+                document.getElementById('shared-link-label').innerHTML = `<i class="fa-solid fa-helmet-safety mr-1.5 text-emerald-400"></i> <strong>${sanitizeInput(comp.name)}</strong> — Worker Portal`;
                 loggedInWorkerId = null;
                 document.getElementById('view-worker').classList.remove('hidden');
                 document.getElementById('worker-dashboard-box').classList.add('hidden');
@@ -3613,7 +3672,7 @@
                         return `
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
                                 <div class="min-w-0">
-                                    <div class="text-xs font-bold text-slate-900 truncate">${c.name}</div>
+                                    <div class="text-xs font-bold text-slate-900 truncate">${sanitizeInput(c.name)}</div>
                                     <div class="text-[10px] text-slate-500">${c.plan} • ${wCount} Workers • Exp: ${exp.formattedDate} (${daysPill})</div>
                                 </div>
                                 <button type="button" onclick="inspectCompany('${c.id}')" class="text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-lg shrink-0">
@@ -3650,6 +3709,9 @@
             }
 
             filteredCompanies.forEach(comp => {
+                const safeCompName = sanitizeInput(comp.name);
+                const safeAdminId = sanitizeInput(comp.adminId);
+                const safeAdminPass = sanitizeInput(comp.adminPass);
                 const planInfo = PLANS[comp.plan] || PLANS['Growth'];
                 const compWorkersCount = db.workers.filter(w => w.companyId === comp.id).length;
                 const usagePercent = Math.min(100, Math.round((compWorkersCount / planInfo.limit) * 100));
@@ -3668,8 +3730,8 @@
                 tr.className = 'hover:bg-slate-50/80 transition';
                 tr.innerHTML = `
                     <td class="py-4 px-6">
-                        <div class="font-bold text-slate-900">${comp.name}</div>
-                        <div class="text-xs text-slate-400">Tenant ID: ${comp.id} • Admin: <span class="font-mono">${comp.adminId}</span></div>
+                        <div class="font-bold text-slate-900">${safeCompName}</div>
+                        <div class="text-xs text-slate-400">Tenant ID: ${comp.id} • Admin: <span class="font-mono">${safeAdminId}</span></div>
                     </td>
                     <td class="py-4 px-6 space-y-1.5">
                         <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-white block">
@@ -3697,7 +3759,7 @@
                     <td class="py-4 px-6">
                         <div class="flex flex-col gap-1.5">
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${comp.name} का Admin Link")' class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${safeCompName} का Admin Link")' class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
                                     <i class="fa-regular fa-copy"></i> 1. Admin Link
                                 </button>
                                 <button type="button" onclick="enterSharedLinkMode('admin', '${comp.id}')" class="text-[11px] bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 px-2 py-1 rounded-lg transition">
@@ -3705,7 +3767,7 @@
                                 </button>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${comp.name} का Worker Link")' class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${safeCompName} का Worker Link")' class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold px-2.5 py-1 rounded-lg transition flex items-center gap-1">
                                     <i class="fa-regular fa-copy"></i> 2. Worker Link
                                 </button>
                                 <button type="button" onclick="enterSharedLinkMode('worker', '${comp.id}')" class="text-[11px] bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 px-2 py-1 rounded-lg transition">
@@ -3748,8 +3810,8 @@
                         <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-md hover:shadow-lg transition space-y-3.5">
                             <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
                                 <div class="min-w-0">
-                                    <div class="font-black text-slate-900 text-base truncate">${comp.name}</div>
-                                    <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">ID: ${comp.adminId} • Pass: <strong class="text-slate-700">${comp.adminPass}</strong></div>
+                                    <div class="font-black text-slate-900 text-base truncate">${safeCompName}</div>
+                                    <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">ID: ${safeAdminId} • Pass: <strong class="text-slate-700">${safeAdminPass}</strong></div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="openEditCompanyModal('${comp.id}')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-2.5 py-1 rounded-xl transition flex items-center gap-1 cursor-pointer">
@@ -3759,7 +3821,6 @@
                                 </div>
                             </div>
 
-                            <!-- Premium Plan & Expiry Control Block (Zero Text Clipping on Mobile) -->
                             <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-3.5 text-white shadow-inner border border-slate-700/80 space-y-2.5">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-2">
@@ -3790,10 +3851,10 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${comp.name} का Admin Link")' class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(adminUrl)}, "${safeCompName} का Admin Link")' class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-regular fa-copy"></i> Admin Link
                                 </button>
-                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${comp.name} का Worker Link")' class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
+                                <button type="button" onclick='copyRawText(${JSON.stringify(workerUrl)}, "${safeCompName} का Worker Link")' class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-2 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-regular fa-copy"></i> Worker Link
                                 </button>
                             </div>
@@ -3873,9 +3934,10 @@
 
         async function handleAddCompany(e) {
             e.preventDefault();
-            const name = document.getElementById('new-comp-name').value.trim();
-            const adminId = document.getElementById('new-comp-admin-id').value.trim();
-            const adminPass = document.getElementById('new-comp-admin-pass').value.trim();
+            if (isRateLimited(1200)) return;
+            const name = sanitizeInput(document.getElementById('new-comp-name').value, 80);
+            const adminId = sanitizeInput(document.getElementById('new-comp-admin-id').value, 60);
+            const adminPass = sanitizeInput(document.getElementById('new-comp-admin-pass').value, 40);
             const plan = document.getElementById('new-comp-plan').value;
             const expiryDate = document.getElementById('new-comp-expiry').value || getPlusDays(30);
             const newId = `COMP-${Date.now().toString().slice(-4)}`;
@@ -3937,9 +3999,9 @@
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
 
-            const name = document.getElementById('edit-comp-name').value.trim();
-            const adminId = document.getElementById('edit-comp-admin-id').value.trim();
-            const adminPass = document.getElementById('edit-comp-admin-pass').value.trim();
+            const name = sanitizeInput(document.getElementById('edit-comp-name').value, 80);
+            const adminId = sanitizeInput(document.getElementById('edit-comp-admin-id').value, 60);
+            const adminPass = sanitizeInput(document.getElementById('edit-comp-admin-pass').value, 40);
             const plan = document.getElementById('edit-comp-plan').value;
             const expiryDate = document.getElementById('edit-comp-expiry').value || comp.expiryDate;
 
@@ -3958,7 +4020,7 @@
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
             companyIdToDelete = compId;
-            document.getElementById('del-company-desc').innerHTML = `क्या आप वाकई <strong>${comp.name}</strong> (<span class="font-mono font-bold text-slate-700">${comp.adminId}</span>) को हमेशा के लिए हटाना चाहते हैं?`;
+            document.getElementById('del-company-desc').innerHTML = `क्या आप वाकई <strong>${sanitizeInput(comp.name)}</strong> (<span class="font-mono font-bold text-slate-700">${sanitizeInput(comp.adminId)}</span>) को हमेशा के लिए हटाना चाहते हैं?`;
             openModal('modal-delete-company');
         }
 
@@ -3994,13 +4056,19 @@
 
         function handleCompanyAdminLogin(e) {
             e.preventDefault();
+            if (isRateLimited(1200)) return;
+            const hp = document.getElementById('ca-hp-trap');
+            if (hp && hp.value.trim() !== '') {
+                showToast('Automated Bot Blocked!', true);
+                return;
+            }
             const lockStatus = checkLoginLockout('ca');
             if (lockStatus.locked) {
                 updateLockoutUI('ca');
                 return;
             }
 
-            const idInput = document.getElementById('ca-login-id').value.trim();
+            const idInput = sanitizeInput(document.getElementById('ca-login-id').value, 60);
             const passInput = document.getElementById('ca-login-pass').value.trim();
 
             let comp;
@@ -4026,6 +4094,7 @@
 
             activeCompanyId = comp.id;
             isCompanyAdminLoggedIn = true;
+            resetIdleSecurityTimer();
             switchCaTab('home');
             renderCompanyAdmin();
             showToast(`${comp.name} Admin Panel में स्वागत है!`);
@@ -4245,6 +4314,8 @@
             }
 
             tenantWorkers.forEach(w => {
+                const safeWName = sanitizeInput(w.name);
+                const safeWDept = sanitizeInput(w.dept);
                 const recordKey = `${activeCompanyId}_${w.id}_${selectedDate}`;
                 const record = db.attendance[recordKey] || { status: 'Not Marked', ot: 0, pieces: 0 };
                 const wType = w.wageType || 'daily';
@@ -4256,14 +4327,12 @@
 
                 totalOt += parseFloat(record.ot || 0);
 
-                // Status badge pill for mobile card header
                 let statusPillHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Pending</span>`;
                 if (record.status === 'Present') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Present</span>`;
                 else if (record.status === 'Half Day') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-700 border border-amber-200">🌗 Half Day</span>`;
                 else if (record.status === 'Absent') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">❌ Absent</span>`;
                 else if (record.status === 'Leave') statusPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">📅 Leave</span>`;
 
-                // 1. Mobile Card Render (Clean, Premium, Zero Squish)
                 if (attCards) {
                     const mobilePieceBlock = wType === 'piece'
                         ? `<div class="col-span-2 bg-amber-50/70 border border-amber-200 rounded-xl p-2 flex items-center justify-between">
@@ -4277,22 +4346,20 @@
 
                     attCards.innerHTML += `
                         <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm space-y-3">
-                            <!-- Card Top: Checkbox + Avatar + Name/ID/Dept + Today Pill -->
                             <div class="flex items-center justify-between gap-2.5">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <input type="checkbox" value="${w.id}" class="ca-worker-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" ${isLocked ? 'disabled' : ''}>
-                                    <img src="${w.photo}" alt="${w.name}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0">
+                                    <img src="${w.photo}" alt="${safeWName}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0">
                                     <div class="min-w-0">
-                                        <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
+                                        <div class="font-extrabold text-slate-900 text-sm truncate">${safeWName}</div>
                                         <div class="text-[11px] text-slate-500 truncate">
-                                            <span class="font-mono font-bold text-indigo-600">${w.id}</span> • ${w.dept} • ${getWageTypeLabel(w)}
+                                            <span class="font-mono font-bold text-indigo-600">${w.id}</span> • ${safeWDept} • ${getWageTypeLabel(w)}
                                         </div>
                                     </div>
                                 </div>
                                 <div class="shrink-0">${statusPillHtml}</div>
                             </div>
 
-                            <!-- 4-Column Monthly Summary Grid -->
                             <div class="grid grid-cols-4 gap-1.5 text-center bg-slate-50 p-1.5 rounded-xl border border-slate-200/70">
                                 <div class="bg-emerald-50/90 rounded-lg py-1.5 px-1 border border-emerald-200/70">
                                     <span class="text-[9.5px] font-bold text-emerald-700 block">Present</span>
@@ -4312,7 +4379,6 @@
                                 </div>
                             </div>
 
-                            <!-- Controls: Status Dropdown + OT Input -->
                             <div class="grid grid-cols-12 gap-2 items-center">
                                 <div class="col-span-7">
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">आज की हाज़िरी</label>
@@ -4334,7 +4400,6 @@
                                 ${mobilePieceBlock}
                             </div>
 
-                            <!-- Card Footer: Save + WhatsApp + Delete -->
                             <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                                 <button type="button" onclick="saveWorkerAttendanceFromMobile('${w.id}')" ${isLocked ? 'disabled' : ''} class="flex-1 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-floppy-disk"></i> Save करें
@@ -4350,7 +4415,6 @@
                     `;
                 }
 
-                // 2. Desktop Table Row Render
                 const pieceInputHtml = wType === 'piece'
                     ? `<div class="flex items-center gap-1 mt-1.5">
                            <input type="number" step="1" min="0" id="att-pieces-${w.id}" value="${record.pieces || 0}" ${isLocked ? 'disabled' : ''} class="w-20 border border-amber-300 bg-amber-50/50 rounded-lg px-2 py-1 text-xs font-bold text-amber-900 focus:ring-2 focus:ring-amber-500">
@@ -4368,7 +4432,7 @@
                         <div class="flex items-center gap-3">
                             <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
                             <div>
-                                <div class="font-bold text-slate-800">${w.name}</div>
+                                <div class="font-bold text-slate-800">${safeWName}</div>
                                 <div class="text-xs text-slate-400 font-mono">${w.id} • <span class="text-indigo-600 font-semibold">${getWageTypeLabel(w)}</span></div>
                             </div>
                         </div>
@@ -4382,8 +4446,8 @@
                         </div>
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
-                        <div class="text-slate-700 font-medium">${w.dept}</div>
-                        ${w.role ? `<div class="text-xs text-slate-400">${w.role}</div>` : ''}
+                        <div class="text-slate-700 font-medium">${safeWDept}</div>
+                        ${w.role ? `<div class="text-xs text-slate-400">${sanitizeInput(w.role)}</div>` : ''}
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
                         <select id="att-status-${w.id}" ${isLocked ? 'disabled' : ''} class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white focus:ring-2 focus:ring-indigo-500">
@@ -4444,6 +4508,8 @@
             }
 
             tenantWorkers.forEach(w => {
+                const safeWName = sanitizeInput(w.name);
+                const safeWDept = sanitizeInput(w.dept);
                 const shareMsg = `WorkTrack Login (${comp.name})\nLink: ${workerPortalUrl}\nWorker ID: ${w.id}\nPassword: ${w.password}`;
                 const st = getWorkerMonthlyStatsBreakdown(activeCompanyId, w.id, activeMonthForSummary);
 
@@ -4452,7 +4518,7 @@
                         <td class="py-3.5 px-5">
                             <div class="flex items-center gap-3">
                                 <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
-                                <span class="font-bold text-slate-800 whitespace-nowrap">${w.name}</span>
+                                <span class="font-bold text-slate-800 whitespace-nowrap">${safeWName}</span>
                             </div>
                         </td>
                         <td class="py-3.5 px-5 whitespace-nowrap">
@@ -4467,19 +4533,19 @@
                             <div class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
                                 <span class="font-mono font-bold text-indigo-700 text-xs">${w.id}</span>
                                 <span class="text-slate-300">|</span>
-                                <span class="text-xs text-slate-600 font-mono">Pass: <strong>${w.password}</strong></span>
+                                <span class="text-xs text-slate-600 font-mono">Pass: <strong>${sanitizeInput(w.password)}</strong></span>
                             </div>
                         </td>
                         <td class="py-3.5 px-5 text-slate-700 font-medium whitespace-nowrap">
-                            <div>${w.dept}</div>
+                            <div>${safeWDept}</div>
                             <div class="text-[11px] text-slate-400">${formatWorkerRateSummary(w)}</div>
                         </td>
-                        <td class="py-3.5 px-5 text-slate-600 font-mono text-xs whitespace-nowrap">${w.phone}</td>
+                        <td class="py-3.5 px-5 text-slate-600 font-mono text-xs whitespace-nowrap">${sanitizeInput(w.phone)}</td>
                         <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1.5">
                             <button type="button" onclick="openEditWorkerModal('${w.id}')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1" title="वर्कर एडिट करें (Edit)">
                                 <i class="fa-solid fa-pen-to-square"></i> Edit
                             </button>
-                            <button type="button" onclick='copyRawText(${JSON.stringify(shareMsg)}, "${w.name} की Login डिटेल्स")' class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5">
+                            <button type="button" onclick='copyRawText(${JSON.stringify(shareMsg)}, "${safeWName} की Login डिटेल्स")' class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5">
                                 <i class="fa-regular fa-copy"></i> Copy
                             </button>
                             <button type="button" onclick="openDeleteWorkerModal('${w.id}')" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1" title="वर्कर हटाएं">
@@ -4496,15 +4562,15 @@
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
                                     <div class="min-w-0">
-                                        <div class="font-bold text-slate-900 text-sm truncate">${w.name}</div>
-                                        <div class="text-[11px] text-slate-500 truncate">${w.dept} • ${formatWorkerRateSummary(w)}</div>
+                                        <div class="font-bold text-slate-900 text-sm truncate">${safeWName}</div>
+                                        <div class="text-[11px] text-slate-500 truncate">${safeWDept} • ${formatWorkerRateSummary(w)}</div>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="openEditWorkerModal('${w.id}')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i> Edit
                                     </button>
-                                    <button type="button" onclick='copyRawText(${JSON.stringify(shareMsg)}, "${w.name} की Login डिटेल्स")' class="text-[11px] bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-2.5 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1">
+                                    <button type="button" onclick='copyRawText(${JSON.stringify(shareMsg)}, "${safeWName} की Login डिटेल्स")' class="text-[11px] bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-2.5 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1">
                                         <i class="fa-regular fa-copy"></i> Copy
                                     </button>
                                     <button type="button" onclick="openDeleteWorkerModal('${w.id}')" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center justify-center" title="Delete">
@@ -4535,9 +4601,9 @@
                             <div class="flex items-center justify-between gap-2 pt-1 text-xs">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono font-bold px-2 py-0.5 rounded-md whitespace-nowrap">${w.id}</span>
-                                    <span class="bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded-md whitespace-nowrap">Pass: <strong>${w.password}</strong></span>
+                                    <span class="bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded-md whitespace-nowrap">Pass: <strong>${sanitizeInput(w.password)}</strong></span>
                                 </div>
-                                <span class="text-slate-500 font-mono text-[11px] whitespace-nowrap"><i class="fa-solid fa-phone text-[10px] mr-1 text-slate-400"></i>${w.phone}</span>
+                                <span class="text-slate-500 font-mono text-[11px] whitespace-nowrap"><i class="fa-solid fa-phone text-[10px] mr-1 text-slate-400"></i>${sanitizeInput(w.phone)}</span>
                             </div>
                         </div>
                     `;
@@ -4550,7 +4616,7 @@
 
             const advSelect = document.getElementById('adv-worker-select');
             if (advSelect) {
-                advSelect.innerHTML = tenantWorkers.map(w => `<option value="${w.id}">${w.name} (${w.id})</option>`).join('');
+                advSelect.innerHTML = tenantWorkers.map(w => `<option value="${w.id}">${sanitizeInput(w.name)} (${w.id})</option>`).join('');
             }
 
             const payrollTable = document.getElementById('ca-payroll-table');
@@ -4568,6 +4634,7 @@
             }
 
             tenantWorkers.forEach(w => {
+                const safeWName = sanitizeInput(w.name);
                 const payCalc = calculateWorkerMonthlyPay(activeCompanyId, w, selectedMonth);
                 const { mPresent, mOt, mPieces, grossPay, rateSubLabel, attSummaryLabel, slipRateNote } = payCalc;
 
@@ -4591,7 +4658,7 @@
                                 <div class="flex items-center gap-3">
                                     <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
                                     <div>
-                                        <div class="font-bold text-slate-800">${w.name}</div>
+                                        <div class="font-bold text-slate-800">${safeWName}</div>
                                         <div class="text-[11px] text-slate-400">${rateSubLabel}</div>
                                     </div>
                                 </div>
@@ -4626,7 +4693,7 @@
                                     <div class="flex items-center gap-3 min-w-0">
                                         <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
                                         <div class="min-w-0 flex-1">
-                                            <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
+                                            <div class="font-extrabold text-slate-900 text-sm truncate">${safeWName}</div>
                                             <div class="text-[11px] text-slate-500 font-medium mt-0.5">${rateSubLabel}</div>
                                         </div>
                                     </div>
@@ -4759,10 +4826,10 @@
                                     <i class="fa-solid ${meta.icon}"></i> ${meta.badge}
                                 </span>
                                 <span class="text-[11px] font-mono font-semibold text-slate-400 flex items-center gap-1">
-                                    <i class="fa-regular fa-clock text-[10px]"></i> ${log.time}
+                                    <i class="fa-regular fa-clock text-[10px]"></i> ${sanitizeInput(log.time, 40)}
                                 </span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">${log.text}</p>
+                            <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">${sanitizeInput(log.text, 240)}</p>
                             <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
                                 <span><i class="fa-solid fa-user-shield text-indigo-400 mr-1"></i> Verified Company Admin</span>
                                 <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-0.5"></i> Locked</span>
@@ -4783,8 +4850,8 @@
                                 <i class="fa-solid fa-check"></i>
                             </span>
                             <div class="min-w-0 flex-1">
-                                <p class="text-slate-700 font-medium leading-snug line-clamp-2">${log.text}</p>
-                                <span class="text-[10px] text-slate-400 mt-0.5 block">${log.time}</span>
+                                <p class="text-slate-700 font-medium leading-snug line-clamp-2">${sanitizeInput(log.text, 240)}</p>
+                                <span class="text-[10px] text-slate-400 mt-0.5 block">${sanitizeInput(log.time, 40)}</span>
                             </div>
                         </div>
                     `).join('');
@@ -4858,12 +4925,12 @@
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <div class="text-xs font-extrabold text-slate-900">
-                                    ${isLeave ? '🏖️ छुट्टी आवेदन' : '💰 खर्ची/एडवांस आवेदन'} — ${r.workerName} <span class="font-mono text-indigo-600">(${r.workerCode})</span>
+                                    ${isLeave ? '🏖️ छुट्टी आवेदन' : '💰 खर्ची/एडवांस आवेदन'} — ${sanitizeInput(r.workerName)} <span class="font-mono text-indigo-600">(${sanitizeInput(r.workerCode)})</span>
                                 </div>
                                 <div class="text-[11px] text-slate-600 mt-0.5">
-                                    तारीख: <strong>${r.date}</strong> ${!isLeave ? `• राशि: <strong class="text-rose-700">₹${r.amount}</strong>` : ''}
+                                    तारीख: <strong>${sanitizeInput(r.date, 20)}</strong> ${!isLeave ? `• राशि: <strong class="text-rose-700">₹${r.amount}</strong>` : ''}
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">कारण: ${r.reason || '-'}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">कारण: ${sanitizeInput(r.reason || '-', 140)}</div>
                             </div>
                             ${statusBadge}
                         </div>
@@ -4914,7 +4981,7 @@
                     const logObj = {
                         companyId: reqObj.companyId,
                         time: `${reqObj.date} (${nowTime})`,
-                        text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) की छुट्टी (Leave) स्वीकृत की`,
+                        text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) की छुट्टी (Leave) स्वीकृत की`,
                         reqPayload: { ...reqObj },
                         createdAt: Date.now()
                     };
@@ -4927,7 +4994,7 @@
                         type: 'GIVEN',
                         amount: Number(reqObj.amount) || 0,
                         date: reqObj.date,
-                        note: reqObj.reason || 'खर्ची रिक्वेस्ट स्वीकृत',
+                        note: sanitizeInput(reqObj.reason || 'खर्ची रिक्वेस्ट स्वीकृत', 120),
                         createdAt: Date.now()
                     };
                     db.advances.push(advObj);
@@ -4936,7 +5003,7 @@
                     const logObj = {
                         companyId: reqObj.companyId,
                         time: `${reqObj.date} (${nowTime})`,
-                        text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) को ₹${reqObj.amount} खर्ची/एडवांस स्वीकृत किया`,
+                        text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) को ₹${reqObj.amount} खर्ची/एडवांस स्वीकृत किया`,
                         reqPayload: { ...reqObj },
                         createdAt: Date.now()
                     };
@@ -4947,7 +5014,7 @@
                 const logObj = {
                     companyId: reqObj.companyId,
                     time: `${getToday()} (${nowTime})`,
-                    text: `Admin ने ${reqObj.workerName} (${reqObj.workerCode}) का ${reqObj.type === 'leave' ? 'छुट्टी' : 'खर्ची'} आवेदन अस्वीकृत (Rejected) किया`,
+                    text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) का ${reqObj.type === 'leave' ? 'छुट्टी' : 'खर्ची'} आवेदन अस्वीकृत (Rejected) किया`,
                     reqPayload: { ...reqObj },
                     createdAt: Date.now()
                 };
@@ -4983,13 +5050,14 @@
 
         async function handleSubmitWorkerRequest(e) {
             e.preventDefault();
+            if (isRateLimited(2000)) return;
             const worker = db.workers.find(w => w.id === loggedInWorkerId);
             if (!worker) return;
 
             const type = document.getElementById('wk-req-type').value;
             const date = document.getElementById('wk-req-date').value || getToday();
             const amount = type === 'advance' ? (Number(document.getElementById('wk-req-amount').value) || 0) : 0;
-            const reason = document.getElementById('wk-req-reason').value.trim();
+            const reason = sanitizeInput(document.getElementById('wk-req-reason').value, 140);
 
             if (type === 'advance' && amount <= 0) {
                 showToast('कृपया सही खर्ची/एडवांस राशि डालें!', true);
@@ -5021,7 +5089,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${date} (${nowTime})`,
-                text: `${worker.name} (${worker.id}) ने ${type === 'leave' ? 'छुट्टी (Leave)' : `₹${amount} खर्ची/एडवांस`} के लिए आवेदन भेजा`,
+                text: `${sanitizeInput(worker.name)} (${worker.id}) ने ${type === 'leave' ? 'छुट्टी (Leave)' : `₹${amount} खर्ची/एडवांस`} के लिए आवेदन भेजा`,
                 reqPayload: { ...reqObj },
                 createdAt: Date.now()
             };
@@ -5062,8 +5130,8 @@
                 return `
                     <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                         <div class="min-w-0">
-                            <div class="font-bold text-slate-800 truncate">${isLeave ? '🏖️ छुट्टी' : `💰 ₹${r.amount} खर्ची`} • ${r.date}</div>
-                            <div class="text-[10px] text-slate-500 truncate">${r.reason || '-'}</div>
+                            <div class="font-bold text-slate-800 truncate">${isLeave ? '🏖️ छुट्टी' : `💰 ₹${r.amount} खर्ची`} • ${sanitizeInput(r.date, 20)}</div>
+                            <div class="text-[10px] text-slate-500 truncate">${sanitizeInput(r.reason || '-', 120)}</div>
                         </div>
                         ${statusBadge}
                     </div>
@@ -5204,7 +5272,7 @@
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">OFFICIAL PAYSLIP</span>
-                                <h2 class="text-sm sm:text-base font-black text-white mt-1 leading-tight break-words">${comp.name}</h2>
+                                <h2 class="text-sm sm:text-base font-black text-white mt-1 leading-tight break-words">${sanitizeInput(comp.name)}</h2>
                                 <p class="text-[10px] text-slate-300 mt-0.5">ID: ${comp.id} • Date: ${getToday()}</p>
                             </div>
                             <div class="text-right shrink-0">
@@ -5218,8 +5286,8 @@
                         <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/90">
                             <div class="min-w-0">
                                 <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">कर्मचारी (Employee)</div>
-                                <div class="font-extrabold text-slate-900 text-xs truncate mt-0.5">${w.name}</div>
-                                <div class="text-[10px] text-slate-600 mt-0.5 truncate">ID: <strong class="font-mono text-indigo-700">${w.id}</strong> • ${w.dept}</div>
+                                <div class="font-extrabold text-slate-900 text-xs truncate mt-0.5">${sanitizeInput(w.name)}</div>
+                                <div class="text-[10px] text-slate-600 mt-0.5 truncate">ID: <strong class="font-mono text-indigo-700">${w.id}</strong> • ${sanitizeInput(w.dept)}</div>
                             </div>
                             <div class="text-right min-w-0">
                                 <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">वेतन दर (Wage Rate)</div>
@@ -5384,7 +5452,7 @@
             const logData = {
                 companyId: activeCompanyId,
                 time: `${selectedDate} (${nowTime})`,
-                text: `Admin ने ${worker.name} (${worker.id}) का रिकॉर्ड अपडेट किया: Status = ${status}, OT = ${ot} hrs${pieceNote}`,
+                text: `Admin ने ${sanitizeInput(worker.name)} (${worker.id}) का रिकॉर्ड अपडेट किया: Status = ${status}, OT = ${ot} hrs${pieceNote}`,
                 createdAt: Date.now()
             };
 
@@ -5434,14 +5502,15 @@
 
         async function handleAddWorker(e) {
             e.preventDefault();
-            const name = document.getElementById('new-w-name').value.trim();
-            const dept = document.getElementById('new-w-dept').value.trim();
+            if (isRateLimited(1000)) return;
+            const name = sanitizeInput(document.getElementById('new-w-name').value, 60);
+            const dept = sanitizeInput(document.getElementById('new-w-dept').value, 50);
             const wageType = document.getElementById('new-w-wage-type')?.value || 'daily';
             const dailyRate = parseFloat(document.getElementById('new-w-daily-rate').value) || 500;
             const otRate = parseFloat(document.getElementById('new-w-ot-rate').value) || 75;
             const phone = document.getElementById('new-w-phone').value.replace(/\D/g, '').trim();
-            const newWorkerId = document.getElementById('new-w-id').value.trim().toUpperCase();
-            const newWorkerPass = document.getElementById('new-w-pass').value.trim();
+            const newWorkerId = sanitizeInput(document.getElementById('new-w-id').value, 25).toUpperCase();
+            const newWorkerPass = sanitizeInput(document.getElementById('new-w-pass').value, 25);
 
             if (!/^\d{10}$/.test(phone)) {
                 showToast('कृपया ठीक 10 अंकों का सही मोबाइल नंबर डालें!', true);
@@ -5492,7 +5561,7 @@
             const worker = db.workers.find(w => w.id === workerId);
             if (!worker) return;
             workerIdToDelete = workerId;
-            document.getElementById('del-worker-desc').innerHTML = `क्या आप वाकई <strong>${worker.name}</strong> (<span class="font-mono font-bold text-slate-700">${worker.id}</span>) को हटाना चाहते हैं? इसके बाद यह वर्कर लॉगिन नहीं कर पाएगा।`;
+            document.getElementById('del-worker-desc').innerHTML = `क्या आप वाकई <strong>${sanitizeInput(worker.name)}</strong> (<span class="font-mono font-bold text-slate-700">${worker.id}</span>) को हटाना चाहते हैं? इसके बाद यह वर्कर लॉगिन नहीं कर पाएगा।`;
             openModal('modal-delete-worker');
         }
 
@@ -5531,13 +5600,13 @@
             const worker = db.workers.find(w => w.id === workerId);
             if (!worker) return;
 
-            const name = document.getElementById('edit-w-name').value.trim();
-            const dept = document.getElementById('edit-w-dept').value.trim();
+            const name = sanitizeInput(document.getElementById('edit-w-name').value, 60);
+            const dept = sanitizeInput(document.getElementById('edit-w-dept').value, 50);
             const wageType = document.getElementById('edit-w-wage-type')?.value || 'daily';
             const dailyRate = parseFloat(document.getElementById('edit-w-daily-rate').value) || 0;
             const otRate = parseFloat(document.getElementById('edit-w-ot-rate').value) || 0;
             const phone = document.getElementById('edit-w-phone').value.replace(/\D/g, '').trim();
-            const password = document.getElementById('edit-w-pass').value.trim();
+            const password = sanitizeInput(document.getElementById('edit-w-pass').value, 25);
 
             if (!/^\d{10}$/.test(phone)) {
                 showToast('कृपया ठीक 10 अंकों का सही मोबाइल नंबर डालें!', true);
@@ -5776,7 +5845,7 @@
             const tenantWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
             const advSelect = document.getElementById('adv-worker-select');
             if (advSelect) {
-                advSelect.innerHTML = tenantWorkers.map(w => `<option value="${w.id}">${w.name} (${w.id})</option>`).join('');
+                advSelect.innerHTML = tenantWorkers.map(w => `<option value="${w.id}">${sanitizeInput(w.name)} (${w.id})</option>`).join('');
                 if (preselectWorkerId) advSelect.value = preselectWorkerId;
             }
             document.getElementById('adv-date').value = today;
@@ -5789,11 +5858,12 @@
 
         async function handleAddAdvance(e) {
             e.preventDefault();
+            if (isRateLimited(1000)) return;
             const entryType = document.getElementById('adv-entry-type').value || 'GIVEN';
             const workerId = document.getElementById('adv-worker-select').value;
             const amount = parseFloat(document.getElementById('adv-amount').value) || 0;
             const date = document.getElementById('adv-date').value || today;
-            const note = document.getElementById('adv-note').value.trim();
+            const note = sanitizeInput(document.getElementById('adv-note').value, 120);
             const w = db.workers.find(x => x.id === workerId);
 
             const beforeStats = getWorkerAdvanceStats(activeCompanyId, workerId);
@@ -5803,8 +5873,8 @@
 
             const advObj = { companyId: activeCompanyId, workerId, type: entryType, amount, date, note, createdAt: Date.now() };
             const logText = entryType === 'DEDUCTED'
-                ? `${w.name} (${w.id}) की सैलरी से ₹${amount} एडवांस किस्त काटी गई (शेष बकाया: ₹${afterRemaining})${note ? ` [${note}]` : ''}`
-                : `${w.name} (${w.id}) को ₹${amount} नया एडवांस दिया गया (कुल बकाया: ₹${afterRemaining})${note ? ` [${note}]` : ''}`;
+                ? `${sanitizeInput(w.name)} (${w.id}) की सैलरी से ₹${amount} एडवांस किस्त काटी गई (शेष बकाया: ₹${afterRemaining})${note ? ` [${note}]` : ''}`
+                : `${sanitizeInput(w.name)} (${w.id}) को ₹${amount} नया एडवांस दिया गया (कुल बकाया: ₹${afterRemaining})${note ? ` [${note}]` : ''}`;
 
             const logObj = {
                 companyId: activeCompanyId,
@@ -5859,13 +5929,19 @@
 
         function handleWorkerLogin(e) {
             e.preventDefault();
+            if (isRateLimited(1200)) return;
+            const hp = document.getElementById('w-hp-trap');
+            if (hp && hp.value.trim() !== '') {
+                showToast('Automated Bot Blocked!', true);
+                return;
+            }
             const lockStatus = checkLoginLockout('w');
             if (lockStatus.locked) {
                 updateLockoutUI('w');
                 return;
             }
 
-            const idInput = document.getElementById('w-login-id').value.trim().toUpperCase();
+            const idInput = sanitizeInput(document.getElementById('w-login-id').value, 25).toUpperCase();
             const passInput = document.getElementById('w-login-pass').value.trim();
 
             let worker;
@@ -5887,6 +5963,7 @@
 
             clearFailedLogins('w');
             loggedInWorkerId = worker.id;
+            resetIdleSecurityTimer();
             document.getElementById('worker-login-box').classList.add('hidden');
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
             const footer = document.getElementById('app-footer');
@@ -5924,7 +6001,7 @@
             const compName = comp ? comp.name : 'WorkTrack';
 
             document.getElementById('wd-photo').src = worker.photo;
-            document.getElementById('wd-company').innerHTML = `<i class="fa-solid fa-building text-emerald-300"></i> ${compName}`;
+            document.getElementById('wd-company').innerHTML = `<i class="fa-solid fa-building text-emerald-300"></i> ${sanitizeInput(compName)}`;
             document.getElementById('wd-name').innerText = worker.name;
             document.getElementById('wd-role').innerText = `ID: ${worker.id} • ${worker.dept}${worker.role ? ` (${worker.role})` : ''}`;
             document.getElementById('wd-phone').innerText = worker.phone;
@@ -6017,11 +6094,11 @@
                     historyContainer.innerHTML += `
                         <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
                             <div>
-                                <div class="text-xs font-bold text-slate-800">${rec.date}</div>
+                                <div class="text-xs font-bold text-slate-800">${sanitizeInput(rec.date, 20)}</div>
                                 <div class="text-[11px] text-slate-500 mt-0.5">OT: <strong class="text-slate-700">${rec.ot} घंटे</strong>${(worker.wageType === 'piece' && rec.pieces) ? ` • पीस: <strong class="text-amber-700">${rec.pieces} pcs</strong>` : ''}</div>
                             </div>
                             <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeClass}">
-                                ${rec.status}
+                                ${sanitizeInput(rec.status, 20)}
                             </span>
                         </div>
                     `;
@@ -6092,8 +6169,8 @@
                             <div class="flex items-center justify-between p-3 rounded-2xl border ${rowStyle}">
                                 <div>
                                     <div class="text-[11px] font-extrabold ${isDeduction ? 'text-emerald-700' : 'text-rose-700'}">${typeLabel}</div>
-                                    <div class="text-xs font-bold text-slate-800 mt-0.5">${a.date}</div>
-                                    ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${a.note}</div>` : ''}
+                                    <div class="text-xs font-bold text-slate-800 mt-0.5">${sanitizeInput(a.date, 20)}</div>
+                                    ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${sanitizeInput(a.note, 120)}</div>` : ''}
                                 </div>
                                 <span class="text-xs font-extrabold ${badgeStyle} px-3 py-1.5 rounded-xl border shrink-0">
                                     ${sign}₹${parseFloat(a.amount || 0).toLocaleString('en-IN')}
@@ -6244,9 +6321,9 @@
                 return `
                 <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div class="min-w-0">
-                        <div class="text-xs font-black text-slate-900 truncate">${l.name || 'Client'} • <span class="text-indigo-700">${l.company || 'Company'}</span></div>
-                        <div class="text-[11px] text-slate-700 font-mono font-bold mt-0.5">${cleanPhone ? '+91 ' + cleanPhone : ''} • <span class="font-sans font-semibold">${l.workers || ''}</span> ${l.city ? '• ' + l.city : ''}</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">${l.date || ''}</div>
+                        <div class="text-xs font-black text-slate-900 truncate">${sanitizeInput(l.name || 'Client')} • <span class="text-indigo-700">${sanitizeInput(l.company || 'Company')}</span></div>
+                        <div class="text-[11px] text-slate-700 font-mono font-bold mt-0.5">${cleanPhone ? '+91 ' + cleanPhone : ''} • <span class="font-sans font-semibold">${sanitizeInput(l.workers || '', 30)}</span> ${l.city ? '• ' + sanitizeInput(l.city, 40) : ''}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">${sanitizeInput(l.date || '', 30)}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
                         <select onchange="updateDemoLeadStatus('${l.id}', this.value)" class="bg-white border border-amber-300 rounded-xl px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none">
