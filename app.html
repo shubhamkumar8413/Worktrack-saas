@@ -68,72 +68,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
-        #wt-instant-splash {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 25% 15%, #1e1b4b 0%, #0f172a 55%, #020617 100%);
-            color: #ffffff;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            overflow: hidden;
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-        }
-        #wt-instant-splash.splash-worker {
-            background: radial-gradient(circle at 25% 15%, #064e3b 0%, #0f172a 55%, #020617 100%);
-        }
-        #wt-instant-splash.splash-owner {
-            background: radial-gradient(circle at 25% 15%, #451a03 0%, #0f172a 55%, #020617 100%);
-        }
-        #wt-instant-splash.wt-splash-hide {
-            opacity: 0;
-            transform: scale(1.02);
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .wt-splash-stage {
-            position: relative;
-            width: 96px;
-            height: 96px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .wt-splash-ring {
-            position: absolute;
-            inset: 0;
-            border-radius: 26px;
-            padding: 2.5px;
-            background: conic-gradient(from 0deg, #38bdf8, #34d399, #818cf8, transparent 75%, #38bdf8);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: wtSpinRing 1.2s linear infinite;
-        }
-        .wt-splash-logo-wrap {
-            position: relative;
-            width: 78px;
-            height: 78px;
-            border-radius: 20px;
-            padding: 3px;
-            background: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75);
-        }
-        .wt-splash-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            border-radius: 17px;
-            object-fit: cover;
-            background: #ffffff;
-            display: block;
-        }
-        @keyframes wtSpinRing {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0f172a;
@@ -145,7 +79,7 @@
 
         .fade-in { animation: fadeIn 0.25s ease-in-out; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .pb-safe {
@@ -155,63 +89,12 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800 min-h-screen flex flex-col">
 
-    <!-- 0ms Ultra-Fast Splash Screen -->
-    <div id="wt-instant-splash" aria-hidden="true">
-        <div class="wt-splash-stage">
-            <div class="wt-splash-ring"></div>
-            <div class="wt-splash-logo-wrap">
-                <img id="wt-splash-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';">
-            </div>
-        </div>
-        <div id="wt-splash-badge" style="margin-top:14px;font-size:9.5px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);color:#a5b4fc;">WORKTRACK CLOUD</div>
-        <div id="wt-splash-title" style="margin-top:6px;font-size:20px;font-weight:900;letter-spacing:-0.02em;color:#ffffff;">WorkTrack</div>
-        <div id="wt-splash-sub" style="margin-top:3px;font-size:11px;font-weight:600;color:rgba(226,232,240,0.85);">सुरक्षित पोर्टल खुल रहा है...</div>
-    </div>
-    <script>
-        (function() {
-            try {
-                var p = new URLSearchParams(window.location.search);
-                var mode = p.get('app') || p.get('portal') || '';
-                var splash = document.getElementById('wt-instant-splash');
-                var icon = document.getElementById('wt-splash-icon');
-                var badge = document.getElementById('wt-splash-badge');
-                var title = document.getElementById('wt-splash-title');
-                var sub = document.getElementById('wt-splash-sub');
-                if (mode === 'worker') {
-                    splash.classList.add('splash-worker');
-                    icon.src = 'icon-worker.png';
-                    badge.textContent = 'STAFF PORTAL';
-                    badge.style.color = '#6ee7b7';
-                    title.textContent = 'WorkTrack Worker';
-                    sub.textContent = 'हाज़िरी और पासबुक खुल रही है...';
-                } else if (mode === 'owner') {
-                    splash.classList.add('splash-owner');
-                    icon.src = 'icon-owner.png';
-                    badge.textContent = 'FOUNDER CONTROL';
-                    badge.style.color = '#fcd34d';
-                    title.textContent = 'WorkTrack Owner';
-                    sub.textContent = 'कंट्रोल सेंटर अनलॉक हो रहा है...';
-                } else if (mode === 'admin') {
-                    icon.src = 'icon-admin.png';
-                    badge.textContent = 'COMPANY ADMIN';
-                    badge.style.color = '#93c5fd';
-                    title.textContent = 'WorkTrack Admin';
-                    sub.textContent = 'कंपनी डैशबोर्ड लोड हो रहा है...';
-                }
-            } catch (e) {}
-            setTimeout(function() {
-                var s = document.getElementById('wt-instant-splash');
-                if (s) s.classList.add('wt-splash-hide');
-            }, 350);
-        })();
-    </script>
-
     <!-- Premium Rich Branded App Top Header -->
     <header id="demo-top-bar" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-white/10">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="relative shrink-0">
-                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/34d399?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-white">
+                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-indigo-600">
                     <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
                 </div>
                 <div class="min-w-0">
@@ -232,11 +115,6 @@
                         <span data-i18n="role_worker">Worker</span>
                     </button>
                 </div>
-
-                <a id="header-support-btn" href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Support%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold transition" title="WhatsApp Support">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span class="hidden sm:inline">Help</span>
-                </a>
 
                 <div class="flex items-center bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2 py-1.5">
                     <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1"></i>
@@ -296,11 +174,8 @@
 
         <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white px-6 pt-7 pb-6 text-center">
-                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amber-400/25 blur-2xl"></div>
-                <div class="pointer-events-none absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-indigo-500/20 blur-2xl"></div>
-
                 <div class="relative inline-block mb-3">
-                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/fbbf24?text=OWNER';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-white">
+                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-amber-400">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-crown"></i>
                     </span>
@@ -363,20 +238,20 @@
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-5 sm:p-6 shadow-xl border border-amber-400/25">
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/fbbf24?text=OWNER';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40">
+                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40 bg-amber-400">
                             <div class="min-w-0">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
                                     <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> SaaS Founder & Owner
                                 </span>
                                 <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-1 truncate">WorkTrack Control Center</h1>
                                 <p class="text-[11px] text-slate-300/90 mt-0.5 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="sa-cloud-sync-indicator">Live Cloud Sync • Security Shield Active</span>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="sa-cloud-sync-indicator">Live Cloud Sync • Protected</span>
                                 </p>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer" title="Cloud से डेटा रीलोड करें">
+                            <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
                                 <i class="fa-solid fa-rotate"></i>
                                 <span class="hidden sm:inline">Sync Cloud</span>
                             </button>
@@ -749,7 +624,7 @@
         <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(30,27,75,0.18)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=ADMIN';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-white">
+                    <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/100x100/4f46e5/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-indigo-600">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-shield-halved"></i>
                     </span>
@@ -836,69 +711,80 @@
             </div>
 
             <div id="ca-content-home" class="ca-tab-content fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-5 sm:p-6 shadow-xl border border-indigo-400/20">
+                <!-- Executive Glassmorphic Company Hero Card -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-2xl border border-indigo-400/25">
+                    <div class="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full bg-indigo-500/25 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-amber-400/15 blur-3xl"></div>
+
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div id="ca-company-logo" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400 to-blue-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg shrink-0 ring-2 ring-white/25">
-                                A
+                            <div class="relative shrink-0">
+                                <div id="ca-company-logo" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center text-2xl font-black shadow-lg ring-2 ring-white/25">
+                                    A
+                                </div>
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
                             </div>
                             <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span id="ca-plan-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                                        <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> Growth Plan
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span id="ca-plan-badge" class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 whitespace-nowrap">
+                                        <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> GROWTH • 0/100
                                     </span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 whitespace-nowrap">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
                                     </span>
                                 </div>
-                                <h1 id="ca-company-name" class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-1 truncate">Company Name</h1>
+                                <h1 id="ca-company-name" class="text-lg sm:text-2xl font-black text-white tracking-tight mt-1 truncate">Company Name</h1>
                                 <p class="text-[11px] text-indigo-200/80 mt-0.5 truncate" data-i18n="ca_header_sub">Company Admin Dashboard • हाज़िरी और ओवरटाइम प्रबंधन</p>
                             </div>
                         </div>
 
-                        <button type="button" onclick="logoutCompanyAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shrink-0 backdrop-blur-sm">
+                        <button type="button" onclick="logoutCompanyAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 backdrop-blur-sm cursor-pointer">
                             <i class="fa-solid fa-right-from-bracket"></i>
                             <span class="hidden sm:inline" data-i18n="w_logout">लॉगआउट</span>
                         </button>
                     </div>
 
-                    <div class="relative mt-5 pt-4 border-t border-white/10">
+                    <div class="relative mt-4 rounded-2xl bg-white/5 border border-white/10 p-3">
                         <div class="flex items-center justify-between text-[11px] mb-1.5">
-                            <span class="text-indigo-200 font-medium">प्लान वर्कर क्षमता (Worker Limit)</span>
-                            <span id="ca-home-capacity-text" class="font-bold text-white">0 / 100 Workers</span>
+                            <span class="text-indigo-200 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-users text-sky-400 text-xs"></i> प्लान वर्कर क्षमता (Worker Limit)
+                            </span>
+                            <span id="ca-home-capacity-text" class="font-mono font-extrabold text-white bg-white/10 px-2 py-0.5 rounded-lg">0 / 100 Workers</span>
                         </div>
-                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                            <div id="ca-home-capacity-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-500" style="width: 10%"></div>
+                        <div class="w-full h-2 bg-slate-900/80 rounded-full overflow-hidden">
+                            <div id="ca-home-capacity-bar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 rounded-full transition-all duration-500" style="width: 10%"></div>
                         </div>
                     </div>
 
-                    <div id="ca-expiry-box" class="relative mt-4 rounded-2xl p-4 sm:p-5 border border-amber-300/35 bg-gradient-to-br from-slate-900/95 via-indigo-950/90 to-slate-950/95 backdrop-blur-xl shadow-[0_18px_38px_-14px_rgba(245,158,11,0.32)] ring-1 ring-white/10 flex flex-col items-center text-center gap-3.5 transition-all duration-300">
-                        <div class="flex flex-col items-center gap-2 min-w-0">
-                            <span id="ca-expiry-icon-wrap" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/30 to-orange-500/20 text-amber-300 border border-amber-300/40 flex items-center justify-center text-base shrink-0 shadow-inner">
+                    <div id="ca-expiry-box" class="relative mt-3.5 rounded-2xl p-3.5 sm:p-4 border border-amber-300/30 bg-white/5 backdrop-blur-md space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span id="ca-expiry-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-300/35 flex items-center justify-center text-base shrink-0">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </span>
                             <div class="min-w-0">
-                                <span class="text-[10px] text-amber-200/80 uppercase font-bold tracking-widest block">सब्सक्रिप्शन वैधता (Expiry Date)</span>
+                                <span class="text-[10px] text-amber-200/80 uppercase font-bold tracking-wider block">सब्सक्रिप्शन वैधता (Expiry Date)</span>
                                 <span id="ca-expiry-date-text" class="text-xs sm:text-sm font-black text-white block mt-0.5">--</span>
                             </div>
                         </div>
-                        <div class="w-full max-w-sm pt-3 border-t border-white/10 flex items-center justify-center gap-2.5">
-                            <button type="button" onclick="openAdminRequestsModal()" class="flex-1 justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-amber-500/25 ring-1 ring-white/25 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-white/10">
+                            <button type="button" onclick="openAdminRequestsModal()" class="justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-bell"></i>
                                 <span>Requests</span>
                                 <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-mono">0</span>
                             </button>
-                            <button type="button" onclick="handleRenewClick()" class="flex-1 justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-500/25 ring-1 ring-white/25 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                            <button type="button" onclick="handleRenewClick()" class="justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> Renew
                             </button>
                         </div>
                     </div>
 
-                    <div class="relative mt-4 grid grid-cols-2 gap-2.5">
-                        <button type="button" onclick="openAddWorkerModal()" class="bg-indigo-500 hover:bg-indigo-400 text-white py-2.5 px-3 rounded-xl text-xs font-bold shadow-md transition flex items-center justify-center gap-1.5">
+                    <div class="relative mt-3.5 grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openAddWorkerModal()" class="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-400 hover:to-blue-500 text-white py-3 px-3 rounded-2xl text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_worker">नया Worker जोड़ें</span>
                         </button>
-                        <button type="button" onclick="openCompanyLinksModal(activeCompanyId, true)" class="bg-white/15 hover:bg-white/20 text-white border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold backdrop-blur-sm transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="openCompanyLinksModal(activeCompanyId, true)" class="bg-white/10 hover:bg-white/15 text-white border border-white/15 py-3 px-3 rounded-2xl text-xs font-extrabold backdrop-blur-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-share-nodes text-emerald-300"></i> <span data-i18n="ca_share_worker">Worker Link शेयर</span>
                         </button>
                     </div>
@@ -1025,27 +911,6 @@
                     </a>
                 </div>
 
-                <!-- QR CODE GATE ATTENDANCE CARD (BUSINESS ₹1,399 PLAN • PERMANENT + DAILY) -->
-                <div id="ca-qr-gate-card" class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 rounded-3xl border-2 border-amber-300/90 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-start gap-3 min-w-0">
-                        <span class="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-700 border border-amber-300 flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-qrcode"></i>
-                        </span>
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900">QR Code Gate Attendance</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40 text-[9.5px] font-black uppercase">BUSINESS ₹1,399</span>
-                            </div>
-                            <p id="ca-qr-gate-desc" class="text-[11px] text-slate-600 mt-0.5">फैक्ट्री गेट के लिए Permanent (1-Time Print) या Daily QR Poster खोलें</p>
-                        </div>
-                    </div>
-                    <div id="ca-qr-gate-actions" class="shrink-0">
-                        <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-qrcode text-amber-400"></i> Gate QR Poster खोलें
-                        </button>
-                    </div>
-                </div>
-
                 <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD -->
                 <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-4 sm:p-5 shadow-lg space-y-3">
                     <div class="flex items-center justify-between gap-2">
@@ -1103,9 +968,6 @@
                 <!-- TAB 1: ATTENDANCE & OT -->
                 <div id="ca-content-attendance" class="ca-tab-content fade-in">
                     <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-6 border-b border-indigo-500/20">
-                        <div class="pointer-events-none absolute -top-16 -right-12 w-44 h-44 rounded-full bg-indigo-500/20 blur-2xl"></div>
-                        <div class="pointer-events-none absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl"></div>
-
                         <div class="relative space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5 min-w-0">
@@ -1170,6 +1032,27 @@
                                     <span class="truncate" data-i18n="btn_add_worker">नया Worker जोड़ें</span>
                                 </button>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- QR CODE GATE ATTENDANCE BANNER RIGHT ABOVE WORKERS LIST -->
+                    <div id="ca-qr-gate-card" class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 border-b-2 border-amber-300/90 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-2xl bg-amber-400/25 text-amber-800 border border-amber-300 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900">QR Code Gate Attendance</h3>
+                                    <span class="px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40 text-[9.5px] font-black uppercase">BUSINESS ₹1,399</span>
+                                </div>
+                                <p id="ca-qr-gate-desc" class="text-[11px] text-slate-600 mt-0.5">फैक्ट्री गेट के लिए Permanent (1-Time Print) या Daily QR Poster खोलें</p>
+                            </div>
+                        </div>
+                        <div id="ca-qr-gate-actions" class="shrink-0">
+                            <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-qrcode text-amber-400"></i> Gate QR Poster खोलें
+                            </button>
                         </div>
                     </div>
 
@@ -1249,7 +1132,6 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5 sm:gap-4 items-stretch">
-                            <!-- GROWTH PLAN CARD (₹999) -->
                             <div class="relative rounded-2xl sm:rounded-3xl bg-white border-2 border-indigo-500 p-3 sm:p-5 shadow-lg flex flex-col justify-between space-y-3">
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
@@ -1285,10 +1167,6 @@
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
-                                            <span><strong>WhatsApp पर डायरेक्ट</strong> हाज़िरी व Slip शेयर</span>
-                                        </li>
-                                        <li class="flex items-start gap-1.5">
-                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
                                             <span><strong>Cloud Backup</strong> व Safe Restore सुरक्षा</span>
                                         </li>
                                     </ul>
@@ -1300,7 +1178,6 @@
                                 </button>
                             </div>
 
-                            <!-- BUSINESS PLAN CARD (₹1,399) -->
                             <div class="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950 text-white border-2 border-amber-400/60 p-3 sm:p-5 shadow-xl flex flex-col justify-between space-y-3">
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
@@ -1333,10 +1210,6 @@
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
                                             <span><strong>Unlimited Cloud Vault</strong> व 1-Click Restore</span>
-                                        </li>
-                                        <li class="flex items-start gap-1.5">
-                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
-                                            <span><strong>Worker App + Digital ID</strong> (1,000 स्टाफ)</span>
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
@@ -1496,7 +1369,7 @@
         <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(6,78,59,0.25)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/80x80/059669/ffffff?text=STAFF';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-white">
+                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-emerald-600">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-check"></i>
                     </span>
@@ -1580,8 +1453,8 @@
                     </div>
                 </div>
 
-                <!-- WORKER QR GATE SCAN BANNER (VISIBLE FOR BUSINESS ₹1,399 COMPANIES) -->
-                <div id="w-qr-scan-banner" class="hidden rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-400 p-4 shadow-sm flex items-center justify-between gap-3">
+                <!-- WORKER QR GATE SCANNER CARD (BELOW WORKER PROFILE CARD) -->
+                <div id="w-qr-scan-banner" class="hidden rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-400 p-4 shadow-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <span class="inline-block text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">GATE QR ATTENDANCE</span>
                         <h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1">Gate QR Scan से आज की हाज़िरी लगाएं</h3>
@@ -1706,9 +1579,9 @@
                         <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
                             <i class="fa-solid fa-calendar-days text-emerald-600"></i> <span data-i18n="w_history_title">मासिक हाज़िरी और ओवरटाइम</span>
                         </h3>
-                        <div class="grid grid-cols-2 gap-2">
-                            <input type="month" id="wd-att-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full min-w-0 bg-indigo-50/70 border border-indigo-200 rounded-xl px-2.5 py-2 text-xs font-extrabold text-indigo-700 focus:outline-none">
-                            <select id="wd-att-filter" onchange="renderWorkerDashboard()" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700 focus:outline-none">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="month" id="wd-att-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full min-w-0 bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-2.5 text-xs font-extrabold text-indigo-700 focus:outline-none">
+                            <select id="wd-att-filter" onchange="renderWorkerDashboard()" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none">
                                 <option value="ALL" data-i18n="w_filter_all">सभी दिन</option>
                                 <option value="Present">✅ Present</option>
                                 <option value="Absent">❌ Absent</option>
@@ -2575,7 +2448,6 @@
         }
 
         const today = getToday();
-        const yesterday = getPlusDays(-1);
 
         const PLANS = {
             Starter: { price: 499, limit: 25, allFeatures: false, qrGate: false },
@@ -2661,10 +2533,50 @@
             } catch (e) {}
         }
 
-        function fetchWithTimeout(url, ms = 3000) {
-            const ctrl = new AbortController();
-            const tid = setTimeout(() => ctrl.abort(), ms);
-            return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(tid));
+        async function fetchWithTimeout(url, timeoutMs = 3000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timer);
+                return res;
+            } catch (e) {
+                clearTimeout(timer);
+                throw e;
+            }
+        }
+
+        async function fetchSingleWorkerFast(workerIdUpper) {
+            const baseRest = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
+            try {
+                const res = await fetchWithTimeout(`${baseRest}/wt_workers/${encodeURIComponent(workerIdUpper)}`, 2500);
+                if (res.ok) {
+                    const doc = await res.json();
+                    const f = doc.fields || {};
+                    const docId = f.id?.stringValue || doc.name.split('/').pop();
+                    if (docId) {
+                        const w = {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            name: f.name?.stringValue || '',
+                            dept: f.dept?.stringValue || '',
+                            role: f.role?.stringValue || '',
+                            phone: f.phone?.stringValue || '',
+                            wageType: f.wageType?.stringValue || 'daily',
+                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
+                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
+                            password: f.password?.stringValue || '1234',
+                            photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
+                        };
+                        const idx = db.workers.findIndex(x => String(x.id).toUpperCase() === docId.toUpperCase());
+                        if (idx !== -1) db.workers[idx] = w;
+                        else db.workers.push(w);
+                        saveLocalCacheSnapshot();
+                        return w;
+                    }
+                }
+            } catch (e) {}
+            return null;
         }
 
         async function forceSyncAllCloudData(showMsg = false) {
@@ -3531,15 +3443,6 @@
             }
         }
 
-        function exitSharedPortalMode() {
-            sharedPortalMode = null;
-            isCompanyAdminLoggedIn = false;
-            loggedInWorkerId = null;
-            document.getElementById('demo-top-bar').classList.remove('hidden');
-            document.getElementById('shared-link-banner').classList.add('hidden');
-            switchRole('company_admin');
-        }
-
         function isOwnerEntryAllowed() {
             const params = new URLSearchParams(window.location.search);
             const appParam = params.get('app');
@@ -4044,7 +3947,6 @@
                                 </div>
                             </div>
 
-                            <!-- Premium Full-Width Plan & Expiry Control Card -->
                             <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-3.5 text-white shadow-md border border-indigo-400/25 space-y-2.5">
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
@@ -4437,11 +4339,6 @@
             ).join('');
         }
 
-        function switchCompany(compId) {
-            activeCompanyId = compId;
-            renderCompanyAdmin();
-        }
-
         function getWageTypeLabel(wageType) {
             if (wageType === 'monthly') return 'Monthly 26d';
             if (wageType === 'fixed_calendar') return 'Fixed Monthly';
@@ -4506,7 +4403,7 @@
                 grossPay = Math.round((payableDays * effectiveDailyRate) + (monthOT * otRate));
                 rateSummaryText = `₹${baseRate.toLocaleString('en-IN')}/माह (Fixed) + ₹${otRate}/hr`;
             } else if (wageType === 'piece') {
-                grossPay = Math.round((monthOT * baseRate) + (effectiveDays * 0));
+                grossPay = Math.round((monthOT * baseRate));
                 rateSummaryText = `₹${baseRate}/पीस (${monthOT} पीस)`;
             } else {
                 effectiveDailyRate = baseRate;
@@ -4739,7 +4636,7 @@
 
             document.getElementById('ca-company-logo').innerText = comp.name.charAt(0).toUpperCase();
             document.getElementById('ca-company-name').innerText = comp.name;
-            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan} Plan (${compWorkers.length}/${planInfo.limit} Workers)`;
+            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()} • ${compWorkers.length}/${planInfo.limit}`;
 
             const expDateText = document.getElementById('ca-expiry-date-text');
             if (expDateText) {
@@ -4866,10 +4763,10 @@
             if (qrDesc && qrActions) {
                 if (planInfo && planInfo.qrGate) {
                     qrDesc.innerText = 'फैक्ट्री गेट के लिए Permanent (1-Time Print) या Daily QR Poster खोलें';
-                    qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Gate QR Poster खोलें</button>`;
+                    qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Gate QR Poster खोलें</button>`;
                 } else {
                     qrDesc.innerText = 'यह फीचर केवल Business (₹1,399/माह • 1,000 Workers) प्लान में उपलब्ध है';
-                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2.5 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp"></i> ₹1,399 Upgrade</button>`;
+                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp"></i> ₹1,399 Upgrade</button>`;
                 }
             }
 
@@ -6089,31 +5986,8 @@
             if (!worker) {
                 const btn = document.getElementById('w-login-submit-btn');
                 if (btn) btn.disabled = true;
-                try {
-                    const singleRes = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers/${encodeURIComponent(idUpper)}`, 2500);
-                    if (singleRes.ok) {
-                        const doc = await singleRes.json();
-                        const f = doc.fields || {};
-                        const fastW = {
-                            id: f.id?.stringValue || idUpper,
-                            companyId: f.companyId?.stringValue || '',
-                            name: f.name?.stringValue || '',
-                            dept: f.dept?.stringValue || '',
-                            role: f.role?.stringValue || '',
-                            phone: f.phone?.stringValue || '',
-                            wageType: f.wageType?.stringValue || 'daily',
-                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
-                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
-                            password: f.password?.stringValue || '1234',
-                            photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
-                        };
-                        const idx = db.workers.findIndex(x => String(x.id).toUpperCase() === fastW.id.toUpperCase());
-                        if (idx !== -1) db.workers[idx] = fastW;
-                        else db.workers.push(fastW);
-                        saveLocalCacheSnapshot();
-                        worker = findMatchingWorker();
-                    }
-                } catch (e) {}
+                await fetchSingleWorkerFast(idUpper);
+                worker = findMatchingWorker();
                 if (!worker) {
                     await forceSyncAllCloudData(false);
                     worker = findMatchingWorker();
@@ -6849,7 +6723,6 @@
                         await firestore.collection('wt_workers').doc(w.id).set(w, { merge: true }).catch(() => {});
                     }
                 }
-                saveLocalCacheSnapshot();
                 renderSuperAdmin();
                 updateCompanySelector();
                 renderCompanyAdmin();
@@ -6874,7 +6747,6 @@
                         await firestore.collection('wt_workers').doc(w.id).set(w, { merge: true }).catch(() => {});
                     }
                 }
-                saveLocalCacheSnapshot();
                 addAuditLog(`Admin ने कंपनी बैकअप (${snap.timestampLabel || 'Snapshot'}) से डेटा Restore किया`);
                 renderCompanyAdmin();
                 showToast('कंपनी डेटा सफलतापूर्वक Restore हो गया!');
@@ -7212,11 +7084,7 @@
         }
 
         window.onload = function() {
-            const splash = document.getElementById('wt-instant-splash');
-            if (splash) {
-                splash.classList.add('wt-splash-hide');
-            }
-
+            // 0ms Instant UI Render
             hydrateFromLocalCache();
             updateCompanySelector();
             handleInitialUrlRoute();
@@ -7224,14 +7092,11 @@
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
-            // Run cloud sync completely in the background so the APK opens in 0ms
-            setTimeout(() => {
-                setupFirestoreRealtimeSync();
-                forceSyncAllCloudData(false);
-                if (isSuperAdminUnlocked) {
-                    fetchDemoLeadsNow(false);
-                }
-            }, 50);
+            // Non-Blocking Background Cloud Sync
+            setupFirestoreRealtimeSync();
+            forceSyncAllCloudData(false);
+            fetchDemoLeadsNow(false);
+            loadCloudBackupsList(false);
         };
     </script>
 </body>
