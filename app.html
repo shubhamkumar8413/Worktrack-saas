@@ -698,6 +698,51 @@
                     </div>
                 </div>
 
+                <!-- MASTER CLOUD BACKUP & VAULT (OWNER) -->
+                <div class="bg-white rounded-3xl border-2 border-indigo-200/90 p-5 shadow-md space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg border border-indigo-200 shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-sm font-black text-slate-900">Master SaaS Cloud Backup & Vault</h3>
+                                <p class="text-[11px] text-slate-500">सभी कंपनियों, वर्कर्स, हाज़िरी और सैलरी का सुरक्षित क्लाउड बैकअप व 1-Click Restore</p>
+                            </div>
+                        </div>
+                        <span id="sa-last-backup-badge" class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                            Ready
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="createMasterCloudBackup()" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white py-3 px-3.5 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Cloud Snapshot लें
+                        </button>
+                        <button type="button" onclick="downloadMasterBackupJSON()" class="bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700 py-3 px-3.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download Backup (.json)
+                        </button>
+                        <label class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 py-3 px-3.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-file-arrow-up text-amber-600"></i> Restore from File
+                            <input type="file" accept=".json,application/json" onchange="handleRestoreMasterFile(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="pt-1">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                                <i class="fa-solid fa-vault text-indigo-500 mr-1"></i> सुरक्षित Cloud Backup History (Vault)
+                            </span>
+                            <button type="button" onclick="loadCloudBackupsList()" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">
+                                <i class="fa-solid fa-rotate mr-0.5"></i> Refresh
+                            </button>
+                        </div>
+                        <div id="sa-cloud-backups-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                            <p class="text-xs text-slate-400 text-center py-3">अभी कोई Cloud Snapshot सेव नहीं है। ऊपर "Cloud Snapshot लें" दबाएं।</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                         <i class="fa-brands fa-android text-emerald-600 text-base"></i> तीनों समर्पित Android Apps (APK Links)
@@ -1055,6 +1100,47 @@
                             <div class="text-[10px] text-slate-400">+91 6200889059</div>
                         </div>
                     </a>
+                </div>
+
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD -->
+                <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-4 sm:p-5 shadow-lg space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-500/25 border border-indigo-400/35 text-indigo-300 flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-cloud-shield"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-white truncate">कंपनी Cloud Backup & Safe Restore</h3>
+                                <p class="text-[10.5px] text-indigo-200/80 truncate">अपनी कंपनी के सभी वर्कर्स, हाज़िरी और खर्ची का सुरक्षित बैकअप रखें</p>
+                            </div>
+                        </div>
+                        <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0">
+                            Protected
+                        </span>
+                    </div>
+
+                    <!-- Starter Plan Lock Banner -->
+                    <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-400/15 border border-amber-400/35 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="text-[11px] text-amber-100 leading-snug">
+                            <strong class="text-amber-300 block"><i class="fa-solid fa-crown mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
+                            Starter (₹499) प्लान में Cloud Backup व 1-Click Restore लॉक है। डेटा सुरक्षा के लिए प्लान अपग्रेड करें।
+                        </div>
+                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 text-[11px] font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp"></i> Upgrade करें
+                        </button>
+                    </div>
+
+                    <div id="ca-backup-actions-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="createCompanyCloudBackup()" class="bg-indigo-500 hover:bg-indigo-400 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Cloud Backup
+                        </button>
+                        <button type="button" onclick="downloadCompanyBackupJSON()" class="bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> Download Backup
+                        </button>
+                        <button type="button" onclick="openCompanyBackupModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Backups / Restore
+                        </button>
+                    </div>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
@@ -2201,6 +2287,51 @@
         </div>
     </div>
 
+    <!-- COMPANY CLOUD BACKUP & RESTORE MODAL -->
+    <div id="modal-company-backups" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl fade-in max-h-[88vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm border border-indigo-100">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">कंपनी Cloud Backup Vault</h3>
+                        <p class="text-[11px] text-slate-500">केवल आपकी कंपनी के सुरक्षित बैकअप और 1-Click Restore</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-company-backups')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" onclick="createCompanyCloudBackup(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> नया Snapshot लें
+                </button>
+                <label class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-arrow-up text-amber-600"></i> फ़ाइल से Restore करें
+                    <input type="file" accept=".json,application/json" onchange="handleRestoreCompanyFile(event)" class="hidden">
+                </label>
+            </div>
+
+            <div id="ca-cloud-backups-list" class="mt-3.5 space-y-2.5 overflow-y-auto flex-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- RESTORE CONFIRMATION MODAL (NO NATIVE CONFIRM()) -->
+    <div id="modal-confirm-restore" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mx-auto mb-3 border border-amber-200">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">बैकअप डेटा Restore करें?</h3>
+            <p id="confirm-restore-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
+            <div class="flex items-center gap-2.5 mt-5">
+                <button type="button" onclick="closeModal('modal-confirm-restore')" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">रद्द करें</button>
+                <button type="button" onclick="executePendingBackupRestore()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition cursor-pointer">हाँ, Restore करें</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ==========================================
         // SECURITY & ANTI-BOT HARDENING LAYER
@@ -2319,7 +2450,7 @@
         const PLANS = {
             Starter: { price: 499, limit: 25, allFeatures: false },
             Growth: { price: 999, limit: 100, allFeatures: true },
-            Business: { price: 1399, limit: 500, allFeatures: true }
+            Business: { price: 1399, limit: 1000, allFeatures: true }
         };
 
         let superAdminPassword = localStorage.getItem('wt_sa_pass') || 'admin@1234';
@@ -3585,6 +3716,9 @@
             if (typeof renderDemoLeadsList === 'function') {
                 renderDemoLeadsList();
             }
+            if (typeof renderSaCloudBackupsList === 'function') {
+                renderSaCloudBackupsList();
+            }
 
             const totalCompanies = db.companies.length;
             const totalWorkers = db.workers.length;
@@ -4614,247 +4748,20 @@
             document.getElementById('payroll-plan-lock').classList.toggle('hidden', isFullPlan);
             document.getElementById('payroll-main-area').classList.toggle('hidden', !isFullPlan);
 
-            const advSelect = document.getElementById('adv-worker-select');
-            if (advSelect) {
-                advSelect.innerHTML = tenantWorkers.map(w => `<option value="${w.id}">${sanitizeInput(w.name)} (${w.id})</option>`).join('');
+            const backupPlanLock = document.getElementById('ca-backup-plan-lock');
+            const backupActionsGrid = document.getElementById('ca-backup-actions-grid');
+            const backupStatusPill = document.getElementById('ca-backup-status-pill');
+            if (backupPlanLock && backupActionsGrid) {
+                backupPlanLock.classList.toggle('hidden', isFullPlan);
+                backupActionsGrid.classList.toggle('hidden', !isFullPlan);
             }
-
-            const payrollTable = document.getElementById('ca-payroll-table');
-            const payrollCards = document.getElementById('ca-payroll-cards');
-            const selectedMonth = document.getElementById('ca-month-picker').value || today.slice(0, 7);
-
-            let totalMonthNetSalary = 0;
-            let totalMonthAdvance = 0;
-
-            if (payrollTable) payrollTable.innerHTML = '';
-            if (payrollCards) payrollCards.innerHTML = '';
-
-            if (tenantWorkers.length === 0 && payrollCards) {
-                payrollCards.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">इस कंपनी में अभी कोई वर्कर नहीं है।</div>`;
-            }
-
-            tenantWorkers.forEach(w => {
-                const safeWName = sanitizeInput(w.name);
-                const payCalc = calculateWorkerMonthlyPay(activeCompanyId, w, selectedMonth);
-                const { mPresent, mOt, mPieces, grossPay, rateSubLabel, attSummaryLabel, slipRateNote } = payCalc;
-
-                const advStats = getWorkerAdvanceStats(activeCompanyId, w.id, selectedMonth);
-                const mDeducted = advStats.monthDeducted;
-                const remainingAdvance = advStats.remaining;
-
-                const netPay = grossPay - mDeducted;
-
-                totalMonthAdvance += advStats.monthGiven;
-                totalMonthNetSalary += netPay;
-
-                if (payrollTable && isFullPlan) {
-                    const netBadgeClass = netPay < 0 ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200';
-                    const remBadgeClass = remainingAdvance > 0 ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-slate-500 bg-slate-50 border-slate-200';
-                    const slipMsg = `*${comp.name} - Salary Slip (${selectedMonth})*\nवर्कर: ${w.name} (${w.id})\n${slipRateNote}\nकुल कमाई: ₹${grossPay}\nइस माह किस्त कटौती: -₹${mDeducted}\n*नेट देय सैलरी: ₹${netPay}*\n----------------\nकुल एडवांस: ₹${advStats.totalGiven} | कुल जमा: ₹${advStats.totalDeducted}\n*बकाया एडवांस शेष: ₹${remainingAdvance}*`;
-
-                    payrollTable.innerHTML += `
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="py-3.5 px-5 whitespace-nowrap">
-                                <div class="flex items-center gap-3">
-                                    <img src="${w.photo}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">
-                                    <div>
-                                        <div class="font-bold text-slate-800">${safeWName}</div>
-                                        <div class="text-[11px] text-slate-400">${rateSubLabel}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="py-3.5 px-5 text-xs font-semibold text-slate-700 whitespace-nowrap">${attSummaryLabel}</td>
-                            <td class="py-3.5 px-5 text-xs font-bold text-slate-800 whitespace-nowrap">₹${grossPay.toLocaleString('en-IN')}</td>
-                            <td class="py-3.5 px-5 text-xs font-bold text-rose-600 whitespace-nowrap">- ₹${mDeducted.toLocaleString('en-IN')}</td>
-                            <td class="py-3.5 px-5 whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${remBadgeClass}">₹${remainingAdvance.toLocaleString('en-IN')}</span>
-                            </td>
-                            <td class="py-3.5 px-5 whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${netBadgeClass}">₹${netPay.toLocaleString('en-IN')}</span>
-                            </td>
-                            <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1">
-                                <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-                                    <i class="fa-solid fa-scissors"></i> ${t('btn_deduct_inst')}
-                                </button>
-                                <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer" title="Official PDF Salary Slip">
-                                    <i class="fa-solid fa-file-pdf"></i> PDF
-                                </button>
-                                <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-sm transition">
-                                    <i class="fa-brands fa-whatsapp"></i> Slip
-                                </a>
-                            </td>
-                        </tr>
-                    `;
-
-                    if (payrollCards) {
-                        payrollCards.innerHTML += `
-                            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
-                                <div class="pb-2.5 border-b border-slate-100 space-y-2.5">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <img src="${w.photo}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0">
-                                        <div class="min-w-0 flex-1">
-                                            <div class="font-extrabold text-slate-900 text-sm truncate">${safeWName}</div>
-                                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">${rateSubLabel}</div>
-                                        </div>
-                                    </div>
-                                    <div class="grid grid-cols-3 gap-1.5">
-                                        <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="justify-center inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold px-2 py-2 rounded-xl transition whitespace-nowrap">
-                                            <i class="fa-solid fa-scissors"></i> ${t('btn_deduct_inst')}
-                                        </button>
-                                        <button type="button" onclick="openOfficialSalarySlipModal('${w.id}')" class="justify-center inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold px-2 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">
-                                            <i class="fa-solid fa-file-pdf"></i> PDF
-                                        </button>
-                                        <a href="https://wa.me/91${w.phone}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" class="justify-center inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold px-2 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
-                                            <i class="fa-brands fa-whatsapp text-sm"></i> Slip
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
-                                        <span class="text-[10px] font-semibold text-slate-400 block">${t('card_gross')}</span>
-                                        <span class="text-xs font-bold text-slate-800 mt-0.5 block">₹${grossPay.toLocaleString('en-IN')}</span>
-                                    </div>
-                                    <div class="bg-rose-50/70 rounded-xl p-2 border border-rose-100">
-                                        <span class="text-[10px] font-semibold text-rose-500 block">${t('card_month_inst')}</span>
-                                        <span class="text-xs font-bold text-rose-600 mt-0.5 block">- ₹${mDeducted.toLocaleString('en-IN')}</span>
-                                    </div>
-                                    <div class="bg-amber-50/80 rounded-xl p-2 border border-amber-200/80">
-                                        <span class="text-[10px] font-semibold text-amber-700 block">${t('card_rem_adv')}</span>
-                                        <span class="text-xs font-extrabold text-amber-800 mt-0.5 block">₹${remainingAdvance.toLocaleString('en-IN')}</span>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                                    <span class="text-xs font-semibold text-slate-500">${t('card_net_sal')} (${selectedMonth}):</span>
-                                    <span class="px-3 py-1 rounded-xl border text-sm font-extrabold ${netBadgeClass}">
-                                        ₹${netPay.toLocaleString('en-IN')}
-                                    </span>
-                                </div>
-                            </div>
-                        `;
-                    }
-                }
-            });
-
-            const homeNetEl = document.getElementById('ca-home-net-salary');
-            const homeAdvEl = document.getElementById('ca-home-total-advance');
-            const homeMonthTitleEl = document.getElementById('ca-home-month-summary-title');
-            if (homeNetEl) homeNetEl.innerText = `₹${totalMonthNetSalary.toLocaleString('en-IN')}`;
-            if (homeAdvEl) homeAdvEl.innerText = `₹${totalMonthAdvance.toLocaleString('en-IN')}`;
-            if (homeMonthTitleEl) homeMonthTitleEl.innerText = `${selectedMonth} का सैलरी व खर्ची सारांश`;
-
-            renderCompanyAdminRequestsBadge();
-
-            const auditContainer = document.getElementById('ca-audit-list');
-            const homeRecentEl = document.getElementById('ca-home-recent-activity');
-            const auditCountLabel = document.getElementById('ca-audit-count-label');
-            const auditSearch = (document.getElementById('ca-audit-search')?.value || '').toLowerCase().trim();
-            const compLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
-
-            const classifyAuditLog = (text) => {
-                const lt = (text || '').toLowerCase();
-                if (lt.includes('एडवांस') || lt.includes('खर्ची') || lt.includes('advance') || lt.includes('किस्त')) {
-                    return {
-                        type: 'ADVANCE',
-                        badge: t('audit_badge_adv'),
-                        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
-                        dotClass: 'bg-amber-500 ring-amber-100',
-                        icon: 'fa-hand-holding-dollar text-amber-600',
-                        cardBorder: 'border-amber-200/70 hover:border-amber-300'
-                    };
-                }
-                if (lt.includes('हटाया') || lt.includes('deleted') || lt.includes('delete')) {
-                    return {
-                        type: 'WORKER',
-                        badge: t('audit_badge_del'),
-                        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-                        dotClass: 'bg-rose-500 ring-rose-100',
-                        icon: 'fa-user-minus text-rose-600',
-                        cardBorder: 'border-rose-200/70 hover:border-rose-300'
-                    };
-                }
-                if (lt.includes('नया वर्कर') || lt.includes('जोड़ा गया')) {
-                    return {
-                        type: 'WORKER',
-                        badge: t('audit_badge_add'),
-                        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-                        dotClass: 'bg-indigo-600 ring-indigo-100',
-                        icon: 'fa-user-plus text-indigo-600',
-                        cardBorder: 'border-indigo-200/70 hover:border-indigo-300'
-                    };
-                }
-                return {
-                    type: 'ATTENDANCE',
-                    badge: t('audit_badge_att'),
-                    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                    dotClass: 'bg-emerald-500 ring-emerald-100',
-                    icon: 'fa-calendar-check text-emerald-600',
-                    cardBorder: 'border-slate-200/90 hover:border-indigo-300'
-                };
-            };
-
-            const filteredLogs = compLogs.filter(log => {
-                const meta = classifyAuditLog(log.text);
-                const matchesType = activeAuditFilter === 'ALL' || meta.type === activeAuditFilter;
-                const matchesSearch = !auditSearch || (log.text || '').toLowerCase().includes(auditSearch) || (log.time || '').toLowerCase().includes(auditSearch);
-                return matchesType && matchesSearch;
-            });
-
-            if (auditCountLabel) {
-                auditCountLabel.innerText = `कुल ${filteredLogs.length} गतिविधियाँ दर्ज`;
-            }
-
-            if (filteredLogs.length === 0) {
-                auditContainer.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center -ml-5">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-lg mx-auto mb-2.5">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-                        </div>
-                        <p class="text-xs font-bold text-slate-700">कोई ऑडिट लॉग रिकॉर्ड नहीं मिला</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">चुने गए फ़िल्टर या खोज के अनुसार कोई गतिविधि नहीं है।</p>
-                    </div>
-                `;
-            } else {
-                auditContainer.innerHTML = filteredLogs.map(log => {
-                    const meta = classifyAuditLog(log.text);
-                    return `
-                        <div class="relative bg-white rounded-2xl border ${meta.cardBorder} p-3.5 sm:p-4 shadow-xs transition group">
-                            <span class="absolute -left-[27px] top-4 w-3.5 h-3.5 rounded-full ${meta.dotClass} ring-4 shadow-xs"></span>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}">
-                                    <i class="fa-solid ${meta.icon}"></i> ${meta.badge}
-                                </span>
-                                <span class="text-[11px] font-mono font-semibold text-slate-400 flex items-center gap-1">
-                                    <i class="fa-regular fa-clock text-[10px]"></i> ${sanitizeInput(log.time, 40)}
-                                </span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">${sanitizeInput(log.text, 240)}</p>
-                            <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-                                <span><i class="fa-solid fa-user-shield text-indigo-400 mr-1"></i> Verified Company Admin</span>
-                                <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-0.5"></i> Locked</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (homeRecentEl) {
-                const topLogs = compLogs.slice(0, 2);
-                if (topLogs.length === 0) {
-                    homeRecentEl.innerHTML = `<p class="text-xs text-slate-400 py-1">अभी तक कोई गतिविधि दर्ज नहीं है।</p>`;
+            if (backupStatusPill) {
+                if (isFullPlan) {
+                    backupStatusPill.innerText = comp.plan === 'Business' ? 'Unlimited Vault' : 'Cloud Active';
+                    backupStatusPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0';
                 } else {
-                    homeRecentEl.innerHTML = topLogs.map(log => `
-                        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-                            <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5">
-                                <i class="fa-solid fa-check"></i>
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-slate-700 font-medium leading-snug line-clamp-2">${sanitizeInput(log.text, 240)}</p>
-                                <span class="text-[10px] text-slate-400 mt-0.5 block">${sanitizeInput(log.time, 40)}</span>
-                            </div>
-                        </div>
-                    `).join('');
+                    backupStatusPill.innerText = 'Locked (Starter)';
+                    backupStatusPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 shrink-0';
                 }
             }
         }
@@ -6365,6 +6272,391 @@
             fetchDemoLeadsNow(false);
             setInterval(() => fetchDemoLeadsNow(false), 15000);
         })();
+
+        // ==========================================
+        // CLOUD BACKUP & 1-CLICK RESTORE SYSTEM
+        // ==========================================
+        let wtBackupsCache = [];
+        let pendingRestoreBackupObj = null;
+
+        function getLocalBackupsVault() {
+            try {
+                return JSON.parse(localStorage.getItem('wt_cloud_backups_vault') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalBackupsVault(list) {
+            try {
+                localStorage.setItem('wt_cloud_backups_vault', JSON.stringify(list.slice(0, 25)));
+            } catch (e) {}
+        }
+
+        function mergeBackupsVault(cloudList = []) {
+            const localList = getLocalBackupsVault();
+            const map = new Map();
+            [...wtBackupsCache, ...cloudList, ...localList].forEach(b => {
+                if (b && b.id) map.set(b.id, b);
+            });
+            wtBackupsCache = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            renderSaCloudBackupsList();
+            renderCaCloudBackupsList();
+        }
+
+        async function loadCloudBackupsList(showMsg = false) {
+            if (firestore) {
+                try {
+                    const snap = await firestore.collection('wt_backups').limit(25).get();
+                    const cloudDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    mergeBackupsVault(cloudDocs);
+                    if (showMsg) showToast('Cloud Backup Vault रिफ़्रेश हो गया!');
+                    return;
+                } catch (e) {}
+            }
+            mergeBackupsVault([]);
+            if (showMsg) showToast('लोकल और क्लाउड बैकअप लोड हो गए!');
+        }
+
+        function buildBackupPayload(scope = 'MASTER', companyId = null) {
+            const now = new Date();
+            const label = `${getToday()} (${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+
+            if (scope === 'COMPANY' && companyId) {
+                const comp = db.companies.find(c => c.id === companyId);
+                const workers = db.workers.filter(w => w.companyId === companyId);
+                const attendance = {};
+                Object.keys(db.attendance).forEach(k => {
+                    if (db.attendance[k]?.companyId === companyId) attendance[k] = db.attendance[k];
+                });
+                const advances = db.advances.filter(a => a.companyId === companyId);
+                const requests = db.requests.filter(r => r.companyId === companyId);
+
+                return {
+                    id: `BKP-COMP-${companyId}-${Date.now()}`,
+                    scope: 'COMPANY',
+                    companyId,
+                    companyName: comp ? comp.name : companyId,
+                    createdAt: Date.now(),
+                    createdLabel: label,
+                    summary: `${workers.length} Workers • ${Object.keys(attendance).length} Attendance • ${advances.length} Kharchi`,
+                    data: {
+                        companies: comp ? [comp] : [],
+                        workers,
+                        attendance,
+                        advances,
+                        requests
+                    }
+                };
+            }
+
+            return {
+                id: `BKP-MASTER-${Date.now()}`,
+                scope: 'MASTER',
+                companyId: 'ALL',
+                companyName: 'All SaaS Companies',
+                createdAt: Date.now(),
+                createdLabel: label,
+                summary: `${db.companies.length} Companies • ${db.workers.length} Workers • ${Object.keys(db.attendance).length} Attendance`,
+                data: {
+                    companies: db.companies,
+                    workers: db.workers,
+                    attendance: db.attendance,
+                    advances: db.advances,
+                    requests: db.requests
+                }
+            };
+        }
+
+        async function persistBackupSnapshot(snapshotObj) {
+            const vault = getLocalBackupsVault().filter(b => b.id !== snapshotObj.id);
+            vault.unshift(snapshotObj);
+            saveLocalBackupsVault(vault);
+            mergeBackupsVault([snapshotObj]);
+
+            if (firestore) {
+                try {
+                    const serializedPayload = JSON.stringify(snapshotObj.data);
+                    await firestore.collection('wt_backups').doc(snapshotObj.id).set({
+                        id: snapshotObj.id,
+                        scope: snapshotObj.scope,
+                        companyId: snapshotObj.companyId,
+                        companyName: snapshotObj.companyName,
+                        createdAt: snapshotObj.createdAt,
+                        createdLabel: snapshotObj.createdLabel,
+                        summary: snapshotObj.summary,
+                        payloadJson: serializedPayload
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function createMasterCloudBackup() {
+            if (isRateLimited(1500)) return;
+            const snapObj = buildBackupPayload('MASTER');
+            await persistBackupSnapshot(snapObj);
+            const badge = document.getElementById('sa-last-backup-badge');
+            if (badge) badge.innerText = `Last: ${snapObj.createdLabel}`;
+            showToast('Master Cloud Snapshot सुरक्षित रूप से सेव हो गया!');
+        }
+
+        function downloadMasterBackupJSON() {
+            const snapObj = buildBackupPayload('MASTER');
+            const blob = new Blob([JSON.stringify(snapObj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `WorkTrack_Master_Backup_${getToday()}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            showToast('Master Backup (.json) फ़ाइल डाउनलोड हो गई!');
+        }
+
+        async function createCompanyCloudBackup(insideModal = false) {
+            if (!activeCompanyId || isRateLimited(1500)) return;
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (!PLANS[comp?.plan]?.allFeatures) {
+                showToast('Cloud Backup फीचर Growth (₹999) और Business (₹1,399) प्लान में उपलब्ध है!', true);
+                return;
+            }
+            if (isCompanyAccountLocked(comp)) {
+                showToast('आपका प्लान एक्सपायर या Suspended है! कृपया पहले Renew करें।', true);
+                return;
+            }
+            const snapObj = buildBackupPayload('COMPANY', activeCompanyId);
+            await persistBackupSnapshot(snapObj);
+            const pill = document.getElementById('ca-backup-status-pill');
+            if (pill) pill.innerText = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            if (insideModal) renderCaCloudBackupsList();
+            showToast('आपकी कंपनी का Cloud Backup सेव हो गया!');
+        }
+
+        function downloadCompanyBackupJSON() {
+            if (!activeCompanyId) return;
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (!PLANS[comp?.plan]?.allFeatures) {
+                showToast('Cloud Backup डाउनलोड केवल Growth (₹999) और Business (₹1,399) प्लान में उपलब्ध है!', true);
+                return;
+            }
+            const snapObj = buildBackupPayload('COMPANY', activeCompanyId);
+            const blob = new Blob([JSON.stringify(snapObj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `WorkTrack_${activeCompanyId}_Backup_${getToday()}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            showToast('कंपनी की Backup फ़ाइल (.json) डाउनलोड हो गई!');
+        }
+
+        function openCompanyBackupModal() {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (!PLANS[comp?.plan]?.allFeatures) {
+                showToast('Cloud Backup Vault केवल Growth (₹999) और Business (₹1,399) प्लान में उपलब्ध है!', true);
+                return;
+            }
+            loadCloudBackupsList(false);
+            renderCaCloudBackupsList();
+            openModal('modal-company-backups');
+        }
+
+        function renderSaCloudBackupsList() {
+            const listEl = document.getElementById('sa-cloud-backups-list');
+            if (!listEl) return;
+            const masterList = wtBackupsCache.filter(b => b.scope === 'MASTER');
+            if (masterList.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">अभी कोई Master Cloud Snapshot नहीं है। ऊपर "Cloud Snapshot लें" दबाएं।</p>`;
+                return;
+            }
+            listEl.innerHTML = masterList.map(b => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-slate-900 truncate"><i class="fa-solid fa-database text-indigo-600 mr-1"></i> ${sanitizeInput(b.createdLabel, 40)}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 truncate">${sanitizeInput(b.summary, 100)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="promptRestoreBackupById('${b.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Restore
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCaCloudBackupsList() {
+            const listEl = document.getElementById('ca-cloud-backups-list');
+            if (!listEl || !activeCompanyId) return;
+            const compBackups = wtBackupsCache.filter(b => b.scope === 'COMPANY' && b.companyId === activeCompanyId);
+            if (compBackups.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">अभी आपकी कंपनी का कोई Cloud Backup नहीं है। ऊपर "नया Snapshot लें" पर क्लिक करें।</div>`;
+                return;
+            }
+            listEl.innerHTML = compBackups.map(b => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-slate-900 truncate"><i class="fa-solid fa-cloud-check text-emerald-600 mr-1"></i> ${sanitizeInput(b.createdLabel, 40)}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 truncate">${sanitizeInput(b.summary, 100)}</div>
+                    </div>
+                    <button type="button" onclick="promptRestoreBackupById('${b.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer">
+                        Restore
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function promptRestoreBackupById(backupId) {
+            const b = wtBackupsCache.find(x => x.id === backupId);
+            if (!b) return;
+            let parsedData = b.data;
+            if (!parsedData && b.payloadJson) {
+                try { parsedData = JSON.parse(b.payloadJson); } catch (e) {}
+            }
+            if (!parsedData) {
+                showToast('बैकअप डेटा पढ़ने में त्रुटि!', true);
+                return;
+            }
+            pendingRestoreBackupObj = { ...b, data: parsedData };
+            const descEl = document.getElementById('confirm-restore-desc');
+            if (descEl) {
+                descEl.innerHTML = `क्या आप <strong>${sanitizeInput(b.createdLabel, 40)}</strong> (${sanitizeInput(b.summary, 100)}) का डेटा वापस Restore करना चाहते हैं?`;
+            }
+            openModal('modal-confirm-restore');
+        }
+
+        function handleRestoreMasterFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const obj = JSON.parse(e.target.result);
+                    if (!obj || !obj.data || !Array.isArray(obj.data.workers)) {
+                        showToast('यह सही WorkTrack Master Backup फ़ाइल नहीं है!', true);
+                        return;
+                    }
+                    pendingRestoreBackupObj = obj;
+                    const descEl = document.getElementById('confirm-restore-desc');
+                    if (descEl) {
+                        descEl.innerHTML = `फ़ाइल <strong>${sanitizeInput(file.name, 50)}</strong> (${sanitizeInput(obj.summary || '', 100)}) से पूरा SaaS डेटा Restore करें?`;
+                    }
+                    openModal('modal-confirm-restore');
+                } catch (err) {
+                    showToast('फ़ाइल पढ़ने में त्रुटि! कृपया सही .json फ़ाइल चुनें।', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function handleRestoreCompanyFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const obj = JSON.parse(e.target.result);
+                    if (!obj || !obj.data || !Array.isArray(obj.data.workers)) {
+                        showToast('यह सही Company Backup फ़ाइल नहीं है!', true);
+                        return;
+                    }
+                    if (obj.scope === 'COMPANY' && obj.companyId && obj.companyId !== activeCompanyId) {
+                        showToast('यह बैकअप फ़ाइल किसी दूसरी कंपनी की है! इसे यहाँ Restore नहीं कर सकते।', true);
+                        return;
+                    }
+                    pendingRestoreBackupObj = { ...obj, scope: 'COMPANY', companyId: activeCompanyId };
+                    const descEl = document.getElementById('confirm-restore-desc');
+                    if (descEl) {
+                        descEl.innerHTML = `फ़ाइल <strong>${sanitizeInput(file.name, 50)}</strong> से आपकी कंपनी के वर्कर्स, हाज़िरी और खर्ची Restore करें?`;
+                    }
+                    openModal('modal-confirm-restore');
+                } catch (err) {
+                    showToast('फ़ाइल पढ़ने में त्रुटि!', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function executePendingBackupRestore() {
+            if (!pendingRestoreBackupObj || !pendingRestoreBackupObj.data) {
+                closeModal('modal-confirm-restore');
+                return;
+            }
+            const b = pendingRestoreBackupObj;
+            const d = b.data;
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            try {
+                if (b.scope === 'COMPANY' && b.companyId) {
+                    const cid = b.companyId;
+                    db.workers = db.workers.filter(w => w.companyId !== cid).concat((d.workers || []).map(w => ({ ...w, companyId: cid })));
+                    Object.keys(db.attendance).forEach(k => {
+                        if (db.attendance[k]?.companyId === cid) delete db.attendance[k];
+                    });
+                    Object.keys(d.attendance || {}).forEach(k => {
+                        db.attendance[k] = { ...d.attendance[k], companyId: cid };
+                    });
+                    db.advances = db.advances.filter(a => a.companyId !== cid).concat((d.advances || []).map(a => ({ ...a, companyId: cid })));
+
+                    const logObj = {
+                        companyId: cid,
+                        time: `${getToday()} (${nowTime})`,
+                        text: `Admin ने Cloud Backup (${b.createdLabel || 'File'}) से कंपनी डेटा Restore किया`,
+                        createdAt: Date.now()
+                    };
+                    db.auditLogs.unshift(logObj);
+
+                    if (firestore) {
+                        for (const w of (d.workers || [])) {
+                            await firestore.collection('wt_workers').doc(w.id).set({ ...w, companyId: cid }).catch(() => {});
+                        }
+                        for (const k of Object.keys(d.attendance || {})) {
+                            await firestore.collection('wt_attendance').doc(k).set({ ...d.attendance[k], companyId: cid }).catch(() => {});
+                        }
+                        await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                    }
+                    closeModal('modal-confirm-restore');
+                    closeModal('modal-company-backups');
+                    renderCompanyAdmin();
+                    showToast('कंपनी का डेटा सफलतापूर्वक Restore हो गया!');
+                } else {
+                    if (Array.isArray(d.companies) && d.companies.length > 0) db.companies = d.companies;
+                    if (Array.isArray(d.workers)) db.workers = d.workers;
+                    if (d.attendance && typeof d.attendance === 'object') db.attendance = d.attendance;
+                    if (Array.isArray(d.advances)) db.advances = d.advances;
+
+                    if (firestore) {
+                        for (const c of db.companies) {
+                            await firestore.collection('wt_companies').doc(c.id).set(c).catch(() => {});
+                        }
+                        for (const w of db.workers) {
+                            await firestore.collection('wt_workers').doc(w.id).set(w).catch(() => {});
+                        }
+                        for (const k of Object.keys(db.attendance)) {
+                            await firestore.collection('wt_attendance').doc(k).set(db.attendance[k]).catch(() => {});
+                        }
+                    }
+                    closeModal('modal-confirm-restore');
+                    renderSuperAdmin();
+                    renderCompanyAdmin();
+                    showToast('Master SaaS Backup सफलतापूर्वक Restore हो गया!');
+                }
+            } catch (err) {
+                showToast('Restore करने में त्रुटि!', true);
+            } finally {
+                pendingRestoreBackupObj = null;
+            }
+        }
+
+        if (firestore) {
+            try {
+                firestore.collection('wt_backups').onSnapshot((snap) => {
+                    mergeBackupsVault(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+                }, () => mergeBackupsVault([]));
+            } catch (e) {}
+        } else {
+            mergeBackupsVault([]);
+        }
 
         // Prevent pinch-to-zoom, multi-touch zoom, Ctrl+wheel zoom, and double-tap zoom
         (function lockAppZoom() {
