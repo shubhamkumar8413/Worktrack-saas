@@ -2154,12 +2154,17 @@
 
     <div id="modal-admin-requests" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl fade-in max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
                     <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-bell text-amber-500 mr-1.5"></i>छुट्टी व खर्ची रिक्वेस्ट्स</h3>
                     <p class="text-[11px] text-slate-500">Approve करते ही छुट्टी हाज़िरी में और खर्ची पासबुक में अपने आप जुड़ जाएगी</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-admin-requests')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="fetchCompanyRequestsCloud(true)" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold transition flex items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                    <button type="button" onclick="closeModal('modal-admin-requests')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
             </div>
             <div id="admin-requests-list" class="mt-4 space-y-2.5 overflow-y-auto flex-1 pr-1"></div>
         </div>
@@ -2585,9 +2590,10 @@
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes] = await Promise.all([
+                const [compRes, wrkRes, reqRes] = await Promise.all([
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 3000),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 3000)
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 3000),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 3000).catch(() => null)
                 ]);
 
                 if (compRes.ok) {
@@ -2637,6 +2643,29 @@
                     });
                     if (fetchedWorkers.length > 0) {
                         db.workers = fetchedWorkers;
+                    }
+                }
+
+                if (reqRes && reqRes.ok) {
+                    const rJson = await reqRes.json();
+                    const fetchedReqs = (rJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            workerId: f.workerId?.stringValue || '',
+                            workerName: f.workerName?.stringValue || '',
+                            type: f.type?.stringValue || 'leave',
+                            date: f.date?.stringValue || today,
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 0),
+                            reason: f.reason?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(r => r.id && r.companyId);
+                    if (fetchedReqs.length > 0) {
+                        db.requests = fetchedReqs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     }
                 }
 
@@ -4473,15 +4502,63 @@
         }
 
         function getCompanyPendingRequests(companyId) {
+            const targetCid = String(companyId || '').trim().toLowerCase();
             const map = new Map();
-            getLocalRequestsFallback().filter(r => r.companyId === companyId).forEach(r => map.set(r.id, r));
-            db.requests.filter(r => r.companyId === companyId).forEach(r => map.set(r.id, r));
+            getLocalRequestsFallback()
+                .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
+                .forEach(r => map.set(r.id, r));
+            db.requests
+                .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
+                .forEach(r => map.set(r.id, r));
             return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         }
 
-        function openAdminRequestsModal() {
+        async function fetchCompanyRequestsCloud(showMsg = false) {
+            try {
+                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 3500);
+                if (res.ok) {
+                    const rJson = await res.json();
+                    const fetchedReqs = (rJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            workerId: f.workerId?.stringValue || '',
+                            workerName: f.workerName?.stringValue || '',
+                            type: f.type?.stringValue || 'leave',
+                            date: f.date?.stringValue || today,
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 0),
+                            reason: f.reason?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(r => r.id && r.companyId);
+
+                    const mergedMap = new Map();
+                    db.requests.forEach(r => mergedMap.set(r.id, r));
+                    fetchedReqs.forEach(r => mergedMap.set(r.id, r));
+                    db.requests = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    renderCompanyAdmin();
+                    if (!document.getElementById('modal-admin-requests').classList.contains('hidden')) {
+                        renderAdminRequestsModal();
+                    }
+                    if (loggedInWorkerId) renderWorkerDashboard();
+                    if (showMsg) {
+                        const cnt = getCompanyPendingRequests(activeCompanyId).filter(r => r.status === 'Pending').length;
+                        showToast(`Cloud से अपडेट हो गया (${cnt} Pending रिक्वेस्ट्स)`);
+                    }
+                }
+            } catch (e) {
+                if (showMsg) showToast('नेटवर्क धीमा है, लोकल कैश दिखाया जा रहा है।', true);
+            }
+        }
+
+        async function openAdminRequestsModal() {
             renderAdminRequestsModal();
             openModal('modal-admin-requests');
+            await fetchCompanyRequestsCloud(false);
         }
 
         function renderAdminRequestsModal() {
@@ -4546,6 +4623,15 @@
             if (firestore) {
                 await firestore.collection('wt_requests').doc(reqId).set({ status: decision }, { merge: true }).catch(() => {});
             }
+            fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests/${encodeURIComponent(reqId)}?updateMask.fieldPaths=status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        status: { stringValue: decision }
+                    }
+                })
+            }).catch(() => {});
 
             if (decision === 'Approved') {
                 if (req.type === 'leave') {
@@ -6112,8 +6198,8 @@
             const reqId = `REQ-${Date.now()}`;
             const reqObj = {
                 id: reqId,
-                companyId: worker.companyId,
-                workerId: worker.id,
+                companyId: String(worker.companyId || '').trim(),
+                workerId: String(worker.id || '').trim(),
                 workerName: worker.name,
                 type: reqType,
                 date,
@@ -6131,6 +6217,26 @@
             if (firestore) {
                 await firestore.collection('wt_requests').doc(reqId).set(reqObj).catch(() => {});
             }
+
+            // Direct REST API save fallback so cross-device Admin Panel sees it immediately
+            await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?documentId=${encodeURIComponent(reqId)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        id: { stringValue: reqObj.id },
+                        companyId: { stringValue: reqObj.companyId },
+                        workerId: { stringValue: reqObj.workerId },
+                        workerName: { stringValue: reqObj.workerName },
+                        type: { stringValue: reqObj.type },
+                        date: { stringValue: reqObj.date },
+                        amount: { integerValue: String(Math.round(reqObj.amount || 0)) },
+                        reason: { stringValue: reqObj.reason },
+                        status: { stringValue: 'Pending' },
+                        createdAt: { integerValue: String(reqObj.createdAt) }
+                    }
+                })
+            }).catch(() => {});
 
             closeModal('modal-worker-request');
             renderWorkerDashboard();
