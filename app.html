@@ -4504,20 +4504,57 @@
         function getCompanyPendingRequests(companyId) {
             const targetCid = String(companyId || '').trim().toLowerCase();
             const map = new Map();
+
+            // 1. Parse any mirrored requests embedded in auditLogs (guaranteed cross-device sync)
+            db.auditLogs
+                .filter(l => String(l.companyId || '').trim().toLowerCase() === targetCid && String(l.text || '').includes('[WTREQ:'))
+                .forEach(l => {
+                    try {
+                        const match = String(l.text).match(/\[WTREQ:([^\]]+)\]/);
+                        if (match && match[1]) {
+                            const parsed = JSON.parse(decodeURIComponent(match[1]));
+                            if (parsed && parsed.id) {
+                                const existing = map.get(parsed.id);
+                                if (!existing || (parsed.updatedAt || parsed.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+                                    map.set(parsed.id, parsed);
+                                }
+                            }
+                        }
+                    } catch (e) {}
+                });
+
+            // 2. Local fallback
             getLocalRequestsFallback()
                 .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
-                .forEach(r => map.set(r.id, r));
+                .forEach(r => {
+                    const existing = map.get(r.id);
+                    if (!existing || (r.updatedAt || r.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+                        map.set(r.id, r);
+                    }
+                });
+
+            // 3. Direct wt_requests collection
             db.requests
                 .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
-                .forEach(r => map.set(r.id, r));
+                .forEach(r => {
+                    const existing = map.get(r.id);
+                    if (!existing || (r.updatedAt || r.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+                        map.set(r.id, r);
+                    }
+                });
+
             return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         }
 
         async function fetchCompanyRequestsCloud(showMsg = false) {
             try {
-                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 3500);
-                if (res.ok) {
-                    const rJson = await res.json();
+                const [reqRes, logRes] = await Promise.all([
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 3500).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300', 3500).catch(() => null)
+                ]);
+
+                if (reqRes && reqRes.ok) {
+                    const rJson = await reqRes.json();
                     const fetchedReqs = (rJson.documents || []).map(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
@@ -4531,7 +4568,8 @@
                             amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 0),
                             reason: f.reason?.stringValue || '',
                             status: f.status?.stringValue || 'Pending',
-                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0),
+                            updatedAt: Number(f.updatedAt?.integerValue || f.updatedAt?.doubleValue || 0)
                         };
                     }).filter(r => r.id && r.companyId);
 
@@ -4539,16 +4577,32 @@
                     db.requests.forEach(r => mergedMap.set(r.id, r));
                     fetchedReqs.forEach(r => mergedMap.set(r.id, r));
                     db.requests = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                }
 
-                    renderCompanyAdmin();
-                    if (!document.getElementById('modal-admin-requests').classList.contains('hidden')) {
-                        renderAdminRequestsModal();
+                if (logRes && logRes.ok) {
+                    const lJson = await logRes.json();
+                    const fetchedLogs = (lJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        return {
+                            companyId: f.companyId?.stringValue || '',
+                            time: f.time?.stringValue || '',
+                            text: f.text?.stringValue || '',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(l => l.text);
+                    if (fetchedLogs.length > 0) {
+                        db.auditLogs = fetchedLogs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     }
-                    if (loggedInWorkerId) renderWorkerDashboard();
-                    if (showMsg) {
-                        const cnt = getCompanyPendingRequests(activeCompanyId).filter(r => r.status === 'Pending').length;
-                        showToast(`Cloud से अपडेट हो गया (${cnt} Pending रिक्वेस्ट्स)`);
-                    }
+                }
+
+                renderCompanyAdmin();
+                if (!document.getElementById('modal-admin-requests').classList.contains('hidden')) {
+                    renderAdminRequestsModal();
+                }
+                if (loggedInWorkerId) renderWorkerDashboard();
+                if (showMsg) {
+                    const cnt = getCompanyPendingRequests(activeCompanyId).filter(r => r.status === 'Pending').length;
+                    showToast(`Cloud से अपडेट हो गया (${cnt} Pending रिक्वेस्ट्स)`);
                 }
             } catch (e) {
                 if (showMsg) showToast('नेटवर्क धीमा है, लोकल कैश दिखाया जा रहा है।', true);
@@ -4621,14 +4675,29 @@
             if (dbIdx !== -1) db.requests[dbIdx].status = decision;
 
             if (firestore) {
-                await firestore.collection('wt_requests').doc(reqId).set({ status: decision }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_requests').doc(reqId).set({ status: decision, updatedAt: Date.now() }, { merge: true }).catch(() => {});
             }
-            fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests/${encodeURIComponent(reqId)}?updateMask.fieldPaths=status`, {
-                method: 'PATCH',
+            const updatedReqPayload = { ...req, status: decision, updatedAt: Date.now() };
+            const mirrorTag = `[WTREQ:${encodeURIComponent(JSON.stringify(updatedReqPayload))}]`;
+            const statusLog = {
+                companyId: String(req.companyId || '').trim(),
+                time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
+                text: `Admin ने ${req.workerName} (${req.workerId}) की रिक्वेस्ट ${decision} की ${mirrorTag}`,
+                createdAt: Date.now()
+            };
+            db.auditLogs.unshift(statusLog);
+            if (firestore) {
+                await firestore.collection('wt_audit_logs').add(statusLog).catch(() => {});
+            }
+            fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs`, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     fields: {
-                        status: { stringValue: decision }
+                        companyId: { stringValue: statusLog.companyId },
+                        time: { stringValue: statusLog.time },
+                        text: { stringValue: statusLog.text },
+                        createdAt: { integerValue: String(statusLog.createdAt) }
                     }
                 })
             }).catch(() => {});
@@ -6206,7 +6275,8 @@
                 amount: reqType === 'advance' ? amount : 0,
                 reason,
                 status: 'Pending',
-                createdAt: Date.now()
+                createdAt: Date.now(),
+                updatedAt: Date.now()
             };
 
             const localList = getLocalRequestsFallback();
@@ -6214,29 +6284,54 @@
             saveLocalRequestsFallback(localList);
             db.requests.unshift(reqObj);
 
+            const mirrorTag = `[WTREQ:${encodeURIComponent(JSON.stringify(reqObj))}]`;
+            const reqAuditLog = {
+                companyId: reqObj.companyId,
+                time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
+                text: `📩 ${worker.name} (${worker.id}) ने ${reqType === 'advance' ? 'खर्ची ₹' + amount : 'छुट्टी'} की रिक्वेस्ट भेजी ${mirrorTag}`,
+                createdAt: reqObj.createdAt
+            };
+            db.auditLogs.unshift(reqAuditLog);
+
             if (firestore) {
                 await firestore.collection('wt_requests').doc(reqId).set(reqObj).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(reqAuditLog).catch(() => {});
             }
 
-            // Direct REST API save fallback so cross-device Admin Panel sees it immediately
-            await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?documentId=${encodeURIComponent(reqId)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    fields: {
-                        id: { stringValue: reqObj.id },
-                        companyId: { stringValue: reqObj.companyId },
-                        workerId: { stringValue: reqObj.workerId },
-                        workerName: { stringValue: reqObj.workerName },
-                        type: { stringValue: reqObj.type },
-                        date: { stringValue: reqObj.date },
-                        amount: { integerValue: String(Math.round(reqObj.amount || 0)) },
-                        reason: { stringValue: reqObj.reason },
-                        status: { stringValue: 'Pending' },
-                        createdAt: { integerValue: String(reqObj.createdAt) }
-                    }
-                })
-            }).catch(() => {});
+            // Dual REST API write (wt_requests + wt_audit_logs mirror) so cross-device Admin & other Worker phones always receive it
+            await Promise.all([
+                fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?documentId=${encodeURIComponent(reqId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: reqObj.id },
+                            companyId: { stringValue: reqObj.companyId },
+                            workerId: { stringValue: reqObj.workerId },
+                            workerName: { stringValue: reqObj.workerName },
+                            type: { stringValue: reqObj.type },
+                            date: { stringValue: reqObj.date },
+                            amount: { integerValue: String(Math.round(reqObj.amount || 0)) },
+                            reason: { stringValue: reqObj.reason },
+                            status: { stringValue: 'Pending' },
+                            createdAt: { integerValue: String(reqObj.createdAt) },
+                            updatedAt: { integerValue: String(reqObj.updatedAt) }
+                        }
+                    })
+                }).catch(() => {}),
+                fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: reqAuditLog.companyId },
+                            time: { stringValue: reqAuditLog.time },
+                            text: { stringValue: reqAuditLog.text },
+                            createdAt: { integerValue: String(reqAuditLog.createdAt) }
+                        }
+                    })
+                }).catch(() => {})
+            ]);
 
             closeModal('modal-worker-request');
             renderWorkerDashboard();
@@ -6431,12 +6526,15 @@
                 advListEl.innerHTML = pay.workerAdvs.map(a => {
                     const isDed = a.type === 'DEDUCTED';
                     return `
-                        <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
-                            <div>
-                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
+                        <div class="relative bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs hover:border-indigo-300 transition">
+                            <span class="absolute -left-[27px] top-4 w-3.5 h-3.5 rounded-full ${dotColor} ring-4"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                ${badgeHtml}
+                                <span class="text-[11px] font-mono font-semibold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/70">
+                                    <i class="fa-regular fa-clock mr-1 text-indigo-500"></i>${log.time}
+                                </span>
                             </div>
-                            <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${(log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '')}</p>
                         </div>
                     `;
                 }).join('');
@@ -7201,8 +7299,16 @@
             // Non-Blocking Background Cloud Sync
             setupFirestoreRealtimeSync();
             forceSyncAllCloudData(false);
+            fetchCompanyRequestsCloud(false);
             fetchDemoLeadsNow(false);
             loadCloudBackupsList(false);
+
+            // Auto-sync Leave/Advance Requests across all Admin & Worker devices every 6 seconds
+            setInterval(() => {
+                if (isCompanyAdminLoggedIn || loggedInWorkerId) {
+                    fetchCompanyRequestsCloud(false);
+                }
+            }, 6000);
         };
     </script>
 </body>
