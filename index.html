@@ -3,699 +3,524 @@
 <html lang="hi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-    <title>WorkTrack SaaS — Staff Attendance, Overtime (OT), Kharchi & Payroll App India</title>
-    <meta name="description" content="WorkTrack SaaS: फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स और व्यवसायों के लिए दैनिक हाज़िरी (Attendance), ओवरटाइम (OT), एडवांस/किस्त (Kharchi) पासबुक और PDF Salary Slip का 100% डिजिटल प्लेटफ़ॉर्म।">
-    <meta name="keywords" content="WorkTrack SaaS, Ankit Kumar, Attendance App India, Overtime Tracker, Labour Kharchi App, Factory Payroll Software, Salary Slip Generator, Staff Attendance Register App">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="Ankit Kumar — Founder, WorkTrack SaaS">
-    <link rel="canonical" href="https://worktracksaas.in/">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WorkTrack SaaS">
-    <meta property="og:title" content="WorkTrack SaaS — Smart Attendance, OT & Payroll App">
-    <meta property="og:description" content="कागज़ी रजिस्टर बंद करें! 1-टैप हाज़िरी, ओवरटाइम, खर्ची पासबुक और कंपनी की मुहर वाली PDF Salary Slip बनाएं — ₹499/माह से शुरू।">
-    <meta property="og:url" content="https://worktracksaas.in/">
-    <meta property="og:image" content="https://worktracksaas.in/icon-admin.png">
-
-    <!-- Google Rich Results: SoftwareApplication + FAQPage Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "WorkTrack SaaS",
-          "operatingSystem": "Android, Web",
-          "applicationCategory": "BusinessApplication",
-          "description": "भारत का #1 स्मार्ट स्टाफ हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची पासबुक और PDF Salary Slip ऐप।",
-          "offers": {
-            "@type": "Offer",
-            "price": "499",
-            "priceCurrency": "INR"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "ratingCount": "142"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "WorkTrack SaaS क्या है और यह किसके लिए उपयोगी है?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "WorkTrack SaaS एक डिजिटल हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची/एडवांस पासबुक और ऑटो सैलरी स्लिप प्लेटफ़ॉर्म है। यह फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप, दुकानों और ठेकेदारों के लिए बनाया गया है।"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "क्या इसमें मालिक और वर्कर के लिए अलग-अलग ऐप हैं?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "हाँ! कंपनी मालिक और HR के लिए Company Admin App है जहाँ से हाज़िरी, OT और सैलरी मैनेज होती है, जबकि कर्मचारियों के लिए अलग Worker App है जहाँ वे अपनी हाज़िरी, पासबुक और Digital ID Card देख सकते हैं।"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "WorkTrack में सैलरी और ओवरटाइम (OT) की गणना कैसे होती है?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "WorkTrack में 4 ऑटो सैलरी सिस्टम हैं: दिहाड़ी (Daily Wage), 26-Day Monthly Rule, Sunday Paid Fixed Monthly और प्रति पीस (Piece-Rate)। ऐप अपने आप (हाज़िरी + OT − एडवांस किस्त) का सटीक हिसाब करके PDF और WhatsApp Salary Slip बनाता है।"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "क्या इसे हिंदी, English और गुजराती में चलाया जा सकता है?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "जी हाँ, WorkTrack ऐप में 1-टैप भाषा बदलने की सुविधा है जिससे मालिक और वर्कर इसे हिंदी, English या ગુજરાતી में आसानी से चला सकते हैं।"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "7-Day Free Demo और मासिक प्लान की कीमत क्या है?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "आप बिना किसी एडवांस के 7 दिन का निःशुल्क लाइव डेमो ले सकते हैं। इसके बाद Starter प्लान ₹499/माह (25 Workers), Growth प्लान ₹999/माह (100 Workers) और Business प्लान ₹1,399/माह (500 Workers) उपलब्ध हैं।"
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>WorkTrack — Staff Attendance, OT, Kharchi & Payroll App | worktrackss.in</title>
+    <meta name="description" content="फैक्ट्री, ठेकेदार, शोरूम और MSME के लिए भारत का सबसे आसान Staff Attendance, Overtime (OT), Kharchi/Advance और Auto PDF Salary Slip ऐप। 7-Day Free Demo लें!">
     <link rel="icon" type="image/png" href="icon-admin.png">
-    <link rel="apple-touch-icon" href="icon-admin.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
         body {
-            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-            touch-action: pan-x pan-y;
-            -webkit-text-size-adjust: 100%;
-        }
-        input, select, textarea {
-            font-size: 16px !important;
-        }
-        @media (min-width: 640px) {
-            input, select, textarea {
-                font-size: inherit !important;
-            }
-        }
-        .glass-nav {
-            background: rgba(2, 6, 23, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-        .hero-mesh {
+            font-family: 'Inter', sans-serif;
             background-color: #020617;
-            background-image:
-                radial-gradient(at 15% 15%, rgba(79, 70, 229, 0.35) 0px, transparent 50%),
-                radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.25) 0px, transparent 50%),
-                radial-gradient(at 50% 85%, rgba(59, 130, 246, 0.2) 0px, transparent 55%);
+            color: #f8fafc;
         }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary .faq-chevron { transform: rotate(180deg); }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
     </style>
-    <script>
-        (function() {
-            const s = window.location.search;
-            if (s && (s.includes('app=') || s.includes('portal='))) {
-                window.location.replace('./app.html' + s);
-            }
-        })();
-    </script>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- 1. STICKY HEADER -->
-    <header class="glass-nav text-white sticky top-0 z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <a href="#" class="flex items-center gap-2.5 shrink-0">
-                <div class="relative">
-                    <img src="icon-admin.png" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/34d399?text=WT';" alt="WorkTrack Logo" class="w-9 h-9 rounded-xl object-cover border border-indigo-400/40 shadow-md">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950 absolute -bottom-0.5 -right-0.5"></span>
+    <!-- Top Sticky Navbar -->
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="relative shrink-0">
+                    <img src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl bg-white object-cover ring-2 ring-indigo-400/40">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
                 </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">WorkTrack</span>
-                        <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">SAAS</span>
-                    </div>
-                    <span class="text-[10px] text-slate-400 hidden sm:block leading-none mt-0.5">Attendance, OT & Payroll</span>
+                <div class="flex items-center gap-2">
+                    <span class="font-black text-base sm:text-lg text-white tracking-tight">WorkTrack</span>
+                    <span class="px-2 py-0.5 rounded-md bg-indigo-500/25 border border-indigo-400/35 text-indigo-300 text-[10px] font-black tracking-wider uppercase">SAAS</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
-                <a href="#book-demo-section" class="text-amber-300 hover:text-amber-200 font-bold transition">7-Day Free Demo</a>
-                <a href="#features" class="hover:text-white transition">ऐप फ़ीचर्स</a>
-                <a href="#pricing" class="hover:text-white transition">प्लान्स (₹499 से शुरू)</a>
-                <a href="#faq" class="hover:text-white transition">सवाल-जवाब (FAQ)</a>
-            </nav>
+            <div class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-300">
+                <a href="#features" class="hover:text-white transition">Features</a>
+                <a href="#apps" class="hover:text-white transition">Android Apps</a>
+                <a href="#pricing" class="hover:text-white transition">Pricing (₹499 से शुरू)</a>
+                <a href="#faq" class="hover:text-white transition">FAQ</a>
+                <a href="#demo-form" class="hover:text-amber-300 transition">7-Day Free Demo</a>
+            </div>
 
-            <div class="flex items-center shrink-0">
-                <button type="button" onclick="openDemoModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-black shadow-sm transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <div class="flex items-center gap-2">
+                <a href="#demo-form" class="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-calendar-check"></i>
                     <span>Free Demo</span>
-                </button>
+                </a>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- 2. HERO SECTION -->
-    <section class="hero-mesh text-white pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6 bg-gradient-to-b from-indigo-950/80 via-slate-950 to-emerald-950/35">
+        <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-indigo-600/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-32 right-1/4 w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
             <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-xs font-bold backdrop-blur-sm">
-                    <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🇮🇳 INDIA</span>
-                    <span>भारत का #1 स्मार्ट हाज़िरी, OT और पेरोल ऐप</span>
+                <!-- Cloud Backup Top Pill + India #1 Pill Badge -->
+                <div class="flex flex-col items-center lg:items-start gap-2">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[11px] font-extrabold backdrop-blur-md">
+                        <i class="fa-solid fa-cloud-arrow-up text-sky-400"></i>
+                        <span>☁️ Cloud Backup & 1-Click Restore</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-2 p-1.5 pr-4 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tracking-wide">
+                            🇮🇳 INDIA
+                        </span>
+                        <span class="text-amber-300 text-xs font-extrabold">
+                            भारत का #1 स्मार्ट हाज़िरी, OT और पेरोल ऐप
+                        </span>
+                    </div>
                 </div>
 
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.15] text-white">
-                    कागज़ी रजिस्टर बंद करें — <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">WorkTrack App</span> से पूरी कंपनी डिजिटल चलाएं!
+                <!-- Main Hero Headline -->
+                <h1 class="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight">
+                    कागज़ी रजिस्टर बंद करें — <br>
+                    <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
+                        WorkTrack App
+                    </span> से पूरी <br class="sm:hidden"> कंपनी डिजिटल चलाएं!
                 </h1>
 
-                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                    फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप और व्यवसायों के लिए — कर्मचारियों की <strong>दैनिक हाज़िरी</strong>, <strong>ओवरटाइम (OT)</strong>, <strong>एडवांस/किस्त (खर्ची) पासबुक</strong> और <strong>1-क्लिक WhatsApp Salary Slip</strong> का 100% सुरक्षित क्लाउड प्लेटफ़ॉर्म।
+                <!-- Subtitle -->
+                <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप और व्यवसायों के लिए — कर्मचारियों की <strong class="text-white">दैनिक हाज़िरी, ओवरटाइम (OT), एडवांस/किस्त (खर्ची) पासबुक</strong> और <strong class="text-white">1-क्लिक PDF Salary Slip + Cloud Backup</strong> का 100% सुरक्षित क्लाउड प्लेटफ़ॉर्म।
                 </p>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
-                    <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-xl shadow-amber-950/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                <!-- 3 Stacked Action Buttons (No WhatsApp button here) -->
+                <div class="space-y-3 pt-1 max-w-md mx-auto lg:mx-0">
+                    <a href="#demo-form" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:from-amber-200 hover:to-orange-300 text-slate-950 font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-xl shadow-amber-500/20 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-rocket"></i>
                         <span>7-Day Free Demo बुक करें</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                    <a href="./app.html?app=admin" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/30 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    </a>
+
+                    <a href="index.html?app=admin" class="w-full bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:from-indigo-400 hover:to-blue-500 text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-building-shield"></i>
                         <span>Admin लॉगिन</span>
                     </a>
-                    <a href="./app.html?app=worker" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-400/30 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+
+                    <a href="index.html?app=worker" class="w-full bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-helmet-safety"></i>
                         <span>Worker लॉगिन</span>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-xl mx-auto lg:mx-0">
-                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
-                        <div class="text-xs sm:text-sm font-black text-emerald-300">7 दिन फ्री डेमो</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">बिना किसी कार्ड या एडवांस के</div>
+                <!-- 3 Trust Cards -->
+                <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-lg mx-auto lg:mx-0 text-left">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-xs sm:text-sm font-black text-emerald-400">7 दिन फ्री डेमो</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">बिना किसी कार्ड या एडवांस के</div>
                     </div>
-                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
                         <div class="text-xs sm:text-sm font-black text-amber-300">₹499 / माह से</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">पूरी कंपनी के लिए किफ़ायती</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">पूरी कंपनी के लिए किफ़ायती</div>
                     </div>
-                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-left">
-                        <div class="text-xs sm:text-sm font-black text-sky-300">24x7 हिंदी सपोर्ट</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5">फ़ोन व WhatsApp सहायता</div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-xs sm:text-sm font-black text-sky-400">24×7 हिंदी सपोर्ट</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">फ़ोन व WhatsApp सहायता</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right 7-Day Free Demo Form Card -->
-            <div id="book-demo-section" class="lg:col-span-5">
-                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-7 border-2 border-amber-400/70 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                            <i class="fa-solid fa-gift text-amber-600"></i> 7-DAY FREE TRIAL & DEMO
+            <!-- Live 7-Day Free Demo Lead Form (Anti-Bot Protected) -->
+            <div id="demo-form" class="lg:col-span-5">
+                <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-2xl border border-indigo-400/30 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold">
+                            🎁 NO CREDIT CARD REQUIRED
                         </span>
-                        <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Instant Callback
+                        <span class="text-[11px] font-bold text-slate-400 flex items-center gap-1">
+                            <i class="fa-solid fa-lock text-emerald-400"></i> Anti-Bot Protected
                         </span>
                     </div>
+                    <h2 class="text-xl font-black text-white">अपना 7-Day Free Demo शुरू करें</h2>
+                    <p class="text-xs text-slate-300 mt-1 mb-5">फॉर्म भरें — हमारी टीम 10 मिनट में आपकी कंपनी का Admin व Worker ऐप एक्टिव कर देगी।</p>
 
-                    <h2 class="text-lg sm:text-xl font-black text-slate-950 leading-snug">
-                        7 दिन का निःशुल्क डेमो बुक करें
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-1">
-                        अपनी बेसिक जानकारी भरें — हमारी टीम आपसे संपर्क करके आपकी कंपनी का <strong>7-दिन का लाइव डेमो अकाउंट</strong> तुरंत चालू कर देगी।
-                    </p>
+                    <form onsubmit="submitLandingDemoLead(event)" class="space-y-3.5">
+                        <!-- Invisible Anti-Bot Honeypot Trap -->
+                        <input type="text" id="lead-hp-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
-                    <form id="hero-demo-form" onsubmit="submitDemoRequest(event, 'hero')" class="mt-4 space-y-3">
                         <div>
-                            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">आपका नाम (Owner / HR Name) *</label>
-                            <div class="relative">
-                                <span class="absolute left-3.5 top-2.5 text-slate-400 text-xs"><i class="fa-solid fa-user"></i></span>
-                                <input type="text" id="hero-demo-name" required placeholder="उदा. राजेश शर्मा" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">आपका नाम (Your Name)</label>
+                            <input type="text" id="lead-name" required placeholder="उदा. राजेश पटेल / सुरेश शर्मा" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कंपनी / फ़ैक्ट्री / साइट का नाम *</label>
-                            <div class="relative">
-                                <span class="absolute left-3.5 top-2.5 text-slate-400 text-xs"><i class="fa-solid fa-building"></i></span>
-                                <input type="text" id="hero-demo-company" required placeholder="उदा. Sharma Engineering Works" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">कंपनी / फैक्ट्री का नाम</label>
+                            <input type="text" id="lead-company" required placeholder="उदा. Apex Engineering Works" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-extrabold text-slate-700 mb-1">मोबाइल / WhatsApp नंबर *</label>
-                                <div class="relative">
-                                    <span class="absolute left-3 top-2.5 text-emerald-600 text-xs font-bold">+91</span>
-                                    <input type="tel" id="hero-demo-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 text-xs sm:text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
+                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">मोबाइल / WhatsApp (10 अंक)</label>
+                                <input type="tel" id="lead-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कुल वर्कर्स (Staff Size) *</label>
-                                <select id="hero-demo-workers" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <option value="1-25 Workers (Starter)">1 – 25 Workers</option>
-                                    <option value="25-100 Workers (Growth)" selected>25 – 100 Workers</option>
-                                    <option value="100-500 Workers (Business)">100 – 500 Workers</option>
-                                    <option value="500+ Workers">500+ Workers</option>
+                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">कुल वर्कर्स (Staff)</label>
+                                <select id="lead-workers" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                    <option value="1-25 Workers">1 - 25 Workers</option>
+                                    <option value="25-100 Workers" selected>25 - 100 Workers</option>
+                                    <option value="100-500 Workers">100 - 500 Workers</option>
+                                    <option value="500-1000 Workers">500 - 1,000 Workers</option>
                                 </select>
                             </div>
                         </div>
 
-                        <button type="submit" id="hero-demo-submit-btn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>7-Day Free Demo रिक्वेस्ट भेजें</span>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">शहर / राज्य (City)</label>
+                            <input type="text" id="lead-city" placeholder="उदा. सूरत, अहमदाबाद, राजकोट, वापी..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        </div>
+
+                        <button type="submit" id="lead-submit-btn" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i> <span>अभी 7-Day Free Demo एक्टिव करें</span>
                         </button>
                     </form>
 
-                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                        <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> 100% सुरक्षित जानकारी</span>
-                        <span class="font-bold text-slate-700">15-Min Live Walkthrough</span>
+                    <div id="lead-success-msg" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold text-center">
+                        ✅ धन्यवाद! आपका 7-Day Free Demo अनुरोध सफलतापूर्वक दर्ज हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. FEATURES SECTION -->
-    <section id="features" class="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">
-                COMPLETE WORKFORCE SUITE
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                हर छोटे-बड़े व्यवसाय के लिए शक्तिशाली फ़ीचर्स
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2.5">
-                कंपनी मालिक के लिए पूरा नियंत्रण और कर्मचारियों के लिए 100% पारदर्शी रिकॉर्ड — दोनों अलग-अलग ऐप्स में।
-            </p>
-        </div>
+    <!-- Core Features Grid -->
+    <section id="features" class="py-16 px-4 sm:px-6 bg-slate-900/60 border-y border-white/10">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">ALL-IN-ONE WORKFORCE SUITE</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">हर फैक्ट्री और बिज़नेस की ज़रूरत के फीचर्स</h2>
+            </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-3xl border border-indigo-200/80 shadow-lg p-6 sm:p-8 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <div class="flex items-center gap-3">
-                        <span class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md">
-                            <i class="fa-solid fa-building-shield"></i>
-                        </span>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">FOR BUSINESS OWNERS & HR</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Company Admin App फ़ीचर्स</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glass-card rounded-3xl p-6 space-y-2.5">
+                    <span class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">1-Click हाज़िरी और Overtime (OT)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Present, Half-Day, Absent, Leave और घंटे के हिसाब से Overtime एक क्लिक में दर्ज करें। Select-All से पूरे स्टाफ की हाज़िरी 2 सेकंड में लगाएं।</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-2.5">
+                    <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">खर्ची / Advance व EMI किस्त हिसाब</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">वर्कर को दिया गया एडवांस और हर महीने कटने वाली किस्त का 100% पारदर्शी हिसाब। महीने के अंत में कोई झगड़ा या भ्रम नहीं।</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-2.5">
+                    <span class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">Auto Salary & Official PDF Slip</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid) और Piece Rate — सभी का ऑटो सैलरी कैलकुलेशन और कंपनी मुहर वाली PDF Slip।</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-2.5 border border-indigo-400/30">
+                    <span class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">Cloud Backup Vault & 1-Click Restore</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">आपकी कंपनी के सभी वर्कर्स, हाज़िरी और खर्ची का सुरक्षित Cloud Snapshot सेव रखें। गलती से डिलीट हुआ डेटा 1 सेकंड में वापस Restore करें।</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-2.5">
+                    <span class="w-11 h-11 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-id-card"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">Separate Worker App + Digital ID</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">हर कर्मचारी को अलग Worker App, Digital ID Card, लाइव सैलरी पासबुक और ऐप से ही छुट्टी/खर्ची मांगने की सुविधा।</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-2.5">
+                    <span class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">Tamper-Proof Audit Trail</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">किसने, कब और किस वर्कर की हाज़िरी या खर्ची में क्या बदलाव किया — हर एंट्री का स्थायी लॉग सुरक्षित रहता है।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (Updated with 1,000 Workers Business Plan & Cloud Backup) -->
+    <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">TRANSPARENT MONTHLY PLANS</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">आपके बिज़नेस के साइज़ के अनुसार सही प्लान</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2">सभी प्लान्स में 7-Day Free Demo उपलब्ध • कोई छुपा हुआ चार्ज नहीं</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <!-- STARTER PLAN -->
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-extrabold">STARTER PLAN</span>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-white">₹499</span>
+                            <span class="text-xs text-slate-400 font-bold">/ माह</span>
                         </div>
+                        <p class="text-xs text-slate-400 mt-1">छोटी दुकानों और स्टार्टअप्स के लिए</p>
+
+                        <ul class="mt-6 pt-5 border-t border-white/10 space-y-3 text-xs text-slate-200">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>25 Workers तक</strong> मैनेजमेंट</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> दैनिक हाज़िरी व Overtime (OT)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Dedicated Worker Portal व ID Card</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Daily Excel / CSV रिपोर्ट</li>
+                            <li class="flex items-center gap-2 text-slate-500"><i class="fa-solid fa-lock"></i> Auto Payroll व Cloud Backup नहीं</li>
+                        </ul>
                     </div>
-                    <a href="./app.html?app=admin" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
-                        खोलें →
+
+                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Starter%20Plan%20(%E2%82%B9499%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition">
+                        Starter चुनें (₹499/माह)
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-calendar-check text-indigo-600"></i> दैनिक हाज़िरी व OT</div>
-                        <p class="text-slate-600 leading-relaxed">Present, Half Day, Absent, Leave और 0.5 hr सटीकता तक ओवरटाइम दर्ज करें।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-check-double text-emerald-600"></i> सिलेक्टिव बल्क हाज़िरी</div>
-                        <p class="text-slate-600 leading-relaxed">चेकबॉक्स से चुने हुए वर्कर्स को एक क्लिक में Present मार्क करने की सुविधा।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-indian-rupee-sign text-amber-600"></i> ऑटो सैलरी कैलकुलेटर</div>
-                        <p class="text-slate-600 leading-relaxed"><code>(हाज़िरी × दर) + (OT × दर) − किस्त</code> की 100% ऑटोमैटिक गणना।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar text-rose-600"></i> एडवांस व किस्त ट्रैकर</div>
-                        <p class="text-slate-600 leading-relaxed">नया एडवांस दें और सैलरी से किस्त काटें — बकाया एडवांस अपने आप अपडेट।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-emerald-600"></i> 1-क्लिक WhatsApp Slip</div>
-                        <p class="text-slate-600 leading-relaxed">दैनिक हाज़िरी संदेश और पूरी मासिक सैलरी स्लिप सीधे वर्कर के WhatsApp पर भेजें।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-slate-800"></i> Tamper-Proof ऑडिट लॉग</div>
-                        <p class="text-slate-600 leading-relaxed">हर बदलाव का सुरक्षित रिकॉर्ड + दैनिक व मासिक Excel/CSV डाउनलोड।</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl border border-emerald-200/80 shadow-lg p-6 sm:p-8 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <div class="flex items-center gap-3">
-                        <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-md">
-                            <i class="fa-solid fa-helmet-safety"></i>
-                        </span>
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">FOR EMPLOYEES & STAFF</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">WorkTrack Worker App फ़ीचर्स</h3>
+                <!-- GROWTH PLAN (MOST POPULAR) -->
+                <div class="relative rounded-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 border-2 border-indigo-400 p-6 flex flex-col justify-between space-y-6 shadow-2xl shadow-indigo-500/20">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500 text-white text-[11px] font-black">⭐ MOST POPULAR</span>
+                            <span class="text-xs font-extrabold text-indigo-300">100 Workers तक</span>
                         </div>
+                        <h3 class="text-lg font-black text-white mt-3">Growth Plan</h3>
+                        <div class="mt-1 flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-indigo-300">₹999</span>
+                            <span class="text-xs text-slate-300 font-bold">/ माह</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">बढ़ती फैक्ट्रियों, वर्कशॉप और ठेकेदारों के लिए</p>
+
+                        <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-100">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>100 Workers तक</strong> जोड़ने की क्षमता</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Auto Salary & OT Calculator</strong> (सभी मोड)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>खर्ची / Advance व EMI किस्त</strong> ऑटो कटौती</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>1-Click Official PDF Salary Slip</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Cloud Backup & Safe Restore</strong> शामिल</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> WhatsApp डायरेक्ट हाज़िरी व सैलरी शेयर</li>
+                        </ul>
                     </div>
-                    <a href="./app.html?app=worker" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
-                        खोलें →
+
+                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Growth%20Plan%20(%E2%82%B9999%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition">
+                        Growth चुनें (₹999/माह)
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-clock text-emerald-600"></i> लाइव हाज़िरी स्टेटस</div>
-                        <p class="text-slate-600 leading-relaxed">वर्कर लॉगिन करते ही देख सकता है कि आज उसकी हाज़िरी और OT दर्ज हुई या नहीं।</p>
+                <!-- BUSINESS PLAN (1,000 WORKERS) -->
+                <div class="relative rounded-3xl bg-gradient-to-b from-amber-950/80 via-slate-900 to-slate-950 border-2 border-amber-400/70 p-6 flex flex-col justify-between space-y-6 shadow-2xl shadow-amber-500/15">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-black">👑 ENTERPRISE PRO</span>
+                            <span class="text-xs font-black text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-lg">1,000 Workers</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white mt-3">Business Plan</h3>
+                        <div class="mt-1 flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-amber-300">₹1,399</span>
+                            <span class="text-xs text-amber-100/80 font-bold">/ माह</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">बड़ी फैक्ट्रियों, मिलों और मल्टी-साइट कॉन्ट्रैक्टर्स के लिए</p>
+
+                        <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-100">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400"></i> <strong class="text-amber-300">1,000 Workers तक</strong> जोड़ने की विशाल क्षमता</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Growth प्लान के सभी प्रीमियम फीचर्स</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Unlimited Cloud Backup Vault & Restore</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 1,000 स्टाफ के लिए <strong>Worker App + Digital ID</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Tamper-Proof Audit Trail & Monthly CSV</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 24x7 Priority VIP WhatsApp & Call Support</li>
+                        </ul>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-indigo-600"></i> पुराना महीना इतिहास</div>
-                        <p class="text-slate-600 leading-relaxed">किसी भी पिछले पुराने महीने को चुनकर उस महीने की हाज़िरी व सैलरी देखें।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-book-open text-amber-600"></i> बैंक जैसी डिजिटल पासबुक</div>
-                        <p class="text-slate-600 leading-relaxed">कब कितना एडवांस लिया और कितनी किस्त कटी — तारीख व बकाया बैलेंस सहित पूरा हिसाब।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-id-card text-sky-600"></i> Digital Staff ID Card</div>
-                        <p class="text-slate-600 leading-relaxed">फोटो, Employee ID, विभाग और सत्यापित बैज वाला आधिकारिक पहचान पत्र।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-lock text-rose-600"></i> 100% Read-Only सुरक्षा</div>
-                        <p class="text-slate-600 leading-relaxed">कर्मचारी केवल अपना रिकॉर्ड देख सकते हैं, उसमें कोई छेड़छाड़ नहीं कर सकते।</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-language text-purple-600"></i> अपनी भाषा में उपयोग</div>
-                        <p class="text-slate-600 leading-relaxed">एक टैप में हिंदी, English या ગુજરાતી भाषा में पूरा ऐप चलाएं।</p>
-                    </div>
+
+                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Business%20Plan%20(%E2%82%B91%2C399%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9%20-%201000%20Workers)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition">
+                        Business चुनें (₹1,399/माह • 1,000 Workers)
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. PRICING PLANS -->
-    <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">
-                TRANSPARENT PRICING
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                हर साइज़ के बिज़नेस के लिए किफ़ायती प्लान्स
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2">कोई छिपा हुआ शुल्क नहीं — आज ही नया अकाउंट शुरू करें।</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
-                <div class="h-1.5 bg-slate-800 absolute top-0 left-0 right-0"></div>
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">STARTER PLAN</span>
-                    <div class="mt-3 flex items-baseline gap-1">
-                        <span class="text-4xl font-black text-slate-900">₹499</span>
-                        <span class="text-xs font-semibold text-slate-500">/ माह</span>
-                    </div>
-                    <div class="mt-1.5 text-xs font-bold text-indigo-600">25 Workers तक की क्षमता</div>
-                    <ul class="mt-6 pt-5 border-t border-slate-100 space-y-3 text-xs text-slate-700">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> दैनिक हाज़िरी और OT ट्रैकिंग</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Company Admin व Worker App</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Excel/CSV रिपोर्ट व ऑडिट लॉग</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> हिंदी, English व ગુજરાતી सपोर्ट</li>
-                    </ul>
-                </div>
-                <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Starter%20Plan%20(%E2%82%B9499%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%82%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> Starter चुनें
-                </a>
+    <!-- Direct Android APK Download Section -->
+    <section id="apps" class="py-14 px-4 sm:px-6 bg-slate-900/70 border-t border-white/10">
+        <div class="max-w-5xl mx-auto text-center space-y-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">DIRECT ANDROID APPS</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">अपने फ़ोन में WorkTrack Android App इंस्टॉल करें</h2>
             </div>
 
-            <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border-2 border-indigo-500 shadow-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
-                <div class="absolute top-4 right-4 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
-                    सबसे लोकप्रिय
-                </div>
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">GROWTH PLAN</span>
-                    <div class="mt-3 flex items-baseline gap-1">
-                        <span class="text-4xl font-black text-white">₹999</span>
-                        <span class="text-xs font-semibold text-indigo-200">/ माह</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left">
+                <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-3 border border-indigo-400/30">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-indigo-300">FOR FACTORY / COMPANY OWNERS</span>
+                        <h3 class="text-base font-black text-white mt-0.5">WT Admin Android App</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">हाज़िरी, सैलरी, खर्ची व Cloud Backup के लिए</p>
                     </div>
-                    <div class="mt-1.5 text-xs font-bold text-emerald-300">100 Workers तक की क्षमता</div>
-                    <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-200">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Starter के सभी फ़ीचर्स शामिल</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>ऑटो सैलरी व एडवांस/किस्त पासबुक</strong></li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>1-क्लिक WhatsApp Salary Slip</strong></li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> सिलेक्टिव बल्क अटेंडेंस (☑️)</li>
-                    </ul>
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT Admin.apk" class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-android text-base"></i> Download
+                    </a>
                 </div>
-                <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Growth%20Plan%20(%E2%82%B9999%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%82%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 hover:opacity-95 text-white font-extrabold text-xs text-center shadow-lg transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> Growth चुनें (Best Value)
-                </a>
-            </div>
 
-            <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
-                <div class="h-1.5 bg-emerald-600 absolute top-0 left-0 right-0"></div>
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">BUSINESS PLAN</span>
-                    <div class="mt-3 flex items-baseline gap-1">
-                        <span class="text-4xl font-black text-slate-900">₹1,399</span>
-                        <span class="text-xs font-semibold text-slate-500">/ माह</span>
+                <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-3 border border-emerald-400/30">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-emerald-300">FOR STAFF & WORKERS</span>
+                        <h3 class="text-base font-black text-white mt-0.5">WT Worker Android App</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">लाइव हाज़िरी, पासबुक और Digital ID Card</p>
                     </div>
-                    <div class="mt-1.5 text-xs font-bold text-emerald-600">500 Workers तक की क्षमता</div>
-                    <ul class="mt-6 pt-5 border-t border-slate-100 space-y-3 text-xs text-slate-700">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> बड़ी फ़ैक्ट्रियों और साइट्स के लिए</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> सभी प्रीमियम पेरोल व रिपोर्ट फ़ीचर्स</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> प्राथमिकता 24x7 WhatsApp व कॉल सपोर्ट</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> डेडिकेटेड ऑनबोर्डिंग सहायता</li>
-                    </ul>
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk" download="WT Worker.apk" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-android text-base"></i> Download
+                    </a>
                 </div>
-                <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Business%20Plan%20(%E2%82%B91%2C399%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%82%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> Business चुनें
-                </a>
             </div>
         </div>
     </section>
 
-    <!-- 5. FAQ SECTION (SEO + USER HELP) -->
-    <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200">
-                FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                अक्सर पूछे जाने वाले सवाल (FAQ)
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2">
-                WorkTrack SaaS से जुड़े आपके सभी सवालों के सीधे और सरल जवाब।
-            </p>
-        </div>
+    <!-- FAQ Section (अक्सर पूछे जाने वाले सवाल) -->
+    <section id="faq" class="py-16 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5">WorkTrack ऐप, प्लान्स और Cloud Backup से जुड़े आपके सभी सवालों के जवाब</p>
+            </div>
 
-        <div class="space-y-3">
-            <details open class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
-                    <span>1. WorkTrack SaaS क्या है और यह किसके लिए उपयोगी है?</span>
-                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
-                </summary>
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    <strong>WorkTrack SaaS</strong> एक क्लाउड-आधारित डिजिटल हाज़िरी (Attendance), ओवरटाइम (OT), खर्ची/एडवांस पासबुक और ऑटो सैलरी स्लिप प्लेटफ़ॉर्म है। यह फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप, दुकानों और ठेकेदारों के लिए बनाया गया है ताकि कागज़ी रजिस्टर की गलतियों से बचा जा सके।
-                </div>
-            </details>
+            <div class="space-y-3">
+                <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition" open>
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
+                        <span>1. क्या मुझे पहले 7-Day Free Demo मिलेगा?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        जी हाँ! आप ऊपर दिए गए फ़ॉर्म या WhatsApp बटन से अपना <strong>7-Day Free Demo</strong> शुरू कर सकते हैं। हमारी टीम 10 मिनट के अंदर आपकी कंपनी की Admin ID, Password और Worker App एक्टिव कर देगी।
+                    </p>
+                </details>
 
-            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
-                    <span>2. क्या इसमें मालिक और वर्कर के लिए अलग-अलग ऐप हैं?</span>
-                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
-                </summary>
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    हाँ! कंपनी मालिक और HR के लिए <strong>Company Admin App</strong> है जहाँ से दैनिक हाज़िरी, OT और सैलरी मैनेज होती है, जबकि कर्मचारियों के लिए अलग <strong>Worker App</strong> है जहाँ वे अपनी लाइव हाज़िरी, खर्ची पासबुक और Digital Staff ID Card देख सकते हैं।
-                </div>
-            </details>
+                <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
+                        <span>2. Cloud Backup Vault और 1-Click Restore कैसे काम करता है?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        <strong>Growth (₹999/माह)</strong> और <strong>Business (₹1,399/माह)</strong> प्लान में आप कभी भी एक क्लिक में अपनी पूरी कंपनी के वर्कर्स, हाज़िरी और खर्ची का <strong>Cloud Snapshot</strong> सेव कर सकते हैं। अगर कभी गलती से कोई रिकॉर्ड डिलीट हो जाए, तो आप पुराने बैकअप से 1 सेकंड में सारा डेटा वापस <strong>Restore</strong> कर सकते हैं।
+                    </p>
+                </details>
 
-            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
-                    <span>3. WorkTrack में सैलरी और ओवरटाइम (OT) की गणना कैसे होती है?</span>
-                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
-                </summary>
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    WorkTrack में <strong>4 ऑटो सैलरी सिस्टम</strong> उपलब्ध हैं: दिहाड़ी (Daily Wage), 26-Day Monthly Rule, Sunday Paid Fixed Monthly और प्रति पीस (Piece-Rate)। ऐप अपने आप <code>(हाज़िरी + OT − एडवांस किस्त)</code> का सटीक हिसाब करके कंपनी की मुहर वाली PDF और WhatsApp Salary Slip तैयार करता है।
-                </div>
-            </details>
+                <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
+                        <span>3. किस-किस तरह के वेतन (Salary / Wage) का हिसाब हो सकता है?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        WorkTrack में चारों सैलरी मॉडल मौजूद हैं: <strong>Daily Wage (दिहाड़ी)</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, और <strong>Piece Rate (प्रति पीस ठेका)</strong>। साथ ही घंटे के हिसाब से Overtime (OT) और खर्ची/एडवांस की किस्त अपने आप जुड़ती और कटती है।
+                    </p>
+                </details>
 
-            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
-                    <span>4. क्या इसे हिंदी, English और गुजराती भाषा में चलाया जा सकता है?</span>
-                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
-                </summary>
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    जी हाँ! WorkTrack ऐप में ऊपर 1-टैप भाषा बदलने की सुविधा है जिससे कंपनी मालिक और वर्कर इसे <strong>हिंदी, English या ગુજરાતી</strong> में आसानी से चला सकते हैं।
-                </div>
-            </details>
+                <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
+                        <span>4. क्या मेरे कर्मचारी (Workers) अपना डेटा बदल सकते हैं?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        बिल्कुल नहीं! <strong>WT Worker App</strong> पूरी तरह <strong>Read-Only</strong> है। कर्मचारी केवल अपनी हाज़िरी, Overtime, खर्ची पासबुक और Digital ID Card देख सकते हैं या छुट्टी/खर्ची की रिक्वेस्ट भेज सकते हैं — कोई भी एडिट या डिलीट केवल Company Admin ही कर सकता है।
+                    </p>
+                </details>
 
-            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                <summary class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-50/70 transition">
-                    <span>5. 7-Day Free Demo कैसे शुरू करें और प्लान की कीमत क्या है?</span>
-                    <span class="faq-chevron w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 transition-transform duration-200">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
-                </summary>
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    ऊपर दिए गए <strong>"7-Day Free Demo"</strong> फ़ॉर्म में अपना नाम, कंपनी का नाम और मोबाइल नंबर भरें—हमारी टीम तुरंत आपका डेमो अकाउंट चालू कर देगी। ट्रायल के बाद हमारे प्लान मात्र <strong>₹499/माह</strong> (25 Workers), <strong>₹999/माह</strong> (100 Workers) और <strong>₹1,399/माह</strong> (500 Workers) में उपलब्ध हैं।
-                </div>
-            </details>
+                <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
+                    <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
+                        <span>5. क्या यह ऐप हिंदी, गुजराती और इंग्लिश तीनों भाषाओं में चलता है?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                        जी हाँ! ऐप में ऊपर दिए गए भाषा बटन से मालिक और वर्कर दोनों 1 क्लिक में <strong>हिंदी, ગુજરાતી (Gujarati), या English</strong> चुन सकते हैं।
+                    </p>
+                </details>
+            </div>
         </div>
     </section>
 
-    <!-- 6. FOOTER -->
-    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 py-10 px-4 sm:px-6 mt-8">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-3">
-                <img src="icon-admin.png" onerror="this.onerror=null; this.src='https://placehold.co/60x60/0f172a/34d399?text=WT';" alt="WT" class="w-9 h-9 rounded-xl border border-white/10">
-                <div>
-                    <div class="font-extrabold text-white">WorkTrack SaaS</div>
-                    <div class="text-[11px] text-slate-400">© 2026 WorkTrack SaaS • All Rights Reserved.</div>
-                    <div class="text-[11px] text-indigo-300 font-semibold mt-0.5">
-                        <i class="fa-solid fa-user-tie text-emerald-400 mr-1"></i> Founder & Developer: <strong class="text-white">Ankit Kumar</strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-                <a href="./app.html?app=admin" class="text-indigo-300 hover:text-white transition">Company Admin Login</a>
-                <a href="./app.html?app=worker" class="text-emerald-300 hover:text-white transition">Worker Portal Login</a>
-                <a href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="text-white bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 rounded-xl hover:bg-emerald-600/30 transition">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> +91 6200889059
-                </a>
-            </div>
-        </div>
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10 text-center text-xs text-slate-400 space-y-2">
+        <div class="font-bold text-slate-200">WorkTrack SaaS • worktrackss.in</div>
+        <div>24x7 Support & Demo Helpline: <a href="tel:+916200889059" class="text-emerald-400 font-bold">+91 6200889059</a></div>
+        <div class="text-[11px] text-slate-500">© 2026 WorkTrack SaaS • Enterprise Cloud Backup & Anti-Bot Protected</div>
     </footer>
 
-    <!-- BOOK 7-DAY DEMO MODAL -->
-    <div id="modal-book-demo" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
-            <div class="flex items-start justify-between gap-2 mb-3">
-                <div>
-                    <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                        <i class="fa-solid fa-gift text-amber-600"></i> 7-DAY FREE DEMO
-                    </span>
-                    <h3 class="text-lg font-black text-slate-950 mt-1">7 दिन का निःशुल्क डेमो बुक करें</h3>
-                </div>
-                <button type="button" onclick="closeDemoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">नीचे अपनी बेसिक जानकारी भरें — हम आपसे संपर्क करके आपका 7-दिन का डेमो चालू करेंगे।</p>
-
-            <form id="modal-demo-form" onsubmit="submitDemoRequest(event, 'modal')" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">आपका नाम *</label>
-                    <input type="text" id="modal-demo-name" required placeholder="उदा. राजेश शर्मा" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कंपनी / फ़ैक्ट्री का नाम *</label>
-                    <input type="text" id="modal-demo-company" required placeholder="उदा. Sharma Engineering Works" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">मोबाइल नंबर (10 अंक) *</label>
-                        <input type="tel" id="modal-demo-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कुल वर्कर्स *</label>
-                        <select id="modal-demo-workers" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2.5 text-xs font-bold">
-                            <option value="1-25 Workers (Starter)">1 – 25 Workers</option>
-                            <option value="25-100 Workers (Growth)" selected>25 – 100 Workers</option>
-                            <option value="100-500 Workers (Business)">100 – 500 Workers</option>
-                            <option value="500+ Workers">500+ Workers</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">शहर / राज्य (वैकल्पिक)</label>
-                    <input type="text" id="modal-demo-city" placeholder="उदा. पटना, सूरत, दिल्ली" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold">
-                </div>
-                <button type="submit" id="modal-demo-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 text-white font-black text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-paper-plane"></i> डेमो रिक्वेस्ट सबमिट करें
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- DEMO REQUEST CONFIRMATION SUCCESS MODAL -->
-    <div id="modal-demo-success" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-4">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div>
-                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">REQUEST RECEIVED</span>
-                <h3 class="text-xl font-black text-slate-950 mt-1">आपकी 7-Day Demo रिक्वेस्ट मिल गई है!</h3>
-                <p id="demo-success-summary" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
-            </div>
-            <div id="demo-cloud-status-note" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
-                आपका विवरण सीधे <strong>WorkTrack Owner Portal</strong> में भेज दिया गया है।
-            </div>
-            <div class="flex flex-col gap-2">
-                <a id="demo-wa-backup-link" href="https://wa.me/916200889059" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5">
-                    <i class="fa-brands fa-whatsapp text-base"></i> तेज़ एक्टिवेशन के लिए WhatsApp पर भी भेजें
-                </a>
-                <button type="button" onclick="closeDemoSuccessModal()" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">
-                    ठीक है (Done)
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        const FIRESTORE_BASE = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
+        const firebaseConfig = {
+            apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
+            authDomain: "worktrack-saas-b70ae.firebaseapp.com",
+            projectId: "worktrack-saas-b70ae",
+            storageBucket: "worktrack-saas-b70ae.appspot.com",
+            messagingSenderId: "102938475612",
+            appId: "1:102938475612:web:abcdef123456"
+        };
 
-        function openDemoModal() {
-            const m = document.getElementById('modal-book-demo');
-            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-        }
-        function closeDemoModal() {
-            const m = document.getElementById('modal-book-demo');
-            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-        }
-        function closeDemoSuccessModal() {
-            const m = document.getElementById('modal-demo-success');
-            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        let firestore = null;
+        try {
+            if (typeof firebase !== 'undefined') {
+                if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+                firestore = firebase.firestore();
+            }
+        } catch (e) {}
+
+        function sanitizeText(str, maxLen = 100) {
+            return String(str || '')
+                .replace(/<[^>]*>?/gm, '')
+                .replace(/[<>"'`\\]/g, '')
+                .trim()
+                .slice(0, maxLen);
         }
 
-        async function submitDemoRequest(e, source) {
+        let lastLeadSubmitAt = 0;
+
+        async function submitLandingDemoLead(e) {
             e.preventDefault();
-            const nameEl = document.getElementById(`${source}-demo-name`);
-            const compEl = document.getElementById(`${source}-demo-company`);
-            const phoneEl = document.getElementById(`${source}-demo-phone`);
-            const workersEl = document.getElementById(`${source}-demo-workers`);
-            const cityEl = document.getElementById(`${source}-demo-city`);
-            const btn = document.getElementById(`${source}-demo-submit-btn`);
+            // 1. Honeypot Bot Trap Check
+            const hp = document.getElementById('lead-hp-website');
+            if (hp && hp.value.trim() !== '') return;
 
-            const name = (nameEl?.value || '').trim();
-            const company = (compEl?.value || '').trim();
-            const phone = (phoneEl?.value || '').replace(/\D/g, '').slice(0, 10);
-            const workers = workersEl?.value || '25-100 Workers';
-            const city = (cityEl?.value || '').trim();
+            // 2. Rate Limit Protection (10s cooldown)
+            const now = Date.now();
+            if (now - lastLeadSubmitAt < 10000) return;
 
-            if (!name || !company || phone.length !== 10) {
-                alert('कृपया अपना नाम, कंपनी का नाम और सही 10-अंक का मोबाइल नंबर भरें।');
+            const name = sanitizeText(document.getElementById('lead-name').value, 60);
+            const company = sanitizeText(document.getElementById('lead-company').value, 80);
+            const phone = document.getElementById('lead-phone').value.replace(/\D/g, '').slice(0, 10);
+            const workers = sanitizeText(document.getElementById('lead-workers').value, 30);
+            const city = sanitizeText(document.getElementById('lead-city').value, 50);
+
+            if (phone.length !== 10) {
+                alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
                 return;
             }
 
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Owner Portal में भेजा जा रहा है...</span>';
-            }
+            lastLeadSubmitAt = now;
+            const btn = document.getElementById('lead-submit-btn');
+            if (btn) btn.disabled = true;
 
-            const leadId = 'LEAD-' + Date.now();
-            const createdAt = Date.now();
-            const dateStr = new Date().toLocaleString('hi-IN');
-            const leadObj = { id: leadId, name, company, phone, workers, city, status: 'New', date: dateStr, createdAt };
+            const d = new Date();
+            const todayStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const leadId = `LEAD-${now}`;
+            const leadObj = {
+                id: leadId,
+                name,
+                company,
+                phone,
+                workers,
+                city,
+                status: 'New',
+                date: todayStr,
+                createdAt: now
+            };
 
             try {
                 const localLeads = JSON.parse(localStorage.getItem('wt_demo_leads_local') || '[]');
@@ -703,90 +528,17 @@
                 localStorage.setItem('wt_demo_leads_local', JSON.stringify(localLeads));
             } catch (err) {}
 
-            let cloudOk = false;
             try {
-                const res = await fetch(`${FIRESTORE_BASE}/wt_demo_leads/${encodeURIComponent(leadId)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            id: { stringValue: leadObj.id },
-                            name: { stringValue: leadObj.name },
-                            company: { stringValue: leadObj.company },
-                            phone: { stringValue: leadObj.phone },
-                            workers: { stringValue: leadObj.workers },
-                            city: { stringValue: leadObj.city },
-                            status: { stringValue: 'New' },
-                            date: { stringValue: leadObj.date },
-                            createdAt: { integerValue: String(leadObj.createdAt) }
-                        }
-                    })
-                });
-                if (res.ok) cloudOk = true;
+                if (firestore) {
+                    await firestore.collection('wt_demo_leads').doc(leadId).set(leadObj);
+                }
             } catch (err) {}
 
-            try {
-                await fetch(`${FIRESTORE_BASE}/wt_audit_logs/${encodeURIComponent(leadId)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: 'DEMO_LEAD' },
-                            time: { stringValue: dateStr },
-                            text: { stringValue: `7-Day Demo Request: ${name} (${company}) • +91 ${phone} • ${workers}` },
-                            createdAt: { integerValue: String(createdAt) },
-                            demoLeadJson: { stringValue: JSON.stringify(leadObj) }
-                        }
-                    })
-                });
-            } catch (err2) {}
-
-            if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>7-Day Free Demo रिक्वेस्ट भेजें</span>';
-            }
-
-            document.getElementById(`${source}-demo-form`)?.reset();
-            if (source === 'modal') closeDemoModal();
-
-            const sumEl = document.getElementById('demo-success-summary');
-            if (sumEl) {
-                sumEl.innerHTML = `धन्यवाद <strong>${name}</strong> जी! आपकी कंपनी <strong>${company}</strong> (${workers}) के लिए 7-दिन का डेमो अनुरोध दर्ज कर लिया गया है।`;
-            }
-
-            const statusNote = document.getElementById('demo-cloud-status-note');
-            if (statusNote) {
-                statusNote.innerHTML = cloudOk
-                    ? `<i class="fa-solid fa-cloud-arrow-up text-emerald-600 mr-1"></i> आपका अनुरोध <strong>Live Cloud</strong> के ज़रिए सीधे <strong>WorkTrack Owner App</strong> में पहुँच गया है!`
-                    : `<i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> आपका अनुरोध दर्ज हो गया है! नीचे दिए WhatsApp बटन से भी तुरंत कन्फ़र्म कर सकते हैं।`;
-            }
-
-            const waLink = document.getElementById('demo-wa-backup-link');
-            if (waLink) {
-                const waText = `नमस्ते WorkTrack Team, मुझे 7-Day Free Demo चाहिए:\n• नाम: ${name}\n• कंपनी: ${company}\n• मोबाइल: +91 ${phone}\n• स्टाफ: ${workers}${city ? `\n• शहर: ${city}` : ''}`;
-                waLink.href = `https://wa.me/916200889059?text=${encodeURIComponent(waText)}`;
-            }
-
-            const succModal = document.getElementById('modal-demo-success');
-            if (succModal) { succModal.classList.remove('hidden'); succModal.classList.add('flex'); }
+            e.target.reset();
+            if (btn) btn.disabled = false;
+            const successBox = document.getElementById('lead-success-msg');
+            if (successBox) successBox.classList.remove('hidden');
         }
-
-        // Disable pinch zoom & double-tap zoom
-        (function lockLandingZoom() {
-            document.addEventListener('touchstart', function(e) {
-                if (e.touches && e.touches.length > 1) e.preventDefault();
-            }, { passive: false });
-            document.addEventListener('touchmove', function(e) {
-                if (e.touches && e.touches.length > 1) e.preventDefault();
-            }, { passive: false });
-            let lastTouchEnd = 0;
-            document.addEventListener('touchend', function(e) {
-                const now = Date.now();
-                if (now - lastTouchEnd <= 300) e.preventDefault();
-                lastTouchEnd = now;
-            }, { passive: false });
-            document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
-        })();
     </script>
 </body>
 </html>
