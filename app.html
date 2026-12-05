@@ -4347,6 +4347,7 @@
             resetIdleSecurityTimer();
             switchCaTab('home');
             renderCompanyAdmin();
+            fetchCompanyRequestsCloud(false);
             showToast(`${comp.name} Admin Panel में स्वागत है!`);
         }
 
@@ -4505,7 +4506,6 @@
             const targetCid = String(companyId || '').trim().toLowerCase();
             const map = new Map();
 
-            // 1. Parse any mirrored requests embedded in auditLogs (guaranteed cross-device sync)
             db.auditLogs
                 .filter(l => String(l.companyId || '').trim().toLowerCase() === targetCid && String(l.text || '').includes('[WTREQ:'))
                 .forEach(l => {
@@ -4523,7 +4523,6 @@
                     } catch (e) {}
                 });
 
-            // 2. Local fallback
             getLocalRequestsFallback()
                 .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
                 .forEach(r => {
@@ -4533,7 +4532,6 @@
                     }
                 });
 
-            // 3. Direct wt_requests collection
             db.requests
                 .filter(r => String(r.companyId || '').trim().toLowerCase() === targetCid)
                 .forEach(r => {
@@ -4885,12 +4883,15 @@
                 if (recentLogs.length === 0) {
                     homeLogsEl.innerHTML = `<p class="text-xs text-slate-400">अभी कोई गतिविधि दर्ज नहीं है।</p>`;
                 } else {
-                    homeLogsEl.innerHTML = recentLogs.map(log => `
+                    homeLogsEl.innerHTML = recentLogs.map(log => {
+                        const cleanHomeText = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
+                        return `
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
-                            <div class="font-semibold text-slate-800">${log.text}</div>
+                            <div class="font-semibold text-slate-800">${cleanHomeText}</div>
                             <div class="text-[10px] text-slate-400 font-mono mt-0.5">${log.time}</div>
                         </div>
-                    `).join('');
+                    `;
+                    }).join('');
                 }
             }
 
@@ -5279,7 +5280,7 @@
 
             const companyLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             const filteredLogs = companyLogs.filter(log => {
-                const txt = (log.text || '').toLowerCase();
+                const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '').toLowerCase();
                 const isAdv = txt.includes('₹') || txt.includes('एडवांस') || txt.includes('किस्त') || txt.includes('advance') || txt.includes('खर्ची');
                 const isWrk = txt.includes('नया वर्कर') || txt.includes('हटाया') || txt.includes('अपडेट किया') || txt.includes('worker');
                 const isAtt = !isAdv && !isWrk;
@@ -5301,7 +5302,7 @@
                 auditList.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs">इस फ़िल्टर में अभी कोई गतिविधि दर्ज नहीं है।</div>`;
             } else {
                 auditList.innerHTML = filteredLogs.map(log => {
-                    const txt = log.text || '';
+                    const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
                     const isAdv = txt.includes('₹') || txt.includes('एडवांस') || txt.includes('किस्त') || txt.includes('खर्ची');
                     const isDel = txt.includes('हटाया') || txt.includes('Deleted');
                     const isAdd = txt.includes('नया वर्कर') || txt.includes('अपडेट किया');
@@ -5329,7 +5330,7 @@
                                     <i class="fa-regular fa-clock mr-1 text-indigo-500"></i>${log.time}
                                 </span>
                             </div>
-                            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${log.text}</p>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${txt}</p>
                         </div>
                     `;
                 }).join('');
@@ -5353,7 +5354,8 @@
             const logs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             let csv = "Company,Timestamp,Activity Log\n";
             logs.forEach(l => {
-                csv += `"${comp ? comp.name : activeCompanyId}","${l.time}","${(l.text || '').replace(/"/g, '""')}"\n`;
+                const cleanCsvText = (l.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
+                csv += `"${comp ? comp.name : activeCompanyId}","${l.time}","${cleanCsvText.replace(/"/g, '""')}"\n`;
             });
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -6162,6 +6164,7 @@
 
             clearFailedLogins('w');
             loggedInWorkerId = worker.id;
+            activeCompanyId = worker.companyId;
             resetIdleSecurityTimer();
             document.getElementById('worker-login-box').classList.add('hidden');
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
@@ -6169,6 +6172,7 @@
             if (footer) footer.classList.add('pb-20');
             switchWTab('home');
             renderWorkerDashboard();
+            fetchCompanyRequestsCloud(false);
             showToast(`स्वागत है, ${worker.name}!`);
         }
 
@@ -6265,18 +6269,19 @@
             }
 
             const reqId = `REQ-${Date.now()}`;
+            const nowTs = Date.now();
             const reqObj = {
                 id: reqId,
                 companyId: String(worker.companyId || '').trim(),
-                workerId: String(worker.id || '').trim(),
+                workerId: String(worker.id || '').trim().toUpperCase(),
                 workerName: worker.name,
                 type: reqType,
                 date,
                 amount: reqType === 'advance' ? amount : 0,
                 reason,
                 status: 'Pending',
-                createdAt: Date.now(),
-                updatedAt: Date.now()
+                createdAt: nowTs,
+                updatedAt: nowTs
             };
 
             const localList = getLocalRequestsFallback();
@@ -6284,54 +6289,33 @@
             saveLocalRequestsFallback(localList);
             db.requests.unshift(reqObj);
 
+            const labelTxt = reqType === 'advance' ? `₹${amount} खर्ची` : `छुट्टी (${date})`;
             const mirrorTag = `[WTREQ:${encodeURIComponent(JSON.stringify(reqObj))}]`;
-            const reqAuditLog = {
+            const auditEntry = {
                 companyId: reqObj.companyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `📩 ${worker.name} (${worker.id}) ने ${reqType === 'advance' ? 'खर्ची ₹' + amount : 'छुट्टी'} की रिक्वेस्ट भेजी ${mirrorTag}`,
-                createdAt: reqObj.createdAt
+                text: `📩 ${worker.name} (${reqObj.workerId}) ने ${labelTxt} की रिक्वेस्ट भेजी ${mirrorTag}`,
+                createdAt: nowTs
             };
-            db.auditLogs.unshift(reqAuditLog);
+            db.auditLogs.unshift(auditEntry);
 
             if (firestore) {
                 await firestore.collection('wt_requests').doc(reqId).set(reqObj).catch(() => {});
-                await firestore.collection('wt_audit_logs').add(reqAuditLog).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(auditEntry).catch(() => {});
             }
 
-            // Dual REST API write (wt_requests + wt_audit_logs mirror) so cross-device Admin & other Worker phones always receive it
-            await Promise.all([
-                fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?documentId=${encodeURIComponent(reqId)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            id: { stringValue: reqObj.id },
-                            companyId: { stringValue: reqObj.companyId },
-                            workerId: { stringValue: reqObj.workerId },
-                            workerName: { stringValue: reqObj.workerName },
-                            type: { stringValue: reqObj.type },
-                            date: { stringValue: reqObj.date },
-                            amount: { integerValue: String(Math.round(reqObj.amount || 0)) },
-                            reason: { stringValue: reqObj.reason },
-                            status: { stringValue: 'Pending' },
-                            createdAt: { integerValue: String(reqObj.createdAt) },
-                            updatedAt: { integerValue: String(reqObj.updatedAt) }
-                        }
-                    })
-                }).catch(() => {}),
-                fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: reqAuditLog.companyId },
-                            time: { stringValue: reqAuditLog.time },
-                            text: { stringValue: reqAuditLog.text },
-                            createdAt: { integerValue: String(reqAuditLog.createdAt) }
-                        }
-                    })
-                }).catch(() => {})
-            ]);
+            fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        companyId: { stringValue: auditEntry.companyId },
+                        time: { stringValue: auditEntry.time },
+                        text: { stringValue: auditEntry.text },
+                        createdAt: { integerValue: String(auditEntry.createdAt) }
+                    }
+                })
+            }).catch(() => {});
 
             closeModal('modal-worker-request');
             renderWorkerDashboard();
@@ -6357,7 +6341,9 @@
                 wQrBanner.classList.toggle('hidden', !(compPlanInfo && compPlanInfo.qrGate));
             }
 
-            const myReqs = getCompanyPendingRequests(worker.companyId).filter(r => r.workerId === worker.id);
+            const myReqs = getCompanyPendingRequests(worker.companyId).filter(r =>
+                String(r.workerId || '').trim().toUpperCase() === String(worker.id || '').trim().toUpperCase()
+            );
             const reqCountBadge = document.getElementById('wd-req-count-badge');
             const myReqList = document.getElementById('wd-my-requests-list');
             if (reqCountBadge) reqCountBadge.innerText = myReqs.length;
@@ -6526,15 +6512,12 @@
                 advListEl.innerHTML = pay.workerAdvs.map(a => {
                     const isDed = a.type === 'DEDUCTED';
                     return `
-                        <div class="relative bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs hover:border-indigo-300 transition">
-                            <span class="absolute -left-[27px] top-4 w-3.5 h-3.5 rounded-full ${dotColor} ring-4"></span>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                ${badgeHtml}
-                                <span class="text-[11px] font-mono font-semibold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/70">
-                                    <i class="fa-regular fa-clock mr-1 text-indigo-500"></i>${log.time}
-                                </span>
+                        <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
+                            <div>
+                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
                             </div>
-                            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${(log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '')}</p>
+                            <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
                         </div>
                     `;
                 }).join('');
