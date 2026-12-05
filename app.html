@@ -1291,12 +1291,125 @@
 
                 <!-- TAB 3: PAYROLL -->
                 <div id="ca-content-payroll" class="ca-tab-content hidden fade-in p-4 sm:p-6">
-                    <div id="payroll-plan-lock" class="hidden text-center py-10 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 border border-amber-200">
-                            <i class="fa-solid fa-crown"></i>
+                    <div id="payroll-plan-lock" class="hidden py-4 sm:py-6 px-1 sm:px-3 space-y-5">
+                        <!-- Top Premium Upgrade Banner -->
+                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 text-center shadow-xl border border-amber-400/30">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-400/40 flex items-center justify-center text-xl mx-auto mb-2.5 shadow-inner">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 mb-1.5">
+                                CURRENT PLAN: STARTER (₹499/माह • 25 WORKERS)
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black text-white tracking-tight" data-i18n="pay_lock_title">सैलरी कैलकुलेटर और खर्ची (Advance)</h3>
+                            <p class="text-xs text-indigo-200/90 max-w-lg mx-auto mt-1 leading-relaxed" data-i18n="pay_lock_desc">
+                                यह प्रीमियम फीचर Growth (₹999/माह) और Business (₹1,399/माह) प्लान में उपलब्ध है। नीचे दोनों प्लान्स के फीचर्स देखें और 1 क्लिक में अपग्रेड करें:
+                            </p>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900" data-i18n="pay_lock_title">सैलरी कैलकुलेटर और खर्ची (Advance)</h3>
-                        <p class="text-xs text-slate-500 max-w-md mx-auto mt-1" data-i18n="pay_lock_desc">यह प्रीमियम फीचर Growth (₹999/माह) और Business (₹1,399/माह) प्लान में उपलब्ध है।</p>
+
+                        <!-- Side-by-Side Comparison Cards: Growth ₹999 vs Business ₹1,399 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- GROWTH PLAN CARD (₹999) -->
+                            <div class="relative rounded-3xl bg-white border-2 border-indigo-500 p-5 shadow-lg flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-extrabold uppercase tracking-wider">
+                                            ⭐ MOST POPULAR
+                                        </span>
+                                        <span class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg">
+                                            100 Workers तक
+                                        </span>
+                                    </div>
+                                    <h4 class="text-lg font-black text-slate-900">Growth Plan</h4>
+                                    <div class="flex items-baseline gap-1 mt-1">
+                                        <span class="text-3xl font-black text-indigo-600">₹999</span>
+                                        <span class="text-xs font-bold text-slate-500">/ माह (Monthly)</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-1">बढ़ती फैक्ट्रियों, वर्कशॉप और ठेकेदारों के लिए सबसे बेस्ट प्लान</p>
+
+                                    <ul class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5 text-xs text-slate-700 font-medium">
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>100 Workers तक</strong> जोड़ने की क्षमता</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>Auto Salary & OT Calculator</strong> (Daily, 26-Day, Fixed, Piece Rate)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>खर्ची / Advance व किस्त (EMI)</strong> ऑटो कटौती हिसाब</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>1-Click Official PDF Salary Slip</strong> (मुहर व साइन बॉक्स सहित)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>WhatsApp पर डायरेक्ट हाज़िरी व सैलरी शेयर</strong></span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                            <span><strong>Cloud Backup & Safe Restore</strong> डेटा सुरक्षा</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <button type="button" onclick="handleUpgradePlanRequest('Growth', 999)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-4 rounded-2xl text-xs shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> Growth (₹999) में Upgrade करें
+                                </button>
+                            </div>
+
+                            <!-- BUSINESS PLAN CARD (₹1,399) -->
+                            <div class="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950 text-white border-2 border-amber-400/60 p-5 shadow-xl flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider">
+                                            👑 ENTERPRISE PRO
+                                        </span>
+                                        <span class="text-xs font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2.5 py-0.5 rounded-lg">
+                                            1,000 Workers तक
+                                        </span>
+                                    </div>
+                                    <h4 class="text-lg font-black text-white">Business Plan</h4>
+                                    <div class="flex items-baseline gap-1 mt-1">
+                                        <span class="text-3xl font-black text-amber-300">₹1,399</span>
+                                        <span class="text-xs font-bold text-amber-100/80">/ माह (Monthly)</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-300 mt-1">बड़ी फैक्ट्रियों, मिलों और मल्टी-साइट कॉन्ट्रैक्टर्स के लिए फुल पावर</p>
+
+                                    <ul class="mt-4 pt-3.5 border-t border-white/10 space-y-2.5 text-xs text-slate-100 font-medium">
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-crown text-amber-400 mt-0.5 shrink-0"></i>
+                                            <span><strong class="text-amber-300">1,000 Workers तक</strong> जोड़ने की विशाल क्षमता (10x Limit)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                                            <span><strong>Growth प्लान के सभी प्रीमियम फीचर्स</strong> शामिल</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                                            <span><strong>Unlimited Cloud Backup Vault</strong> व 1-Click Instant Restore</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                                            <span><strong>Dedicated Worker App + Digital Staff ID Cards</strong> (1,000 स्टाफ)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                                            <span><strong>Tamper-Proof Audit Trail</strong> व मासिक Excel/CSV एक्सपोर्ट</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                                            <span><strong>24x7 Priority VIP WhatsApp & Call Support</strong></span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3 px-4 rounded-2xl text-xs shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> Business (₹1,399) में Upgrade करें
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="payroll-main-area">
@@ -4783,233 +4896,21 @@
             }
         }
 
-        function handleSupportAction(e, mode) {
-            if (e) e.preventDefault();
-            openModal('modal-support-help');
-            const msg = 'नमस्ते WorkTrack Support, मुझे Company Admin लॉगिन में सहायता चाहिए।';
-            const targetUrl = mode === 'whatsapp'
-                ? `https://wa.me/916200889059?text=${encodeURIComponent(msg)}`
-                : 'tel:+916200889059';
+        function handleUpgradePlanRequest(targetPlan, targetPrice) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const compName = comp ? comp.name : 'मेरी कंपनी';
+            const compId = comp ? comp.id : '';
+            const currentPlan = comp ? comp.plan : 'Starter';
+            const msg = `नमस्ते WorkTrack Team, मैं अपनी कंपनी *${compName}* (${compId}) को वर्तमान *${currentPlan}* प्लान से *${targetPlan} Plan (₹${targetPrice}/माह)* में Upgrade कराना चाहता हूँ। कृपया सक्रिय करें।`;
+            const waUrl = `https://wa.me/916200889059?text=${encodeURIComponent(msg)}`;
+            showToast(`${targetPlan} Plan (₹${targetPrice}/माह) अपग्रेड के लिए WhatsApp खुल रहा है...`);
             try {
-                window.open(targetUrl, '_blank', 'noopener,noreferrer');
-            } catch (err) {}
-        }
-
-        function renderCompanyAdminRequestsBadge() {
-            mergeRequestsList([]);
-            const badgeEl = document.getElementById('ca-pending-req-badge');
-            if (!badgeEl) return;
-            const compKey = String(activeCompanyId || '').trim().toLowerCase();
-            const pendingCount = db.requests.filter(r =>
-                String(r.companyId || '').trim().toLowerCase() === compKey &&
-                (r.status || 'pending') === 'pending'
-            ).length;
-            badgeEl.innerText = pendingCount;
-        }
-
-        function openAdminRequestsModal() {
-            mergeRequestsList([]);
-            const listEl = document.getElementById('admin-requests-list');
-            if (!listEl) return;
-            const compKey = String(activeCompanyId || '').trim().toLowerCase();
-            const compReqs = db.requests.filter(r => String(r.companyId || '').trim().toLowerCase() === compKey);
-            if (compReqs.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">अभी कोई छुट्टी या खर्ची रिक्वेस्ट नहीं आई है।</div>`;
-                openModal('modal-admin-requests');
-                return;
-            }
-            listEl.innerHTML = compReqs.map(r => {
-                const isLeave = r.type === 'leave';
-                const isPend = r.status === 'pending';
-                const statusBadge = r.status === 'approved'
-                    ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-400/20 text-emerald-700 border border-emerald-400/50 text-[10px] font-extrabold shadow-xs"><i class="fa-solid fa-circle-check text-emerald-600 text-[9px]"></i>Approved</span>`
-                    : (r.status === 'rejected'
-                        ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500/20 to-red-400/20 text-rose-700 border border-rose-400/50 text-[10px] font-extrabold shadow-xs"><i class="fa-solid fa-circle-xmark text-rose-600 text-[9px]"></i>Rejected</span>`
-                        : `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-300/35 via-yellow-300/30 to-orange-300/30 text-amber-900 border border-amber-400/60 text-[10px] font-extrabold shadow-xs ring-1 ring-amber-400/20"><i class="fa-solid fa-hourglass-half text-amber-700 text-[9px]"></i>Pending</span>`);
-
-                return `
-                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="text-xs font-extrabold text-slate-900">
-                                    ${isLeave ? '🏖️ छुट्टी आवेदन' : '💰 खर्ची/एडवांस आवेदन'} — ${sanitizeInput(r.workerName)} <span class="font-mono text-indigo-600">(${sanitizeInput(r.workerCode)})</span>
-                                </div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">
-                                    तारीख: <strong>${sanitizeInput(r.date, 20)}</strong> ${!isLeave ? `• राशि: <strong class="text-rose-700">₹${r.amount}</strong>` : ''}
-                                </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">कारण: ${sanitizeInput(r.reason || '-', 140)}</div>
-                            </div>
-                            ${statusBadge}
-                        </div>
-                        ${isPend ? `
-                            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-slate-200/70">
-                                <button type="button" onclick="decideWorkerRequest('${r.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
-                                    Reject
-                                </button>
-                                <button type="button" onclick="decideWorkerRequest('${r.id}', 'approved')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
-                                    <i class="fa-solid fa-check mr-1"></i> Approve
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-            openModal('modal-admin-requests');
-        }
-
-        async function decideWorkerRequest(reqId, decision) {
-            const reqObj = db.requests.find(r => r.id === reqId);
-            if (!reqObj) return;
-            reqObj.status = decision;
-            reqObj.updatedAt = Date.now();
-            const localList = getLocalRequestsFallback().map(r => r.id === reqId ? { ...r, status: decision, updatedAt: reqObj.updatedAt } : r);
-            saveLocalRequestsFallback(localList);
-            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            if (firestore) {
-                await firestore.collection('wt_requests').doc(reqId).set({ ...reqObj, status: decision }, { merge: true }).catch(() => {});
-            }
-
-            if (decision === 'approved') {
-                if (reqObj.type === 'leave') {
-                    const attKey = `${reqObj.companyId}_${reqObj.workerId}_${reqObj.date}`;
-                    const existing = db.attendance[attKey] || { ot: 0 };
-                    const attData = {
-                        companyId: reqObj.companyId,
-                        workerId: reqObj.workerId,
-                        date: reqObj.date,
-                        status: 'Leave',
-                        ot: existing.ot || 0
-                    };
-                    db.attendance[attKey] = attData;
-                    if (firestore) {
-                        await firestore.collection('wt_attendance').doc(attKey).set(attData, { merge: true }).catch(() => {});
-                    }
-                    const logObj = {
-                        companyId: reqObj.companyId,
-                        time: `${reqObj.date} (${nowTime})`,
-                        text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) की छुट्टी (Leave) स्वीकृत की`,
-                        reqPayload: { ...reqObj },
-                        createdAt: Date.now()
-                    };
-                    db.auditLogs.unshift(logObj);
-                    if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
-                } else {
-                    const advObj = {
-                        companyId: reqObj.companyId,
-                        workerId: reqObj.workerId,
-                        type: 'GIVEN',
-                        amount: Number(reqObj.amount) || 0,
-                        date: reqObj.date,
-                        note: sanitizeInput(reqObj.reason || 'खर्ची रिक्वेस्ट स्वीकृत', 120),
-                        createdAt: Date.now()
-                    };
-                    db.advances.push(advObj);
-                    if (firestore) await firestore.collection('wt_advances').add(advObj).catch(() => {});
-
-                    const logObj = {
-                        companyId: reqObj.companyId,
-                        time: `${reqObj.date} (${nowTime})`,
-                        text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) को ₹${reqObj.amount} खर्ची/एडवांस स्वीकृत किया`,
-                        reqPayload: { ...reqObj },
-                        createdAt: Date.now()
-                    };
-                    db.auditLogs.unshift(logObj);
-                    if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    window.location.href = waUrl;
                 }
-            } else {
-                const logObj = {
-                    companyId: reqObj.companyId,
-                    time: `${getToday()} (${nowTime})`,
-                    text: `Admin ने ${sanitizeInput(reqObj.workerName)} (${sanitizeInput(reqObj.workerCode)}) का ${reqObj.type === 'leave' ? 'छुट्टी' : 'खर्ची'} आवेदन अस्वीकृत (Rejected) किया`,
-                    reqPayload: { ...reqObj },
-                    createdAt: Date.now()
-                };
-                db.auditLogs.unshift(logObj);
-                if (firestore) await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
-            }
-
-            renderCompanyAdmin();
-            openAdminRequestsModal();
-            showToast(decision === 'approved' ? 'रिक्वेस्ट Approve हो गई और रिकॉर्ड में जुड़ गई!' : 'रिक्वेस्ट Reject कर दी गई।');
-        }
-
-        function openWorkerRequestModal(type) {
-            if (!loggedInWorkerId) return;
-            document.getElementById('wk-req-type').value = type;
-            document.getElementById('wk-req-date').value = getToday();
-            document.getElementById('wk-req-amount').value = '';
-            document.getElementById('wk-req-reason').value = '';
-
-            const isLeave = type === 'leave';
-            document.getElementById('wk-req-modal-title').innerHTML = isLeave
-                ? '<i class="fa-solid fa-calendar-plus text-amber-600 mr-1.5"></i>छुट्टी के लिए आवेदन करें'
-                : '<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1.5"></i>खर्ची / एडवांस के लिए आवेदन करें';
-            document.getElementById('wk-req-date-label').textContent = isLeave ? 'छुट्टी की तारीख' : 'आवश्यकता की तारीख';
-            document.getElementById('wk-req-amount-wrap').classList.toggle('hidden', isLeave);
-            document.getElementById('wk-req-amount').required = !isLeave;
-            const subBtn = document.getElementById('wk-req-submit-btn');
-            subBtn.className = isLeave
-                ? 'bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm';
-            openModal('modal-worker-request');
-        }
-
-        async function handleSubmitWorkerRequest(e) {
-            e.preventDefault();
-            if (isRateLimited(2000)) return;
-            const worker = db.workers.find(w => w.id === loggedInWorkerId);
-            if (!worker) return;
-
-            const type = document.getElementById('wk-req-type').value;
-            const date = document.getElementById('wk-req-date').value || getToday();
-            const amount = type === 'advance' ? (Number(document.getElementById('wk-req-amount').value) || 0) : 0;
-            const reason = sanitizeInput(document.getElementById('wk-req-reason').value, 140);
-
-            if (type === 'advance' && amount <= 0) {
-                showToast('कृपया सही खर्ची/एडवांस राशि डालें!', true);
-                return;
-            }
-
-            const reqId = `REQ-${Date.now()}`;
-            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const reqObj = {
-                id: reqId,
-                companyId: worker.companyId,
-                workerId: worker.id,
-                workerCode: worker.id,
-                workerName: worker.name,
-                type,
-                date,
-                amount,
-                reason,
-                status: 'pending',
-                createdAt: Date.now(),
-                updatedAt: Date.now()
-            };
-
-            const existingLocal = getLocalRequestsFallback().filter(r => r.id !== reqId);
-            existingLocal.unshift(reqObj);
-            saveLocalRequestsFallback(existingLocal);
-            mergeRequestsList([reqObj]);
-
-            const logObj = {
-                companyId: worker.companyId,
-                time: `${date} (${nowTime})`,
-                text: `${sanitizeInput(worker.name)} (${worker.id}) ने ${type === 'leave' ? 'छुट्टी (Leave)' : `₹${amount} खर्ची/एडवांस`} के लिए आवेदन भेजा`,
-                reqPayload: { ...reqObj },
-                createdAt: Date.now()
-            };
-            db.auditLogs.unshift(logObj);
-
-            closeModal('modal-worker-request');
-            renderWorkerRequestsList();
-            renderCompanyAdminRequestsBadge();
-            showToast('आपका आवेदन मालिक को भेज दिया गया है!');
-
-            if (firestore) {
-                firestore.collection('wt_requests').doc(reqId).set(reqObj).catch(() => {});
-                firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+            } catch (e) {
+                window.location.href = waUrl;
             }
         }
 
