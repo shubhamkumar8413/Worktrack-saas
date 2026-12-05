@@ -105,12 +105,12 @@
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
 
-                    <a href="index.html?app=admin" class="w-full bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:from-indigo-400 hover:to-blue-500 text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                    <a href="app.html?app=admin" onclick="navigateToPortal(event, 'admin')" class="w-full bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:from-indigo-400 hover:to-blue-500 active:scale-[0.99] text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-building-shield"></i>
                         <span>Admin लॉगिन</span>
                     </a>
 
-                    <a href="index.html?app=worker" class="w-full bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                    <a href="app.html?app=worker" onclick="navigateToPortal(event, 'worker')" class="w-full bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 active:scale-[0.99] text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-helmet-safety"></i>
                         <span>Worker लॉगिन</span>
                     </a>
@@ -236,6 +236,14 @@
                     <p class="text-xs text-slate-300 leading-relaxed">आपकी कंपनी के सभी वर्कर्स, हाज़िरी और खर्ची का सुरक्षित Cloud Snapshot सेव रखें। गलती से डिलीट हुआ डेटा 1 सेकंड में वापस Restore करें।</p>
                 </div>
 
+                <div class="glass-card rounded-3xl p-6 space-y-2.5 border border-amber-400/35">
+                    <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </span>
+                    <h3 class="text-base font-extrabold text-white">QR Code Gate Attendance (₹1,399 Plan)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">बिना महंगी बायोमेट्रिक मशीन के फैक्ट्री गेट पर कंपनी का QR Poster लगाएं — वर्कर अपने ऐप से स्कैन करके खुद समय के साथ हाज़िरी लगाएंगे।</p>
+                </div>
+
                 <div class="glass-card rounded-3xl p-6 space-y-2.5">
                     <span class="w-11 h-11 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-id-card"></i>
@@ -334,10 +342,10 @@
 
                         <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-100">
                             <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400"></i> <strong class="text-amber-300">1,000 Workers तक</strong> जोड़ने की विशाल क्षमता</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-qrcode text-amber-400"></i> <strong class="text-amber-300">QR Code Gate Attendance</strong> (फैक्ट्री गेट स्कैन)</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Growth प्लान के सभी प्रीमियम फीचर्स</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Unlimited Cloud Backup Vault & Restore</strong></li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 1,000 स्टाफ के लिए <strong>Worker App + Digital ID</strong></li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Tamper-Proof Audit Trail & Monthly CSV</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 24x7 Priority VIP WhatsApp & Call Support</li>
                         </ul>
                     </div>
@@ -454,6 +462,28 @@
         <div class="text-[11px] text-slate-500">© 2026 WorkTrack SaaS • Enterprise Cloud Backup & Anti-Bot Protected</div>
     </footer>
 
+    <!-- Portal Quick Launch Modal (Fallback when previewed standalone without app.html) -->
+    <div id="portal-fallback-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+            <div id="portal-modal-icon" class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-building-shield"></i>
+            </div>
+            <h3 id="portal-modal-title" class="text-lg font-black text-white">Company Admin लॉगिन</h3>
+            <p id="portal-modal-desc" class="text-xs text-slate-300 leading-relaxed">
+                लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=admin</strong> खोलेगा। अभी Android APK डाउनलोड करें या नीचे से डेमो बुक करें:
+            </p>
+            <div class="space-y-2.5 pt-1">
+                <a id="portal-modal-live-link" href="https://worktrackss.in/app.html?app=admin" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="portal-modal-live-text">लाइव Admin पोर्टल खोलें</span>
+                </a>
+                <a id="portal-modal-apk-link" href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download class="w-full bg-white/10 hover:bg-white/15 text-emerald-300 border border-white/15 font-extrabold py-2.5 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-android text-sm"></i> <span id="portal-modal-apk-text">WT Admin APK डाउनलोड करें</span>
+                </a>
+                <button type="button" onclick="closePortalModal()" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-white cursor-pointer">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
@@ -478,6 +508,75 @@
                 .replace(/[<>"'`\\]/g, '')
                 .trim()
                 .slice(0, maxLen);
+        }
+
+        function closePortalModal() {
+            const m = document.getElementById('portal-fallback-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function showPortalFallbackModal(role) {
+            const isWorker = role === 'worker';
+            const modal = document.getElementById('portal-fallback-modal');
+            const iconBox = document.getElementById('portal-modal-icon');
+            const title = document.getElementById('portal-modal-title');
+            const desc = document.getElementById('portal-modal-desc');
+            const liveLink = document.getElementById('portal-modal-live-link');
+            const liveText = document.getElementById('portal-modal-live-text');
+            const apkLink = document.getElementById('portal-modal-apk-link');
+            const apkText = document.getElementById('portal-modal-apk-text');
+
+            if (isWorker) {
+                iconBox.className = 'w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-2xl mx-auto';
+                iconBox.innerHTML = '<i class="fa-solid fa-helmet-safety"></i>';
+                title.innerText = 'Worker पोर्टल लॉगिन';
+                desc.innerHTML = 'लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=worker</strong> खोलेगा। अभी Worker App खोलें या APK डाउनलोड करें:';
+                liveLink.href = 'https://worktrackss.in/app.html?app=worker';
+                liveLink.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2';
+                liveText.innerText = 'लाइव Worker पोर्टल खोलें';
+                apkLink.href = 'https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk';
+                apkText.innerText = 'WT Worker APK डाउनलोड करें';
+            } else {
+                iconBox.className = 'w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-2xl mx-auto';
+                iconBox.innerHTML = '<i class="fa-solid fa-building-shield"></i>';
+                title.innerText = 'Company Admin लॉगिन';
+                desc.innerHTML = 'लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=admin</strong> खोलेगा। अभी Admin App खोलें या APK डाउनलोड करें:';
+                liveLink.href = 'https://worktrackss.in/app.html?app=admin';
+                liveLink.className = 'w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2';
+                liveText.innerText = 'लाइव Admin पोर्टल खोलें';
+                apkLink.href = 'https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk';
+                apkText.innerText = 'WT Admin APK डाउनलोड करें';
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        async function navigateToPortal(e, role) {
+            if (e) e.preventDefault();
+            const targetUrl = `app.html?app=${encodeURIComponent(role)}`;
+
+            // In Gemini Preview iframe (blob:/about:srcdoc), relative app.html doesn't exist in memory
+            if (window.location.protocol === 'blob:' || window.location.protocol === 'about:' || window.location.href.includes('usercontent.goog')) {
+                showPortalFallbackModal(role);
+                return;
+            }
+
+            try {
+                const check = await fetch('app.html', { method: 'HEAD' });
+                if (check.ok) {
+                    window.location.assign(targetUrl);
+                } else {
+                    showPortalFallbackModal(role);
+                }
+            } catch (err) {
+                window.location.assign(targetUrl);
+            }
         }
 
         let lastLeadSubmitAt = 0;
