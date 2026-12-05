@@ -405,7 +405,6 @@
                 <div id="sa-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleSuperAdminLogin(event)" class="space-y-4">
-                    <!-- Invisible Anti-Bot Honeypot -->
                     <input type="text" id="sa-hp-trap" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Super Admin Master Password</label>
@@ -457,15 +456,21 @@
                                 </span>
                                 <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-1 truncate">WorkTrack Control Center</h1>
                                 <p class="text-[11px] text-slate-300/90 mt-0.5 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync • Security Shield Active
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="sa-cloud-sync-indicator">Live Cloud Sync • Security Shield Active</span>
                                 </p>
                             </div>
                         </div>
 
-                        <button type="button" onclick="logoutSuperAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shrink-0 backdrop-blur-sm">
-                            <i class="fa-solid fa-lock"></i>
-                            <span class="hidden sm:inline" data-i18n="sa_lock_btn">लॉक करें</span>
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer" title="Cloud से डेटा रीलोड करें">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span class="hidden sm:inline">Sync Cloud</span>
+                            </button>
+                            <button type="button" onclick="logoutSuperAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
+                                <i class="fa-solid fa-lock"></i>
+                                <span class="hidden sm:inline" data-i18n="sa_lock_btn">लॉक करें</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="relative mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-3">
@@ -480,10 +485,10 @@
                     </div>
 
                     <div class="relative mt-4 grid grid-cols-2 gap-2.5">
-                        <button type="button" onclick="openModal('modal-add-company')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="openModal('modal-add-company')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-plus"></i> <span data-i18n="sa_add_comp">नई कंपनी जोड़ें</span>
                         </button>
-                        <button type="button" onclick="switchSaTab('companies')" class="bg-white/15 hover:bg-white/20 text-white border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold backdrop-blur-sm transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="switchSaTab('companies')" class="bg-white/15 hover:bg-white/20 text-white border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold backdrop-blur-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-building-circle-check text-amber-300"></i> <span>सभी कंपनियाँ देखें</span>
                         </button>
                     </div>
@@ -606,9 +611,14 @@
                                 <h2 class="text-base font-bold text-slate-900">क्लाइंट कंपनियाँ (Tenants) और पोर्टल लिंक्स</h2>
                                 <p class="text-[11px] text-slate-500">प्रत्येक कंपनी के प्लान, ID/Password व एक्सपायरी डेट एडिट करें, +30 दिन Renew करें या लिंक शेयर करें</p>
                             </div>
-                            <button type="button" onclick="openModal('modal-add-company')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl font-semibold text-xs shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
-                                <i class="fa-solid fa-plus"></i> <span data-i18n="sa_add_comp">नई कंपनी जोड़ें</span>
-                            </button>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-rotate"></i> Cloud Sync
+                                </button>
+                                <button type="button" onclick="openModal('modal-add-company')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl font-semibold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i> <span data-i18n="sa_add_comp">नई कंपनी जोड़ें</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -733,7 +743,7 @@
                             <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
                                 <i class="fa-solid fa-vault text-indigo-500 mr-1"></i> सुरक्षित Cloud Backup History (Vault)
                             </span>
-                            <button type="button" onclick="loadCloudBackupsList()" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">
+                            <button type="button" onclick="loadCloudBackupsList(true)" class="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">
                                 <i class="fa-solid fa-rotate mr-0.5"></i> Refresh
                             </button>
                         </div>
@@ -842,7 +852,6 @@
                 <div id="ca-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleCompanyAdminLogin(event)" class="space-y-4">
-                    <!-- Invisible Anti-Bot Honeypot -->
                     <input type="text" id="ca-hp-trap" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Admin ID</label>
@@ -1119,7 +1128,6 @@
                         </span>
                     </div>
 
-                    <!-- Starter Plan Lock Banner -->
                     <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-400/15 border border-amber-400/35 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="text-[11px] text-amber-100 leading-snug">
                             <strong class="text-amber-300 block"><i class="fa-solid fa-crown mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
@@ -1157,7 +1165,7 @@
             </div>
 
             <div id="ca-main-card" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-                <!-- TAB 1: ATTENDANCE & OT (PREMIUM COMMAND HEADER + MOBILE CARDS + DESKTOP TABLE) -->
+                <!-- TAB 1: ATTENDANCE & OT -->
                 <div id="ca-content-attendance" class="ca-tab-content fade-in">
                     <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-6 border-b border-indigo-500/20">
                         <div class="pointer-events-none absolute -top-16 -right-12 w-44 h-44 rounded-full bg-indigo-500/20 blur-2xl"></div>
@@ -1292,7 +1300,6 @@
                 <!-- TAB 3: PAYROLL -->
                 <div id="ca-content-payroll" class="ca-tab-content hidden fade-in p-3 sm:p-6">
                     <div id="payroll-plan-lock" class="hidden py-2 sm:py-4 space-y-4">
-                        <!-- Top Premium Upgrade Banner -->
                         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-4 sm:p-6 text-center shadow-xl border border-amber-400/30">
                             <div class="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-400/40 flex items-center justify-center text-lg mx-auto mb-2 shadow-inner">
                                 <i class="fa-solid fa-crown"></i>
@@ -1306,7 +1313,6 @@
                             </p>
                         </div>
 
-                        <!-- Side-by-Side Comparison Cards (Even on Mobile: grid-cols-2) -->
                         <div class="grid grid-cols-2 gap-2.5 sm:gap-4 items-stretch">
                             <!-- GROWTH PLAN CARD (₹999) -->
                             <div class="relative rounded-2xl sm:rounded-3xl bg-white border-2 border-indigo-500 p-3 sm:p-5 shadow-lg flex flex-col justify-between space-y-3">
@@ -1572,7 +1578,6 @@
                 <div id="w-lockout-banner" class="hidden mb-4 bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs font-bold text-center"></div>
 
                 <form onsubmit="handleWorkerLogin(event)" class="space-y-4">
-                    <!-- Invisible Anti-Bot Honeypot -->
                     <input type="text" id="w-hp-trap" name="staff_homepage" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
@@ -2430,7 +2435,7 @@
         </div>
     </div>
 
-    <!-- RESTORE CONFIRMATION MODAL (NO NATIVE CONFIRM()) -->
+    <!-- RESTORE CONFIRMATION MODAL -->
     <div id="modal-confirm-restore" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in text-center">
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mx-auto mb-3 border border-amber-200">
@@ -2446,9 +2451,6 @@
     </div>
 
     <script>
-        // ==========================================
-        // SECURITY & ANTI-BOT HARDENING LAYER
-        // ==========================================
         function sanitizeInput(str, maxLen = 120) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -2470,7 +2472,7 @@
             return false;
         }
 
-        const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes auto-lock
+        const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
         let idleTimer = null;
         function resetIdleSecurityTimer() {
             if (idleTimer) clearTimeout(idleTimer);
@@ -2568,7 +2570,7 @@
 
         let superAdminPassword = localStorage.getItem('wt_sa_pass') || 'admin@1234';
         let isSuperAdminUnlocked = sessionStorage.getItem('wt_sa_unlocked') === 'true';
-        let activeCompanyId = 'COMP-01';
+        let activeCompanyId = '';
         let isCompanyAdminLoggedIn = false;
         let loggedInWorkerId = null;
         let sharedPortalMode = null;
@@ -2579,85 +2581,41 @@
         let workerIdToDelete = null;
         let dedicatedAppMode = null;
 
+        // Start empty so old cloud companies are never overwritten or hidden by dummy defaults
         const db = {
-            companies: [
-                {
-                    id: 'COMP-01',
-                    name: 'Apex Manufacturing Pvt Ltd',
-                    adminId: 'admin@apex',
-                    adminPass: '1234',
-                    plan: 'Growth',
-                    expiryDate: getPlusDays(24),
-                    status: 'Active',
-                    color: 'bg-indigo-600'
-                },
-                {
-                    id: 'COMP-02',
-                    name: 'Shree Balaji Construction',
-                    adminId: 'admin@balaji',
-                    adminPass: '1234',
-                    plan: 'Business',
-                    expiryDate: getPlusDays(15),
-                    status: 'Active',
-                    color: 'bg-emerald-600'
-                }
-            ],
-            workers: [
-                {
-                    id: 'W-101',
-                    companyId: 'COMP-01',
-                    name: 'राजेश कुमार',
-                    dept: 'Production',
-                    role: 'Machine Operator',
-                    phone: '9876543210',
-                    dailyRate: 600,
-                    otRate: 90,
-                    password: '1234',
-                    photo: 'https://placehold.co/100x100/4f46e5/ffffff?text=RK'
-                },
-                {
-                    id: 'W-102',
-                    companyId: 'COMP-01',
-                    name: 'सुनील शर्मा',
-                    dept: 'Packaging',
-                    role: 'Supervisor',
-                    phone: '9876543211',
-                    dailyRate: 550,
-                    otRate: 80,
-                    password: '1234',
-                    photo: 'https://placehold.co/100x100/059669/ffffff?text=SS'
-                },
-                {
-                    id: 'W-201',
-                    companyId: 'COMP-02',
-                    name: 'अमित वर्मा',
-                    dept: 'Site Civil',
-                    role: 'Foreman',
-                    phone: '9876543212',
-                    dailyRate: 700,
-                    otRate: 100,
-                    password: '1234',
-                    photo: 'https://placehold.co/100x100/d97706/ffffff?text=AV'
-                }
-            ],
-            attendance: {
-                [`COMP-01_W-101_${today}`]: { companyId: 'COMP-01', workerId: 'W-101', date: today, status: 'Present', ot: 2 },
-                [`COMP-01_W-102_${today}`]: { companyId: 'COMP-01', workerId: 'W-102', date: today, status: 'Present', ot: 0 },
-                [`COMP-01_W-101_${yesterday}`]: { companyId: 'COMP-01', workerId: 'W-101', date: yesterday, status: 'Present', ot: 3.5 }
-            },
-            advances: [
-                { id: 'ADV-1', companyId: 'COMP-01', workerId: 'W-101', type: 'GIVEN', amount: 2000, date: yesterday, note: 'घर खर्ची एडवांस' },
-                { id: 'ADV-2', companyId: 'COMP-01', workerId: 'W-101', type: 'DEDUCTED', amount: 500, date: today, note: 'पहली किस्त कटौती' }
-            ],
+            companies: [],
+            workers: [],
+            attendance: {},
+            advances: [],
             requests: [],
-            auditLogs: [
-                {
-                    companyId: 'COMP-01',
-                    time: `${today} (09:30 AM)`,
-                    text: 'Admin ने राजेश कुमार (W-101) का रिकॉर्ड अपडेट किया: Status = Present, OT = 2 hrs'
-                }
-            ]
+            auditLogs: []
         };
+
+        function saveLocalCacheSnapshot() {
+            try {
+                if (db.companies.length > 0) {
+                    localStorage.setItem('wt_cached_companies', JSON.stringify(db.companies));
+                }
+                if (db.workers.length > 0) {
+                    localStorage.setItem('wt_cached_workers', JSON.stringify(db.workers));
+                }
+            } catch (e) {}
+        }
+
+        function hydrateFromLocalCache() {
+            try {
+                const cachedComps = JSON.parse(localStorage.getItem('wt_cached_companies') || '[]');
+                const cachedWorkers = JSON.parse(localStorage.getItem('wt_cached_workers') || '[]');
+                const localDeleted = getDeletedCompanyIds();
+                if (Array.isArray(cachedComps) && cachedComps.length > 0 && db.companies.length === 0) {
+                    db.companies = cachedComps.filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
+                    if (db.companies.length > 0 && !activeCompanyId) activeCompanyId = db.companies[0].id;
+                }
+                if (Array.isArray(cachedWorkers) && cachedWorkers.length > 0 && db.workers.length === 0) {
+                    db.workers = cachedWorkers;
+                }
+            } catch (e) {}
+        }
 
         function getDeletedCompanyIds() {
             try {
@@ -2689,6 +2647,81 @@
             } catch (e) {}
         }
 
+        // Direct REST + SDK Cloud Fetcher so old companies load 100% reliably
+        async function forceSyncAllCloudData(showMsg = false) {
+            const ind = document.getElementById('sa-cloud-sync-indicator');
+            if (ind) ind.innerText = 'Syncing Cloud Companies...';
+            const localDeleted = getDeletedCompanyIds();
+
+            try {
+                const [compRes, wrkRes] = await Promise.all([
+                    fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200'),
+                    fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000')
+                ]);
+
+                if (compRes.ok) {
+                    const cJson = await compRes.json();
+                    const fetchedComps = (cJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            name: f.name?.stringValue || docId,
+                            adminId: f.adminId?.stringValue || '',
+                            adminPass: f.adminPass?.stringValue || '',
+                            plan: f.plan?.stringValue || 'Growth',
+                            expiryDate: f.expiryDate?.stringValue || getPlusDays(30),
+                            status: f.status?.stringValue || 'Active',
+                            color: f.color?.stringValue || 'bg-indigo-600',
+                            isDeleted: f.isDeleted?.booleanValue || false
+                        };
+                    }).filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
+
+                    if (fetchedComps.length > 0) {
+                        db.companies = fetchedComps;
+                        if (!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) {
+                            activeCompanyId = db.companies[0].id;
+                        }
+                    }
+                }
+
+                if (wrkRes.ok) {
+                    const wJson = await wrkRes.json();
+                    const fetchedWorkers = (wJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            name: f.name?.stringValue || '',
+                            dept: f.dept?.stringValue || '',
+                            role: f.role?.stringValue || '',
+                            phone: f.phone?.stringValue || '',
+                            wageType: f.wageType?.stringValue || 'daily',
+                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
+                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
+                            password: f.password?.stringValue || '1234',
+                            photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
+                        };
+                    });
+                    if (fetchedWorkers.length > 0) {
+                        db.workers = fetchedWorkers;
+                    }
+                }
+
+                saveLocalCacheSnapshot();
+                if (ind) ind.innerText = `Live Cloud Sync (${db.companies.length} Companies) • Protected`;
+                renderSuperAdmin();
+                updateCompanySelector();
+                renderCompanyAdmin();
+                if (loggedInWorkerId) renderWorkerDashboard();
+                if (showMsg) showToast(`Cloud से कुल ${db.companies.length} कंपनियाँ और ${db.workers.length} वर्कर्स लोड हो गए!`);
+            } catch (err) {
+                if (ind) ind.innerText = 'Offline Cache Mode • Protected';
+                if (showMsg) showToast('Cloud सिंक करने में नेटवर्क त्रुटि आई!', true);
+            }
+        }
+
         async function confirmDeleteWorker() {
             if (!workerIdToDelete) return;
             const worker = db.workers.find(w => w.id === workerIdToDelete);
@@ -2708,6 +2741,7 @@
                     await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
                 }
                 db.workers = db.workers.filter(w => w.id !== workerIdToDelete);
+                saveLocalCacheSnapshot();
                 db.auditLogs.unshift(logObj);
                 closeModal('modal-delete-worker');
                 renderCompanyAdmin();
@@ -3278,22 +3312,6 @@
             } catch (e) {}
         }
 
-        async function seedInitialDataIfEmpty() {
-            if (!firestore) return;
-            try {
-                const snap = await firestore.collection('wt_companies').limit(1).get();
-                if (snap.empty) {
-                    const batch = firestore.batch();
-                    db.companies.forEach(c => batch.set(firestore.collection('wt_companies').doc(c.id), c));
-                    db.workers.forEach(w => batch.set(firestore.collection('wt_workers').doc(w.id), w));
-                    Object.keys(db.attendance).forEach(k => batch.set(firestore.collection('wt_attendance').doc(k), db.attendance[k]));
-                    db.advances.forEach(a => batch.set(firestore.collection('wt_advances').doc(a.id), a));
-                    db.auditLogs.forEach((l, idx) => batch.set(firestore.collection('wt_audit_logs').doc(`LOG-${idx + 1}`), l));
-                    await batch.commit().catch(() => {});
-                }
-            } catch (e) {}
-        }
-
         function startRealtimeSync() {
             mergeRequestsList([]);
             renderCompanyAdminRequestsBadge();
@@ -3302,20 +3320,23 @@
 
             firestore.collection('wt_companies').onSnapshot((snapshot) => {
                 const localDeleted = getDeletedCompanyIds();
-                db.companies = snapshot.docs
-                    .map(doc => {
-                        const data = doc.data();
-                        if (!data.expiryDate) {
-                            const fixedExp = getPlusDays(30);
-                            firestore.collection('wt_companies').doc(doc.id).update({ expiryDate: fixedExp }).catch(() => {});
-                            data.expiryDate = fixedExp;
-                        }
-                        return { id: doc.id, ...data };
-                    })
-                    .filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
+                if (!snapshot.empty) {
+                    db.companies = snapshot.docs
+                        .map(doc => {
+                            const data = doc.data();
+                            if (!data.expiryDate) {
+                                const fixedExp = getPlusDays(30);
+                                firestore.collection('wt_companies').doc(doc.id).update({ expiryDate: fixedExp }).catch(() => {});
+                                data.expiryDate = fixedExp;
+                            }
+                            return { id: doc.id, ...data };
+                        })
+                        .filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
 
-                if ((!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) && db.companies.length > 0) {
-                    activeCompanyId = db.companies[0].id;
+                    if ((!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) && db.companies.length > 0) {
+                        activeCompanyId = db.companies[0].id;
+                    }
+                    saveLocalCacheSnapshot();
                 }
 
                 if (!initialRouteHandled) {
@@ -3332,11 +3353,14 @@
                 renderSuperAdmin();
                 updateCompanySelector();
                 renderCompanyAdmin();
-            }, () => {});
+            }, () => {
+                forceSyncAllCloudData(false);
+            });
 
             firestore.collection('wt_workers').onSnapshot((snapshot) => {
                 if (!snapshot.empty) {
                     db.workers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    saveLocalCacheSnapshot();
                 }
                 renderSuperAdmin();
                 renderCompanyAdmin();
@@ -3524,6 +3548,7 @@
             if (advDate) advDate.value = today;
             if (newExp) newExp.value = getPlusDays(30);
 
+            hydrateFromLocalCache();
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
@@ -3532,8 +3557,8 @@
                 switchRole('company_admin');
             }
             syncSuperAdminSettings();
-            seedInitialDataIfEmpty();
             startRealtimeSync();
+            forceSyncAllCloudData(false);
 
             requestAnimationFrame(() => {
                 setTimeout(() => {
@@ -3646,6 +3671,7 @@
             document.getElementById('sa-login-pass').value = '';
             resetIdleSecurityTimer();
             switchSaTab('home');
+            forceSyncAllCloudData(false);
             renderSuperAdmin();
             showToast('Super Admin कंट्रोल सेंटर अनलॉक हो गया!');
         }
@@ -3908,7 +3934,7 @@
             if (recentEl) {
                 const recentComps = [...db.companies].slice(-3).reverse();
                 if (recentComps.length === 0) {
-                    recentEl.innerHTML = `<p class="text-xs text-slate-400">अभी कोई कंपनी नहीं जुड़ी है।</p>`;
+                    recentEl.innerHTML = `<p class="text-xs text-slate-400">Cloud से कंपनियाँ लोड हो रही हैं... ऊपर "Sync Cloud" दबाएं।</p>`;
                 } else {
                     recentEl.innerHTML = recentComps.map(c => {
                         const wCount = db.workers.filter(w => w.companyId === c.id).length;
@@ -3950,8 +3976,8 @@
             if (cardsContainer) cardsContainer.innerHTML = '';
 
             if (filteredCompanies.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">कोई कंपनी नहीं मिली।</td></tr>`;
-                if (cardsContainer) cardsContainer.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs">कोई कंपनी नहीं मिली।</div>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">कोई कंपनी नहीं मिली। ऊपर "Cloud Sync" पर क्लिक करें।</td></tr>`;
+                if (cardsContainer) cardsContainer.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs">कोई कंपनी नहीं मिली। ऊपर "Cloud Sync" पर क्लिक करें।</div>`;
                 return;
             }
 
@@ -4127,6 +4153,7 @@
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
             comp.plan = newPlan;
+            saveLocalCacheSnapshot();
             if (firestore) {
                 await firestore.collection('wt_companies').doc(compId).update({ plan: newPlan }).catch(() => {});
             }
@@ -4138,6 +4165,7 @@
             const comp = db.companies.find(c => c.id === compId);
             if (!comp || !newExpiryDate) return;
             comp.expiryDate = newExpiryDate;
+            saveLocalCacheSnapshot();
             if (firestore) {
                 await firestore.collection('wt_companies').doc(compId).update({ expiryDate: newExpiryDate }).catch(() => {});
             }
@@ -4154,6 +4182,7 @@
             const nextExpiry = getPlusDays(30, baseStr);
             comp.expiryDate = nextExpiry;
             comp.status = 'Active';
+            saveLocalCacheSnapshot();
             if (firestore) {
                 await firestore.collection('wt_companies').doc(compId).update({ expiryDate: nextExpiry, status: 'Active' }).catch(() => {});
             }
@@ -4203,6 +4232,7 @@
             };
 
             db.companies.push(newCompObj);
+            saveLocalCacheSnapshot();
             if (firestore) {
                 await firestore.collection('wt_companies').doc(newId).set(newCompObj).catch(() => {});
             }
@@ -4220,6 +4250,7 @@
             if (!comp) return;
             const nextStatus = comp.status === 'Active' ? 'Suspended' : 'Active';
             comp.status = nextStatus;
+            saveLocalCacheSnapshot();
             if (firestore) {
                 await firestore.collection('wt_companies').doc(compId).update({ status: nextStatus }).catch(() => {});
             }
@@ -4254,6 +4285,7 @@
 
             const updatedFields = { name, adminId, adminPass, plan, expiryDate };
             Object.assign(comp, updatedFields);
+            saveLocalCacheSnapshot();
 
             if (firestore) {
                 await firestore.collection('wt_companies').doc(compId).update(updatedFields).catch(() => {});
@@ -4286,6 +4318,7 @@
             }
             markCompanyDeletedLocally(id);
             db.companies = db.companies.filter(c => c.id !== id);
+            saveLocalCacheSnapshot();
             companyIdToDelete = null;
             closeModal('modal-delete-company');
             renderSuperAdmin();
@@ -5348,6 +5381,7 @@
             };
 
             db.workers.push(workerObj);
+            saveLocalCacheSnapshot();
             db.auditLogs.unshift(logObj);
             if (firestore) {
                 await firestore.collection('wt_workers').doc(newWorkerId).set(workerObj).catch(() => {});
@@ -5442,6 +5476,7 @@
             };
 
             Object.assign(worker, updatedFields);
+            saveLocalCacheSnapshot();
             db.auditLogs.unshift(logObj);
             if (firestore) {
                 await firestore.collection('wt_workers').doc(workerId).update(updatedFields).catch(() => {});
@@ -6516,6 +6551,7 @@
                         }
                         await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
                     }
+                    saveLocalCacheSnapshot();
                     closeModal('modal-confirm-restore');
                     closeModal('modal-company-backups');
                     renderCompanyAdmin();
@@ -6537,6 +6573,7 @@
                             await firestore.collection('wt_attendance').doc(k).set(db.attendance[k]).catch(() => {});
                         }
                     }
+                    saveLocalCacheSnapshot();
                     closeModal('modal-confirm-restore');
                     renderSuperAdmin();
                     renderCompanyAdmin();
@@ -6559,7 +6596,6 @@
             mergeBackupsVault([]);
         }
 
-        // Prevent pinch-to-zoom, multi-touch zoom, Ctrl+wheel zoom, and double-tap zoom
         (function lockAppZoom() {
             document.addEventListener('touchstart', function(e) {
                 if (e.touches && e.touches.length > 1) {
