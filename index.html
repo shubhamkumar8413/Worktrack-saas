@@ -1,13 +1,13 @@
 
 <!DOCTYPE html>
-<html lang="hi" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>WorkTrack — Staff Attendance, OT, Kharchi & Payroll App | worktrackss.in</title>
-    <meta name="description" content="फैक्ट्री, ठेकेदार, शोरूम और MSME के लिए भारत का सबसे आसान Staff Attendance, Overtime (OT), Kharchi/Advance और Auto PDF Salary Slip ऐप। 7-Day Free Demo लें!">
+    <title>WorkTrack — Staff Attendance, OT, Kharchi & Payroll App | worktracksaas.in</title>
+    <meta name="description" content="India's #1 Staff Attendance, Overtime (OT), Kharchi/Advance Passbook, and Auto PDF Salary Slip app for factories, contractors, showrooms, and MSMEs. Book a 7-Day Free Demo!">
     <link rel="icon" type="image/png" href="icon-admin.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -19,6 +19,16 @@
             font-family: 'Inter', sans-serif;
             background-color: #020617;
             color: #f8fafc;
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        @media (min-width: 640px) {
+            input, select, textarea {
+                font-size: inherit !important;
+            }
         }
         .glass-card {
             background: rgba(15, 23, 42, 0.72);
@@ -31,30 +41,39 @@
 
     <!-- Top Sticky Navbar -->
     <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="#" class="flex items-center gap-2.5">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
                 <div class="relative shrink-0">
                     <img src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl bg-white object-cover ring-2 ring-indigo-400/40">
                     <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2">
                     <span class="font-black text-base sm:text-lg text-white tracking-tight">WorkTrack</span>
                     <span class="px-2 py-0.5 rounded-md bg-indigo-500/25 border border-indigo-400/35 text-indigo-300 text-[10px] font-black tracking-wider uppercase">SAAS</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-300">
-                <a href="#features" class="hover:text-white transition">Features</a>
-                <a href="#apps" class="hover:text-white transition">Android Apps</a>
-                <a href="#pricing" class="hover:text-white transition">Pricing (₹499 से शुरू)</a>
-                <a href="#faq" class="hover:text-white transition">FAQ</a>
-                <a href="#demo-form" class="hover:text-amber-300 transition">7-Day Free Demo</a>
+            <div class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
+                <a href="#features" class="hover:text-white transition" data-i18n="nav_features">Features</a>
+                <a href="#apps" class="hover:text-white transition" data-i18n="nav_apps">Android Apps</a>
+                <a href="#pricing" class="hover:text-white transition" data-i18n="nav_pricing">Pricing (Starts ₹499)</a>
+                <a href="#faq" class="hover:text-white transition" data-i18n="nav_faq">FAQ</a>
+                <a href="#demo-form" class="hover:text-amber-300 transition" data-i18n="nav_demo">7-Day Free Demo</a>
             </div>
 
-            <div class="flex items-center gap-2">
-                <a href="#demo-form" class="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center bg-white/10 border border-white/15 rounded-xl px-2 py-1.5">
+                    <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1"></i>
+                    <select id="landing-lang-select" onchange="setLandingLanguage(this.value)" class="bg-transparent text-white text-[11px] font-bold focus:outline-none cursor-pointer">
+                        <option value="en" class="text-slate-900">English</option>
+                        <option value="hi" class="text-slate-900">हिंदी</option>
+                        <option value="gu" class="text-slate-900">ગુજરાતી</option>
+                    </select>
+                </div>
+
+                <a href="#demo-form" class="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-calendar-check"></i>
-                    <span>Free Demo</span>
+                    <span data-i18n="btn_free_demo_nav">Free Demo</span>
                 </a>
             </div>
         </div>
@@ -71,64 +90,61 @@
                 <div class="flex flex-col items-center lg:items-start gap-2">
                     <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[11px] font-extrabold backdrop-blur-md">
                         <i class="fa-solid fa-cloud-arrow-up text-sky-400"></i>
-                        <span>☁️ Cloud Backup & 1-Click Restore</span>
+                        <span data-i18n="hero_cloud_pill">Cloud Backup & 1-Click Restore</span>
                     </div>
 
                     <div class="inline-flex items-center gap-2 p-1.5 pr-4 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
                         <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tracking-wide">
                             🇮🇳 INDIA
                         </span>
-                        <span class="text-amber-300 text-xs font-extrabold">
-                            भारत का #1 स्मार्ट हाज़िरी, OT और पेरोल ऐप
+                        <span class="text-amber-300 text-xs font-extrabold" data-i18n="hero_india_badge">
+                            India's #1 Smart Attendance, OT & Payroll App
                         </span>
                     </div>
                 </div>
 
                 <!-- Main Hero Headline -->
-                <h1 class="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight">
-                    कागज़ी रजिस्टर बंद करें — <br>
-                    <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
-                        WorkTrack App
-                    </span> से पूरी <br class="sm:hidden"> कंपनी डिजिटल चलाएं!
+                <h1 class="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight" data-i18n-html="hero_title">
+                    Ditch Paper Registers — Run Your Entire Company Digitally with <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">WorkTrack App</span>!
                 </h1>
 
                 <!-- Subtitle -->
-                <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                    फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप और व्यवसायों के लिए — कर्मचारियों की <strong class="text-white">दैनिक हाज़िरी, ओवरटाइम (OT), एडवांस/किस्त (खर्ची) पासबुक</strong> और <strong class="text-white">1-क्लिक PDF Salary Slip + Cloud Backup</strong> का 100% सुरक्षित क्लाउड प्लेटफ़ॉर्म।
+                <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n-html="hero_subtitle">
+                    Built for factories, construction sites, workshops, and MSMEs — 100% secure cloud platform for <strong class="text-white">Daily Attendance, Overtime (OT), Advance/EMI (Kharchi) Passbook</strong>, and <strong class="text-white">1-Click PDF Salary Slip + Cloud Backup</strong>.
                 </p>
 
-                <!-- 3 Stacked Action Buttons (No WhatsApp button here) -->
+                <!-- 3 Stacked Action Buttons -->
                 <div class="space-y-3 pt-1 max-w-md mx-auto lg:mx-0">
                     <a href="#demo-form" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:from-amber-200 hover:to-orange-300 text-slate-950 font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-xl shadow-amber-500/20 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-rocket"></i>
-                        <span>7-Day Free Demo बुक करें</span>
+                        <span data-i18n="cta_book_demo">Book 7-Day Free Demo</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
 
                     <a href="app.html?app=admin" onclick="navigateToPortal(event, 'admin')" class="w-full bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:from-indigo-400 hover:to-blue-500 active:scale-[0.99] text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-building-shield"></i>
-                        <span>Admin लॉगिन</span>
+                        <span data-i18n="cta_admin_login">Admin Login</span>
                     </a>
 
                     <a href="app.html?app=worker" onclick="navigateToPortal(event, 'worker')" class="w-full bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 active:scale-[0.99] text-white font-black py-3.5 px-5 rounded-2xl text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-helmet-safety"></i>
-                        <span>Worker लॉगिन</span>
+                        <span data-i18n="cta_worker_login">Worker Login</span>
                     </a>
                 </div>
 
                 <!-- 3 Trust Cards -->
                 <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-lg mx-auto lg:mx-0 text-left">
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-                        <div class="text-xs sm:text-sm font-black text-emerald-400">7 दिन फ्री डेमो</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">बिना किसी कार्ड या एडवांस के</div>
+                        <div class="text-xs sm:text-sm font-black text-emerald-400" data-i18n="trust_1_t">7-Day Free Demo</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug" data-i18n="trust_1_s">No credit card or advance</div>
                     </div>
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-                        <div class="text-xs sm:text-sm font-black text-amber-300">₹499 / माह से</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">पूरी कंपनी के लिए किफ़ायती</div>
+                        <div class="text-xs sm:text-sm font-black text-amber-300" data-i18n="trust_2_t">Starts ₹499 / mo</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug" data-i18n="trust_2_s">Affordable for entire team</div>
                     </div>
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-                        <div class="text-xs sm:text-sm font-black text-sky-400">24×7 हिंदी सपोर्ट</div>
-                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug">फ़ोन व WhatsApp सहायता</div>
+                        <div class="text-xs sm:text-sm font-black text-sky-400" data-i18n="trust_3_t">24×7 Support</div>
+                        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 leading-snug" data-i18n="trust_3_s">Phone & WhatsApp help</div>
                     </div>
                 </div>
             </div>
@@ -144,30 +160,30 @@
                             <i class="fa-solid fa-lock text-emerald-400"></i> Anti-Bot Protected
                         </span>
                     </div>
-                    <h2 class="text-xl font-black text-white">अपना 7-Day Free Demo शुरू करें</h2>
-                    <p class="text-xs text-slate-300 mt-1 mb-5">फॉर्म भरें — हमारी टीम 10 मिनट में आपकी कंपनी का Admin व Worker ऐप एक्टिव कर देगी।</p>
+                    <h2 class="text-xl font-black text-white" data-i18n="form_title">Start Your 7-Day Free Demo</h2>
+                    <p class="text-xs text-slate-300 mt-1 mb-5" data-i18n="form_sub">Fill out the form — our team will activate your company's Admin & Worker App within 10 minutes.</p>
 
                     <form onsubmit="submitLandingDemoLead(event)" class="space-y-3.5">
                         <!-- Invisible Anti-Bot Honeypot Trap -->
                         <input type="text" id="lead-hp-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">आपका नाम (Your Name)</label>
-                            <input type="text" id="lead-name" required placeholder="उदा. राजेश पटेल / सुरेश शर्मा" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1" data-i18n="lbl_name">Your Name</label>
+                            <input type="text" id="lead-name" required data-i18n-ph="ph_name" placeholder="e.g. Rajesh Patel / Suresh Sharma" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">कंपनी / फैक्ट्री का नाम</label>
-                            <input type="text" id="lead-company" required placeholder="उदा. Apex Engineering Works" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1" data-i18n="lbl_comp">Company / Factory Name</label>
+                            <input type="text" id="lead-company" required data-i18n-ph="ph_comp" placeholder="e.g. Apex Engineering Works" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">मोबाइल / WhatsApp (10 अंक)</label>
+                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1" data-i18n="lbl_phone">Mobile / WhatsApp (10 Digits)</label>
                                 <input type="tel" id="lead-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">कुल वर्कर्स (Staff)</label>
+                                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1" data-i18n="lbl_staff">Total Workers (Staff)</label>
                                 <select id="lead-workers" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                                     <option value="1-25 Workers">1 - 25 Workers</option>
                                     <option value="25-100 Workers" selected>25 - 100 Workers</option>
@@ -178,17 +194,17 @@
                         </div>
 
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">शहर / राज्य (City)</label>
-                            <input type="text" id="lead-city" placeholder="उदा. सूरत, अहमदाबाद, राजकोट, वापी..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1" data-i18n="lbl_city">City / State</label>
+                            <input type="text" id="lead-city" data-i18n-ph="ph_city" placeholder="e.g. Surat, Ahmedabad, Rajkot, Delhi..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
 
                         <button type="submit" id="lead-submit-btn" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-paper-plane"></i> <span>अभी 7-Day Free Demo एक्टिव करें</span>
+                            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_submit_demo">Activate 7-Day Free Demo Now</span>
                         </button>
                     </form>
 
-                    <div id="lead-success-msg" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold text-center">
-                        ✅ धन्यवाद! आपका 7-Day Free Demo अनुरोध सफलतापूर्वक दर्ज हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।
+                    <div id="lead-success-msg" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold text-center" data-i18n="msg_demo_success">
+                        ✅ Thank you! Your 7-Day Free Demo request has been submitted successfully. Our team will contact you shortly.
                     </div>
                 </div>
             </div>
@@ -200,7 +216,7 @@
         <div class="max-w-7xl mx-auto space-y-10">
             <div class="text-center max-w-2xl mx-auto">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">ALL-IN-ONE WORKFORCE SUITE</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">हर फैक्ट्री और बिज़नेस की ज़रूरत के फीचर्स</h2>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5" data-i18n="feat_heading">Powerful Features for Every Factory & Business</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -208,68 +224,68 @@
                     <span class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-calendar-check"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">1-Click हाज़िरी और Overtime (OT)</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Present, Half-Day, Absent, Leave और घंटे के हिसाब से Overtime एक क्लिक में दर्ज करें। Select-All से पूरे स्टाफ की हाज़िरी 2 सेकंड में लगाएं।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f1_t">1-Click Attendance & Overtime (OT)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f1_d">Mark Present, Half-Day, Absent, Leave, and hourly Overtime in one click. Mark attendance for your entire selected staff in 2 seconds.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5">
                     <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-hand-holding-dollar"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">खर्ची / Advance व EMI किस्त हिसाब</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">वर्कर को दिया गया एडवांस और हर महीने कटने वाली किस्त का 100% पारदर्शी हिसाब। महीने के अंत में कोई झगड़ा या भ्रम नहीं।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f2_t">Kharchi / Advance & EMI Installments</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f2_d">100% transparent ledger for advances given to workers and monthly EMI deductions. Zero disputes or confusion at month-end.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5">
                     <span class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">Auto Salary & Official PDF Slip</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid) और Piece Rate — सभी का ऑटो सैलरी कैलकुलेशन और कंपनी मुहर वाली PDF Slip।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f3_t">Auto Salary & Official PDF Slip</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f3_d">Automatic salary calculation for Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid), and Piece Rate — with official stamped PDF Payslips.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5 border border-indigo-400/30">
                     <span class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">Cloud Backup Vault & 1-Click Restore</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">आपकी कंपनी के सभी वर्कर्स, हाज़िरी और खर्ची का सुरक्षित Cloud Snapshot सेव रखें। गलती से डिलीट हुआ डेटा 1 सेकंड में वापस Restore करें।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f4_t">Cloud Backup Vault & 1-Click Restore</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f4_d">Save secure Cloud Snapshots of all your workers, attendance, and Kharchi records. Restore accidentally deleted data in 1 second.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5 border border-amber-400/35">
                     <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-qrcode"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">QR Code Gate Attendance (₹1,399 Plan)</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">बिना महंगी बायोमेट्रिक मशीन के फैक्ट्री गेट पर कंपनी का QR Poster लगाएं — वर्कर अपने ऐप से स्कैन करके खुद समय के साथ हाज़िरी लगाएंगे।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f5_t">QR Code Gate Attendance (₹1,399 Plan)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f5_d">Skip expensive biometric machines — paste your company QR Poster at the factory gate so workers can scan and mark timestamped attendance.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5">
                     <span class="w-11 h-11 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-id-card"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">Separate Worker App + Digital ID</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">हर कर्मचारी को अलग Worker App, Digital ID Card, लाइव सैलरी पासबुक और ऐप से ही छुट्टी/खर्ची मांगने की सुविधा।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f6_t">Separate Worker App + Digital ID</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f6_d">Every employee gets a dedicated Worker App, Digital ID Card, live salary passbook, and in-app Leave/Advance request submission.</p>
                 </div>
 
                 <div class="glass-card rounded-3xl p-6 space-y-2.5">
                     <span class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-shield-halved"></i>
                     </span>
-                    <h3 class="text-base font-extrabold text-white">Tamper-Proof Audit Trail</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">किसने, कब और किस वर्कर की हाज़िरी या खर्ची में क्या बदलाव किया — हर एंट्री का स्थायी लॉग सुरक्षित रहता है।</p>
+                    <h3 class="text-base font-extrabold text-white" data-i18n="f7_t">Tamper-Proof Audit Trail</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed" data-i18n="f7_d">Track who modified which worker's attendance or advance and when — every entry is permanently logged for complete security.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section (Updated with 1,000 Workers Business Plan & Cloud Backup) -->
+    <!-- Pricing Section -->
     <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto space-y-10">
             <div class="text-center max-w-2xl mx-auto">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">TRANSPARENT MONTHLY PLANS</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">आपके बिज़नेस के साइज़ के अनुसार सही प्लान</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-2">सभी प्लान्स में 7-Day Free Demo उपलब्ध • कोई छुपा हुआ चार्ज नहीं</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5" data-i18n="price_heading">Right Plan for Every Business Size</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2" data-i18n="price_sub">7-Day Free Demo available on all plans • Zero hidden charges</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -279,21 +295,21 @@
                         <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-extrabold">STARTER PLAN</span>
                         <div class="mt-4 flex items-baseline gap-1">
                             <span class="text-4xl font-black text-white">₹499</span>
-                            <span class="text-xs text-slate-400 font-bold">/ माह</span>
+                            <span class="text-xs text-slate-400 font-bold" data-i18n="per_mo">/ mo</span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-1">छोटी दुकानों और स्टार्टअप्स के लिए</p>
+                        <p class="text-xs text-slate-400 mt-1" data-i18n="p1_sub">For small shops and startups</p>
 
                         <ul class="mt-6 pt-5 border-t border-white/10 space-y-3 text-xs text-slate-200">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>25 Workers तक</strong> मैनेजमेंट</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> दैनिक हाज़िरी व Overtime (OT)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Dedicated Worker Portal व ID Card</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Daily Excel / CSV रिपोर्ट</li>
-                            <li class="flex items-center gap-2 text-slate-500"><i class="fa-solid fa-lock"></i> Auto Payroll व Cloud Backup नहीं</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n-html="p1_f1">Manage up to <strong>25 Workers</strong></span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="p1_f2">Daily Attendance & Overtime (OT)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="p1_f3">Dedicated Worker Portal & ID Card</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="p1_f4">Daily Excel / CSV Reports</span></li>
+                            <li class="flex items-center gap-2 text-slate-500"><i class="fa-solid fa-lock"></i> <span data-i18n="p1_f5">No Auto Payroll or Cloud Backup</span></li>
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Starter%20Plan%20(%E2%82%B9499%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition">
-                        Starter चुनें (₹499/माह)
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Starter%20Plan%20(%E2%82%B9499%2Fmo)." target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition" data-i18n="p1_btn">
+                        Choose Starter (₹499/mo)
                     </a>
                 </div>
 
@@ -302,27 +318,27 @@
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="px-3 py-1 rounded-full bg-indigo-500 text-white text-[11px] font-black">⭐ MOST POPULAR</span>
-                            <span class="text-xs font-extrabold text-indigo-300">100 Workers तक</span>
+                            <span class="text-xs font-extrabold text-indigo-300" data-i18n="p2_cap">Up to 100 Workers</span>
                         </div>
                         <h3 class="text-lg font-black text-white mt-3">Growth Plan</h3>
                         <div class="mt-1 flex items-baseline gap-1">
                             <span class="text-4xl font-black text-indigo-300">₹999</span>
-                            <span class="text-xs text-slate-300 font-bold">/ माह</span>
+                            <span class="text-xs text-slate-300 font-bold" data-i18n="per_mo">/ mo</span>
                         </div>
-                        <p class="text-xs text-slate-300 mt-1">बढ़ती फैक्ट्रियों, वर्कशॉप और ठेकेदारों के लिए</p>
+                        <p class="text-xs text-slate-300 mt-1" data-i18n="p2_sub">For growing factories, workshops & contractors</p>
 
                         <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-100">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>100 Workers तक</strong> जोड़ने की क्षमता</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Auto Salary & OT Calculator</strong> (सभी मोड)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>खर्ची / Advance व EMI किस्त</strong> ऑटो कटौती</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>1-Click Official PDF Salary Slip</strong></li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Cloud Backup & Safe Restore</strong> शामिल</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> WhatsApp डायरेक्ट हाज़िरी व सैलरी शेयर</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p2_f1">Add up to <strong>100 Workers</strong></span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p2_f2"><strong>Auto Salary & OT Calculator</strong> (All modes)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p2_f3"><strong>Kharchi / Advance & EMI</strong> auto deduction</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p2_f4"><strong>1-Click Official PDF Salary Slip</strong></span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p2_f5"><strong>Cloud Backup & Safe Restore</strong> included</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n="p2_f6">Direct WhatsApp attendance & salary sharing</span></li>
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Growth%20Plan%20(%E2%82%B9999%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition">
-                        Growth चुनें (₹999/माह)
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Growth%20Plan%20(%E2%82%B9999%2Fmo)." target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition" data-i18n="p2_btn">
+                        Choose Growth (₹999/mo)
                     </a>
                 </div>
 
@@ -336,22 +352,22 @@
                         <h3 class="text-lg font-black text-white mt-3">Business Plan</h3>
                         <div class="mt-1 flex items-baseline gap-1">
                             <span class="text-4xl font-black text-amber-300">₹1,399</span>
-                            <span class="text-xs text-amber-100/80 font-bold">/ माह</span>
+                            <span class="text-xs text-amber-100/80 font-bold" data-i18n="per_mo">/ mo</span>
                         </div>
-                        <p class="text-xs text-slate-300 mt-1">बड़ी फैक्ट्रियों, मिलों और मल्टी-साइट कॉन्ट्रैक्टर्स के लिए</p>
+                        <p class="text-xs text-slate-300 mt-1" data-i18n="p3_sub">For large factories, mills & multi-site contractors</p>
 
                         <ul class="mt-6 pt-5 border-t border-white/15 space-y-3 text-xs text-slate-100">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400"></i> <strong class="text-amber-300">1,000 Workers तक</strong> जोड़ने की विशाल क्षमता</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-qrcode text-amber-400"></i> <strong class="text-amber-300">QR Code Gate Attendance</strong> (फैक्ट्री गेट स्कैन)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Growth प्लान के सभी प्रीमियम फीचर्स</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <strong>Unlimited Cloud Backup Vault & Restore</strong></li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 1,000 स्टाफ के लिए <strong>Worker App + Digital ID</strong></li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 24x7 Priority VIP WhatsApp & Call Support</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400"></i> <span data-i18n-html="p3_f1">Add up to <strong class="text-amber-300">1,000 Workers</strong></span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-qrcode text-amber-400"></i> <span data-i18n-html="p3_f2"><strong class="text-amber-300">QR Code Gate Attendance</strong> (Factory Gate Scan)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n="p3_f3">All premium features of Growth Plan</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p3_f4"><strong>Unlimited Cloud Backup Vault & Restore</strong></span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n-html="p3_f5"><strong>Worker App + Digital ID</strong> for 1,000 staff</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> <span data-i18n="p3_f6">24x7 Priority VIP WhatsApp & Call Support</span></li>
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20WorkTrack%20Team%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20Business%20Plan%20(%E2%82%B91%2C399%2F%E0%A4%AE%E0%A4%BE%E0%A4%B9%20-%201000%20Workers)%20%E0%A4%B2%E0%A5%87%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition">
-                        Business चुनें (₹1,399/माह • 1,000 Workers)
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Business%20Plan%20(%E2%82%B91%2C399%2Fmo%20-%201000%20Workers)." target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition" data-i18n="p3_btn">
+                        Choose Business (₹1,399/mo • 1,000 Workers)
                     </a>
                 </div>
             </div>
@@ -363,7 +379,7 @@
         <div class="max-w-5xl mx-auto text-center space-y-6">
             <div>
                 <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">DIRECT ANDROID APPS</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">अपने फ़ोन में WorkTrack Android App इंस्टॉल करें</h2>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" data-i18n="apk_heading">Install WorkTrack Android App on Your Phone</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left">
@@ -371,7 +387,7 @@
                     <div>
                         <span class="text-[10px] font-extrabold uppercase text-indigo-300">FOR FACTORY / COMPANY OWNERS</span>
                         <h3 class="text-base font-black text-white mt-0.5">WT Admin Android App</h3>
-                        <p class="text-xs text-slate-400 mt-0.5">हाज़िरी, सैलरी, खर्ची व Cloud Backup के लिए</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="apk_admin_sub">For attendance, salary, Kharchi & Cloud Backup</p>
                     </div>
                     <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT Admin.apk" class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
                         <i class="fa-brands fa-android text-base"></i> Download
@@ -382,7 +398,7 @@
                     <div>
                         <span class="text-[10px] font-extrabold uppercase text-emerald-300">FOR STAFF & WORKERS</span>
                         <h3 class="text-base font-black text-white mt-0.5">WT Worker Android App</h3>
-                        <p class="text-xs text-slate-400 mt-0.5">लाइव हाज़िरी, पासबुक और Digital ID Card</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="apk_worker_sub">Live attendance, passbook & Digital ID Card</p>
                     </div>
                     <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk" download="WT Worker.apk" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
                         <i class="fa-brands fa-android text-base"></i> Download
@@ -392,63 +408,63 @@
         </div>
     </section>
 
-    <!-- FAQ Section (अक्सर पूछे जाने वाले सवाल) -->
+    <!-- FAQ Section -->
     <section id="faq" class="py-16 px-4 sm:px-6 border-t border-white/10">
         <div class="max-w-4xl mx-auto space-y-8">
             <div class="text-center">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">FREQUENTLY ASKED QUESTIONS</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1.5">WorkTrack ऐप, प्लान्स और Cloud Backup से जुड़े आपके सभी सवालों के जवाब</p>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5" data-i18n="faq_heading">Frequently Asked Questions (FAQ)</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5" data-i18n="faq_sub">Answers to all your questions about WorkTrack App, Plans, and Cloud Backup</p>
             </div>
 
             <div class="space-y-3">
                 <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition" open>
                     <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
-                        <span>1. क्या मुझे पहले 7-Day Free Demo मिलेगा?</span>
+                        <span data-i18n="q1">1. Will I get a 7-Day Free Demo first?</span>
                         <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                        जी हाँ! आप ऊपर दिए गए फ़ॉर्म या WhatsApp बटन से अपना <strong>7-Day Free Demo</strong> शुरू कर सकते हैं। हमारी टीम 10 मिनट के अंदर आपकी कंपनी की Admin ID, Password और Worker App एक्टिव कर देगी।
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed" data-i18n-html="a1">
+                        Yes! You can start your <strong>7-Day Free Demo</strong> using the form above. Our team will activate your company's Admin ID, Password, and Worker App within 10 minutes.
                     </p>
                 </details>
 
                 <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
                     <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
-                        <span>2. Cloud Backup Vault और 1-Click Restore कैसे काम करता है?</span>
+                        <span data-i18n="q2">2. How do Cloud Backup Vault & 1-Click Restore work?</span>
                         <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                        <strong>Growth (₹999/माह)</strong> और <strong>Business (₹1,399/माह)</strong> प्लान में आप कभी भी एक क्लिक में अपनी पूरी कंपनी के वर्कर्स, हाज़िरी और खर्ची का <strong>Cloud Snapshot</strong> सेव कर सकते हैं। अगर कभी गलती से कोई रिकॉर्ड डिलीट हो जाए, तो आप पुराने बैकअप से 1 सेकंड में सारा डेटा वापस <strong>Restore</strong> कर सकते हैं।
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed" data-i18n-html="a2">
+                        In <strong>Growth (₹999/mo)</strong> and <strong>Business (₹1,399/mo)</strong> plans, you can save a <strong>Cloud Snapshot</strong> of all your company's workers, attendance, and Kharchi records in one click. If any record is ever deleted by mistake, you can <strong>Restore</strong> all data in 1 second.
                     </p>
                 </details>
 
                 <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
                     <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
-                        <span>3. किस-किस तरह के वेतन (Salary / Wage) का हिसाब हो सकता है?</span>
+                        <span data-i18n="q3">3. Which Salary / Wage calculation modes are supported?</span>
                         <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                        WorkTrack में चारों सैलरी मॉडल मौजूद हैं: <strong>Daily Wage (दिहाड़ी)</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, और <strong>Piece Rate (प्रति पीस ठेका)</strong>। साथ ही घंटे के हिसाब से Overtime (OT) और खर्ची/एडवांस की किस्त अपने आप जुड़ती और कटती है।
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed" data-i18n-html="a3">
+                        WorkTrack supports all four salary models: <strong>Daily Wage</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, and <strong>Piece Rate</strong>. Hourly Overtime (OT) and Kharchi/Advance installments are calculated and deducted automatically.
                     </p>
                 </details>
 
                 <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
                     <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
-                        <span>4. क्या मेरे कर्मचारी (Workers) अपना डेटा बदल सकते हैं?</span>
+                        <span data-i18n="q4">4. Can my employees (Workers) edit or delete their records?</span>
                         <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                        बिल्कुल नहीं! <strong>WT Worker App</strong> पूरी तरह <strong>Read-Only</strong> है। कर्मचारी केवल अपनी हाज़िरी, Overtime, खर्ची पासबुक और Digital ID Card देख सकते हैं या छुट्टी/खर्ची की रिक्वेस्ट भेज सकते हैं — कोई भी एडिट या डिलीट केवल Company Admin ही कर सकता है।
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed" data-i18n-html="a4">
+                        Not at all! <strong>WT Worker App</strong> is strictly <strong>Read-Only</strong>. Workers can only view their attendance, Overtime, Kharchi passbook, and Digital ID Card, or submit Leave/Advance requests — only the Company Admin can add, edit, or delete data.
                     </p>
                 </details>
 
                 <details class="group glass-card rounded-2xl p-5 border border-white/10 open:border-indigo-400/50 transition">
                     <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-extrabold text-sm sm:text-base text-white">
-                        <span>5. क्या यह ऐप हिंदी, गुजराती और इंग्लिश तीनों भाषाओं में चलता है?</span>
+                        <span data-i18n="q5">5. Does the app support English, Hindi, and Gujarati languages?</span>
                         <i class="fa-solid fa-chevron-down text-xs text-indigo-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-                        जी हाँ! ऐप में ऊपर दिए गए भाषा बटन से मालिक और वर्कर दोनों 1 क्लिक में <strong>हिंदी, ગુજરાતી (Gujarati), या English</strong> चुन सकते हैं।
+                    <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed" data-i18n-html="a5">
+                        Yes! Both owners and workers can switch between <strong>English, हिंदी (Hindi), and ગુજરાતી (Gujarati)</strong> in 1 click from the top language selector.
                     </p>
                 </details>
             </div>
@@ -457,7 +473,7 @@
 
     <!-- Footer -->
     <footer class="py-8 px-4 border-t border-white/10 text-center text-xs text-slate-400 space-y-2">
-        <div class="font-bold text-slate-200">WorkTrack SaaS • worktrackss.in</div>
+        <div class="font-bold text-slate-200">WorkTrack SaaS • worktracksaas.in</div>
         <div>24x7 Support & Demo Helpline: <a href="tel:+916200889059" class="text-emerald-400 font-bold">+91 6200889059</a></div>
         <div class="text-[11px] text-slate-500">© 2026 WorkTrack SaaS • Enterprise Cloud Backup & Anti-Bot Protected</div>
     </footer>
@@ -468,23 +484,320 @@
             <div id="portal-modal-icon" class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-2xl mx-auto">
                 <i class="fa-solid fa-building-shield"></i>
             </div>
-            <h3 id="portal-modal-title" class="text-lg font-black text-white">Company Admin लॉगिन</h3>
+            <h3 id="portal-modal-title" class="text-lg font-black text-white">Company Admin Login</h3>
             <p id="portal-modal-desc" class="text-xs text-slate-300 leading-relaxed">
-                लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=admin</strong> खोलेगा। अभी Android APK डाउनलोड करें या नीचे से डेमो बुक करें:
+                On the live website, this button directly opens <strong>worktracksaas.in/app.html?app=admin</strong>. Download the Android APK or open the live portal below:
             </p>
             <div class="space-y-2.5 pt-1">
-                <a id="portal-modal-live-link" href="https://worktrackss.in/app.html?app=admin" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="portal-modal-live-text">लाइव Admin पोर्टल खोलें</span>
+                <a id="portal-modal-live-link" href="https://worktracksaas.in/app.html?app=admin" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="portal-modal-live-text">Open Live Admin Portal</span>
                 </a>
                 <a id="portal-modal-apk-link" href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download class="w-full bg-white/10 hover:bg-white/15 text-emerald-300 border border-white/15 font-extrabold py-2.5 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-android text-sm"></i> <span id="portal-modal-apk-text">WT Admin APK डाउनलोड करें</span>
+                    <i class="fa-brands fa-android text-sm"></i> <span id="portal-modal-apk-text">Download WT Admin APK</span>
                 </a>
-                <button type="button" onclick="closePortalModal()" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-white cursor-pointer">बंद करें</button>
+                <button type="button" onclick="closePortalModal()" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-white cursor-pointer">Close</button>
             </div>
         </div>
     </div>
 
     <script>
+        const LANDING_I18N = {
+            en: {
+                nav_features: "Features",
+                nav_apps: "Android Apps",
+                nav_pricing: "Pricing (Starts ₹499)",
+                nav_faq: "FAQ",
+                nav_demo: "7-Day Free Demo",
+                btn_free_demo_nav: "Free Demo",
+                hero_cloud_pill: "Cloud Backup & 1-Click Restore",
+                hero_india_badge: "India's #1 Smart Attendance, OT & Payroll App",
+                hero_title: 'Ditch Paper Registers — Run Your Entire Company Digitally with <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">WorkTrack App</span>!',
+                hero_subtitle: 'Built for factories, construction sites, workshops, and MSMEs — 100% secure cloud platform for <strong class="text-white">Daily Attendance, Overtime (OT), Advance/EMI (Kharchi) Passbook</strong>, and <strong class="text-white">1-Click PDF Salary Slip + Cloud Backup</strong>.',
+                cta_book_demo: "Book 7-Day Free Demo",
+                cta_admin_login: "Admin Login",
+                cta_worker_login: "Worker Login",
+                trust_1_t: "7-Day Free Demo",
+                trust_1_s: "No credit card or advance",
+                trust_2_t: "Starts ₹499 / mo",
+                trust_2_s: "Affordable for entire team",
+                trust_3_t: "24×7 Support",
+                trust_3_s: "Phone & WhatsApp help",
+                form_title: "Start Your 7-Day Free Demo",
+                form_sub: "Fill out the form — our team will activate your company's Admin & Worker App within 10 minutes.",
+                lbl_name: "Your Name",
+                ph_name: "e.g. Rajesh Patel / Suresh Sharma",
+                lbl_comp: "Company / Factory Name",
+                ph_comp: "e.g. Apex Engineering Works",
+                lbl_phone: "Mobile / WhatsApp (10 Digits)",
+                lbl_staff: "Total Workers (Staff)",
+                lbl_city: "City / State",
+                ph_city: "e.g. Surat, Ahmedabad, Rajkot, Delhi...",
+                btn_submit_demo: "Activate 7-Day Free Demo Now",
+                msg_demo_success: "✅ Thank you! Your 7-Day Free Demo request has been submitted successfully. Our team will contact you shortly.",
+                feat_heading: "Powerful Features for Every Factory & Business",
+                f1_t: "1-Click Attendance & Overtime (OT)",
+                f1_d: "Mark Present, Half-Day, Absent, Leave, and hourly Overtime in one click. Mark attendance for your entire selected staff in 2 seconds.",
+                f2_t: "Kharchi / Advance & EMI Installments",
+                f2_d: "100% transparent ledger for advances given to workers and monthly EMI deductions. Zero disputes or confusion at month-end.",
+                f3_t: "Auto Salary & Official PDF Slip",
+                f3_d: "Automatic salary calculation for Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid), and Piece Rate — with official stamped PDF Payslips.",
+                f4_t: "Cloud Backup Vault & 1-Click Restore",
+                f4_d: "Save secure Cloud Snapshots of all your workers, attendance, and Kharchi records. Restore accidentally deleted data in 1 second.",
+                f5_t: "QR Code Gate Attendance (₹1,399 Plan)",
+                f5_d: "Skip expensive biometric machines — paste your company QR Poster at the factory gate so workers can scan and mark timestamped attendance.",
+                f6_t: "Separate Worker App + Digital ID",
+                f6_d: "Every employee gets a dedicated Worker App, Digital ID Card, live salary passbook, and in-app Leave/Advance request submission.",
+                f7_t: "Tamper-Proof Audit Trail",
+                f7_d: "Track who modified which worker's attendance or advance and when — every entry is permanently logged for complete security.",
+                price_heading: "Right Plan for Every Business Size",
+                price_sub: "7-Day Free Demo available on all plans • Zero hidden charges",
+                per_mo: "/ mo",
+                p1_sub: "For small shops and startups",
+                p1_f1: "Manage up to <strong>25 Workers</strong>",
+                p1_f2: "Daily Attendance & Overtime (OT)",
+                p1_f3: "Dedicated Worker Portal & ID Card",
+                p1_f4: "Daily Excel / CSV Reports",
+                p1_f5: "No Auto Payroll or Cloud Backup",
+                p1_btn: "Choose Starter (₹499/mo)",
+                p2_cap: "Up to 100 Workers",
+                p2_sub: "For growing factories, workshops & contractors",
+                p2_f1: "Add up to <strong>100 Workers</strong>",
+                p2_f2: "<strong>Auto Salary & OT Calculator</strong> (All modes)",
+                p2_f3: "<strong>Kharchi / Advance & EMI</strong> auto deduction",
+                p2_f4: "<strong>1-Click Official PDF Salary Slip</strong>",
+                p2_f5: "<strong>Cloud Backup & Safe Restore</strong> included",
+                p2_f6: "Direct WhatsApp attendance & salary sharing",
+                p2_btn: "Choose Growth (₹999/mo)",
+                p3_sub: "For large factories, mills & multi-site contractors",
+                p3_f1: 'Add up to <strong class="text-amber-300">1,000 Workers</strong>',
+                p3_f2: '<strong class="text-amber-300">QR Code Gate Attendance</strong> (Factory Gate Scan)',
+                p3_f3: "All premium features of Growth Plan",
+                p3_f4: "<strong>Unlimited Cloud Backup Vault & Restore</strong>",
+                p3_f5: "<strong>Worker App + Digital ID</strong> for 1,000 staff",
+                p3_f6: "24x7 Priority VIP WhatsApp & Call Support",
+                p3_btn: "Choose Business (₹1,399/mo • 1,000 Workers)",
+                apk_heading: "Install WorkTrack Android App on Your Phone",
+                apk_admin_sub: "For attendance, salary, Kharchi & Cloud Backup",
+                apk_worker_sub: "Live attendance, passbook & Digital ID Card",
+                faq_heading: "Frequently Asked Questions (FAQ)",
+                faq_sub: "Answers to all your questions about WorkTrack App, Plans, and Cloud Backup",
+                q1: "1. Will I get a 7-Day Free Demo first?",
+                a1: "Yes! You can start your <strong>7-Day Free Demo</strong> using the form above. Our team will activate your company's Admin ID, Password, and Worker App within 10 minutes.",
+                q2: "2. How do Cloud Backup Vault & 1-Click Restore work?",
+                a2: "In <strong>Growth (₹999/mo)</strong> and <strong>Business (₹1,399/mo)</strong> plans, you can save a <strong>Cloud Snapshot</strong> of all your company's workers, attendance, and Kharchi records in one click. If any record is ever deleted by mistake, you can <strong>Restore</strong> all data in 1 second.",
+                q3: "3. Which Salary / Wage calculation modes are supported?",
+                a3: "WorkTrack supports all four salary models: <strong>Daily Wage</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, and <strong>Piece Rate</strong>. Hourly Overtime (OT) and Kharchi/Advance installments are calculated and deducted automatically.",
+                q4: "4. Can my employees (Workers) edit or delete their records?",
+                a4: "Not at all! <strong>WT Worker App</strong> is strictly <strong>Read-Only</strong>. Workers can only view their attendance, Overtime, Kharchi passbook, and Digital ID Card, or submit Leave/Advance requests — only the Company Admin can add, edit, or delete data.",
+                q5: "5. Does the app support English, Hindi, and Gujarati languages?",
+                a5: "Yes! Both owners and workers can switch between <strong>English, हिंदी (Hindi), and ગુજરાતી (Gujarati)</strong> in 1 click from the top language selector."
+            },
+            hi: {
+                nav_features: "फ़ीचर्स",
+                nav_apps: "Android ऐप्स",
+                nav_pricing: "प्लान्स (₹499 से शुरू)",
+                nav_faq: "सवाल-जवाब (FAQ)",
+                nav_demo: "7-Day Free Demo",
+                btn_free_demo_nav: "Free Demo",
+                hero_cloud_pill: "Cloud Backup & 1-Click Restore",
+                hero_india_badge: "भारत का #1 स्मार्ट हाज़िरी, OT और पेरोल ऐप",
+                hero_title: 'कागज़ी रजिस्टर बंद करें — <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">WorkTrack App</span> से पूरी कंपनी डिजिटल चलाएं!',
+                hero_subtitle: 'फ़ैक्ट्रियों, कंस्ट्रक्शन साइट्स, वर्कशॉप और व्यवसायों के लिए — कर्मचारियों की <strong class="text-white">दैनिक हाज़िरी, ओवरटाइम (OT), एडवांस/किस्त (खर्ची) पासबुक</strong> और <strong class="text-white">1-क्लिक PDF Salary Slip + Cloud Backup</strong> का 100% सुरक्षित क्लाउड प्लेटफ़ॉर्म।',
+                cta_book_demo: "7-Day Free Demo बुक करें",
+                cta_admin_login: "Admin लॉगिन",
+                cta_worker_login: "Worker लॉगिन",
+                trust_1_t: "7 दिन फ्री डेमो",
+                trust_1_s: "बिना किसी कार्ड या एडवांस के",
+                trust_2_t: "₹499 / माह से",
+                trust_2_s: "पूरी कंपनी के लिए किफ़ायती",
+                trust_3_t: "24×7 हिंदी सपोर्ट",
+                trust_3_s: "फ़ोन व WhatsApp सहायता",
+                form_title: "अपना 7-Day Free Demo शुरू करें",
+                form_sub: "फॉर्म भरें — हमारी टीम 10 मिनट में आपकी कंपनी का Admin व Worker ऐप एक्टिव कर देगी।",
+                lbl_name: "आपका नाम (Your Name)",
+                ph_name: "उदा. राजेश पटेल / सुरेश शर्मा",
+                lbl_comp: "कंपनी / फैक्ट्री का नाम",
+                ph_comp: "उदा. Apex Engineering Works",
+                lbl_phone: "मोबाइल / WhatsApp (10 अंक)",
+                lbl_staff: "कुल वर्कर्स (Staff)",
+                lbl_city: "शहर / राज्य (City)",
+                ph_city: "उदा. सूरत, अहमदाबाद, राजकोट, दिल्ली...",
+                btn_submit_demo: "अभी 7-Day Free Demo एक्टिव करें",
+                msg_demo_success: "✅ धन्यवाद! आपका 7-Day Free Demo अनुरोध सफलतापूर्वक दर्ज हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+                feat_heading: "हर फैक्ट्री और बिज़नेस की ज़रूरत के फीचर्स",
+                f1_t: "1-Click हाज़िरी और Overtime (OT)",
+                f1_d: "Present, Half-Day, Absent, Leave और घंटे के हिसाब से Overtime एक क्लिक में दर्ज करें। Select-All से पूरे स्टाफ की हाज़िरी 2 सेकंड में लगाएं।",
+                f2_t: "खर्ची / Advance व EMI किस्त हिसाब",
+                f2_d: "वर्कर को दिया गया एडवांस और हर महीने कटने वाली किस्त का 100% पारदर्शी हिसाब। महीने के अंत में कोई झगड़ा या भ्रम नहीं।",
+                f3_t: "Auto Salary & Official PDF Slip",
+                f3_d: "Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid) और Piece Rate — सभी का ऑटो सैलरी कैलकुलेशन और कंपनी मुहर वाली PDF Slip।",
+                f4_t: "Cloud Backup Vault & 1-Click Restore",
+                f4_d: "आपकी कंपनी के सभी वर्कर्स, हाज़िरी और खर्ची का सुरक्षित Cloud Snapshot सेव रखें। गलती से डिलीट हुआ डेटा 1 सेकंड में वापस Restore करें।",
+                f5_t: "QR Code Gate Attendance (₹1,399 Plan)",
+                f5_d: "बिना महंगी बायोमेट्रिक मशीन के फैक्ट्री गेट पर कंपनी का QR Poster लगाएं — वर्कर अपने ऐप से स्कैन करके खुद समय के साथ हाज़िरी लगाएंगे।",
+                f6_t: "Separate Worker App + Digital ID",
+                f6_d: "हर कर्मचारी को अलग Worker App, Digital ID Card, लाइव सैलरी पासबुक और ऐप से ही छुट्टी/खर्ची मांगने की सुविधा।",
+                f7_t: "Tamper-Proof Audit Trail",
+                f7_d: "किसने, कब और किस वर्कर की हाज़िरी या खर्ची में क्या बदलाव किया — हर एंट्री का स्थायी लॉग सुरक्षित रहता है।",
+                price_heading: "आपके बिज़नेस के साइज़ के अनुसार सही प्लान",
+                price_sub: "सभी प्लान्स में 7-Day Free Demo उपलब्ध • कोई छुपा हुआ चार्ज नहीं",
+                per_mo: "/ माह",
+                p1_sub: "छोटी दुकानों और स्टार्टअप्स के लिए",
+                p1_f1: "<strong>25 Workers तक</strong> मैनेजमेंट",
+                p1_f2: "दैनिक हाज़िरी व Overtime (OT)",
+                p1_f3: "Dedicated Worker Portal व ID Card",
+                p1_f4: "Daily Excel / CSV रिपोर्ट",
+                p1_f5: "Auto Payroll व Cloud Backup नहीं",
+                p1_btn: "Starter चुनें (₹499/माह)",
+                p2_cap: "100 Workers तक",
+                p2_sub: "बढ़ती फैक्ट्रियों, वर्कशॉप और ठेकेदारों के लिए",
+                p2_f1: "<strong>100 Workers तक</strong> जोड़ने की क्षमता",
+                p2_f2: "<strong>Auto Salary & OT Calculator</strong> (सभी मोड)",
+                p2_f3: "<strong>खर्ची / Advance व EMI किस्त</strong> ऑटो कटौती",
+                p2_f4: "<strong>1-Click Official PDF Salary Slip</strong>",
+                p2_f5: "<strong>Cloud Backup & Safe Restore</strong> शामिल",
+                p2_f6: "WhatsApp डायरेक्ट हाज़िरी व सैलरी शेयर",
+                p2_btn: "Growth चुनें (₹999/माह)",
+                p3_sub: "बड़ी फैक्ट्रियों, मिलों और मल्टी-साइट कॉन्ट्रैक्टर्स के लिए",
+                p3_f1: '<strong class="text-amber-300">1,000 Workers तक</strong> जोड़ने की विशाल क्षमता',
+                p3_f2: '<strong class="text-amber-300">QR Code Gate Attendance</strong> (फैक्ट्री गेट स्कैन)',
+                p3_f3: "Growth प्लान के सभी प्रीमियम फीचर्स",
+                p3_f4: "<strong>Unlimited Cloud Backup Vault & Restore</strong>",
+                p3_f5: "1,000 स्टाफ के लिए <strong>Worker App + Digital ID</strong>",
+                p3_f6: "24x7 Priority VIP WhatsApp & Call Support",
+                p3_btn: "Business चुनें (₹1,399/माह • 1,000 Workers)",
+                apk_heading: "अपने फ़ोन में WorkTrack Android App इंस्टॉल करें",
+                apk_admin_sub: "हाज़िरी, सैलरी, खर्ची व Cloud Backup के लिए",
+                apk_worker_sub: "लाइव हाज़िरी, पासबुक और Digital ID Card",
+                faq_heading: "अक्सर पूछे जाने वाले सवाल (FAQ)",
+                faq_sub: "WorkTrack ऐप, प्लान्स और Cloud Backup से जुड़े आपके सभी सवालों के जवाब",
+                q1: "1. क्या मुझे पहले 7-Day Free Demo मिलेगा?",
+                a1: "जी हाँ! आप ऊपर दिए गए फ़ॉर्म से अपना <strong>7-Day Free Demo</strong> शुरू कर सकते हैं। हमारी टीम 10 मिनट के अंदर आपकी कंपनी की Admin ID, Password और Worker App एक्टिव कर देगी।",
+                q2: "2. Cloud Backup Vault और 1-Click Restore कैसे काम करता है?",
+                a2: "<strong>Growth (₹999/माह)</strong> और <strong>Business (₹1,399/माह)</strong> प्लान में आप कभी भी एक क्लिक में अपनी पूरी कंपनी के वर्कर्स, हाज़िरी और खर्ची का <strong>Cloud Snapshot</strong> सेव कर सकते हैं। अगर कभी गलती से कोई रिकॉर्ड डिलीट हो जाए, तो आप पुराने बैकअप से 1 सेकंड में सारा डेटा वापस <strong>Restore</strong> कर सकते हैं।",
+                q3: "3. किस-किस तरह के वेतन (Salary / Wage) का हिसाब हो सकता है?",
+                a3: "WorkTrack में चारों सैलरी मॉडल मौजूद हैं: <strong>Daily Wage (दिहाड़ी)</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, और <strong>Piece Rate (प्रति पीस ठेका)</strong>। साथ ही घंटे के हिसाब से Overtime (OT) और खर्ची/एडवांस की किस्त अपने आप जुड़ती और कटती है।",
+                q4: "4. क्या मेरे कर्मचारी (Workers) अपना डेटा बदल सकते हैं?",
+                a4: "बिल्कुल नहीं! <strong>WT Worker App</strong> पूरी तरह <strong>Read-Only</strong> है। कर्मचारी केवल अपनी हाज़िरी, Overtime, खर्ची पासबुक और Digital ID Card देख सकते हैं या छुट्टी/खर्ची की रिक्वेस्ट भेज सकते हैं — कोई भी एडिट या डिलीट केवल Company Admin ही कर सकता है।",
+                q5: "5. क्या यह ऐप हिंदी, गुजराती और इंग्लिश तीनों भाषाओं में चलता है?",
+                a5: "जी हाँ! ऐप में ऊपर दिए गए भाषा बटन से मालिक और वर्कर दोनों 1 क्लिक में <strong>English, हिंदी, या ગુજરાતી</strong> चुन सकते हैं।"
+            },
+            gu: {
+                nav_features: "ફીચર્સ",
+                nav_apps: "Android એપ્સ",
+                nav_pricing: "પ્લાન્સ (₹499 થી શરૂ)",
+                nav_faq: "પ્રશ્નો (FAQ)",
+                nav_demo: "7-Day Free Demo",
+                btn_free_demo_nav: "Free Demo",
+                hero_cloud_pill: "Cloud Backup & 1-Click Restore",
+                hero_india_badge: "ભારતની #1 સ્માર્ટ હાજરી, OT અને પેરોલ એપ",
+                hero_title: 'કાગળના રજિસ્ટર બંધ કરો — <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">WorkTrack App</span> થી આખી કંપની ડિજિટલ ચલાવો!',
+                hero_subtitle: 'ફેક્ટરીઓ, કન્સ્ટ્રક્શન સાઇટ્સ અને વ્યવસાયો માટે — કર્મચારીઓની <strong class="text-white">દૈનિક હાજરી, ઓવરટાઇમ (OT), એડવાન્સ/હપ્તા (ખર્ચી) પાસબુક</strong> અને <strong class="text-white">1-ક્લિક PDF Salary Slip + Cloud Backup</strong> નું 100% સુરક્ષિત પ્લેટફોર્મ.',
+                cta_book_demo: "7-Day Free Demo બુક કરો",
+                cta_admin_login: "Admin લોગિન",
+                cta_worker_login: "Worker લોગિન",
+                trust_1_t: "7 દિવસ ફ્રી ડેમો",
+                trust_1_s: "કોઈ કાર્ડ કે એડવાન્સ વગર",
+                trust_2_t: "₹499 / માસ થી",
+                trust_2_s: "આખી કંપની માટે કિફાયતી",
+                trust_3_t: "24×7 સપોર્ટ",
+                trust_3_s: "ફોન અને WhatsApp સહાય",
+                form_title: "તમારો 7-Day Free Demo શરૂ કરો",
+                form_sub: "ફોર્મ ભરો — અમારી ટીમ 10 મિનિટમાં તમારી કંપનીની Admin અને Worker એપ એક્ટિવ કરી દેશે.",
+                lbl_name: "તમારું નામ",
+                ph_name: "દા.ત. રાજેશ પટેલ / સુરેશ શર્મા",
+                lbl_comp: "કંપની / ફેક્ટરીનું નામ",
+                ph_comp: "દા.ત. Apex Engineering Works",
+                lbl_phone: "મોબાઇલ / WhatsApp (10 અંક)",
+                lbl_staff: "કુલ વર્કર્સ (Staff)",
+                lbl_city: "શહેર / રાજ્ય",
+                ph_city: "દા.ત. સુરત, અમદાવાદ, રાજકોટ, વાપી...",
+                btn_submit_demo: "હમણાં 7-Day Free Demo એક્ટિવ કરો",
+                msg_demo_success: "✅ આભાર! તમારી 7-Day Free Demo વિનંતી સફળતાપૂર્વક નોંધાઈ ગઈ છે. અમારી ટીમ ટૂંક સમયમાં સંપર્ક કરશે.",
+                feat_heading: "દરેક ફેક્ટરી અને બિઝનેસ માટે શક્તિશાળી ફીચર્સ",
+                f1_t: "1-Click હાજરી અને Overtime (OT)",
+                f1_d: "Present, Half-Day, Absent, Leave અને કલાક મુજબ Overtime એક ક્લિકમાં નોંધો. Select-All થી આખા સ્ટાફની હાજરી 2 સેકન્ડમાં લગાવો.",
+                f2_t: "ખર્ચી / Advance અને EMI હપ્તા હિસાબ",
+                f2_d: "વર્કરને આપેલ એડવાન્સ અને દર મહિને કપાતા હપ્તાનો 100% પારદર્શક હિસાબ.",
+                f3_t: "Auto Salary & Official PDF Slip",
+                f3_d: "Daily Wage, 26-Day Rule, Fixed Monthly (Sunday Paid) અને Piece Rate — બધાનો ઓટો પગાર હિસાબ અને PDF Slip.",
+                f4_t: "Cloud Backup Vault & 1-Click Restore",
+                f4_d: "તમારી કંપનીના બધા વર્કર્સ, હાજરી અને ખર્ચીનો સુરક્ષિત Cloud Snapshot સેવ રાખો અને 1 સેકન્ડમાં Restore કરો.",
+                f5_t: "QR Code Gate Attendance (₹1,399 Plan)",
+                f5_d: "મોંઘા બાયોમેટ્રિક મશીન વગર ફેક્ટરી ગેટ પર QR Poster લગાવો — વર્કર્સ સ્કેન કરીને જાતે હાજરી લગાવશે.",
+                f6_t: "Separate Worker App + Digital ID",
+                f6_d: "દરેક કર્મચારીને અલગ Worker App, Digital ID Card, લાઇવ પાસબુક અને રજા/ખર્ચી વિનંતીની સુવિધા.",
+                f7_t: "Tamper-Proof Audit Trail",
+                f7_d: "કોણે, ક્યારે અને શું ફેરફાર કર્યો — દરેક એન્ટ્રીનો કાયમી લોગ સુરક્ષિત રહે છે.",
+                price_heading: "તમારા બિઝનેસના કદ મુજબ યોગ્ય પ્લાન",
+                price_sub: "બધા પ્લાન્સમાં 7-Day Free Demo ઉપલબ્ધ • કોઈ છુપો ચાર્જ નહીં",
+                per_mo: "/ માસ",
+                p1_sub: "નાની દુકાનો અને સ્ટાર્ટઅપ્સ માટે",
+                p1_f1: "<strong>25 Workers સુધી</strong> મેનેજમેન્ટ",
+                p1_f2: "દૈનિક હાજરી અને Overtime (OT)",
+                p1_f3: "Dedicated Worker Portal અને ID Card",
+                p1_f4: "Daily Excel / CSV રિપોર્ટ",
+                p1_f5: "Auto Payroll અને Cloud Backup નથી",
+                p1_btn: "Starter પસંદ કરો (₹499/માસ)",
+                p2_cap: "100 Workers સુધી",
+                p2_sub: "વધતી ફેક્ટરીઓ, વર્કશોપ અને કોન્ટ્રાક્ટરો માટે",
+                p2_f1: "<strong>100 Workers સુધી</strong> ઉમેરવાની ક્ષમતા",
+                p2_f2: "<strong>Auto Salary & OT Calculator</strong> (બધા મોડ)",
+                p2_f3: "<strong>ખર્ચી / Advance અને EMI હપ્તા</strong> ઓટો કપાત",
+                p2_f4: "<strong>1-Click Official PDF Salary Slip</strong>",
+                p2_f5: "<strong>Cloud Backup & Safe Restore</strong> સામેલ",
+                p2_f6: "WhatsApp ડાયરેક્ટ હાજરી અને પગાર શેર",
+                p2_btn: "Growth પસંદ કરો (₹999/માસ)",
+                p3_sub: "મોટી ફેક્ટરીઓ, મિલો અને મલ્ટી-સાઇટ કોન્ટ્રાક્ટરો માટે",
+                p3_f1: '<strong class="text-amber-300">1,000 Workers સુધી</strong> ઉમેરવાની વિશાળ ક્ષમતા',
+                p3_f2: '<strong class="text-amber-300">QR Code Gate Attendance</strong> (ફેક્ટરી ગેટ સ્કેન)',
+                p3_f3: "Growth પ્લાનના બધા પ્રીમિયમ ફીચર્સ",
+                p3_f4: "<strong>Unlimited Cloud Backup Vault & Restore</strong>",
+                p3_f5: "1,000 સ્ટાફ માટે <strong>Worker App + Digital ID</strong>",
+                p3_f6: "24x7 Priority VIP WhatsApp & Call Support",
+                p3_btn: "Business પસંદ કરો (₹1,399/માસ • 1,000 Workers)",
+                apk_heading: "તમારા ફોનમાં WorkTrack Android App ઇન્સ્ટોલ કરો",
+                apk_admin_sub: "હાજરી, પગાર, ખર્ચી અને Cloud Backup માટે",
+                apk_worker_sub: "લાઇવ હાજરી, પાસબુક અને Digital ID Card",
+                faq_heading: "વારંવાર પૂછાતા પ્રશ્નો (FAQ)",
+                faq_sub: "WorkTrack એપ, પ્લાન્સ અને Cloud Backup વિશે તમારા બધા પ્રશ્નોના જવાબ",
+                q1: "1. શું મને પહેલા 7-Day Free Demo મળશે?",
+                a1: "હા! તમે ઉપર આપેલા ફોર્મથી તમારો <strong>7-Day Free Demo</strong> શરૂ કરી શકો છો. અમારી ટીમ 10 મિનિટમાં તમારી કંપનીની Admin ID, Password અને Worker App એક્ટિવ કરી દેશે.",
+                q2: "2. Cloud Backup Vault અને 1-Click Restore કેવી રીતે કામ કરે છે?",
+                a2: "<strong>Growth (₹999/માસ)</strong> અને <strong>Business (₹1,399/માસ)</strong> પ્લાનમાં તમે એક ક્લિકમાં તમારી કંપનીના બધા વર્કર્સ, હાજરી અને ખર્ચીનો <strong>Cloud Snapshot</strong> સેવ કરી શકો છો અને જરૂર પડે 1 સેકન્ડમાં <strong>Restore</strong> કરી શકો છો.",
+                q3: "3. કયા પ્રકારના પગાર (Salary / Wage) નો હિસાબ થઈ શકે છે?",
+                a3: "WorkTrack માં ચારેય પગાર મોડલ ઉપલબ્ધ છે: <strong>Daily Wage</strong>, <strong>Monthly 26-Day Rule</strong>, <strong>Monthly Fixed (Sunday Paid)</strong>, અને <strong>Piece Rate</strong>.",
+                q4: "4. શું મારા કર્મચારીઓ (Workers) તેમનો ડેટા બદલી શકે છે?",
+                a4: "બિલકુલ નહીં! <strong>WT Worker App</strong> સંપૂર્ણપણે <strong>Read-Only</strong> છે. કર્મચારીઓ ફક્ત તેમની હાજરી, Overtime, પાસબુક અને Digital ID Card જોઈ શકે છે.",
+                q5: "5. શું આ એપ English, હિન્દી અને ગુજરાતી ત્રણેય ભાષામાં ચાલે છે?",
+                a5: "હા! એપમાં ઉપર આપેલા ભાષા બટનથી માલિક અને વર્કર બંને 1 ક્લિકમાં <strong>English, हिंदी, અથવા ગુજરાતી</strong> પસંદ કરી શકે છે."
+            }
+        };
+
+        let currentLandingLang = localStorage.getItem('wt_lang') || 'en';
+
+        function setLandingLanguage(lang) {
+            if (!LANDING_I18N[lang]) lang = 'en';
+            currentLandingLang = lang;
+            try { localStorage.setItem('wt_lang', lang); } catch (e) {}
+            const sel = document.getElementById('landing-lang-select');
+            if (sel) sel.value = lang;
+
+            const dict = LANDING_I18N[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerText = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+        }
+
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
             authDomain: "worktrack-saas-b70ae.firebaseapp.com",
@@ -532,23 +845,23 @@
             if (isWorker) {
                 iconBox.className = 'w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-2xl mx-auto';
                 iconBox.innerHTML = '<i class="fa-solid fa-helmet-safety"></i>';
-                title.innerText = 'Worker पोर्टल लॉगिन';
-                desc.innerHTML = 'लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=worker</strong> खोलेगा। अभी Worker App खोलें या APK डाउनलोड करें:';
-                liveLink.href = 'https://worktrackss.in/app.html?app=worker';
+                title.innerText = 'Worker Portal Login';
+                desc.innerHTML = 'On the live website, this button directly opens <strong>worktracksaas.in/app.html?app=worker</strong>. Open the live portal or download the Android APK below:';
+                liveLink.href = 'https://worktracksaas.in/app.html?app=worker';
                 liveLink.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2';
-                liveText.innerText = 'लाइव Worker पोर्टल खोलें';
+                liveText.innerText = 'Open Live Worker Portal';
                 apkLink.href = 'https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk';
-                apkText.innerText = 'WT Worker APK डाउनलोड करें';
+                apkText.innerText = 'Download WT Worker APK';
             } else {
                 iconBox.className = 'w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-2xl mx-auto';
                 iconBox.innerHTML = '<i class="fa-solid fa-building-shield"></i>';
-                title.innerText = 'Company Admin लॉगिन';
-                desc.innerHTML = 'लाइव वेबसाइट पर यह बटन सीधे <strong>worktrackss.in/app.html?app=admin</strong> खोलेगा। अभी Admin App खोलें या APK डाउनलोड करें:';
-                liveLink.href = 'https://worktrackss.in/app.html?app=admin';
+                title.innerText = 'Company Admin Login';
+                desc.innerHTML = 'On the live website, this button directly opens <strong>worktracksaas.in/app.html?app=admin</strong>. Open the live portal or download the Android APK below:';
+                liveLink.href = 'https://worktracksaas.in/app.html?app=admin';
                 liveLink.className = 'w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 px-4 rounded-2xl text-xs transition flex items-center justify-center gap-2';
-                liveText.innerText = 'लाइव Admin पोर्टल खोलें';
+                liveText.innerText = 'Open Live Admin Portal';
                 apkLink.href = 'https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk';
-                apkText.innerText = 'WT Admin APK डाउनलोड करें';
+                apkText.innerText = 'Download WT Admin APK';
             }
 
             if (modal) {
@@ -561,7 +874,6 @@
             if (e) e.preventDefault();
             const targetUrl = `app.html?app=${encodeURIComponent(role)}`;
 
-            // In Gemini Preview iframe (blob:/about:srcdoc), relative app.html doesn't exist in memory
             if (window.location.protocol === 'blob:' || window.location.protocol === 'about:' || window.location.href.includes('usercontent.goog')) {
                 showPortalFallbackModal(role);
                 return;
@@ -583,11 +895,9 @@
 
         async function submitLandingDemoLead(e) {
             e.preventDefault();
-            // 1. Honeypot Bot Trap Check
             const hp = document.getElementById('lead-hp-website');
             if (hp && hp.value.trim() !== '') return;
 
-            // 2. Rate Limit Protection (10s cooldown)
             const now = Date.now();
             if (now - lastLeadSubmitAt < 10000) return;
 
@@ -598,7 +908,7 @@
             const city = sanitizeText(document.getElementById('lead-city').value, 50);
 
             if (phone.length !== 10) {
-                alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+                alert('Please enter a valid 10-digit mobile number.');
                 return;
             }
 
@@ -638,6 +948,27 @@
             const successBox = document.getElementById('lead-success-msg');
             if (successBox) successBox.classList.remove('hidden');
         }
+
+        // Disable pinch zoom & double-tap zoom
+        (function lockLandingZoom() {
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches && e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+            document.addEventListener('touchmove', function(e) {
+                if (e.touches && e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) e.preventDefault();
+                lastTouchEnd = now;
+            }, { passive: false });
+            document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
+        })();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setLandingLanguage(currentLandingLang);
+        });
     </script>
 </body>
 </html>
