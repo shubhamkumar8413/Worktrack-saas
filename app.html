@@ -2391,32 +2391,80 @@
         }
 
         // ==========================================
-        // 5-DAY PERSISTENT WORKER & ADMIN SESSIONS
+        // TRIPLE-REDUNDANT 5-DAY WORKER & ADMIN SESSIONS
+        // (localStorage + 5-day Cookie so Median Retry never logs out)
         // ==========================================
         const WORKER_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000; // 5 Days
         const ADMIN_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;  // 5 Days
 
+        function setSessionCookie(name, valueStr, ttlMs) {
+            try {
+                const expires = new Date(Date.now() + ttlMs).toUTCString();
+                document.cookie = `${name}=${encodeURIComponent(valueStr)}; expires=${expires}; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
+
+        function getSessionCookie(name) {
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function clearSessionCookie(name) {
+            try {
+                document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
+
         function saveWorkerPersistentSession(worker) {
             if (!worker) return;
-            try {
-                localStorage.setItem('wt_worker_session', JSON.stringify({
-                    workerId: worker.id,
-                    companyId: worker.companyId,
-                    workerData: worker,
-                    expiresAt: Date.now() + WORKER_SESSION_TTL_MS
-                }));
-            } catch (e) {}
+            const payload = JSON.stringify({
+                workerId: worker.id,
+                companyId: worker.companyId,
+                workerData: worker,
+                expiresAt: Date.now() + WORKER_SESSION_TTL_MS
+            });
+            try { localStorage.setItem('wt_worker_session', payload); } catch (e) {}
+            setSessionCookie('wt_w_sess_c', JSON.stringify({
+                workerId: worker.id,
+                companyId: worker.companyId,
+                name: worker.name || worker.id,
+                dept: worker.dept || 'Staff',
+                phone: worker.phone || '',
+                wageType: worker.wageType || 'daily',
+                dailyRate: worker.dailyRate || 500,
+                otRate: worker.otRate || 75,
+                expiresAt: Date.now() + WORKER_SESSION_TTL_MS
+            }), WORKER_SESSION_TTL_MS);
         }
 
         function getValidWorkerPersistentSession() {
             try {
-                const raw = localStorage.getItem('wt_worker_session');
+                let raw = null;
+                try { raw = localStorage.getItem('wt_worker_session'); } catch (e) {}
+                if (!raw) raw = getSessionCookie('wt_w_sess_c');
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (!parsed || !parsed.workerId) return null;
                 if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
-                    localStorage.removeItem('wt_worker_session');
+                    clearWorkerPersistentSession();
                     return null;
+                }
+                if (!parsed.workerData && parsed.name) {
+                    parsed.workerData = {
+                        id: parsed.workerId,
+                        companyId: parsed.companyId,
+                        name: parsed.name,
+                        dept: parsed.dept || 'Staff',
+                        phone: parsed.phone || '',
+                        wageType: parsed.wageType || 'daily',
+                        dailyRate: parsed.dailyRate || 500,
+                        otRate: parsed.otRate || 75,
+                        photo: 'https://placehold.co/100x100/059669/ffffff?text=WK'
+                    };
                 }
                 return parsed;
             } catch (e) {
@@ -2426,29 +2474,49 @@
 
         function clearWorkerPersistentSession() {
             try { localStorage.removeItem('wt_worker_session'); } catch (e) {}
+            clearSessionCookie('wt_w_sess_c');
         }
 
         function saveAdminPersistentSession(companyId, companyObj = null) {
             if (!companyId) return;
-            try {
-                const compData = companyObj || db.companies.find(c => c.id === companyId) || null;
-                localStorage.setItem('wt_ca_session', JSON.stringify({
-                    companyId,
-                    companyData: compData,
-                    expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
-                }));
-            } catch (e) {}
+            const compData = companyObj || db.companies.find(c => c.id === companyId) || null;
+            const payload = JSON.stringify({
+                companyId,
+                companyData: compData,
+                expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
+            });
+            try { localStorage.setItem('wt_ca_session', payload); } catch (e) {}
+            setSessionCookie('wt_ca_sess_c', JSON.stringify({
+                companyId,
+                name: compData ? compData.name : companyId,
+                plan: compData ? compData.plan : 'Growth',
+                expiryDate: compData ? compData.expiryDate : '',
+                status: compData ? compData.status : 'Active',
+                expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
+            }), ADMIN_SESSION_TTL_MS);
         }
 
         function getValidAdminPersistentSession() {
             try {
-                const raw = localStorage.getItem('wt_ca_session');
+                let raw = null;
+                try { raw = localStorage.getItem('wt_ca_session'); } catch (e) {}
+                if (!raw) raw = getSessionCookie('wt_ca_sess_c');
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (!parsed || !parsed.companyId) return null;
                 if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
-                    localStorage.removeItem('wt_ca_session');
+                    clearAdminPersistentSession();
                     return null;
+                }
+                if (!parsed.companyData && parsed.name) {
+                    parsed.companyData = {
+                        id: parsed.companyId,
+                        name: parsed.name,
+                        plan: parsed.plan || 'Growth',
+                        expiryDate: parsed.expiryDate || getPlusDays(30),
+                        status: parsed.status || 'Active',
+                        color: 'bg-indigo-600'
+                    };
                 }
                 return parsed;
             } catch (e) {
@@ -2458,6 +2526,7 @@
 
         function clearAdminPersistentSession() {
             try { localStorage.removeItem('wt_ca_session'); } catch (e) {}
+            clearSessionCookie('wt_ca_sess_c');
         }
 
         const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
@@ -2478,24 +2547,12 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // WEBVIEW-SAFE STEP-BY-STEP BACK NAVIGATION
-        // (Avoids Median.co spinner / "No internet" reload loop)
+        // ZERO-SPINNER NATIVE ANDROID & MEDIAN.CO BACK HANDLER
+        // (NO history.pushState — prevents grey spinner & "No internet" screen!)
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
         let currentSaTab = 'home';
-        let isHandlingBackPop = false;
-        let hasHistoryGuard = false;
-
-        function pushAppNavigationState() {
-            if (isHandlingBackPop || hasHistoryGuard) return;
-            try {
-                // Use hash '#nav' once so Median Android WebView treats it as an in-page anchor
-                // instead of reloading a new URL (which caused the round spinner & "No internet" screen)
-                window.history.pushState({ wtInApp: true }, '', '#nav');
-                hasHistoryGuard = true;
-            } catch (e) {}
-        }
 
         function getTopOpenModalId() {
             const modals = Array.from(document.querySelectorAll('[id^="modal-"]'));
@@ -2507,11 +2564,8 @@
             return null;
         }
 
-        window.addEventListener('popstate', () => {
-            hasHistoryGuard = false;
-            isHandlingBackPop = true;
-
-            // 1. Close top-most modal first
+        function handleInAppStepBack() {
+            // 1. Close top-most open popup/modal first
             const openModalId = getTopOpenModalId();
             if (openModalId) {
                 if (openModalId === 'modal-worker-qr-scanner') {
@@ -2519,39 +2573,59 @@
                 } else {
                     closeModal(openModalId);
                 }
-                isHandlingBackPop = false;
-                // Re-arm guard only if user is still on an inner tab
-                if ((loggedInWorkerId && currentWTab !== 'home') ||
-                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
-                    (isSuperAdminUnlocked && currentSaTab !== 'home')) {
-                    pushAppNavigationState();
-                }
-                return;
+                return true; // Handled inside app — do not exit APK
             }
 
             // 2. Step back from Worker inner tab to Worker Home
             if (loggedInWorkerId && currentWTab !== 'home') {
-                switchWTab('home', true);
-                isHandlingBackPop = false;
-                return;
+                switchWTab('home');
+                return true;
             }
 
             // 3. Step back from Company Admin inner tab to Admin Home
             if (isCompanyAdminLoggedIn && currentCaTab !== 'home') {
-                switchCaTab('home', true);
-                isHandlingBackPop = false;
-                return;
+                switchCaTab('home');
+                return true;
             }
 
             // 4. Step back from Super Admin inner tab to Owner Home
             if (isSuperAdminUnlocked && currentSaTab !== 'home') {
-                switchSaTab('home', true);
-                isHandlingBackPop = false;
-                return;
+                switchSaTab('home');
+                return true;
             }
 
-            isHandlingBackPop = false;
-        });
+            // Already on Home screen — allow OS to minimize/exit cleanly
+            return false;
+        }
+
+        // Official Median.co / GoNative native Android hardware back-button hook
+        window.gonative_back_button = function() {
+            const handled = handleInAppStepBack();
+            if (!handled) {
+                try {
+                    if (window.median && window.median.android && typeof window.median.android.exit === 'function') {
+                        window.median.android.exit();
+                    } else if (window.gonative && window.gonative.android && typeof window.gonative.android.exit === 'function') {
+                        window.gonative.android.exit();
+                    }
+                } catch (e) {}
+            }
+        };
+
+        window.median_library_ready = function() {
+            try {
+                if (window.median && window.median.android && typeof window.median.android.setBackButtonHandler === 'function') {
+                    window.median.android.setBackButtonHandler(window.gonative_back_button);
+                }
+            } catch (e) {}
+        };
+
+        // Also support standard browser / Capacitor / Cordova backbutton events without touching history.pushState
+        document.addEventListener('backbutton', function(e) {
+            if (handleInAppStepBack()) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            }
+        }, false);
 
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
@@ -3409,7 +3483,6 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
-            pushAppNavigationState();
         }
 
         function closeModal(id) {
@@ -3502,11 +3575,8 @@
             }
         }
 
-        function switchSaTab(tab, fromBack = false) {
+        function switchSaTab(tab) {
             currentSaTab = tab;
-            if (!fromBack && tab !== 'home') {
-                pushAppNavigationState();
-            }
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -4534,7 +4604,7 @@
             isCompanyAdminLoggedIn = true;
             saveAdminPersistentSession(comp.id, comp);
             resetIdleSecurityTimer();
-            switchCaTab('home', true);
+            switchCaTab('home');
             renderCompanyAdmin();
             fetchCompanyRequestsCloud(false);
             showToast(`${comp.name} Admin Panel में स्वागत है!`);
@@ -5556,11 +5626,8 @@
             showToast('Audit Log CSV रिपोर्ट डाउनलोड हो गई!');
         }
 
-        function switchCaTab(tab, fromBack = false) {
+        function switchCaTab(tab) {
             currentCaTab = tab;
-            if (!fromBack && tab !== 'home') {
-                pushAppNavigationState();
-            }
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
 
@@ -6365,7 +6432,7 @@
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
             const footer = document.getElementById('app-footer');
             if (footer) footer.classList.add('pb-20');
-            switchWTab('home', true);
+            switchWTab('home');
             renderWorkerDashboard();
             fetchCompanyRequestsCloud(false);
             showToast(`स्वागत है, ${worker.name}! (5 दिन तक लॉगिन सुरक्षित रहेगा)`);
@@ -6383,11 +6450,8 @@
             showToast('आप सफलतापूर्वक लॉगआउट हो गए हैं।');
         }
 
-        function switchWTab(tab, fromBack = false) {
+        function switchWTab(tab) {
             currentWTab = tab;
-            if (!fromBack && tab !== 'home') {
-                pushAppNavigationState();
-            }
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -7494,7 +7558,7 @@
             const portalParam = params.get('portal');
             const companyParam = params.get('company');
 
-            // Restore 5-day persistent Worker session (including full cached worker object so Retry/Offline never logs out)
+            // Restore 5-day persistent Worker session (localStorage + Cookie fallback)
             const savedWorkerSess = getValidWorkerPersistentSession();
             if (savedWorkerSess) {
                 let matchedW = db.workers.find(w => w.id === savedWorkerSess.workerId);
@@ -7517,16 +7581,21 @@
                 activeCompanyId = matchedW.companyId || activeCompanyId;
             }
 
-            // Restore 5-day persistent Company Admin session (even before Firestore finishes network sync)
+            // Restore 5-day persistent Company Admin session (localStorage + Cookie fallback)
             const savedAdminSess = getValidAdminPersistentSession();
             if (savedAdminSess && savedAdminSess.companyId) {
-                if (!db.companies.some(c => c.id === savedAdminSess.companyId) && savedAdminSess.companyData) {
-                    db.companies.push(savedAdminSess.companyData);
+                if (!db.companies.some(c => c.id === savedAdminSess.companyId)) {
+                    db.companies.push(savedAdminSess.companyData || {
+                        id: savedAdminSess.companyId,
+                        name: savedAdminSess.companyId,
+                        plan: 'Growth',
+                        expiryDate: getPlusDays(30),
+                        status: 'Active',
+                        color: 'bg-indigo-600'
+                    });
                 }
-                if (db.companies.some(c => c.id === savedAdminSess.companyId)) {
-                    isCompanyAdminLoggedIn = true;
-                    activeCompanyId = savedAdminSess.companyId;
-                }
+                isCompanyAdminLoggedIn = true;
+                activeCompanyId = savedAdminSess.companyId;
             }
 
             if (appParam === 'owner' || appParam === 'admin' || appParam === 'worker') {
@@ -7671,12 +7740,8 @@
         }
 
         window.onload = function() {
-            // Clean any leftover '#nav' hash silently on load without triggering WebView reload
-            if (window.location.hash === '#nav') {
-                try {
-                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-                } catch (e) {}
-            }
+            // Register Median.co / GoNative native Android back-button handler immediately
+            window.median_library_ready();
 
             // 0ms Instant UI Render
             hydrateFromLocalCache();
