@@ -2402,6 +2402,7 @@
                 localStorage.setItem('wt_worker_session', JSON.stringify({
                     workerId: worker.id,
                     companyId: worker.companyId,
+                    workerData: worker,
                     expiresAt: Date.now() + WORKER_SESSION_TTL_MS
                 }));
             } catch (e) {}
@@ -2427,11 +2428,13 @@
             try { localStorage.removeItem('wt_worker_session'); } catch (e) {}
         }
 
-        function saveAdminPersistentSession(companyId) {
+        function saveAdminPersistentSession(companyId, companyObj = null) {
             if (!companyId) return;
             try {
+                const compData = companyObj || db.companies.find(c => c.id === companyId) || null;
                 localStorage.setItem('wt_ca_session', JSON.stringify({
                     companyId,
+                    companyData: compData,
                     expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
                 }));
             } catch (e) {}
@@ -2475,17 +2478,22 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // STEP-BY-STEP IN-APP BACK BUTTON NAVIGATION
+        // WEBVIEW-SAFE STEP-BY-STEP BACK NAVIGATION
+        // (Avoids Median.co spinner / "No internet" reload loop)
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
         let currentSaTab = 'home';
         let isHandlingBackPop = false;
+        let hasHistoryGuard = false;
 
-        function pushAppNavigationState(tag) {
-            if (isHandlingBackPop) return;
+        function pushAppNavigationState() {
+            if (isHandlingBackPop || hasHistoryGuard) return;
             try {
-                window.history.pushState({ wtNav: tag, ts: Date.now() }, '');
+                // Use hash '#nav' once so Median Android WebView treats it as an in-page anchor
+                // instead of reloading a new URL (which caused the round spinner & "No internet" screen)
+                window.history.pushState({ wtInApp: true }, '', '#nav');
+                hasHistoryGuard = true;
             } catch (e) {}
         }
 
@@ -2500,49 +2508,49 @@
         }
 
         window.addEventListener('popstate', () => {
-            // 1. If any modal is open, close it first instead of exiting or logging out
+            hasHistoryGuard = false;
+            isHandlingBackPop = true;
+
+            // 1. Close top-most modal first
             const openModalId = getTopOpenModalId();
             if (openModalId) {
-                isHandlingBackPop = true;
                 if (openModalId === 'modal-worker-qr-scanner') {
                     closeWorkerQrScannerModal();
                 } else {
                     closeModal(openModalId);
                 }
-                pushAppNavigationState('modal_closed');
                 isHandlingBackPop = false;
+                // Re-arm guard only if user is still on an inner tab
+                if ((loggedInWorkerId && currentWTab !== 'home') ||
+                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
+                    (isSuperAdminUnlocked && currentSaTab !== 'home')) {
+                    pushAppNavigationState();
+                }
                 return;
             }
 
-            // 2. Step back through Worker tabs to Home
+            // 2. Step back from Worker inner tab to Worker Home
             if (loggedInWorkerId && currentWTab !== 'home') {
-                isHandlingBackPop = true;
                 switchWTab('home', true);
-                pushAppNavigationState('w_home');
                 isHandlingBackPop = false;
                 return;
             }
 
-            // 3. Step back through Company Admin tabs to Home
+            // 3. Step back from Company Admin inner tab to Admin Home
             if (isCompanyAdminLoggedIn && currentCaTab !== 'home') {
-                isHandlingBackPop = true;
                 switchCaTab('home', true);
-                pushAppNavigationState('ca_home');
                 isHandlingBackPop = false;
                 return;
             }
 
-            // 4. Step back through Super Admin Owner tabs to Home
+            // 4. Step back from Super Admin inner tab to Owner Home
             if (isSuperAdminUnlocked && currentSaTab !== 'home') {
-                isHandlingBackPop = true;
                 switchSaTab('home', true);
-                pushAppNavigationState('sa_home');
                 isHandlingBackPop = false;
                 return;
             }
 
-            // 5. On Home screen, keep a guard history entry so accidental single back does not close/logout
-            pushAppNavigationState('home_guard');
+            isHandlingBackPop = false;
         });
 
         const firebaseConfig = {
@@ -3401,7 +3409,7 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
-            pushAppNavigationState(`modal:${id}`);
+            pushAppNavigationState();
         }
 
         function closeModal(id) {
@@ -3497,7 +3505,7 @@
         function switchSaTab(tab, fromBack = false) {
             currentSaTab = tab;
             if (!fromBack && tab !== 'home') {
-                pushAppNavigationState(`sa:${tab}`);
+                pushAppNavigationState();
             }
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
@@ -3716,7 +3724,6 @@
                 isSuperAdminUnlocked = true;
                 try { sessionStorage.setItem('wt_sa_unlocked', 'true'); } catch (err) {}
                 resetIdleSecurityTimer();
-                pushAppNavigationState('sa_logged_in');
                 renderSuperAdminAuthState();
                 renderSuperAdmin();
                 fetchDemoLeadsNow(false);
@@ -4525,9 +4532,8 @@
 
             activeCompanyId = comp.id;
             isCompanyAdminLoggedIn = true;
-            saveAdminPersistentSession(comp.id);
+            saveAdminPersistentSession(comp.id, comp);
             resetIdleSecurityTimer();
-            pushAppNavigationState('ca_logged_in');
             switchCaTab('home', true);
             renderCompanyAdmin();
             fetchCompanyRequestsCloud(false);
@@ -5553,7 +5559,7 @@
         function switchCaTab(tab, fromBack = false) {
             currentCaTab = tab;
             if (!fromBack && tab !== 'home') {
-                pushAppNavigationState(`ca:${tab}`);
+                pushAppNavigationState();
             }
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
@@ -6355,7 +6361,6 @@
             activeCompanyId = worker.companyId;
             saveWorkerPersistentSession(worker);
             resetIdleSecurityTimer();
-            pushAppNavigationState('w_logged_in');
             document.getElementById('worker-login-box').classList.add('hidden');
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
             const footer = document.getElementById('app-footer');
@@ -6381,7 +6386,7 @@
         function switchWTab(tab, fromBack = false) {
             currentWTab = tab;
             if (!fromBack && tab !== 'home') {
-                pushAppNavigationState(`w:${tab}`);
+                pushAppNavigationState();
             }
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
@@ -7489,25 +7494,39 @@
             const portalParam = params.get('portal');
             const companyParam = params.get('company');
 
-            // Restore 5-day persistent sessions before deciding initial screen
+            // Restore 5-day persistent Worker session (including full cached worker object so Retry/Offline never logs out)
             const savedWorkerSess = getValidWorkerPersistentSession();
             if (savedWorkerSess) {
-                const matchedW = db.workers.find(w => w.id === savedWorkerSess.workerId) || {
-                    id: savedWorkerSess.workerId,
-                    companyId: savedWorkerSess.companyId,
-                    name: savedWorkerSess.workerId,
-                    dept: 'Staff',
-                    phone: '',
-                    photo: 'https://placehold.co/100x100/059669/ffffff?text=WK'
-                };
+                let matchedW = db.workers.find(w => w.id === savedWorkerSess.workerId);
+                if (!matchedW && savedWorkerSess.workerData) {
+                    matchedW = savedWorkerSess.workerData;
+                    db.workers.push(matchedW);
+                }
+                if (!matchedW) {
+                    matchedW = {
+                        id: savedWorkerSess.workerId,
+                        companyId: savedWorkerSess.companyId,
+                        name: savedWorkerSess.workerId,
+                        dept: 'Staff',
+                        phone: '',
+                        photo: 'https://placehold.co/100x100/059669/ffffff?text=WK'
+                    };
+                    db.workers.push(matchedW);
+                }
                 loggedInWorkerId = matchedW.id;
                 activeCompanyId = matchedW.companyId || activeCompanyId;
             }
 
+            // Restore 5-day persistent Company Admin session (even before Firestore finishes network sync)
             const savedAdminSess = getValidAdminPersistentSession();
-            if (savedAdminSess && db.companies.some(c => c.id === savedAdminSess.companyId)) {
-                isCompanyAdminLoggedIn = true;
-                activeCompanyId = savedAdminSess.companyId;
+            if (savedAdminSess && savedAdminSess.companyId) {
+                if (!db.companies.some(c => c.id === savedAdminSess.companyId) && savedAdminSess.companyData) {
+                    db.companies.push(savedAdminSess.companyData);
+                }
+                if (db.companies.some(c => c.id === savedAdminSess.companyId)) {
+                    isCompanyAdminLoggedIn = true;
+                    activeCompanyId = savedAdminSess.companyId;
+                }
             }
 
             if (appParam === 'owner' || appParam === 'admin' || appParam === 'worker') {
@@ -7652,11 +7671,17 @@
         }
 
         window.onload = function() {
+            // Clean any leftover '#nav' hash silently on load without triggering WebView reload
+            if (window.location.hash === '#nav') {
+                try {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (e) {}
+            }
+
             // 0ms Instant UI Render
             hydrateFromLocalCache();
             updateCompanySelector();
             handleInitialUrlRoute();
-            pushAppNavigationState('home_guard');
             setAppLanguage(currentLang);
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
