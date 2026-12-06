@@ -2330,25 +2330,28 @@
                 <button type="button" onclick="closeWorkerQrScannerModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
-            <div class="rounded-2xl overflow-hidden bg-slate-950 relative aspect-video flex items-center justify-center border border-slate-800">
-                <video id="worker-qr-video" autoplay muted playsinline webkit-playsinline class="w-full h-full object-cover"></video>
+            <div class="rounded-2xl overflow-hidden bg-slate-950 relative min-h-[215px] flex items-center justify-center border border-slate-800">
+                <video id="worker-qr-video" autoplay muted playsinline webkit-playsinline class="w-full h-56 object-cover"></video>
                 <canvas id="worker-qr-scan-canvas" class="hidden"></canvas>
+                <input type="file" id="worker-qr-file-input" accept="image/*" onchange="decodeQrFromImageFile(event)" class="sr-only">
                 <div id="worker-qr-scan-frame" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
                     <div class="w-40 h-40 rounded-2xl border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(2,6,23,0.45)] flex items-end justify-center pb-2">
                         <span class="text-[10px] font-bold text-emerald-200 bg-slate-950/80 px-2 py-0.5 rounded-full">QR कोड बॉक्स में रखें</span>
                     </div>
                 </div>
-                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center text-xs bg-slate-950/90 space-y-2.5">
-                    <i class="fa-solid fa-qrcode text-3xl text-emerald-400"></i>
-                    <span id="worker-qr-cam-status-text">कैमरा चालू हो रहा है... या नीचे 6-अंक का Gate PIN डालें</span>
-                    <div class="flex items-center gap-2 pt-1">
+                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-3.5 text-center text-xs bg-slate-950/95 space-y-2">
+                    <i class="fa-solid fa-qrcode text-2xl text-emerald-400"></i>
+                    <span id="worker-qr-cam-status-text" class="leading-snug text-[11px] text-slate-200">कैमरा चालू हो रहा है... या नीचे 6-अंक का Gate PIN डालें</span>
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
                         <button type="button" onclick="startWorkerQrCamera()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 cursor-pointer">
                             <i class="fa-solid fa-camera-rotate mr-1"></i> Retry Camera
                         </button>
-                        <label class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
+                        <button type="button" onclick="triggerQrFilePicker()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
                             <i class="fa-solid fa-image mr-1"></i> QR फोटो चुनें
-                            <input type="file" accept="image/*" capture="environment" onchange="decodeQrFromImageFile(event)" class="hidden">
-                        </label>
+                        </button>
+                        <button type="button" onclick="openQrScannerInChrome()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
+                            <i class="fa-solid fa-up-right-from-square mr-1"></i> Chrome में खोलें
+                        </button>
                     </div>
                 </div>
             </div>
@@ -7065,6 +7068,23 @@
             }
         }
 
+        function triggerQrFilePicker() {
+            const inp = document.getElementById('worker-qr-file-input');
+            if (inp) {
+                inp.value = '';
+                inp.click();
+            }
+        }
+
+        function openQrScannerInChrome() {
+            const url = `${getBaseUrl()}?app=worker&qrscan=1`;
+            try {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } catch (e) {
+                window.location.href = url;
+            }
+        }
+
         function processScannedQrText(rawText) {
             if (!rawText || qrScanProcessing) return false;
             const cleaned = String(rawText).trim();
@@ -7102,7 +7122,7 @@
             if (statusText) statusText.innerText = 'कैमरा चालू हो रहा है... कृपया कैमरा अनुमति (Allow) दें';
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                if (statusText) statusText.innerText = 'इस डिवाइस में लाइव कैमरा उपलब्ध नहीं है — नीचे "QR फोटो चुनें" या 6-अंक का Gate PIN डालें';
+                if (statusText) statusText.innerText = 'इस ऐप में कैमरा ब्लॉक है — नीचे "QR फोटो चुनें", "Chrome में खोलें", या 6-अंक का Gate PIN डालें';
                 return;
             }
 
@@ -7164,7 +7184,7 @@
                 if (fallback) fallback.classList.remove('hidden');
                 if (scanFrame) scanFrame.classList.add('hidden');
                 if (statusText) {
-                    statusText.innerText = 'कैमरा परमिशन बंद है — नीचे "QR फोटो चुनें" दबाएं या गेट पोस्टर का 6-अंक का PIN डालें';
+                    statusText.innerText = 'APK में कैमरा परमिशन नहीं मिली — "Chrome में खोलें" या नीचे 6-अंक का Gate PIN डालें';
                 }
             }
         }
