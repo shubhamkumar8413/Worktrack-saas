@@ -24,6 +24,11 @@
                 font-size: inherit !important;
             }
         }
+        #worker-qr-video::-webkit-media-controls,
+        #worker-qr-video::-webkit-media-controls-start-playback-button {
+            display: none !important;
+            -webkit-appearance: none;
+        }
     </style>
     <link id="dynamic-manifest" rel="manifest" href="manifest.json">
     <meta id="dynamic-theme" name="theme-color" content="#4f46e5">
@@ -65,6 +70,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
@@ -2308,7 +2315,7 @@
                 <button type="button" onclick="printGateQrPoster()" class="bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-print"></i> प्रिंट / PDF निकालें
                 </button>
-                <a id="qr-poster-download-link" href="#" download="WorkTrack_Gate_QR.png" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                <a id="qr-poster-download-link" href="#" download="WorkTrack_Gate_QR.png" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-download"></i> QR इमेज डाउनलोड
                 </a>
             </div>
@@ -2324,10 +2331,25 @@
             </div>
 
             <div class="rounded-2xl overflow-hidden bg-slate-950 relative aspect-video flex items-center justify-center border border-slate-800">
-                <video id="worker-qr-video" autoplay playsinline class="w-full h-full object-cover"></video>
-                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center text-xs bg-slate-950/80">
-                    <i class="fa-solid fa-qrcode text-3xl text-emerald-400 mb-2"></i>
-                    <span>कैमरा स्कैन हो रहा है या नीचे गेट पोस्टर पर लिखा 6-अंक का Gate PIN डालें</span>
+                <video id="worker-qr-video" autoplay muted playsinline webkit-playsinline class="w-full h-full object-cover"></video>
+                <canvas id="worker-qr-scan-canvas" class="hidden"></canvas>
+                <div id="worker-qr-scan-frame" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div class="w-40 h-40 rounded-2xl border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(2,6,23,0.45)] flex items-end justify-center pb-2">
+                        <span class="text-[10px] font-bold text-emerald-200 bg-slate-950/80 px-2 py-0.5 rounded-full">QR कोड बॉक्स में रखें</span>
+                    </div>
+                </div>
+                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center text-xs bg-slate-950/90 space-y-2.5">
+                    <i class="fa-solid fa-qrcode text-3xl text-emerald-400"></i>
+                    <span id="worker-qr-cam-status-text">कैमरा चालू हो रहा है... या नीचे 6-अंक का Gate PIN डालें</span>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="startWorkerQrCamera()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 cursor-pointer">
+                            <i class="fa-solid fa-camera-rotate mr-1"></i> Retry Camera
+                        </button>
+                        <label class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
+                            <i class="fa-solid fa-image mr-1"></i> QR फोटो चुनें
+                            <input type="file" accept="image/*" capture="environment" onchange="decodeQrFromImageFile(event)" class="hidden">
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -6946,6 +6968,7 @@
         let qrPosterMode = 'permanent';
         let activeQrCameraStream = null;
         let qrBarcodeInterval = null;
+        let qrScanProcessing = false;
 
         function computeGatePin(companyId, mode) {
             const seed = mode === 'daily' ? `${companyId}_${getToday()}` : `${companyId}_PERMANENT_GATE`;
@@ -6987,12 +7010,27 @@
 
             const pin = computeGatePin(comp.id, mode);
             const qrPayload = `WTGATE:${comp.id}:${mode.toUpperCase()}:${pin}`;
-            const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(qrPayload)}`;
+            let qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(qrPayload)}`;
+
+            try {
+                if (typeof QRious !== 'undefined') {
+                    const qCanvas = document.createElement('canvas');
+                    new QRious({
+                        element: qCanvas,
+                        value: qrPayload,
+                        size: 320,
+                        level: 'M'
+                    });
+                    qrImgUrl = qCanvas.toDataURL('image/png');
+                }
+            } catch (e) {}
 
             document.getElementById('qr-poster-comp-name').innerText = comp.name;
             document.getElementById('qr-poster-pin').innerText = pin;
             document.getElementById('qr-poster-img').src = qrImgUrl;
-            document.getElementById('qr-poster-download-link').href = qrImgUrl;
+            const dlLink = document.getElementById('qr-poster-download-link');
+            dlLink.href = qrImgUrl;
+            dlLink.download = `${(comp.name || 'WorkTrack').replace(/\s+/g, '_')}_Gate_QR_${mode}.png`;
 
             const badgeEl = document.getElementById('qr-poster-badge');
             const hintEl = document.getElementById('qr-poster-hint');
@@ -7027,40 +7065,150 @@
             }
         }
 
-        function openWorkerQrScannerModal() {
-            document.getElementById('worker-gate-pin-input').value = '';
-            openModal('modal-worker-qr-scanner');
+        function processScannedQrText(rawText) {
+            if (!rawText || qrScanProcessing) return false;
+            const cleaned = String(rawText).trim();
+            if (cleaned.startsWith('WTGATE:')) {
+                const parts = cleaned.split(':');
+                const scannedPin = (parts[3] || '').replace(/\D/g, '').slice(0, 6);
+                if (scannedPin.length === 6) {
+                    qrScanProcessing = true;
+                    document.getElementById('worker-gate-pin-input').value = scannedPin;
+                    submitWorkerGatePinAttendance(new Event('submit'));
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        async function startWorkerQrCamera() {
             const video = document.getElementById('worker-qr-video');
             const fallback = document.getElementById('worker-qr-cam-fallback');
-            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-                    .then(stream => {
-                        activeQrCameraStream = stream;
-                        if (video) video.srcObject = stream;
-                        if (fallback) fallback.classList.add('hidden');
-                        if ('BarcodeDetector' in window) {
-                            const detector = new BarcodeDetector({ formats: ['qr_code'] });
-                            qrBarcodeInterval = setInterval(async () => {
-                                try {
-                                    const codes = await detector.detect(video);
-                                    if (codes && codes.length > 0) {
-                                        const raw = codes[0].rawValue || '';
-                                        if (raw.startsWith('WTGATE:')) {
-                                            const parts = raw.split(':');
-                                            const scannedPin = parts[3] || '';
-                                            document.getElementById('worker-gate-pin-input').value = scannedPin;
-                                            submitWorkerGatePinAttendance(new Event('submit'));
-                                        }
-                                    }
-                                } catch (err) {}
-                            }, 600);
-                        }
-                    })
-                    .catch(() => {});
+            const scanFrame = document.getElementById('worker-qr-scan-frame');
+            const statusText = document.getElementById('worker-qr-cam-status-text');
+            const scanCanvas = document.getElementById('worker-qr-scan-canvas');
+
+            if (qrBarcodeInterval) {
+                clearInterval(qrBarcodeInterval);
+                qrBarcodeInterval = null;
+            }
+            if (activeQrCameraStream) {
+                activeQrCameraStream.getTracks().forEach(t => t.stop());
+                activeQrCameraStream = null;
+            }
+
+            if (fallback) fallback.classList.remove('hidden');
+            if (scanFrame) scanFrame.classList.add('hidden');
+            if (statusText) statusText.innerText = 'कैमरा चालू हो रहा है... कृपया कैमरा अनुमति (Allow) दें';
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (statusText) statusText.innerText = 'इस डिवाइस में लाइव कैमरा उपलब्ध नहीं है — नीचे "QR फोटो चुनें" या 6-अंक का Gate PIN डालें';
+                return;
+            }
+
+            try {
+                let stream = null;
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: { ideal: 'environment' } },
+                        audio: false
+                    });
+                } catch (err1) {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                activeQrCameraStream = stream;
+                if (video) {
+                    video.setAttribute('playsinline', 'true');
+                    video.setAttribute('muted', 'true');
+                    video.muted = true;
+                    video.srcObject = stream;
+                    await video.play().catch(() => {});
+                }
+                if (fallback) fallback.classList.add('hidden');
+                if (scanFrame) scanFrame.classList.remove('hidden');
+
+                const detector = ('BarcodeDetector' in window)
+                    ? new BarcodeDetector({ formats: ['qr_code'] })
+                    : null;
+                const canvasCtx = scanCanvas ? scanCanvas.getContext('2d', { willReadFrequently: true }) : null;
+
+                qrBarcodeInterval = setInterval(async () => {
+                    if (!video || video.readyState < 2 || qrScanProcessing) return;
+
+                    if (detector) {
+                        try {
+                            const codes = await detector.detect(video);
+                            if (codes && codes.length > 0 && processScannedQrText(codes[0].rawValue)) {
+                                return;
+                            }
+                        } catch (err) {}
+                    }
+
+                    if (typeof jsQR !== 'undefined' && scanCanvas && canvasCtx && video.videoWidth > 0) {
+                        try {
+                            const w = Math.min(480, video.videoWidth);
+                            const h = Math.round((video.videoHeight / video.videoWidth) * w);
+                            scanCanvas.width = w;
+                            scanCanvas.height = h;
+                            canvasCtx.drawImage(video, 0, 0, w, h);
+                            const imgData = canvasCtx.getImageData(0, 0, w, h);
+                            const qrResult = jsQR(imgData.data, w, h, { inversionAttempts: 'dontInvert' });
+                            if (qrResult && qrResult.data) {
+                                processScannedQrText(qrResult.data);
+                            }
+                        } catch (err) {}
+                    }
+                }, 400);
+            } catch (err) {
+                if (fallback) fallback.classList.remove('hidden');
+                if (scanFrame) scanFrame.classList.add('hidden');
+                if (statusText) {
+                    statusText.innerText = 'कैमरा परमिशन बंद है — नीचे "QR फोटो चुनें" दबाएं या गेट पोस्टर का 6-अंक का PIN डालें';
+                }
             }
         }
 
+        function decodeQrFromImageFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.getElementById('worker-qr-scan-canvas');
+                    if (!canvas || typeof jsQR === 'undefined') {
+                        showToast('QR रीडर लोड नहीं हो पाया, कृपया 6-अंक का Gate PIN डालें।', true);
+                        return;
+                    }
+                    const ctx = canvas.getContext('2d');
+                    const maxDim = 800;
+                    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const code = jsQR(imgData.data, canvas.width, canvas.height);
+                    if (code && processScannedQrText(code.data)) {
+                        return;
+                    }
+                    showToast('इस फोटो में वैध WorkTrack QR नहीं मिला! कृपया साफ़ फोटो लें या 6-अंक का PIN डालें।', true);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function openWorkerQrScannerModal() {
+            qrScanProcessing = false;
+            document.getElementById('worker-gate-pin-input').value = '';
+            openModal('modal-worker-qr-scanner');
+            startWorkerQrCamera();
+        }
+
         function closeWorkerQrScannerModal() {
+            qrScanProcessing = false;
             closeModal('modal-worker-qr-scanner');
             if (qrBarcodeInterval) {
                 clearInterval(qrBarcodeInterval);
@@ -7073,12 +7221,16 @@
         }
 
         async function submitWorkerGatePinAttendance(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const worker = db.workers.find(w => w.id === loggedInWorkerId);
-            if (!worker) return;
+            if (!worker) {
+                qrScanProcessing = false;
+                return;
+            }
             const comp = db.companies.find(c => c.id === worker.companyId);
             const planInfo = comp ? PLANS[comp.plan] : null;
             if (!planInfo || !planInfo.qrGate) {
+                qrScanProcessing = false;
                 showToast('आपकी कंपनी में QR Gate Attendance सक्रिय नहीं है।', true);
                 return;
             }
@@ -7088,6 +7240,7 @@
             const dailyPin = computeGatePin(worker.companyId, 'daily');
 
             if (enteredPin !== permPin && enteredPin !== dailyPin) {
+                qrScanProcessing = false;
                 showToast('गलत Gate PIN! गेट पोस्टर पर लिखा सही 6-अंक का PIN डालें।', true);
                 return;
             }
