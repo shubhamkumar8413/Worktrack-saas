@@ -2330,8 +2330,8 @@
                 <button type="button" onclick="closeWorkerQrScannerModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
-            <div class="rounded-2xl overflow-hidden bg-slate-950 relative min-h-[215px] flex items-center justify-center border border-slate-800">
-                <video id="worker-qr-video" autoplay muted playsinline webkit-playsinline class="w-full h-56 object-cover"></video>
+            <div class="rounded-2xl overflow-hidden bg-slate-950 relative min-h-[220px] flex items-center justify-center border border-slate-800">
+                <video id="worker-qr-video" autoplay muted playsinline webkit-playsinline class="w-full h-56 object-cover bg-slate-950"></video>
                 <canvas id="worker-qr-scan-canvas" class="hidden"></canvas>
                 <input type="file" id="worker-qr-file-input" accept="image/*" onchange="decodeQrFromImageFile(event)" class="sr-only">
                 <div id="worker-qr-scan-frame" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -2339,19 +2339,19 @@
                         <span class="text-[10px] font-bold text-emerald-200 bg-slate-950/80 px-2 py-0.5 rounded-full">QR कोड बॉक्स में रखें</span>
                     </div>
                 </div>
-                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-3.5 text-center text-xs bg-slate-950/95 space-y-2">
+                <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-3.5 text-center text-xs bg-slate-950/90 space-y-2">
                     <i class="fa-solid fa-qrcode text-2xl text-emerald-400"></i>
                     <span id="worker-qr-cam-status-text" class="leading-snug text-[11px] text-slate-200">कैमरा चालू हो रहा है... या नीचे 6-अंक का Gate PIN डालें</span>
                     <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                        <button type="button" onclick="startWorkerQrCamera()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 cursor-pointer">
-                            <i class="fa-solid fa-camera-rotate mr-1"></i> Retry Camera
+                        <button type="button" onclick="startWorkerQrCamera()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
+                            <i class="fa-solid fa-camera-rotate mr-1"></i> Camera ऑन करें
                         </button>
-                        <button type="button" onclick="triggerQrFilePicker()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
+                        <button type="button" onclick="triggerQrFilePicker()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/20 cursor-pointer">
                             <i class="fa-solid fa-image mr-1"></i> QR फोटो चुनें
                         </button>
-                        <button type="button" onclick="openQrScannerInChrome()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
-                            <i class="fa-solid fa-up-right-from-square mr-1"></i> Chrome में खोलें
-                        </button>
+                        <a id="worker-qr-chrome-intent" href="#" onclick="openQrScannerInChrome(event)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
+                            <i class="fa-brands fa-chrome mr-1"></i> Chrome में खोलें
+                        </a>
                     </div>
                 </div>
             </div>
@@ -7076,12 +7076,17 @@
             }
         }
 
-        function openQrScannerInChrome() {
-            const url = `${getBaseUrl()}?app=worker&qrscan=1`;
-            try {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            } catch (e) {
-                window.location.href = url;
+        function openQrScannerInChrome(e) {
+            if (e) e.preventDefault();
+            const fullUrl = `${getBaseUrl()}?app=worker&qrscan=1`;
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            if (isAndroid) {
+                const withoutProtocol = fullUrl.replace(/^https?:\/\//i, '');
+                const scheme = fullUrl.startsWith('http://') ? 'http' : 'https';
+                const intentUrl = `intent://${withoutProtocol}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fullUrl)};end`;
+                window.location.href = intentUrl;
+            } else {
+                window.open(fullUrl, '_blank', 'noopener,noreferrer');
             }
         }
 
@@ -7119,31 +7124,25 @@
 
             if (fallback) fallback.classList.remove('hidden');
             if (scanFrame) scanFrame.classList.add('hidden');
-            if (statusText) statusText.innerText = 'कैमरा चालू हो रहा है... कृपया कैमरा अनुमति (Allow) दें';
+            if (statusText) statusText.innerText = 'कैमरा चालू हो रहा है...';
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                if (statusText) statusText.innerText = 'इस ऐप में कैमरा ब्लॉक है — नीचे "QR फोटो चुनें", "Chrome में खोलें", या 6-अंक का Gate PIN डालें';
+                if (statusText) statusText.innerText = 'इस डिवाइस में कैमरा सपोर्ट नहीं मिला — नीचे 6-अंक का Gate PIN डालें';
                 return;
             }
 
             try {
-                let stream = null;
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({
-                        video: { facingMode: { ideal: 'environment' } },
-                        audio: false
-                    });
-                } catch (err1) {
-                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                }
-
+                // Exact simple constraint that works inside Android APK WebView without locking hardware
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
                 activeQrCameraStream = stream;
+
                 if (video) {
-                    video.setAttribute('playsinline', 'true');
-                    video.setAttribute('muted', 'true');
-                    video.muted = true;
                     video.srcObject = stream;
-                    await video.play().catch(() => {});
+                    video.onloadedmetadata = () => {
+                        video.play().catch(() => {});
+                        if (fallback) fallback.classList.add('hidden');
+                        if (scanFrame) scanFrame.classList.remove('hidden');
+                    };
                 }
                 if (fallback) fallback.classList.add('hidden');
                 if (scanFrame) scanFrame.classList.remove('hidden');
@@ -7154,9 +7153,9 @@
                 const canvasCtx = scanCanvas ? scanCanvas.getContext('2d', { willReadFrequently: true }) : null;
 
                 qrBarcodeInterval = setInterval(async () => {
-                    if (!video || video.readyState < 2 || qrScanProcessing) return;
+                    if (!video || qrScanProcessing) return;
 
-                    if (detector) {
+                    if (detector && video.readyState >= 2) {
                         try {
                             const codes = await detector.detect(video);
                             if (codes && codes.length > 0 && processScannedQrText(codes[0].rawValue)) {
@@ -7179,12 +7178,24 @@
                             }
                         } catch (err) {}
                     }
-                }, 400);
+                }, 450);
             } catch (err) {
-                if (fallback) fallback.classList.remove('hidden');
-                if (scanFrame) scanFrame.classList.add('hidden');
-                if (statusText) {
-                    statusText.innerText = 'APK में कैमरा परमिशन नहीं मिली — "Chrome में खोलें" या नीचे 6-अंक का Gate PIN डालें';
+                // Fallback to default front/any camera if 'environment' is unavailable
+                try {
+                    const anyStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    activeQrCameraStream = anyStream;
+                    if (video) {
+                        video.srcObject = anyStream;
+                        video.play().catch(() => {});
+                    }
+                    if (fallback) fallback.classList.add('hidden');
+                    if (scanFrame) scanFrame.classList.remove('hidden');
+                } catch (err2) {
+                    if (fallback) fallback.classList.remove('hidden');
+                    if (scanFrame) scanFrame.classList.add('hidden');
+                    if (statusText) {
+                        statusText.innerText = 'फ़ोन की Settings → Apps → WT Worker → Permissions में Camera Allow करें, या नीचे 6-अंक का Gate PIN डालें';
+                    }
                 }
             }
         }
