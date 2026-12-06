@@ -2545,39 +2545,12 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // MEDIAN.CO NATIVE BACK BUTTON + URL-LESS HISTORY GUARD
+        // ZERO-NAVIGATION PURE JS STEP-BY-STEP BACK HANDLER
+        // (Zero pushState, zero iframe navigation -> 0% Median spinner / "No internet" screen)
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
         let currentSaTab = 'home';
-        let silentHistoryArmed = false;
-
-        function armSilentHistoryGuard() {
-            if (silentHistoryArmed) return;
-            try {
-                // Passing `null` as the 3rd argument creates an in-memory history entry WITHOUT changing URL
-                window.history.pushState({ wtStepGuard: 1 }, '', null);
-                silentHistoryArmed = true;
-            } catch (e) {}
-        }
-
-        function enableMedianNativeBackIntercept() {
-            try {
-                if (window.median && window.median.android && typeof window.median.android.backButton === 'function') {
-                    window.median.android.backButton(true);
-                } else if (window.gonative && window.gonative.android && typeof window.gonative.android.backButton === 'function') {
-                    window.gonative.android.backButton(true);
-                }
-                // Also send Median URL-scheme bridge command so Android WebView routes hardware Back to JS
-                const iframe = document.createElement('iframe');
-                iframe.style.display = 'none';
-                iframe.src = 'gonative://android/backButton?enable=true';
-                document.body.appendChild(iframe);
-                setTimeout(() => {
-                    try { document.body.removeChild(iframe); } catch (e) {}
-                }, 200);
-            } catch (e) {}
-        }
 
         function getTopOpenModalId() {
             const modals = Array.from(document.querySelectorAll('[id^="modal-"]'));
@@ -2598,41 +2571,31 @@
                 } else {
                     closeModal(openModalId);
                 }
-                armSilentHistoryGuard();
                 return true;
             }
 
             // 2. Step back from Worker inner tab to Worker Home
             if (loggedInWorkerId && currentWTab !== 'home') {
                 switchWTab('home', true);
-                armSilentHistoryGuard();
                 return true;
             }
 
             // 3. Step back from Company Admin inner tab to Admin Home
             if (isCompanyAdminLoggedIn && currentCaTab !== 'home') {
                 switchCaTab('home', true);
-                armSilentHistoryGuard();
                 return true;
             }
 
             // 4. Step back from Super Admin inner tab to Owner Home
             if (isSuperAdminUnlocked && currentSaTab !== 'home') {
                 switchSaTab('home', true);
-                armSilentHistoryGuard();
                 return true;
             }
 
             return false;
         }
 
-        // Standard WebView / Chrome Back button listener
-        window.addEventListener('popstate', () => {
-            silentHistoryArmed = false;
-            handleInAppStepBack();
-        });
-
-        // Official Median.co / GoNative native Android hardware back-button hook
+        // Official Median.co / GoNative pure-JS hardware back-button hook (no iframe, no pushState)
         window.gonative_back_button = function() {
             const handled = handleInAppStepBack();
             if (!handled) {
@@ -2647,10 +2610,18 @@
         };
 
         window.median_library_ready = function() {
-            enableMedianNativeBackIntercept();
             try {
-                if (window.median && window.median.android && typeof window.median.android.setBackButtonHandler === 'function') {
-                    window.median.android.setBackButtonHandler(window.gonative_back_button);
+                if (window.median && window.median.android) {
+                    if (typeof window.median.android.backButton === 'function') {
+                        window.median.android.backButton(true);
+                    }
+                    if (typeof window.median.android.setBackButtonHandler === 'function') {
+                        window.median.android.setBackButtonHandler(window.gonative_back_button);
+                    }
+                } else if (window.gonative && window.gonative.android) {
+                    if (typeof window.gonative.android.backButton === 'function') {
+                        window.gonative.android.backButton(true);
+                    }
                 }
             } catch (e) {}
         };
@@ -2660,11 +2631,6 @@
                 if (e && typeof e.preventDefault === 'function') e.preventDefault();
             }
         }, false);
-
-        // Arm silent history guard on first user interaction in standard WebViews
-        document.addEventListener('pointerdown', () => {
-            armSilentHistoryGuard();
-        }, { passive: true });
 
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
@@ -3522,7 +3488,6 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
-            armSilentHistoryGuard();
         }
 
         function closeModal(id) {
@@ -3615,11 +3580,8 @@
             }
         }
 
-        function switchSaTab(tab, fromBack = false) {
+        function switchSaTab(tab) {
             currentSaTab = tab;
-            if (!fromBack && tab !== 'home') {
-                armSilentHistoryGuard();
-            }
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -4647,7 +4609,7 @@
             isCompanyAdminLoggedIn = true;
             saveAdminPersistentSession(comp.id, comp);
             resetIdleSecurityTimer();
-            switchCaTab('home', true);
+            switchCaTab('home');
             renderCompanyAdmin();
             fetchCompanyRequestsCloud(false);
             showToast(`${comp.name} Admin Panel में स्वागत है!`);
@@ -5669,11 +5631,8 @@
             showToast('Audit Log CSV रिपोर्ट डाउनलोड हो गई!');
         }
 
-        function switchCaTab(tab, fromBack = false) {
+        function switchCaTab(tab) {
             currentCaTab = tab;
-            if (!fromBack && tab !== 'home') {
-                armSilentHistoryGuard();
-            }
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
 
@@ -6478,7 +6437,7 @@
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
             const footer = document.getElementById('app-footer');
             if (footer) footer.classList.add('pb-20');
-            switchWTab('home', true);
+            switchWTab('home');
             renderWorkerDashboard();
             fetchCompanyRequestsCloud(false);
             showToast(`स्वागत है, ${worker.name}! (5 दिन तक लॉगिन सुरक्षित रहेगा)`);
@@ -6496,11 +6455,8 @@
             showToast('आप सफलतापूर्वक लॉगआउट हो गए हैं।');
         }
 
-        function switchWTab(tab, fromBack = false) {
+        function switchWTab(tab) {
             currentWTab = tab;
-            if (!fromBack && tab !== 'home') {
-                armSilentHistoryGuard();
-            }
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -7786,9 +7742,8 @@
         }
 
         window.onload = function() {
-            // Enable Median.co / GoNative native Android back-button intercept & silent history guard
+            // Enable Median.co / GoNative pure-JS back-button handler (no iframe, no pushState)
             window.median_library_ready();
-            armSilentHistoryGuard();
 
             // 0ms Instant UI Render
             hydrateFromLocalCache();
