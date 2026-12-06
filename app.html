@@ -2392,7 +2392,6 @@
 
         // ==========================================
         // TRIPLE-REDUNDANT 5-DAY WORKER & ADMIN SESSIONS
-        // (localStorage + 5-day Cookie so Median Retry never logs out)
         // ==========================================
         const WORKER_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000; // 5 Days
         const ADMIN_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;  // 5 Days
@@ -2534,7 +2533,6 @@
         function resetIdleSecurityTimer() {
             if (idleTimer) clearTimeout(idleTimer);
             idleTimer = setTimeout(() => {
-                // Only lock Super Admin Owner panel after inactivity; Worker & Company Admin stay logged in for 5 days
                 if (isSuperAdminUnlocked) {
                     logoutSuperAdmin();
                     showToast('सुरक्षा: 30 मिनट निष्क्रिय रहने के कारण Owner पैनल लॉक कर दिया गया है।', true);
@@ -2547,12 +2545,39 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // ZERO-SPINNER NATIVE ANDROID & MEDIAN.CO BACK HANDLER
-        // (NO history.pushState — prevents grey spinner & "No internet" screen!)
+        // MEDIAN.CO NATIVE BACK BUTTON + URL-LESS HISTORY GUARD
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
         let currentSaTab = 'home';
+        let silentHistoryArmed = false;
+
+        function armSilentHistoryGuard() {
+            if (silentHistoryArmed) return;
+            try {
+                // Passing `null` as the 3rd argument creates an in-memory history entry WITHOUT changing URL
+                window.history.pushState({ wtStepGuard: 1 }, '', null);
+                silentHistoryArmed = true;
+            } catch (e) {}
+        }
+
+        function enableMedianNativeBackIntercept() {
+            try {
+                if (window.median && window.median.android && typeof window.median.android.backButton === 'function') {
+                    window.median.android.backButton(true);
+                } else if (window.gonative && window.gonative.android && typeof window.gonative.android.backButton === 'function') {
+                    window.gonative.android.backButton(true);
+                }
+                // Also send Median URL-scheme bridge command so Android WebView routes hardware Back to JS
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                iframe.src = 'gonative://android/backButton?enable=true';
+                document.body.appendChild(iframe);
+                setTimeout(() => {
+                    try { document.body.removeChild(iframe); } catch (e) {}
+                }, 200);
+            } catch (e) {}
+        }
 
         function getTopOpenModalId() {
             const modals = Array.from(document.querySelectorAll('[id^="modal-"]'));
@@ -2573,30 +2598,39 @@
                 } else {
                     closeModal(openModalId);
                 }
-                return true; // Handled inside app — do not exit APK
+                armSilentHistoryGuard();
+                return true;
             }
 
             // 2. Step back from Worker inner tab to Worker Home
             if (loggedInWorkerId && currentWTab !== 'home') {
-                switchWTab('home');
+                switchWTab('home', true);
+                armSilentHistoryGuard();
                 return true;
             }
 
             // 3. Step back from Company Admin inner tab to Admin Home
             if (isCompanyAdminLoggedIn && currentCaTab !== 'home') {
-                switchCaTab('home');
+                switchCaTab('home', true);
+                armSilentHistoryGuard();
                 return true;
             }
 
             // 4. Step back from Super Admin inner tab to Owner Home
             if (isSuperAdminUnlocked && currentSaTab !== 'home') {
-                switchSaTab('home');
+                switchSaTab('home', true);
+                armSilentHistoryGuard();
                 return true;
             }
 
-            // Already on Home screen — allow OS to minimize/exit cleanly
             return false;
         }
+
+        // Standard WebView / Chrome Back button listener
+        window.addEventListener('popstate', () => {
+            silentHistoryArmed = false;
+            handleInAppStepBack();
+        });
 
         // Official Median.co / GoNative native Android hardware back-button hook
         window.gonative_back_button = function() {
@@ -2613,6 +2647,7 @@
         };
 
         window.median_library_ready = function() {
+            enableMedianNativeBackIntercept();
             try {
                 if (window.median && window.median.android && typeof window.median.android.setBackButtonHandler === 'function') {
                     window.median.android.setBackButtonHandler(window.gonative_back_button);
@@ -2620,12 +2655,16 @@
             } catch (e) {}
         };
 
-        // Also support standard browser / Capacitor / Cordova backbutton events without touching history.pushState
         document.addEventListener('backbutton', function(e) {
             if (handleInAppStepBack()) {
                 if (e && typeof e.preventDefault === 'function') e.preventDefault();
             }
         }, false);
+
+        // Arm silent history guard on first user interaction in standard WebViews
+        document.addEventListener('pointerdown', () => {
+            armSilentHistoryGuard();
+        }, { passive: true });
 
         const firebaseConfig = {
             apiKey: "AIzaSyD-WorkTrackSaaS-DemoKey",
@@ -3483,6 +3522,7 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
+            armSilentHistoryGuard();
         }
 
         function closeModal(id) {
@@ -3575,8 +3615,11 @@
             }
         }
 
-        function switchSaTab(tab) {
+        function switchSaTab(tab, fromBack = false) {
             currentSaTab = tab;
+            if (!fromBack && tab !== 'home') {
+                armSilentHistoryGuard();
+            }
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -4604,7 +4647,7 @@
             isCompanyAdminLoggedIn = true;
             saveAdminPersistentSession(comp.id, comp);
             resetIdleSecurityTimer();
-            switchCaTab('home');
+            switchCaTab('home', true);
             renderCompanyAdmin();
             fetchCompanyRequestsCloud(false);
             showToast(`${comp.name} Admin Panel में स्वागत है!`);
@@ -5626,8 +5669,11 @@
             showToast('Audit Log CSV रिपोर्ट डाउनलोड हो गई!');
         }
 
-        function switchCaTab(tab) {
+        function switchCaTab(tab, fromBack = false) {
             currentCaTab = tab;
+            if (!fromBack && tab !== 'home') {
+                armSilentHistoryGuard();
+            }
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
 
@@ -6432,7 +6478,7 @@
             document.getElementById('worker-dashboard-box').classList.remove('hidden');
             const footer = document.getElementById('app-footer');
             if (footer) footer.classList.add('pb-20');
-            switchWTab('home');
+            switchWTab('home', true);
             renderWorkerDashboard();
             fetchCompanyRequestsCloud(false);
             showToast(`स्वागत है, ${worker.name}! (5 दिन तक लॉगिन सुरक्षित रहेगा)`);
@@ -6450,8 +6496,11 @@
             showToast('आप सफलतापूर्वक लॉगआउट हो गए हैं।');
         }
 
-        function switchWTab(tab) {
+        function switchWTab(tab, fromBack = false) {
             currentWTab = tab;
+            if (!fromBack && tab !== 'home') {
+                armSilentHistoryGuard();
+            }
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -7371,7 +7420,6 @@
             }
 
             try {
-                // Exact simple constraint that works inside Android APK WebView without locking hardware
                 const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
                 activeQrCameraStream = stream;
 
@@ -7419,7 +7467,6 @@
                     }
                 }, 450);
             } catch (err) {
-                // Fallback to default front/any camera if 'environment' is unavailable
                 try {
                     const anyStream = await navigator.mediaDevices.getUserMedia({ video: true });
                     activeQrCameraStream = anyStream;
@@ -7638,7 +7685,6 @@
                 return;
             }
 
-            // If worker has an active 5-day login session and no explicit role param, open worker directly
             if (loggedInWorkerId && !isCompanyAdminLoggedIn) {
                 switchRole('worker');
                 return;
@@ -7740,8 +7786,9 @@
         }
 
         window.onload = function() {
-            // Register Median.co / GoNative native Android back-button handler immediately
+            // Enable Median.co / GoNative native Android back-button intercept & silent history guard
             window.median_library_ready();
+            armSilentHistoryGuard();
 
             // 0ms Instant UI Render
             hydrateFromLocalCache();
