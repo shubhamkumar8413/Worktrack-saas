@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>WorkTrack - Multi-Company Attendance & OT SaaS</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>WorkTrack — Attendance, OT & Payroll App</title>
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -37,8 +38,8 @@
     </style>
     <link id="dynamic-manifest" rel="manifest" href="manifest.json">
     <meta id="dynamic-theme" name="theme-color" content="#4f46e5">
-    <link id="dynamic-favicon" rel="icon" type="image/png" href="app-icon.png">
-    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="app-icon.png">
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="icon-admin.png?v=4">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="icon-admin.png?v=4">
     <script>
         (function() {
             try {
@@ -52,20 +53,20 @@
                 if (appMode === 'owner') {
                     document.title = 'WorkTrack Owner';
                     document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-owner.json');
-                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-owner.png');
-                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-owner.png');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-owner.png?v=4');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-owner.png?v=4');
                     document.getElementById('dynamic-theme').setAttribute('content', '#0f172a');
                 } else if (appMode === 'admin') {
                     document.title = 'WorkTrack Admin';
                     document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-admin.json');
-                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-admin.png');
-                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-admin.png');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-admin.png?v=4');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-admin.png?v=4');
                     document.getElementById('dynamic-theme').setAttribute('content', '#1e3a8a');
                 } else if (appMode === 'worker') {
                     document.title = 'WorkTrack Worker';
                     document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-worker.json');
-                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-worker.png');
-                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-worker.png');
+                    document.getElementById('dynamic-favicon').setAttribute('href', 'icon-worker.png?v=4');
+                    document.getElementById('dynamic-apple-icon').setAttribute('href', 'icon-worker.png?v=4');
                     document.getElementById('dynamic-theme').setAttribute('content', '#059669');
                 }
             } catch (e) {}
@@ -106,7 +107,7 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="relative shrink-0">
-                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-indigo-600">
+                    <img id="header-brand-icon" src="icon-admin.png?v=4" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-indigo-600">
                     <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
                 </div>
                 <div class="min-w-0">
@@ -131,7 +132,7 @@
                 <div class="flex items-center bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2 py-1.5">
                     <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1"></i>
                     <select onchange="setAppLanguage(this.value)" class="lang-selector bg-transparent text-white text-[11px] font-bold focus:outline-none cursor-pointer">
-                        <option value="en" class="text-slate-900">English</option>
+                        <option value="en" class="text-slate-900">EN</option>
                         <option value="hi" class="text-slate-900">हिंदी</option>
                         <option value="gu" class="text-slate-900">ગુજરાતી</option>
                     </select>
@@ -178,7 +179,7 @@
             </div>
             <span class="inline-block bg-rose-50 text-rose-700 text-[11px] font-extrabold px-3 py-0.5 rounded-full mb-2">404 • RESTRICTED ACCESS</span>
             <h2 class="text-xl font-extrabold text-slate-900">Page Not Available</h2>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">This area is restricted exclusively to authorized system administrators.</p>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">This area is restricted exclusively to the authorized system administrator.</p>
             <button type="button" onclick="window.location.href=getBaseUrl()" class="mt-5 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition">
                 Return to Main Portal
             </button>
@@ -187,7 +188,7 @@
         <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-amber-400">
+                    <img src="icon-owner.png?v=4" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-amber-400">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-crown"></i>
                     </span>
@@ -229,7 +230,7 @@
                         </span>
                         <div class="min-w-0">
                             <div class="text-xs font-extrabold text-slate-900 truncate">WT Owner Android APK</div>
-                            <div class="text-[10px] text-slate-600 truncate">Download direct APK for Android phone</div>
+                            <div class="text-[10px] text-slate-600 truncate">Download APK directly for mobile app</div>
                         </div>
                     </div>
                     <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk" download="WT Owner.apk" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/30 px-3 py-2 rounded-xl text-[11px] font-extrabold transition flex items-center gap-1.5 whitespace-nowrap">
@@ -250,7 +251,7 @@
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-5 sm:p-6 shadow-xl border border-amber-400/25">
                     <div class="relative flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40 bg-amber-400">
+                            <img src="icon-owner.png?v=4" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40 bg-amber-400">
                             <div class="min-w-0">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
                                     <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> SaaS Founder & Owner
@@ -277,7 +278,7 @@
                     <div class="relative mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-3">
                         <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
                             <span class="text-[10px] text-amber-200/80 uppercase font-semibold block">Annual Revenue (Est. ARR)</span>
-                            <span id="sa-home-arr" class="text-base font-extrabold text-amber-300 mt-0.5 block">₹0 / year</span>
+                            <span id="sa-home-arr" class="text-base font-extrabold text-amber-300 mt-0.5 block">₹0 / yr</span>
                         </div>
                         <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
                             <span class="text-[10px] text-emerald-200/80 uppercase font-semibold block">Company Status</span>
@@ -295,6 +296,28 @@
                     </div>
                 </div>
 
+                <!-- UPI SUBSCRIPTION PAYMENTS APPROVAL CARD (OWNER) -->
+                <div id="sa-upi-payments-card" class="bg-white rounded-3xl border-2 border-emerald-300/90 p-4 sm:p-5 shadow-md space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> UPI Subscription Payments
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Verify 12-digit UTR & activate +30 days in 1 click</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="sa-upi-pending-badge" class="text-[11px] font-black bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full border border-emerald-300">0 Pending</span>
+                            <button type="button" onclick="fetchUpiPaymentsCloud(true)" class="px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sa-upi-payments-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-0.5">
+                        <p class="text-xs text-slate-400 text-center py-3">No UPI payment proofs submitted yet.</p>
+                    </div>
+                </div>
+
                 <!-- 7-Day Free Demo Leads Card -->
                 <div id="sa-demo-leads-card" class="bg-white rounded-3xl border-2 border-amber-300/90 p-4 sm:p-5 shadow-md space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -302,7 +325,7 @@
                             <h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
                                 <i class="fa-solid fa-gift text-amber-600"></i> 7-Day Free Demo Requests
                             </h3>
-                            <p class="text-[11px] text-slate-500">Live demo requests from the website appear here</p>
+                            <p class="text-[11px] text-slate-500">Live demo requests submitted from website appear here</p>
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span id="sa-demo-cloud-status" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-full border border-slate-200">Syncing...</span>
@@ -316,7 +339,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div class="sm:col-span-2 relative">
                             <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-2.5"></i>
-                            <input type="text" id="sa-demo-search" oninput="renderDemoLeadsList()" placeholder="Search by name, company or mobile number..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <input type="text" id="sa-demo-search" oninput="renderDemoLeadsList()" placeholder="Search by name, company, or mobile..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
                         </div>
                         <select id="sa-demo-status-filter" onchange="renderDemoLeadsList()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
                             <option value="ALL">All Leads</option>
@@ -327,7 +350,7 @@
                     </div>
 
                     <div id="sa-demo-leads-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-0.5">
-                        <p class="text-xs text-slate-400 text-center py-3">No new demo requests received yet.</p>
+                        <p class="text-xs text-slate-400 text-center py-3">No new demo requests yet.</p>
                     </div>
                 </div>
 
@@ -410,7 +433,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h2 class="text-base font-bold text-slate-900">Client Companies (Tenants) & Portal Links</h2>
-                                <p class="text-[11px] text-slate-500">Edit each company's plan, ID/Password & expiry date, renew +30 days or share links</p>
+                                <p class="text-[11px] text-slate-500">Edit each company's plan, ID/Password & expiry date, renew +30 days, or share portal links</p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
@@ -444,7 +467,7 @@
                                 <tr class="bg-slate-50/80 border-b border-slate-200/80 text-xs uppercase text-slate-500 font-semibold">
                                     <th class="py-3.5 px-6">Company Name & ID</th>
                                     <th class="py-3.5 px-6">Plan & Expiry</th>
-                                    <th class="py-3.5 px-6">Worker Limit</th>
+                                    <th class="py-3.5 px-6">Workers Limit</th>
                                     <th class="py-3.5 px-6">Portal Links</th>
                                     <th class="py-3.5 px-6">Status</th>
                                     <th class="py-3.5 px-6 text-right">Controls</th>
@@ -495,7 +518,7 @@
                         </span>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">Owner Security & Master Password</h3>
-                            <p class="text-[11px] text-slate-500">Manage security for your Super Admin Control Center</p>
+                            <p class="text-[11px] text-slate-500">Manage security settings for your Super Admin Control Center</p>
                         </div>
                     </div>
 
@@ -509,6 +532,38 @@
                     </div>
                 </div>
 
+                <!-- MERCHANT UPI GATEWAY CONFIGURATION (OWNER) -->
+                <div class="bg-white rounded-3xl border-2 border-emerald-200/90 p-5 shadow-md space-y-3.5">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg border border-emerald-200 shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-sm font-black text-slate-900">Direct UPI Payment Gateway Settings</h3>
+                                <p class="text-[11px] text-slate-500">Set your official UPI ID where clients send subscription payments (0% Fee)</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">0% Fee</span>
+                    </div>
+
+                    <form onsubmit="saveMerchantUpiSettings(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                        <div class="sm:col-span-5">
+                            <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Merchant UPI ID</label>
+                            <input type="text" id="sa-merchant-upi-id" required placeholder="e.g. 6200889059@ybl" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Merchant Display Name</label>
+                            <input type="text" id="sa-merchant-upi-name" required placeholder="WorkTrack SaaS" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-check mr-1"></i> Save UPI
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <!-- MASTER CLOUD BACKUP & VAULT (OWNER) -->
                 <div class="bg-white rounded-3xl border-2 border-indigo-200/90 p-5 shadow-md space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -518,7 +573,7 @@
                             </span>
                             <div>
                                 <h3 class="text-sm font-black text-slate-900">Master SaaS Cloud Backup & Vault</h3>
-                                <p class="text-[11px] text-slate-500">Secure cloud snapshot & 1-Click Restore for all companies, workers, attendance & payroll</p>
+                                <p class="text-[11px] text-slate-500">Secure cloud backup & 1-Click Restore for all companies, workers, attendance & payroll</p>
                             </div>
                         </div>
                         <span id="sa-last-backup-badge" class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
@@ -528,7 +583,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <button type="button" onclick="createMasterCloudBackup()" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white py-3 px-3.5 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Cloud Snapshot
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Take Cloud Snapshot
                         </button>
                         <button type="button" onclick="downloadMasterBackupJSON()" class="bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-700 py-3 px-3.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-file-arrow-down"></i> Download Backup (.json)
@@ -549,7 +604,7 @@
                             </button>
                         </div>
                         <div id="sa-cloud-backups-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
-                            <p class="text-xs text-slate-400 text-center py-3">No Cloud Snapshot saved yet. Click "Save Cloud Snapshot" above.</p>
+                            <p class="text-xs text-slate-400 text-center py-3">No Cloud Snapshot saved yet. Click "Take Cloud Snapshot" above.</p>
                         </div>
                     </div>
                 </div>
@@ -566,7 +621,7 @@
                                 <div class="text-xs font-extrabold text-slate-900">1. WorkTrack Owner App</div>
                                 <div class="text-[10px] text-slate-500">Exclusively for SaaS Owner</div>
                             </div>
-                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk', 'WT Owner APK link')" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
+                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk', 'WT Owner APK Link')" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
                                 <i class="fa-regular fa-copy mr-1"></i> Copy APK
                             </button>
                         </div>
@@ -576,7 +631,7 @@
                                 <div class="text-xs font-extrabold text-indigo-950">2. WorkTrack Admin App</div>
                                 <div class="text-[10px] text-slate-500">For client company owners / HR</div>
                             </div>
-                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk', 'WT Admin APK link')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
+                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk', 'WT Admin APK Link')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
                                 <i class="fa-regular fa-copy mr-1"></i> Copy APK
                             </button>
                         </div>
@@ -586,7 +641,7 @@
                                 <div class="text-xs font-extrabold text-emerald-950">3. WorkTrack Worker App</div>
                                 <div class="text-[10px] text-slate-500">For all company employees (Workers)</div>
                             </div>
-                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk', 'WT Worker APK link')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
+                            <button type="button" onclick="copyRawText('https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk', 'WT Worker APK Link')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold">
                                 <i class="fa-regular fa-copy mr-1"></i> Copy APK
                             </button>
                         </div>
@@ -636,7 +691,7 @@
         <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(30,27,75,0.18)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/100x100/4f46e5/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-indigo-600">
+                    <img src="icon-admin.png?v=4" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/100x100/4f46e5/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-indigo-600">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-shield-halved"></i>
                     </span>
@@ -715,10 +770,10 @@
             <div id="ca-suspended-banner" class="hidden mb-6 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3.5 rounded-2xl flex items-center justify-between gap-3 text-sm font-medium">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg shrink-0"></i>
-                    <span id="ca-suspended-msg">This company account is currently <strong>Suspended</strong>. Contact Super Admin to save new data.</span>
+                    <span id="ca-suspended-msg">This company account is currently <strong>Suspended</strong>. Renew subscription to continue.</span>
                 </div>
                 <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                    <i class="fa-brands fa-whatsapp mr-1"></i> Renew Now
+                    <i class="fa-solid fa-bolt mr-1"></i> Renew Now
                 </button>
             </div>
 
@@ -787,7 +842,7 @@
                                 <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-mono">0</span>
                             </button>
                             <button type="button" onclick="handleRenewClick()" class="justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> Renew
+                                <i class="fa-solid fa-qrcode text-sm"></i> Renew / Upgrade
                             </button>
                         </div>
                     </div>
@@ -809,7 +864,7 @@
                                 <i class="fa-solid fa-chart-pie"></i>
                             </span>
                             <div>
-                                <h3 class="text-xs font-bold text-slate-800">Today's Attendance Progress (Attendance Rate)</h3>
+                                <h3 class="text-xs font-bold text-slate-800">Today's Attendance Rate</h3>
                                 <p id="ca-home-date-label" class="text-[11px] text-slate-400">Live update for today</p>
                             </div>
                         </div>
@@ -875,13 +930,13 @@
                 <div onclick="switchCaTab('payroll')" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:border-indigo-300 transition">
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-wallet text-indigo-600"></i> <span id="ca-home-month-summary-title">This Month's Salary & Advance Summary</span>
+                            <i class="fa-solid fa-wallet text-indigo-600"></i> <span id="ca-home-month-summary-title">This Month's Salary & Kharchi Summary</span>
                         </h3>
-                        <span class="text-[11px] font-semibold text-indigo-600">Past Month / Ledger →</span>
+                        <span class="text-[11px] font-semibold text-indigo-600">View History / Ledger →</span>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                            <span class="text-[10px] font-semibold text-slate-400 block">Total Advance Given</span>
+                            <span class="text-[10px] font-semibold text-slate-400 block">Total Advance / Kharchi Given</span>
                             <span id="ca-home-total-advance" class="text-base font-extrabold text-rose-600 mt-0.5 block">₹0</span>
                         </div>
                         <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
@@ -897,7 +952,7 @@
                             <i class="fa-solid fa-hand-holding-dollar"></i>
                         </span>
                         <div>
-                            <div class="text-xs font-bold text-slate-800">Advance / Kharchi</div>
+                            <div class="text-xs font-bold text-slate-800">Kharchi / Advance</div>
                             <div class="text-[10px] text-slate-400">Give advance / deduct EMI</div>
                         </div>
                     </button>
@@ -932,7 +987,7 @@
                             </span>
                             <div class="min-w-0">
                                 <h3 class="text-xs sm:text-sm font-extrabold text-white truncate">Company Cloud Backup & Safe Restore</h3>
-                                <p class="text-[10.5px] text-indigo-200/80 truncate">Keep a secure backup of all your company's workers, attendance & advance records</p>
+                                <p class="text-[10.5px] text-indigo-200/80 truncate">Keep a secure backup of all your workers, attendance & Kharchi records</p>
                             </div>
                         </div>
                         <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0">
@@ -943,10 +998,10 @@
                     <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-400/15 border border-amber-400/35 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="text-[11px] text-amber-100 leading-snug">
                             <strong class="text-amber-300 block"><i class="fa-solid fa-crown mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
-                            Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
+                            Cloud Backup & 1-Click Restore is locked in Starter (₹499) plan. Upgrade your plan for full data protection.
                         </div>
-                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 text-[11px] font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp"></i> Upgrade Now
+                        <button type="button" onclick="handleUpgradePlanRequest('Growth', 999)" class="shrink-0 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 text-[11px] font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-bolt"></i> Upgrade Now
                         </button>
                     </div>
 
@@ -966,12 +1021,12 @@
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
                     <div class="flex items-center justify-between mb-2.5">
                         <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fa-solid fa-clock-rotate-left text-slate-500"></i> Recent Activities (Recent Logs)
+                            <i class="fa-solid fa-clock-rotate-left text-slate-500"></i> Recent Logs
                         </h3>
                         <button type="button" onclick="switchCaTab('audit')" class="text-[11px] font-semibold text-indigo-600 hover:underline">View All</button>
                     </div>
                     <div id="ca-home-recent-activity" class="space-y-2">
-                        <p class="text-xs text-slate-400">No activity recorded yet.</p>
+                        <p class="text-xs text-slate-400">No recent activity recorded yet.</p>
                     </div>
                 </div>
             </div>
@@ -1023,7 +1078,7 @@
                                 <label class="md:hidden sm:col-span-5 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition select-none">
                                     <span class="flex items-center gap-2 text-xs font-extrabold text-white">
                                         <i class="fa-solid fa-list-check text-emerald-300"></i>
-                                        <span>Select All</span>
+                                        <span>Select All Workers</span>
                                     </span>
                                     <input type="checkbox" id="ca-select-all-mobile" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded-md border-white/40 text-emerald-500 focus:ring-emerald-400 bg-white/20 cursor-pointer">
                                 </label>
@@ -1058,7 +1113,7 @@
                                     <h3 class="text-xs sm:text-sm font-black text-slate-900">QR Code Gate Attendance</h3>
                                     <span class="px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40 text-[9.5px] font-black uppercase">BUSINESS ₹1,399</span>
                                 </div>
-                                <p id="ca-qr-gate-desc" class="text-[11px] text-slate-600 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
+                                <p id="ca-qr-gate-desc" class="text-[11px] text-slate-600 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for your factory gate</p>
                             </div>
                         </div>
                         <div id="ca-qr-gate-actions" class="shrink-0">
@@ -1115,7 +1170,7 @@
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_name_photo">Name & Photo</th>
-                                    <th class="py-3 px-5 whitespace-nowrap">Monthly Attendance & OT Summary</th>
+                                    <th class="py-3 px-5 whitespace-nowrap">Monthly Attendance & OT</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_id_pass">Worker ID & Password</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_dept">Department / Rate</th>
                                     <th class="py-3 px-5 whitespace-nowrap" data-i18n="th_mobile">Mobile Number</th>
@@ -1171,7 +1226,7 @@
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
-                                            <span><strong>Kharchi / Advance</strong> & EMI deduction</span>
+                                            <span><strong>Kharchi / Advance</strong> & EMI installment deduction</span>
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
@@ -1185,7 +1240,7 @@
                                 </div>
 
                                 <button type="button" onclick="handleUpgradePlanRequest('Growth', 999)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-2.5 px-2.5 rounded-xl sm:rounded-2xl text-[10.5px] sm:text-xs shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-1 cursor-pointer text-center">
-                                    <i class="fa-brands fa-whatsapp text-xs sm:text-sm shrink-0"></i>
+                                    <i class="fa-solid fa-bolt text-xs sm:text-sm shrink-0"></i>
                                     <span>₹999 Upgrade</span>
                                 </button>
                             </div>
@@ -1217,7 +1272,7 @@
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
-                                            <span><strong>All Growth features</strong> (Salary + OT + PDF Slip)</span>
+                                            <span><strong>All Growth Features</strong> (Salary + OT + PDF Slip)</span>
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
@@ -1225,13 +1280,13 @@
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
-                                            <span><strong>24x7 Priority VIP</strong> WhatsApp & Call support</span>
+                                            <span><strong>24x7 Priority VIP</strong> WhatsApp & Call Support</span>
                                         </li>
                                     </ul>
                                 </div>
 
                                 <button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-2.5 px-2.5 rounded-xl sm:rounded-2xl text-[10.5px] sm:text-xs shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-1 cursor-pointer text-center">
-                                    <i class="fa-brands fa-whatsapp text-xs sm:text-sm shrink-0"></i>
+                                    <i class="fa-solid fa-bolt text-xs sm:text-sm shrink-0"></i>
                                     <span>₹1,399 Upgrade</span>
                                 </button>
                             </div>
@@ -1320,7 +1375,7 @@
 
                     <div class="p-4 sm:p-6 bg-slate-50/60">
                         <div class="flex items-center justify-between mb-3 px-1">
-                            <span id="ca-audit-count-label" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total 0 activities logged</span>
+                            <span id="ca-audit-count-label" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total 0 logs recorded</span>
                             <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Cloud Verified
                             </span>
@@ -1381,7 +1436,7 @@
         <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(6,78,59,0.25)] overflow-hidden mt-3">
             <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-emerald-600">
+                    <img src="icon-worker.png?v=4" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-emerald-600">
                     <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
                         <i class="fa-solid fa-check"></i>
                     </span>
@@ -1460,7 +1515,7 @@
                     </div>
 
                     <div class="relative mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs">
-                        <span class="text-indigo-200/90 font-medium"><i class="fa-regular fa-calendar-check mr-1"></i> Today's Attendance:</span>
+                        <span class="text-indigo-200/90 font-medium"><i class="fa-regular fa-calendar-check mr-1"></i> Today's Status:</span>
                         <span id="wd-today-status-badge" class="font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px]">Not Marked</span>
                     </div>
                 </div>
@@ -1469,7 +1524,7 @@
                 <div id="w-qr-scan-banner" class="hidden rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-400 p-4 shadow-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <span class="inline-block text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">GATE QR ATTENDANCE</span>
-                        <h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1">Mark Today's Attendance via Gate QR Scan</h3>
+                        <h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1">Mark Today's Attendance via Gate QR</h3>
                         <p class="text-[10.5px] text-slate-600 mt-0.5">Scan Permanent or Daily QR poster at factory gate</p>
                     </div>
                     <button type="button" onclick="openWorkerQrScannerModal()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 rounded-2xl text-xs font-extrabold shadow-md transition flex items-center gap-1.5 cursor-pointer">
@@ -1485,7 +1540,7 @@
                             </span>
                             <div>
                                 <div class="text-xs font-extrabold text-slate-900">Request Leave</div>
-                                <div class="text-[10px] text-amber-800 font-medium">Apply for Leave</div>
+                                <div class="text-[10px] text-amber-800 font-medium">Apply for Holiday</div>
                             </div>
                         </button>
                         <button type="button" onclick="openWorkerRequestModal('advance')" class="p-3 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200 text-left flex items-center gap-2.5 transition cursor-pointer">
@@ -1493,8 +1548,8 @@
                                 <i class="fa-solid fa-hand-holding-dollar"></i>
                             </span>
                             <div>
-                                <div class="text-xs font-extrabold text-slate-900">Request Advance</div>
-                                <div class="text-[10px] text-emerald-800 font-medium">Kharchi / Advance</div>
+                                <div class="text-xs font-extrabold text-slate-900">Request Kharchi</div>
+                                <div class="text-[10px] text-emerald-800 font-medium">Ask for Advance</div>
                             </div>
                         </button>
                     </div>
@@ -1612,7 +1667,7 @@
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-emerald-200">
                         <span>Selected Month Summary:</span>
-                        <span id="wd-calc-days-badge" class="bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">0 days • 0 OT</span>
+                        <span id="wd-calc-days-badge" class="bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">0 Days • 0 OT</span>
                     </div>
                     <div class="space-y-1.5 text-xs pt-1 border-t border-white/10">
                         <div class="flex justify-between text-slate-300">
@@ -1920,7 +1975,7 @@
                 <div id="admin-link-section" class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-xs font-bold text-indigo-900"><i class="fa-solid fa-building-shield mr-1.5 text-indigo-600"></i>1. Company Admin Portal Link (For Owner/HR)</span>
-                        <button type="button" onclick="simulateOpenLink('admin')" class="text-[11px] font-semibold text-indigo-600 hover:underline">Preview <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></button>
+                        <button type="button" onclick="simulateOpenLink('admin')" class="text-[11px] font-semibold text-indigo-600 hover:underline">Open Preview <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></button>
                     </div>
                     <p id="links-admin-creds" class="text-[11px] text-slate-600 mb-2 font-mono bg-white px-2.5 py-1 rounded border border-indigo-100"></p>
                     <div class="flex items-center gap-2">
@@ -1933,8 +1988,8 @@
 
                 <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-helmet-safety mr-1.5 text-emerald-600"></i>Worker Portal Link (For Staff)</span>
-                        <button type="button" onclick="simulateOpenLink('worker')" class="text-[11px] font-semibold text-emerald-700 hover:underline">Preview <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></button>
+                        <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-helmet-safety mr-1.5 text-emerald-600"></i>Worker Portal Link (For Employees)</span>
+                        <button type="button" onclick="simulateOpenLink('worker')" class="text-[11px] font-semibold text-emerald-700 hover:underline">Open Preview <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></button>
                     </div>
                     <div class="flex items-center gap-2">
                         <input type="text" id="input-worker-link" readonly class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-600 font-mono">
@@ -1969,19 +2024,19 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Salary / Wage Type</label>
                     <select id="new-w-wage-type" onchange="updateWorkerRateLabels('new')" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold bg-indigo-50/40 text-slate-800">
-                        <option value="daily">Daily Wage (₹ / day)</option>
-                        <option value="monthly">Monthly 26-Day Rule (₹ / mo ÷ 26)</option>
-                        <option value="fixed_calendar">Monthly Fixed — Sunday Paid (30/31 days)</option>
-                        <option value="piece">Piece Rate (₹ / piece)</option>
+                        <option value="daily">Daily Wage (₹ / Day)</option>
+                        <option value="monthly">Monthly 26-Day Rule (₹ / Month ÷ 26)</option>
+                        <option value="fixed_calendar">Monthly Fixed — Sunday Paid (30/31 Days)</option>
+                        <option value="piece">Piece Rate (₹ / Piece)</option>
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label id="new-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">Daily Wage (₹ / day)</label>
+                        <label id="new-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">Daily Wage (₹ / Day)</label>
                         <input type="number" id="new-w-daily-rate" required min="0" value="500" placeholder="500" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">OT Rate (₹ / hr)</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">OT Rate (₹ / Hour)</label>
                         <input type="number" id="new-w-ot-rate" required min="0" value="75" placeholder="75" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono">
                     </div>
                 </div>
@@ -2085,19 +2140,19 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Salary / Wage Type</label>
                     <select id="edit-w-wage-type" onchange="updateWorkerRateLabels('edit')" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold bg-indigo-50/40 text-slate-800">
-                        <option value="daily">Daily Wage (₹ / day)</option>
-                        <option value="monthly">Monthly 26-Day Rule (₹ / mo ÷ 26)</option>
-                        <option value="fixed_calendar">Monthly Fixed — Sunday Paid (30/31 days)</option>
-                        <option value="piece">Piece Rate (₹ / piece)</option>
+                        <option value="daily">Daily Wage (₹ / Day)</option>
+                        <option value="monthly">Monthly 26-Day Rule (₹ / Month ÷ 26)</option>
+                        <option value="fixed_calendar">Monthly Fixed — Sunday Paid (30/31 Days)</option>
+                        <option value="piece">Piece Rate (₹ / Piece)</option>
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label id="edit-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">Daily Wage (₹ / day)</label>
+                        <label id="edit-w-rate-label" class="block text-xs font-semibold text-slate-600 mb-1">Daily Wage (₹ / Day)</label>
                         <input type="number" id="edit-w-daily-rate" required min="0" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-bold text-indigo-700">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">OT Rate (₹ / hr)</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">OT Rate (₹ / Hour)</label>
                         <input type="number" id="edit-w-ot-rate" required min="0" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono font-bold text-amber-700">
                     </div>
                 </div>
@@ -2149,12 +2204,12 @@
                     <input type="date" id="wk-req-date" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
                 </div>
                 <div id="wk-req-amount-wrap" class="hidden">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Advance / Kharchi Amount (₹)</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kharchi / Advance Amount (₹)</label>
                     <input type="number" id="wk-req-amount" min="1" placeholder="e.g. 1000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Reason / Details</label>
-                    <input type="text" id="wk-req-reason" required placeholder="e.g. Family function or urgent advance" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                    <input type="text" id="wk-req-reason" required placeholder="e.g. Family function or urgent expense" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('modal-worker-request')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
@@ -2168,8 +2223,8 @@
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl fade-in max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-bell text-amber-500 mr-1.5"></i>Leave & Advance Requests</h3>
-                    <p class="text-[11px] text-slate-500">Approving automatically adds Leave to attendance or Advance to passbook</p>
+                    <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-bell text-amber-500 mr-1.5"></i>Leave & Kharchi Requests</h3>
+                    <p class="text-[11px] text-slate-500">Approving automatically adds Leave to attendance and Kharchi to the advance ledger</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="fetchCompanyRequestsCloud(true)" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold transition flex items-center gap-1 cursor-pointer">
@@ -2215,7 +2270,7 @@
             </div>
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 mb-1">24x7 CUSTOMER SUPPORT</span>
             <h3 class="text-lg font-black text-slate-900">WorkTrack Help Center</h3>
-            <p class="text-xs text-slate-500 mt-1">Contact us directly for Login ID, password reset or any support:</p>
+            <p class="text-xs text-slate-500 mt-1">Contact our team directly for Login ID, password reset, or any assistance:</p>
 
             <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div class="text-left">
@@ -2252,7 +2307,7 @@
                     </span>
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900">Company Cloud Backup Vault</h3>
-                        <p class="text-[11px] text-slate-500">Secure backups & 1-Click Restore exclusively for your company</p>
+                        <p class="text-[11px] text-slate-500">Secure snapshots & 1-Click Restore exclusively for your company</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-company-backups')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -2260,7 +2315,7 @@
 
             <div class="mt-3 grid grid-cols-2 gap-2">
                 <button type="button" onclick="createCompanyCloudBackup(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Save New Snapshot
+                    <i class="fa-solid fa-plus"></i> Take New Snapshot
                 </button>
                 <label class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-file-arrow-up text-amber-600"></i> Restore from File
@@ -2313,7 +2368,7 @@
                 <div class="text-xs font-bold text-slate-600">
                     Gate PIN: <span id="qr-poster-pin" class="font-mono text-base font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">000000</span>
                 </div>
-                <p id="qr-poster-hint" class="text-[11px] text-slate-500 leading-relaxed">Print and paste at your factory gate — workers scan this daily to mark attendance.</p>
+                <p id="qr-poster-hint" class="text-[11px] text-slate-500 leading-relaxed">Print and paste at the factory gate — workers scan this QR daily to mark their attendance.</p>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -2341,7 +2396,7 @@
                 <input type="file" id="worker-qr-file-input" accept="image/*" onchange="decodeQrFromImageFile(event)" class="sr-only">
                 <div id="worker-qr-scan-frame" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
                     <div class="w-40 h-40 rounded-2xl border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(2,6,23,0.45)] flex items-end justify-center pb-2">
-                        <span class="text-[10px] font-bold text-emerald-200 bg-slate-950/80 px-2 py-0.5 rounded-full">Align QR code inside frame</span>
+                        <span class="text-[10px] font-bold text-emerald-200 bg-slate-950/80 px-2 py-0.5 rounded-full">Align QR inside box</span>
                     </div>
                 </div>
                 <div id="worker-qr-cam-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-white p-3.5 text-center text-xs bg-slate-950/90 space-y-2">
@@ -2370,6 +2425,102 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- OFFICIAL SUBSCRIPTION CHECKOUT MODAL (DIRECT UPI QR + UTR VERIFICATION) -->
+    <div id="modal-upi-checkout" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl fade-in overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Trusted Bank-Grade Header -->
+            <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h3 class="text-sm sm:text-base font-black text-white truncate">WorkTrack Official Billing</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-black uppercase">VERIFIED</span>
+                        </div>
+                        <p id="upi-checkout-comp-label" class="text-[11px] text-indigo-200/85 truncate">Company Subscription Renewal</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-upi-checkout')" class="text-slate-300 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+                <!-- Plan Selector Cards -->
+                <div>
+                    <label class="block text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">1. Select Subscription Plan (30 Days Validity)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectCheckoutPlan('Starter', 499)" id="co-plan-btn-Starter" class="co-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
+                            <div class="text-[11px] font-extrabold text-slate-700">Starter</div>
+                            <div class="text-base font-black text-slate-900 mt-0.5">₹499</div>
+                            <div class="text-[9.5px] text-slate-500 font-semibold">25 Workers</div>
+                        </button>
+                        <button type="button" onclick="selectCheckoutPlan('Growth', 999)" id="co-plan-btn-Growth" class="co-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer">
+                            <div class="text-[11px] font-extrabold text-indigo-700">Growth</div>
+                            <div class="text-base font-black text-indigo-950 mt-0.5">₹999</div>
+                            <div class="text-[9.5px] text-indigo-600 font-bold">100 + Payroll</div>
+                        </button>
+                        <button type="button" onclick="selectCheckoutPlan('Business', 1399)" id="co-plan-btn-Business" class="co-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
+                            <div class="text-[11px] font-extrabold text-amber-800">Business</div>
+                            <div class="text-base font-black text-slate-900 mt-0.5">₹1,399</div>
+                            <div class="text-[9.5px] text-amber-700 font-bold">1,000 + QR</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic QR & Official Merchant Box -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center space-y-2.5 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] px-1">
+                        <span class="font-bold text-slate-500">Payee: <strong id="co-merchant-name" class="text-slate-800">WorkTrack SaaS</strong></span>
+                        <span class="font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">0% Gateway Fee</span>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-2xl border border-slate-200 inline-block shadow-xs">
+                        <img id="co-upi-qr-img" src="" alt="Official UPI QR" class="w-40 h-40 mx-auto">
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Scan with PhonePe, Google Pay, Paytm or BHIM</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">
+                            Payable Amount: <span id="co-amount-display" class="text-lg font-black text-indigo-700">₹999</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2 pt-0.5">
+                        <span id="co-upi-id-display" class="text-[11px] font-mono font-bold bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-slate-800 select-all">worktracksaas@upi</span>
+                        <button type="button" onclick="copyCheckoutUpiId()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy UPI
+                        </button>
+                    </div>
+
+                    <a id="co-upi-deeplink" href="#" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Pay Directly via UPI App
+                    </a>
+                </div>
+
+                <!-- Step 2: 12-Digit UTR Proof Form -->
+                <form onsubmit="submitCompanyUpiPaymentProof(event)" class="space-y-3 pt-1">
+                    <div>
+                        <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase tracking-wider mb-1">2. Enter 12-Digit UPI Reference / UTR Number</label>
+                        <input type="text" id="co-utr-input" required maxlength="12" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" placeholder="Enter 12-digit UTR number after payment" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-black tracking-wider text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <button type="submit" id="co-utr-submit-btn" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold py-3 rounded-2xl text-xs shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-circle-check"></i> Submit UTR for Instant Activation
+                    </button>
+                </form>
+
+                <!-- Company's Recent Payment History -->
+                <div id="co-payment-history-box" class="hidden pt-2 border-t border-slate-100 space-y-2">
+                    <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Recent Subscription Payments</div>
+                    <div id="co-payment-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2540,7 +2691,7 @@
             idleTimer = setTimeout(() => {
                 if (isSuperAdminUnlocked) {
                     logoutSuperAdmin();
-                    showToast('Security Alert: Owner panel locked after 30 minutes of inactivity.', true);
+                    showToast('Security: Owner panel locked after 30 minutes of inactivity.', true);
                 }
             }, IDLE_TIMEOUT_MS);
         }
@@ -2923,7 +3074,7 @@
                 if (showMsg) showToast(`Synced ${db.companies.length} companies and ${db.workers.length} workers from Cloud!`);
             } catch (err) {
                 if (ind) ind.innerText = 'Offline Cache Mode • Protected';
-                if (showMsg) showToast('Network error while syncing Cloud!', true);
+                if (showMsg) showToast('Network error while syncing from Cloud!', true);
             }
         }
 
@@ -2950,7 +3101,7 @@
                 db.auditLogs.unshift(logObj);
                 closeModal('modal-delete-worker');
                 renderCompanyAdmin();
-                showToast(`Worker ${worker.name} has been removed.`);
+                showToast(`Worker ${worker.name} has been deleted.`);
             } catch (err) {
                 showToast('Error deleting worker!', true);
             } finally {
@@ -3009,7 +3160,7 @@
                 th_mobile: "Mobile Number",
                 th_actions: "Actions",
                 pay_lock_title: "Salary Calculator & Advance Tracker",
-                pay_lock_desc: "This premium feature is available in Growth (₹999/mo) and Business (₹1,399/mo) plans.",
+                pay_lock_desc: "This premium feature is available in Growth (₹999/mo) and Business (₹1,399/mo) plans. Compare both plans below and upgrade in 1 click:",
                 pay_title: "Monthly Salary & Advance Installment Ledger",
                 pay_sub: "Net Salary = Gross Earnings − Monthly Installment Deduction (Remaining advance tracked separately)",
                 btn_adv_manage: "Give Advance / Deduct EMI",
@@ -3420,7 +3571,7 @@
             if (status.locked) {
                 const mins = Math.floor(status.remainingSec / 60);
                 const secs = String(status.remainingSec % 60).padStart(2, '0');
-                banner.innerHTML = `<i class="fa-solid fa-shield-halved mr-1"></i> Security Lock: 3 failed password attempts! Please try again after <strong>${mins}:${secs}</strong>.`;
+                banner.innerHTML = `<i class="fa-solid fa-shield-halved mr-1"></i> Security Lock: 3 failed attempts! Please try again after <strong>${mins}:${secs}</strong>.`;
                 banner.classList.remove('hidden');
                 btn.disabled = true;
             } else {
@@ -3503,7 +3654,7 @@
             const subEl = document.getElementById('header-portal-subtitle');
 
             if (role === 'super_admin') {
-                if (iconEl) iconEl.src = 'icon-owner.png';
+                if (iconEl) iconEl.src = 'icon-owner.png?v=4';
                 if (titleEl) titleEl.innerText = 'WT Owner';
                 if (pillEl) {
                     pillEl.innerText = 'OWNER';
@@ -3511,7 +3662,7 @@
                 }
                 if (subEl) subEl.innerText = 'SaaS Control Center & Tenant Manager';
             } else if (role === 'worker') {
-                if (iconEl) iconEl.src = 'icon-worker.png';
+                if (iconEl) iconEl.src = 'icon-worker.png?v=4';
                 if (titleEl) titleEl.innerText = 'WT Worker';
                 if (pillEl) {
                     pillEl.innerText = 'STAFF';
@@ -3519,7 +3670,7 @@
                 }
                 if (subEl) subEl.innerText = 'My Attendance, OT & Kharchi Passbook';
             } else {
-                if (iconEl) iconEl.src = 'icon-admin.png';
+                if (iconEl) iconEl.src = 'icon-admin.png?v=4';
                 if (titleEl) titleEl.innerText = 'WT Admin';
                 if (pillEl) {
                     pillEl.innerText = 'ADMIN';
@@ -3608,6 +3759,7 @@
             }
 
             if (tab === 'settings') {
+                loadMerchantUpiSettings();
                 loadCloudBackupsList(false);
             }
 
@@ -3634,11 +3786,11 @@
             if (workerOnly) {
                 adminSection.classList.add('hidden');
                 titleEl.innerText = `${comp.name} — Worker Portal Link`;
-                subEl.innerText = 'Share this link with your workers so they can view their attendance and passbook:';
+                subEl.innerText = 'Share this link with your employees (Workers) so they can check their attendance:';
             } else {
                 adminSection.classList.remove('hidden');
                 titleEl.innerText = `${comp.name} — Portal Links`;
-                subEl.innerText = 'Share both dedicated portal links with the client company:';
+                subEl.innerText = 'Share both dedicated portal links below with the client company:';
                 document.getElementById('links-admin-creds').innerText = `Admin ID: ${comp.adminId}  |  Password: ${comp.adminPass}`;
                 document.getElementById('input-admin-link').value = buildPortalUrl('admin', comp.id);
             }
@@ -3802,13 +3954,14 @@
                 renderSuperAdminAuthState();
                 renderSuperAdmin();
                 fetchDemoLeadsNow(false);
+                fetchUpiPaymentsCloud(false);
                 showToast('Super Admin Control Center unlocked!');
             } else {
                 const res = recordFailedLogin('sa');
                 if (res.locked) {
-                    showToast('3 failed attempts! Owner login is locked for 5 minutes for security.', true);
+                    showToast('3 failed attempts! Owner login locked for 5 minutes.', true);
                 } else {
-                    showToast(`Incorrect password! Only ${res.attemptsLeft} attempts remaining.`, true);
+                    showToast(`Incorrect password! Only ${res.attemptsLeft} attempts left.`, true);
                 }
             }
         }
@@ -3817,7 +3970,7 @@
             isSuperAdminUnlocked = false;
             try { sessionStorage.removeItem('wt_sa_unlocked'); } catch (err) {}
             renderSuperAdminAuthState();
-            showToast('Super Admin panel has been locked securely.');
+            showToast('Super Admin panel locked securely.');
         }
 
         async function handleChangeSuperAdminPassword(e) {
@@ -3844,7 +3997,7 @@
             }
             closeModal('modal-change-sa-pass');
             e.target.reset();
-            showToast('New Super Admin password saved!');
+            showToast('Super Admin new password saved successfully!');
         }
 
         let liveDemoLeads = [];
@@ -3937,7 +4090,7 @@
             if (countEl) countEl.innerText = `${allLeads.length} Leads`;
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No new demo requests found.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No matching demo requests found.</p>`;
                 return;
             }
 
@@ -3946,7 +4099,7 @@
                 const badgeCls = st === 'Converted'
                     ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
                     : (st === 'Contacted' ? 'bg-indigo-100 text-indigo-800 border-indigo-200' : 'bg-amber-100 text-amber-800 border-amber-300');
-                const waText = encodeURIComponent(`Hello ${lead.name}, welcome to WorkTrack Team! We received your 7-Day Free Demo request for "${lead.company}". Let's set up your trial account.`);
+                const waText = encodeURIComponent(`Hello ${lead.name}, welcome to WorkTrack Team! You requested a 7-Day Free Demo for "${lead.company}". Let's activate your trial account.`);
                 return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="min-w-0">
@@ -4015,7 +4168,7 @@
             document.getElementById('new-comp-admin-pass').value = `wt${Math.floor(1000 + Math.random() * 9000)}`;
             document.getElementById('new-comp-expiry').value = getPlusDays(7);
             updateDemoLeadStatus(leadId, 'Converted');
-            showToast(`7-Day Trial form ready for ${lead.company} — click 'Create Company'!`);
+            showToast(`7-Day Trial form ready for ${lead.company} — click "Create Company"!`);
         }
 
         function renderSuperAdmin() {
@@ -4042,7 +4195,7 @@
             document.getElementById('sa-mrr').innerText = `₹${mrr.toLocaleString('en-IN')}`;
 
             const arrEl = document.getElementById('sa-home-arr');
-            if (arrEl) arrEl.innerText = `₹${(mrr * 12).toLocaleString('en-IN')} / year`;
+            if (arrEl) arrEl.innerText = `₹${(mrr * 12).toLocaleString('en-IN')} / yr`;
 
             const ratioEl = document.getElementById('sa-home-active-ratio');
             if (ratioEl) ratioEl.innerText = `${activeCount} Active • ${suspendedCount} Hold`;
@@ -4184,7 +4337,7 @@
                                 </select>
                                 <div class="flex items-center gap-1.5">
                                     <input type="date" value="${exp.expStr}" onchange="updateCompanyExpiryDate('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-700 bg-slate-50">
-                                    <button type="button" onclick="renewCompanyPlan('${comp.id}', 30)" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition" title="Extend 30 days">+30d</button>
+                                    <button type="button" onclick="renewCompanyPlan('${comp.id}', 30)" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition" title="Extend 30 Days">+30d</button>
                                 </div>
                                 ${expiryPill}
                             </div>
@@ -4306,7 +4459,7 @@
 
         function copyDirectPortalLink(role, compId) {
             const url = buildPortalUrl(role, compId);
-            const label = role === 'admin' ? 'Company Admin portal link' : 'Worker portal link';
+            const label = role === 'admin' ? 'Company Admin Portal Link' : 'Worker Portal Link';
             copyRawText(url, label);
         }
 
@@ -4375,7 +4528,7 @@
             saveLocalCacheSnapshot();
             renderSuperAdmin();
             renderCompanyAdmin();
-            showToast(`Expiry date updated for ${comp.name}!`);
+            showToast(`${comp.name} expiry date updated!`);
         }
 
         async function renewCompanyPlan(compId, extraDays = 30) {
@@ -4395,7 +4548,7 @@
             saveLocalCacheSnapshot();
             renderSuperAdmin();
             renderCompanyAdmin();
-            showToast(`${comp.name} plan renewed for +${extraDays} days (valid until ${formatExpiryInfo(nextExpiry).formattedDate})!`);
+            showToast(`${comp.name} renewed for +${extraDays} days (valid until ${formatExpiryInfo(nextExpiry).formattedDate})!`);
         }
 
         function exportAllTenantsCSV() {
@@ -4427,7 +4580,7 @@
             renderSuperAdmin();
             updateCompanySelector();
             renderCompanyAdmin();
-            showToast(`${comp.name} plan changed to ${newPlan}!`);
+            showToast(`${comp.name} plan updated to ${newPlan}!`);
         }
 
         async function toggleCompanyStatus(compId) {
@@ -4496,7 +4649,7 @@
             renderSuperAdmin();
             updateCompanySelector();
             renderCompanyAdmin();
-            showToast(`"${compName}" has been permanently deleted!`);
+            showToast(`"${compName}" deleted successfully!`);
         }
 
         async function handleAddCompany(e) {
@@ -4594,7 +4747,7 @@
             if (!comp) {
                 const res = recordFailedLogin('ca');
                 if (res.locked) {
-                    showToast('3 failed attempts! Admin login locked for 5 minutes for security.', true);
+                    showToast('3 failed attempts! Admin login locked for 5 minutes.', true);
                 } else {
                     showToast(`Invalid Admin ID or Password! Only ${res.attemptsLeft} attempts left.`, true);
                 }
@@ -4646,10 +4799,10 @@
             const wt = document.getElementById(`${prefix}-wage-type`)?.value || 'daily';
             const lbl = document.getElementById(`${prefix}-rate-label`);
             if (!lbl) return;
-            if (wt === 'monthly') lbl.innerText = 'Monthly Salary (₹ / mo ÷ 26)';
-            else if (wt === 'fixed_calendar') lbl.innerText = 'Fixed Monthly Salary (₹ / mo)';
-            else if (wt === 'piece') lbl.innerText = 'Piece Rate (₹ / piece)';
-            else lbl.innerText = 'Daily Wage (₹ / day)';
+            if (wt === 'monthly') lbl.innerText = 'Monthly Salary (₹ / Month ÷ 26)';
+            else if (wt === 'fixed_calendar') lbl.innerText = 'Fixed Monthly Salary (₹ / Month)';
+            else if (wt === 'piece') lbl.innerText = 'Piece Rate (₹ / Piece)';
+            else lbl.innerText = 'Daily Wage (₹ / Day)';
         }
 
         function getDaysInSelectedMonth(monthPrefix) {
@@ -4750,21 +4903,359 @@
 
         function handleRenewClick() {
             const comp = db.companies.find(c => c.id === activeCompanyId);
-            const compName = comp ? comp.name : 'WorkTrack Client';
-            const planName = comp ? `${comp.plan} Plan (₹${PLANS[comp.plan]?.price || 999}/mo)` : '';
-            const msg = encodeURIComponent(`Hello WorkTrack Team, I want to renew the subscription for "${compName}" (${planName}). Please send the payment link.`);
-            window.open(`https://wa.me/916200889059?text=${msg}`, '_blank', 'noopener,noreferrer');
+            const plan = comp && PLANS[comp.plan] ? comp.plan : 'Growth';
+            const price = PLANS[plan] ? PLANS[plan].price : 999;
+            openUpiCheckoutModal(plan, price);
         }
 
         function handleUpgradePlanRequest(targetPlan, targetPrice) {
+            openUpiCheckoutModal(targetPlan, targetPrice);
+        }
+
+        // ==========================================
+        // DIRECT UPI QR + UTR PAYMENT SYSTEM
+        // ==========================================
+        let merchantUpiConfig = {
+            upiId: localStorage.getItem('wt_merchant_upi_id') || 'worktracksaas@upi',
+            merchantName: localStorage.getItem('wt_merchant_upi_name') || 'WorkTrack SaaS'
+        };
+        let activeCheckoutPlan = 'Growth';
+        let activeCheckoutAmount = 999;
+        let liveUpiPayments = [];
+
+        function getLocalUpiPayments() {
+            try {
+                return JSON.parse(localStorage.getItem('wt_upi_payments_local') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalUpiPayments(list) {
+            try {
+                localStorage.setItem('wt_upi_payments_local', JSON.stringify(list.slice(0, 100)));
+            } catch (e) {}
+        }
+
+        function getMergedUpiPayments() {
+            const map = new Map();
+            getLocalUpiPayments().forEach(p => {
+                if (p && p.id) map.set(p.id, p);
+            });
+            liveUpiPayments.forEach(p => {
+                if (p && p.id) map.set(p.id, p);
+            });
+            return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        async function loadMerchantUpiSettings() {
+            const idInp = document.getElementById('sa-merchant-upi-id');
+            const nameInp = document.getElementById('sa-merchant-upi-name');
+            if (idInp) idInp.value = merchantUpiConfig.upiId;
+            if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
+
+            try {
+                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway', 2200);
+                if (res.ok) {
+                    const doc = await res.json();
+                    const f = doc.fields || {};
+                    if (f.upiId?.stringValue) {
+                        merchantUpiConfig.upiId = f.upiId.stringValue;
+                        merchantUpiConfig.merchantName = f.merchantName?.stringValue || 'WorkTrack SaaS';
+                        try {
+                            localStorage.setItem('wt_merchant_upi_id', merchantUpiConfig.upiId);
+                            localStorage.setItem('wt_merchant_upi_name', merchantUpiConfig.merchantName);
+                        } catch (e) {}
+                        if (idInp) idInp.value = merchantUpiConfig.upiId;
+                        if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function saveMerchantUpiSettings(e) {
+            e.preventDefault();
+            const upiId = sanitizeInput(document.getElementById('sa-merchant-upi-id').value, 60);
+            const merchantName = sanitizeInput(document.getElementById('sa-merchant-upi-name').value, 50) || 'WorkTrack SaaS';
+            if (!upiId || !upiId.includes('@')) {
+                showToast('Please enter a valid UPI ID (e.g. name@upi)!', true);
+                return;
+            }
+            merchantUpiConfig = { upiId, merchantName };
+            try {
+                localStorage.setItem('wt_merchant_upi_id', upiId);
+                localStorage.setItem('wt_merchant_upi_name', merchantName);
+            } catch (err) {}
+
+            if (firestore) {
+                await firestore.collection('wt_settings').doc('upi_gateway').set({
+                    upiId,
+                    merchantName,
+                    updatedAt: Date.now()
+                }, { merge: true }).catch(() => {});
+            }
+            showToast('Official Merchant UPI ID updated across all portals!');
+        }
+
+        async function openUpiCheckoutModal(planName = 'Growth', amount = 999) {
             const comp = db.companies.find(c => c.id === activeCompanyId);
-            const compName = comp ? comp.name : 'WorkTrack Client';
-            const compId = comp ? comp.id : '';
-            const workerCap = targetPlan === 'Business' ? '1,000 Workers' : '100 Workers';
-            const msg = encodeURIComponent(
-                `Hello WorkTrack Team, I want to upgrade my company "${compName}" (ID: ${compId}) to ${targetPlan} Plan (₹${targetPrice}/mo — ${workerCap}). Please activate the upgrade.`
-            );
-            window.open(`https://wa.me/916200889059?text=${msg}`, '_blank', 'noopener,noreferrer');
+            if (!comp) return;
+            await loadMerchantUpiSettings();
+            document.getElementById('upi-checkout-comp-label').innerText = `${comp.name} (${comp.id})`;
+            document.getElementById('co-utr-input').value = '';
+            selectCheckoutPlan(planName, amount);
+            renderCompanyCheckoutHistory();
+            openModal('modal-upi-checkout');
+            fetchUpiPaymentsCloud(false);
+        }
+
+        function selectCheckoutPlan(plan, amount) {
+            activeCheckoutPlan = plan;
+            activeCheckoutAmount = Number(amount) || 999;
+
+            document.querySelectorAll('.co-plan-btn').forEach(btn => {
+                btn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`co-plan-btn-${plan}`);
+            if (activeBtn) {
+                activeBtn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
+            }
+
+            const upiId = merchantUpiConfig.upiId;
+            const mName = merchantUpiConfig.merchantName;
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const note = `WorkTrack ${plan} - ${comp ? comp.id : ''}`;
+            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${activeCheckoutAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+            document.getElementById('co-merchant-name').innerText = mName;
+            document.getElementById('co-amount-display').innerText = `₹${activeCheckoutAmount.toLocaleString('en-IN')}`;
+            document.getElementById('co-upi-id-display').innerText = upiId;
+            document.getElementById('co-upi-deeplink').href = upiUri;
+
+            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiUri)}`;
+            try {
+                if (typeof QRious !== 'undefined') {
+                    const qCanvas = document.createElement('canvas');
+                    new QRious({
+                        element: qCanvas,
+                        value: upiUri,
+                        size: 280,
+                        level: 'M'
+                    });
+                    qrSrc = qCanvas.toDataURL('image/png');
+                }
+            } catch (e) {}
+            document.getElementById('co-upi-qr-img').src = qrSrc;
+        }
+
+        function copyCheckoutUpiId() {
+            copyRawText(merchantUpiConfig.upiId, 'Official Merchant UPI ID');
+        }
+
+        async function submitCompanyUpiPaymentProof(e) {
+            e.preventDefault();
+            if (isRateLimited(1500)) return;
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (!comp) return;
+
+            const utr = document.getElementById('co-utr-input').value.replace(/\D/g, '').slice(0, 12);
+            if (utr.length !== 12) {
+                showToast('Please enter a valid 12-digit UPI UTR / Reference number!', true);
+                return;
+            }
+
+            const existingAll = getMergedUpiPayments();
+            if (existingAll.some(p => p.utr === utr)) {
+                showToast('This 12-digit UTR number has already been submitted!', true);
+                return;
+            }
+
+            const btn = document.getElementById('co-utr-submit-btn');
+            if (btn) btn.disabled = true;
+
+            const now = Date.now();
+            const payId = `UPI-${now}`;
+            const payObj = {
+                id: payId,
+                companyId: comp.id,
+                companyName: comp.name,
+                plan: activeCheckoutPlan,
+                amount: activeCheckoutAmount,
+                utr,
+                status: 'Pending',
+                date: getToday(),
+                createdAt: now
+            };
+
+            const localList = getLocalUpiPayments();
+            localList.unshift(payObj);
+            saveLocalUpiPayments(localList);
+            liveUpiPayments.unshift(payObj);
+
+            if (firestore) {
+                await firestore.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {});
+            }
+
+            addAuditLog(`Admin submitted UPI UTR (${utr}) for ${activeCheckoutPlan} Plan (₹${activeCheckoutAmount})`);
+            document.getElementById('co-utr-input').value = '';
+            if (btn) btn.disabled = false;
+            renderCompanyCheckoutHistory();
+            renderOwnerUpiPaymentsList();
+            showToast('UTR submitted! Your plan will activate as soon as payment is verified.');
+        }
+
+        function renderCompanyCheckoutHistory() {
+            const box = document.getElementById('co-payment-history-box');
+            const list = document.getElementById('co-payment-history-list');
+            if (!box || !list) return;
+
+            const myPays = getMergedUpiPayments().filter(p => p.companyId === activeCompanyId);
+            if (myPays.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = myPays.slice(0, 5).map(p => {
+                const badge = p.status === 'Approved'
+                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Active (+30d)</span>`
+                    : (p.status === 'Rejected'
+                        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Verifying</span>`);
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0 truncate">
+                            <span class="font-extrabold text-slate-900">${p.plan} (₹${p.amount})</span> • <span class="font-mono text-slate-500">UTR: ${p.utr}</span>
+                        </div>
+                        <div class="shrink-0">${badge}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function fetchUpiPaymentsCloud(showMsg = false) {
+            try {
+                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?pageSize=100', 2500);
+                if (res.ok) {
+                    const data = await res.json();
+                    const docs = data.documents || [];
+                    liveUpiPayments = docs.map(d => {
+                        const f = d.fields || {};
+                        return {
+                            id: f.id?.stringValue || d.name.split('/').pop(),
+                            companyId: f.companyId?.stringValue || '',
+                            companyName: f.companyName?.stringValue || '',
+                            plan: f.plan?.stringValue || 'Growth',
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
+                            utr: f.utr?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            date: f.date?.stringValue || today,
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    });
+                    renderOwnerUpiPaymentsList();
+                    renderCompanyCheckoutHistory();
+                    if (showMsg) showToast(`Synced ${liveUpiPayments.length} UPI payment proofs!`);
+                }
+            } catch (e) {
+                if (showMsg) showToast('Offline cache shown.', true);
+            }
+        }
+
+        function renderOwnerUpiPaymentsList() {
+            const listEl = document.getElementById('sa-upi-payments-list');
+            const badgeEl = document.getElementById('sa-upi-pending-badge');
+            if (!listEl) return;
+
+            const allPays = getMergedUpiPayments();
+            const pendingCount = allPays.filter(p => p.status === 'Pending').length;
+            if (badgeEl) badgeEl.innerText = `${pendingCount} Pending`;
+
+            if (allPays.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No UPI payment proofs submitted yet.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = allPays.slice(0, 20).map(p => {
+                const isPending = p.status === 'Pending';
+                const stBadge = p.status === 'Approved'
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">✅ Approved (+30d)</span>`
+                    : (p.status === 'Rejected'
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">⏳ Pending</span>`);
+
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-slate-900 truncate">${p.companyName} <span class="font-mono text-slate-400">(${p.companyId})</span></div>
+                                <div class="text-[11px] font-extrabold text-indigo-700 mt-0.5">${p.plan} Plan • ₹${Number(p.amount).toLocaleString('en-IN')} • <span class="text-slate-400 font-mono">${p.date}</span></div>
+                            </div>
+                            <div class="shrink-0">${stBadge}</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-500">UTR: <strong class="text-slate-900 select-all">${p.utr}</strong></span>
+                            <button type="button" onclick="copyRawText('${p.utr}', 'UTR Number')" class="text-[10px] font-sans font-bold text-indigo-600 hover:underline cursor-pointer">Copy UTR</button>
+                        </div>
+                        ${isPending ? `
+                            <div class="grid grid-cols-2 gap-2 pt-0.5">
+                                <button type="button" onclick="handleOwnerUpiPaymentDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                                    ✅ Approve & +30 Days
+                                </button>
+                                <button type="button" onclick="handleOwnerUpiPaymentDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                                    ❌ Reject
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleOwnerUpiPaymentDecision(payId, decision) {
+            const allPays = getMergedUpiPayments();
+            const pay = allPays.find(p => p.id === payId);
+            if (!pay) return;
+
+            pay.status = decision;
+            const localList = getLocalUpiPayments();
+            const idx = localList.findIndex(x => x.id === payId);
+            if (idx !== -1) localList[idx].status = decision;
+            else localList.unshift(pay);
+            saveLocalUpiPayments(localList);
+
+            const cIdx = liveUpiPayments.findIndex(x => x.id === payId);
+            if (cIdx !== -1) liveUpiPayments[cIdx].status = decision;
+
+            if (firestore) {
+                await firestore.collection('wt_upi_payments').doc(payId).set({ status: decision, verifiedAt: Date.now() }, { merge: true }).catch(() => {});
+            }
+
+            if (decision === 'Approved' && pay.companyId) {
+                const comp = db.companies.find(c => c.id === pay.companyId);
+                if (comp) {
+                    const exp = formatExpiryInfo(comp.expiryDate);
+                    const baseDate = exp.isExpired ? getToday() : exp.expStr;
+                    const nextExpiry = getPlusDays(30, baseDate);
+                    comp.plan = pay.plan;
+                    comp.expiryDate = nextExpiry;
+                    comp.status = 'Active';
+                    if (firestore) {
+                        await firestore.collection('wt_companies').doc(comp.id).set({
+                            plan: pay.plan,
+                            expiryDate: nextExpiry,
+                            status: 'Active'
+                        }, { merge: true }).catch(() => {});
+                    }
+                    saveLocalCacheSnapshot();
+                }
+            }
+
+            renderOwnerUpiPaymentsList();
+            renderSuperAdmin();
+            renderCompanyAdmin();
+            showToast(decision === 'Approved'
+                ? `Approved! ${pay.companyName} upgraded to ${pay.plan} & +30 days added!`
+                : 'Payment proof marked as Rejected.');
         }
 
         function getCompanyPendingRequests(companyId) {
@@ -4868,7 +5359,7 @@
                     showToast(`Synced from Cloud (${cnt} Pending requests)`);
                 }
             } catch (e) {
-                if (showMsg) showToast('Network slow, showing local cache.', true);
+                if (showMsg) showToast('Network slow, showing cached data.', true);
             }
         }
 
@@ -4883,7 +5374,7 @@
             if (!listEl) return;
             const allReqs = getCompanyPendingRequests(activeCompanyId);
             if (allReqs.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No leave or advance requests submitted by any worker yet.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No Leave or Kharchi requests received yet.</p>`;
                 return;
             }
             listEl.innerHTML = allReqs.map(req => {
@@ -4894,8 +5385,8 @@
                         ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
                         : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
                 const typeBadge = req.type === 'advance'
-                    ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">💰 Advance: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
-                    : `<span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">🏖️ Leave Request</span>`;
+                    ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">💰 Kharchi: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
+                    : `<span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">🏖️ Leave</span>`;
                 return `
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-2">
@@ -4996,10 +5487,10 @@
                         await firestore.collection('wt_advances').doc(advId).set(advObj).catch(() => {});
                     }
                     db.advances.unshift(advObj);
-                    addAuditLog(`Admin approved ₹${advObj.amount} Advance request for ${req.workerName} (${req.workerId})`);
+                    addAuditLog(`Admin approved ₹${advObj.amount} Kharchi request for ${req.workerName} (${req.workerId})`);
                 }
             } else {
-                addAuditLog(`Admin rejected ${req.type === 'advance' ? 'Advance' : 'Leave'} request from ${req.workerName} (${req.workerId})`);
+                addAuditLog(`Admin rejected ${req.type === 'advance' ? 'Kharchi' : 'Leave'} request from ${req.workerName} (${req.workerId})`);
             }
 
             renderAdminRequestsModal();
@@ -5081,8 +5572,8 @@
                 banner.classList.remove('hidden');
                 if (bannerMsg) {
                     bannerMsg.innerHTML = expInfo.isExpired
-                        ? `Your company plan expired on <strong>${expInfo.formattedDate}</strong>. Renew now to continue services.`
-                        : `This company account is currently <strong>Suspended</strong>. Contact Super Admin to save new data.`;
+                        ? `Your company's plan expired on <strong>${expInfo.formattedDate}</strong>. Please renew now to continue uninterrupted service.`
+                        : `This company account is currently <strong>Suspended</strong>. Renew subscription or contact Super Admin.`;
                 }
             } else {
                 banner.classList.add('hidden');
@@ -5119,15 +5610,15 @@
             if (unmarkedNote) {
                 const unmarked = Math.max(0, compWorkers.length - (presentCount + absentCount));
                 unmarkedNote.innerText = unmarked > 0
-                    ? `${unmarked} workers pending attendance`
+                    ? `${unmarked} workers not marked yet`
                     : `All ${compWorkers.length} workers marked`;
             }
 
             const homeMonthTitle = document.getElementById('ca-home-month-summary-title');
             if (homeMonthTitle) {
                 homeMonthTitle.innerText = selectedMonth === today.slice(0, 7)
-                    ? "This Month's Salary & Advance Summary"
-                    : `Salary & Advance Summary for ${selectedMonth}`;
+                    ? "This Month's Salary & Kharchi Summary"
+                    : `Salary & Kharchi Summary for ${selectedMonth}`;
             }
 
             let monthTotalAdv = 0;
@@ -5146,7 +5637,7 @@
             if (homeLogsEl) {
                 const recentLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId).slice(0, 3);
                 if (recentLogs.length === 0) {
-                    homeLogsEl.innerHTML = `<p class="text-xs text-slate-400">No activity recorded yet.</p>`;
+                    homeLogsEl.innerHTML = `<p class="text-xs text-slate-400">No recent activity recorded yet.</p>`;
                 } else {
                     homeLogsEl.innerHTML = recentLogs.map(log => {
                         const cleanHomeText = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
@@ -5182,11 +5673,11 @@
             const qrActions = document.getElementById('ca-qr-gate-actions');
             if (qrDesc && qrActions) {
                 if (planInfo && planInfo.qrGate) {
-                    qrDesc.innerText = 'Open Permanent (1-Time Print) or Daily QR Poster for factory gate';
+                    qrDesc.innerText = 'Open Permanent (1-Time Print) or Daily QR Poster for your factory gate';
                     qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
                 } else {
-                    qrDesc.innerText = 'This feature is available only on Business (₹1,399/mo • 1,000 Workers) plan';
-                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp"></i> ₹1,399 Upgrade</button>`;
+                    qrDesc.innerText = 'Available exclusively in Business Plan (₹1,399/mo • 1,000 Workers)';
+                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-bolt"></i> ₹1,399 Upgrade</button>`;
                 }
             }
 
@@ -5263,7 +5754,7 @@
                                     <button type="button" onclick="saveWorkerAttendance('${w.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition">
                                         Save
                                     </button>
-                                    <button type="button" onclick="shareWorkerAttendanceWhatsApp('${w.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition" title="Send Attendance on WhatsApp">
+                                    <button type="button" onclick="shareWorkerAttendanceWhatsApp('${w.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition" title="Share Attendance on WhatsApp">
                                         <i class="fa-brands fa-whatsapp"></i>
                                     </button>
                                 </div>
@@ -5299,7 +5790,7 @@
 
                                 <div class="grid grid-cols-12 gap-2 items-end pt-0.5">
                                     <div class="col-span-7">
-                                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
+                                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Attendance Status</label>
                                         <select id="att-status-m-${w.id}" onchange="syncAttendanceField('${w.id}', 'status', this.value)" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                             <option value="" ${rec.status === '' ? 'selected' : ''}>-- Select --</option>
                                             <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>✅ Present</option>
@@ -5319,7 +5810,7 @@
                                         <i class="fa-solid fa-check"></i> Save Attendance
                                     </button>
                                     <button type="button" onclick="shareWorkerAttendanceWhatsApp('${w.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white py-2.5 rounded-xl text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
-                                        <i class="fa-brands fa-whatsapp text-sm"></i> Send WhatsApp
+                                        <i class="fa-brands fa-whatsapp text-sm"></i> Share WhatsApp
                                     </button>
                                 </div>
                             </div>
@@ -5351,7 +5842,7 @@
                                 </div>
                             </td>
                             <td class="py-3.5 px-5">
-                                <div class="text-[11px] font-bold text-slate-700 mb-1">Summary (${selectedMonth}):</div>
+                                <div class="text-[11px] font-bold text-slate-700 mb-1">${selectedMonth} Summary:</div>
                                 <div class="flex flex-wrap items-center gap-1 text-[11px] font-extrabold">
                                     <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">Present: ${paySum.monthPresent}d</span>
                                     <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">Absent: ${paySum.monthAbsent}d</span>
@@ -5405,11 +5896,11 @@
                                 <div class="grid grid-cols-3 gap-1.5 text-center bg-white border border-slate-200/80 rounded-2xl p-2">
                                     <div>
                                         <span class="text-[10px] text-slate-400 font-semibold block">Present (${selectedMonth})</span>
-                                        <span class="text-xs font-extrabold text-emerald-600">${paySum.monthPresent} days</span>
+                                        <span class="text-xs font-extrabold text-emerald-600">${paySum.monthPresent} Days</span>
                                     </div>
                                     <div class="border-x border-slate-100">
                                         <span class="text-[10px] text-slate-400 font-semibold block">Absent</span>
-                                        <span class="text-xs font-extrabold text-rose-600">${paySum.monthAbsent} days</span>
+                                        <span class="text-xs font-extrabold text-rose-600">${paySum.monthAbsent} Days</span>
                                     </div>
                                     <div>
                                         <span class="text-[10px] text-slate-400 font-semibold block">${isPiece ? 'Total Pieces' : 'Total OT'}</span>
@@ -5443,9 +5934,9 @@
                 if (payCards) payCards.innerHTML = '';
 
                 if (compWorkers.length === 0) {
-                    payTbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-sm">Add workers first to view salary details.</td></tr>`;
+                    payTbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-sm">Add workers first to view payroll calculations.</td></tr>`;
                     if (payCards) {
-                        payCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">Add workers first to view salary details.</div>`;
+                        payCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">Add workers first to view payroll calculations.</div>`;
                     }
                 } else {
                     compWorkers.forEach(w => {
@@ -5545,8 +6036,8 @@
             const companyLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             const filteredLogs = companyLogs.filter(log => {
                 const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '').toLowerCase();
-                const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('installment') || txt.includes('kharchi') || txt.includes('एडवांस') || txt.includes('किस्त') || txt.includes('खर्ची');
-                const isWrk = txt.includes('added new worker') || txt.includes('deleted worker') || txt.includes('updated worker') || txt.includes('worker') || txt.includes('नया वर्कर') || txt.includes('हटाया');
+                const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
+                const isWrk = txt.includes('added new worker') || txt.includes('deleted worker') || txt.includes('updated worker') || txt.includes('worker');
                 const isAtt = !isAdv && !isWrk;
 
                 let matchesFilter = true;
@@ -5559,18 +6050,17 @@
             });
 
             if (auditCountLbl) {
-                auditCountLbl.innerText = `Total ${filteredLogs.length} activities logged`;
+                auditCountLbl.innerText = `Total ${filteredLogs.length} logs recorded`;
             }
 
             if (filteredLogs.length === 0) {
-                auditList.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs">No activities recorded under this filter yet.</div>`;
+                auditList.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs">No logs found in this filter.</div>`;
             } else {
                 auditList.innerHTML = filteredLogs.map(log => {
                     const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
-                    const lowerTxt = txt.toLowerCase();
-                    const isAdv = lowerTxt.includes('₹') || lowerTxt.includes('advance') || lowerTxt.includes('emi') || lowerTxt.includes('installment') || lowerTxt.includes('kharchi') || lowerTxt.includes('एडवांस') || lowerTxt.includes('किस्त');
-                    const isDel = lowerTxt.includes('deleted') || lowerTxt.includes('हटाया');
-                    const isAdd = lowerTxt.includes('added new worker') || lowerTxt.includes('updated worker') || lowerTxt.includes('नया वर्कर');
+                    const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
+                    const isDel = txt.includes('deleted') || txt.includes('Deleted');
+                    const isAdd = txt.includes('added new worker') || txt.includes('updated');
 
                     let dotColor = 'bg-emerald-500 ring-emerald-100';
                     let badgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80"><i class="fa-solid fa-check-circle"></i> ${t('audit_badge_att')}</span>`;
@@ -5714,7 +6204,7 @@
             if (!comp) return false;
             const exp = formatExpiryInfo(comp.expiryDate);
             if (exp.isExpired) {
-                showToast(`Your company plan expired on ${exp.formattedDate}! Please renew to continue.`, true);
+                showToast(`Your company's plan expired on ${exp.formattedDate}! Please renew to continue.`, true);
                 return false;
             }
             if (comp.status !== 'Active') {
@@ -5743,7 +6233,7 @@
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin saved ${date} attendance for ${worker.name} (${worker.id}) as "${status}" with ${unitTxt}`,
+                text: `Admin saved attendance "${status}" and ${unitTxt} for ${worker.name} (${worker.id}) on ${date}`,
                 createdAt: Date.now()
             };
 
@@ -5785,7 +6275,7 @@
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin marked ${compWorkers.length} selected workers as Present for ${date}`,
+                text: `Admin marked ${compWorkers.length} selected workers as Present on ${date}`,
                 createdAt: Date.now()
             };
 
@@ -5821,7 +6311,7 @@
             const limit = PLANS[comp.plan].limit;
 
             if (compWorkers.length >= limit) {
-                showToast(`Maximum limit of ${limit} workers reached on your ${comp.plan} plan! Please upgrade your plan.`, true);
+                showToast(`Maximum ${limit} workers limit reached for ${comp.plan} plan! Please upgrade your plan.`, true);
                 return;
             }
             document.getElementById('new-w-phone').value = '';
@@ -6011,7 +6501,7 @@
             closeModal('modal-edit-worker');
             renderCompanyAdmin();
             if (loggedInWorkerId === worker.id) renderWorkerDashboard();
-            showToast(`${name}'s profile updated!`);
+            showToast(`${name} details updated!`);
         }
 
         function promptDeleteWorker(workerId) {
@@ -6020,7 +6510,7 @@
             if (!worker) return;
             workerIdToDelete = workerId;
             document.getElementById('del-worker-desc').innerText =
-                `Are you sure you want to remove "${worker.name}" (${worker.id}) from the company list? They will no longer be able to log in.`;
+                `Are you sure you want to remove "${worker.name}" (${worker.id}) from the company directory? They will no longer be able to log in.`;
             openModal('modal-delete-worker');
         }
 
@@ -6099,11 +6589,11 @@
             const pay = calculateWorkerPaySummary(worker, selectedMonth, activeCompanyId);
 
             if (entryType === 'DEDUCTED' && amount > pay.remainingBalance) {
-                showToast(`Remaining advance balance is only ₹${pay.remainingBalance.toLocaleString('en-IN')}! Cannot deduct more than due.`, true);
+                showToast(`Remaining advance is only ₹${pay.remainingBalance.toLocaleString('en-IN')}! Cannot deduct more than remaining balance.`, true);
                 return;
             }
 
-            const defaultNote = entryType === 'DEDUCTED' ? 'Monthly Salary Installment Deduction' : 'New Advance Given';
+            const defaultNote = entryType === 'DEDUCTED' ? 'Monthly salary EMI deduction' : 'New advance given';
             const advId = `ADV-${Date.now()}`;
             const advObj = {
                 id: advId,
@@ -6116,7 +6606,7 @@
                 createdAt: Date.now()
             };
             const logText = entryType === 'DEDUCTED'
-                ? `Admin deducted ₹${amount} EMI from ${worker.name} (${worker.id}) advance (Remaining due: ₹${Math.max(0, pay.remainingBalance - amount)})`
+                ? `Admin deducted ₹${amount} EMI installment from ${worker.name} (${worker.id}) (Remaining balance: ₹${Math.max(0, pay.remainingBalance - amount)})`
                 : `Admin gave ₹${amount} new advance to ${worker.name} (${worker.id})`;
             const logObj = {
                 companyId: activeCompanyId,
@@ -6136,7 +6626,7 @@
             closeModal('modal-add-advance');
             renderCompanyAdmin();
             if (loggedInWorkerId === workerId) renderWorkerDashboard();
-            showToast(entryType === 'DEDUCTED' ? `₹${amount} EMI deduction recorded for ${worker.name}!` : `₹${amount} new advance saved for ${worker.name}!`);
+            showToast(entryType === 'DEDUCTED' ? `₹${amount} EMI deduction saved for ${worker.name}!` : `₹${amount} new advance saved for ${worker.name}!`);
         }
 
         function exportCSV() {
@@ -6236,7 +6726,7 @@
                             <tbody class="divide-y divide-slate-200">
                                 <tr>
                                     <td class="py-2 px-3 font-medium">Total Attendance (Present + Half-Day)</td>
-                                    <td class="py-2 px-3 text-right font-bold">${pay.effectiveDays} days (P: ${pay.monthPresent}, HD: ${pay.monthHalfDay}, A: ${pay.monthAbsent})</td>
+                                    <td class="py-2 px-3 text-right font-bold">${pay.effectiveDays} Days (P: ${pay.monthPresent}, HD: ${pay.monthHalfDay}, A: ${pay.monthAbsent})</td>
                                 </tr>
                                 <tr>
                                     <td class="py-2 px-3 font-medium">${isPiece ? 'Total Pieces Completed' : 'Total Overtime Hours'}</td>
@@ -6247,7 +6737,7 @@
                                     <td class="py-2 px-3 text-right font-extrabold text-slate-900">₹${pay.grossPay.toLocaleString('en-IN')}</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-2 px-3 font-medium text-amber-800">Advance / Kharchi EMI Deduction (This Month)</td>
+                                    <td class="py-2 px-3 font-medium text-amber-800">This Month Advance / Kharchi EMI Deduction</td>
                                     <td class="py-2 px-3 text-right font-bold text-amber-800">- ₹${pay.monthDeducted.toLocaleString('en-IN')}</td>
                                 </tr>
                                 <tr>
@@ -6335,11 +6825,11 @@
 
             const msg = [
                 `*${comp.name}* — Daily Attendance Update 📋`,
-                `👷 Worker: *${worker.name}* (${worker.id})`,
+                `👷 Name: *${worker.name}* (${worker.id})`,
                 `📅 Date: *${date}*`,
                 `✅ Today's Status: *${status}*`,
                 `⏱️ Today's ${isPiece ? 'Pieces' : 'OT'}: *${ot} ${isPiece ? 'pcs' : 'hrs'}*`,
-                `📊 Month (${selectedMonth}): *${pay.monthPresent} days Present* • *${pay.monthOT} ${isPiece ? 'pcs' : 'hrs OT'}*`,
+                `📊 Month (${selectedMonth}): *${pay.monthPresent} Days Present* • *${pay.monthOT} ${isPiece ? 'pcs' : 'hrs OT'}*`,
                 `💰 Remaining Advance: *₹${pay.remainingBalance.toLocaleString('en-IN')}*`
             ].join('\n');
 
@@ -6361,9 +6851,9 @@
                 `*${comp.name}* — Monthly Salary Slip 🧾`,
                 `👷 Worker: *${worker.name}* (${worker.id})`,
                 `🗓️ Month: *${selectedMonth}*`,
-                `✅ Total Attendance: *${pay.effectiveDays} days* • *${pay.monthOT} ${isPiece ? 'pcs' : 'hrs OT'}*`,
+                `✅ Total Attendance: *${pay.effectiveDays} Days* • *${pay.monthOT} ${isPiece ? 'pcs' : 'hrs OT'}*`,
                 `💵 Gross Earnings: *₹${pay.grossPay.toLocaleString('en-IN')}*`,
-                `✂️ Monthly EMI Deduction: *- ₹${pay.monthDeducted.toLocaleString('en-IN')}*`,
+                `✂️ This Month EMI Deduction: *- ₹${pay.monthDeducted.toLocaleString('en-IN')}*`,
                 `📌 Remaining Advance: *₹${pay.remainingBalance.toLocaleString('en-IN')}*`,
                 `🏆 *Net Payable Salary: ₹${pay.netPay.toLocaleString('en-IN')}*`
             ].join('\n');
@@ -6421,7 +6911,7 @@
             if (!worker) {
                 const res = recordFailedLogin('w');
                 if (res.locked) {
-                    showToast('3 failed attempts! Worker login locked for 5 minutes for security.', true);
+                    showToast('3 failed attempts! Worker login locked for 5 minutes.', true);
                 } else {
                     showToast(`Invalid Worker ID or Password! Only ${res.attemptsLeft} attempts left.`, true);
                 }
@@ -6507,7 +6997,7 @@
             const submitBtn = document.getElementById('wk-req-submit-btn');
 
             if (reqType === 'advance') {
-                titleEl.innerHTML = `<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1.5"></i>Submit Advance / Kharchi Request`;
+                titleEl.innerHTML = `<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1.5"></i>Request Kharchi / Advance`;
                 amtWrap.classList.remove('hidden');
                 amtInp.required = true;
                 submitBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm';
@@ -6533,7 +7023,7 @@
             const reason = sanitizeInput(document.getElementById('wk-req-reason').value, 120);
 
             if (reqType === 'advance' && amount <= 0) {
-                showToast('Please enter a valid advance amount!', true);
+                showToast('Please enter a valid Kharchi amount!', true);
                 return;
             }
 
@@ -6558,12 +7048,12 @@
             saveLocalRequestsFallback(localList);
             db.requests.unshift(reqObj);
 
-            const labelTxt = reqType === 'advance' ? `₹${amount} Advance` : `Leave (${date})`;
+            const labelTxt = reqType === 'advance' ? `₹${amount} Kharchi` : `Leave (${date})`;
             const mirrorTag = `[WTREQ:${encodeURIComponent(JSON.stringify(reqObj))}]`;
             const auditEntry = {
                 companyId: reqObj.companyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `📩 ${worker.name} (${reqObj.workerId}) submitted a request for ${labelTxt} ${mirrorTag}`,
+                text: `📩 ${worker.name} (${reqObj.workerId}) sent a ${labelTxt} request ${mirrorTag}`,
                 createdAt: nowTs
             };
             db.auditLogs.unshift(auditEntry);
@@ -6589,7 +7079,7 @@
             closeModal('modal-worker-request');
             renderWorkerDashboard();
             renderCompanyAdmin();
-            showToast('Your request has been sent to Company Admin!');
+            showToast('Your request has been sent to the Company Admin!');
         }
 
         function renderWorkerDashboard() {
@@ -6626,7 +7116,7 @@
                             : (r.status === 'Rejected'
                                 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
                                 : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
-                        const label = r.type === 'advance' ? `💰 Advance ₹${Number(r.amount).toLocaleString('en-IN')}` : `🏖️ Leave`;
+                        const label = r.type === 'advance' ? `💰 Kharchi ₹${Number(r.amount).toLocaleString('en-IN')}` : `🏖️ Leave`;
                         return `
                             <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                                 <div class="min-w-0 truncate">
@@ -6730,7 +7220,7 @@
             });
 
             if (filteredDates.length === 0) {
-                historyList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No attendance records found for the selected month (${selectedMonth}).</p>`;
+                historyList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No attendance records found for ${selectedMonth}.</p>`;
             } else {
                 filteredDates.forEach(d => {
                     const rec = db.attendance[`${worker.companyId}_${d}`][worker.id];
@@ -6771,7 +7261,7 @@
 
             const pct = pay.totalTaken > 0 ? Math.min(100, Math.round((pay.totalDeductedAllTime / pay.totalTaken) * 100)) : 100;
             const pctBadge = document.getElementById('wd-adv-progress-pct');
-            if (pctBadge) pctBadge.innerText = pay.totalTaken > 0 ? `${pct}% Paid` : 'No Dues';
+            if (pctBadge) pctBadge.innerText = pay.totalTaken > 0 ? `${pct}% Paid` : 'No Due';
             const progBar = document.getElementById('wd-adv-progress-bar');
             if (progBar) progBar.style.width = `${pct}%`;
 
@@ -6934,7 +7424,7 @@
 
         async function createCompanyCloudBackup(fromModal = false) {
             if (!isCompanyCloudBackupAllowed()) {
-                showToast('Cloud Backup feature is available on Growth (₹999) and Business (₹1,399) plans!', true);
+                showToast('Cloud Backup is available in Growth (₹999) and Business (₹1,399) plans!', true);
                 return;
             }
             if (!checkCompanyWritable()) return;
@@ -6963,14 +7453,14 @@
                 await firestore.collection('wt_backups').doc(backupId).set(docRecord).catch(() => {});
             }
 
-            addAuditLog(`Admin saved Cloud Backup Snapshot (${snapshot.timestampLabel}) of company data`);
+            addAuditLog(`Admin saved Company Cloud Backup Snapshot (${snapshot.timestampLabel})`);
             if (fromModal) renderCompanyBackupsModalList();
             showToast('Company Cloud Backup saved securely!');
         }
 
         function downloadCompanyBackupJSON() {
             if (!isCompanyCloudBackupAllowed()) {
-                showToast('Backup download is available on Growth (₹999) and Business (₹1,399) plans!', true);
+                showToast('Backup download is available in Growth (₹999) and Business (₹1,399) plans!', true);
                 return;
             }
             const snapshot = buildCompanySnapshotPayload(activeCompanyId);
@@ -6987,7 +7477,7 @@
 
         async function openCompanyBackupModal() {
             if (!isCompanyCloudBackupAllowed()) {
-                showToast('Cloud Backup Vault is available on Growth (₹999) and Business (₹1,399) plans!', true);
+                showToast('Cloud Backup Vault is available in Growth (₹999) and Business (₹1,399) plans!', true);
                 return;
             }
             openModal('modal-company-backups');
@@ -7046,7 +7536,7 @@
             if (!listEl) return;
             const backups = getMergedBackups('MASTER');
             if (backups.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No Cloud Snapshot saved yet. Click "Save Cloud Snapshot" above.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No Cloud Snapshot saved yet. Click "Take Cloud Snapshot" above.</p>`;
                 return;
             }
             listEl.innerHTML = backups.slice(0, 10).map(b => `
@@ -7069,7 +7559,7 @@
             if (!listEl) return;
             const backups = getMergedBackups('COMPANY', activeCompanyId);
             if (backups.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No Cloud Snapshot saved for your company yet. Click "+ Save New Snapshot" above.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No Cloud Snapshot saved for your company yet. Click "+ Take New Snapshot" above.</p>`;
                 return;
             }
             listEl.innerHTML = backups.slice(0, 10).map(b => `
@@ -7100,7 +7590,7 @@
                     data: parsedData
                 };
                 document.getElementById('confirm-restore-desc').innerText =
-                    `Are you sure you want to restore backup "${found.timestampLabel}"? Current data will be restored to this snapshot state.`;
+                    `Are you sure you want to restore the backup from "${found.timestampLabel}"? Your current data will revert to that snapshot.`;
                 openModal('modal-confirm-restore');
             } catch (e) {
                 showToast('Error reading backup file!', true);
@@ -7120,7 +7610,7 @@
                     }
                     pendingRestoreBackup = obj;
                     document.getElementById('confirm-restore-desc').innerText =
-                        `Are you sure you want to restore the entire Master data from "${file.name}" (${obj.timestampLabel || ''})?`;
+                        `Restore complete Master data from "${file.name}" (${obj.timestampLabel || ''})?`;
                     openModal('modal-confirm-restore');
                 } catch (err) {
                     showToast('Invalid JSON backup file!', true);
@@ -7143,7 +7633,7 @@
                     }
                     pendingRestoreBackup = obj;
                     document.getElementById('confirm-restore-desc').innerText =
-                        `Are you sure you want to restore your company data from "${file.name}"?`;
+                        `Restore your company's data from "${file.name}"?`;
                     openModal('modal-confirm-restore');
                 } catch (err) {
                     showToast('Invalid JSON backup file!', true);
@@ -7232,7 +7722,7 @@
             if (!comp) return;
             const planInfo = PLANS[comp.plan];
             if (!planInfo || !planInfo.qrGate) {
-                showToast('QR Code Gate Attendance is available only on Business (₹1,399/mo) plan!', true);
+                showToast('QR Code Gate Attendance is available only in Business Plan (₹1,399/mo)!', true);
                 return;
             }
             switchQrPosterMode(mode);
@@ -7284,11 +7774,11 @@
             if (mode === 'permanent') {
                 badgeEl.innerText = 'PERMANENT GATE QR — PRINT ONCE';
                 badgeEl.className = 'inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-black uppercase';
-                hintEl.innerText = 'Print and paste at your factory gate — this QR code and PIN never expire.';
+                hintEl.innerText = 'Print and paste at the factory gate — this QR code and PIN never expire.';
             } else {
-                badgeEl.innerText = `DAILY GATE QR — VALID TODAY (${getToday()}) ONLY`;
+                badgeEl.innerText = `DAILY GATE QR — VALID FOR TODAY (${getToday()})`;
                 badgeEl.className = 'inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-black uppercase';
-                hintEl.innerText = 'This QR code & PIN automatically rotate every day for extra security.';
+                hintEl.innerText = 'This QR code and PIN automatically rotate daily for maximum gate security.';
             }
         }
 
@@ -7371,7 +7861,7 @@
             if (statusText) statusText.innerText = 'Starting camera...';
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                if (statusText) statusText.innerText = 'Camera not supported on this device — enter the 6-digit Gate PIN below';
+                if (statusText) statusText.innerText = 'Camera not supported on this device — enter 6-digit Gate PIN below';
                 return;
             }
 
@@ -7436,7 +7926,7 @@
                     if (fallback) fallback.classList.remove('hidden');
                     if (scanFrame) scanFrame.classList.add('hidden');
                     if (statusText) {
-                        statusText.innerText = 'Allow Camera permission in Phone Settings → Apps → WT Worker → Permissions, or enter the 6-digit Gate PIN below';
+                        statusText.innerText = 'Allow Camera permission in Phone Settings → Apps → WT Worker, or enter the 6-digit Gate PIN below';
                     }
                 }
             }
@@ -7451,7 +7941,7 @@
                 img.onload = function() {
                     const canvas = document.getElementById('worker-qr-scan-canvas');
                     if (!canvas || typeof jsQR === 'undefined') {
-                        showToast('QR reader failed to load, please enter the 6-digit Gate PIN.', true);
+                        showToast('QR reader unavailable, please enter the 6-digit Gate PIN.', true);
                         return;
                     }
                     const ctx = canvas.getContext('2d');
@@ -7504,7 +7994,7 @@
             const planInfo = comp ? PLANS[comp.plan] : null;
             if (!planInfo || !planInfo.qrGate) {
                 qrScanProcessing = false;
-                showToast('QR Gate Attendance is not enabled for your company.', true);
+                showToast('QR Gate Attendance is not active for your company.', true);
                 return;
             }
 
@@ -7514,7 +8004,7 @@
 
             if (enteredPin !== permPin && enteredPin !== dailyPin) {
                 qrScanProcessing = false;
-                showToast('Invalid Gate PIN! Please enter the exact 6-digit PIN shown on the gate poster.', true);
+                showToast('Incorrect Gate PIN! Please enter the 6-digit PIN printed on the gate poster.', true);
                 return;
             }
 
@@ -7531,7 +8021,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${todayStr} (${nowTime})`,
-                text: `📷 ${worker.name} (${worker.id}) marked Present by scanning ${modeLabel}`,
+                text: `📷 ${worker.name} (${worker.id}) scanned ${modeLabel} and marked Present`,
                 createdAt: Date.now()
             };
 
@@ -7738,6 +8228,19 @@
             }, () => {
                 fetchDemoLeadsNow(false);
             });
+
+            fs.collection('wt_upi_payments').onSnapshot(snap => {
+                if (!snap.empty) {
+                    liveUpiPayments = snap.docs.map(d => {
+                        const data = d.data() || {};
+                        return { ...data, id: data.id || d.id };
+                    });
+                    renderOwnerUpiPaymentsList();
+                    renderCompanyCheckoutHistory();
+                }
+            }, () => {
+                fetchUpiPaymentsCloud(false);
+            });
         }
 
         let appBooted = false;
@@ -7759,8 +8262,10 @@
             setTimeout(() => {
                 setupFirestoreRealtimeSync();
                 forceSyncAllCloudData(false);
+                loadMerchantUpiSettings();
                 if (isSuperAdminUnlocked) {
                     fetchDemoLeadsNow(false);
+                    fetchUpiPaymentsCloud(false);
                     loadCloudBackupsList(false);
                 }
             }, 60);
