@@ -2938,50 +2938,29 @@
             } catch (e) {}
         }
 
-        async function fetchWithTimeout(url, timeoutMs = 2500) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(timer);
-                return res;
-            } catch (e) {
-                clearTimeout(timer);
-                throw e;
-            }
-        }
-
-        async function fetchSingleWorkerFast(workerIdUpper) {
-            const baseRest = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
-            try {
-                const res = await fetchWithTimeout(`${baseRest}/wt_workers/${encodeURIComponent(workerIdUpper)}`, 2200);
-                if (res.ok) {
-                    const doc = await res.json();
-                    const f = doc.fields || {};
-                    const docId = f.id?.stringValue || doc.name.split('/').pop();
-                    if (docId) {
-                        const w = {
-                            id: docId,
-                            companyId: f.companyId?.stringValue || '',
-                            name: f.name?.stringValue || '',
-                            dept: f.dept?.stringValue || '',
-                            role: f.role?.stringValue || '',
-                            phone: f.phone?.stringValue || '',
-                            wageType: f.wageType?.stringValue || 'daily',
-                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
-                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
-                            password: f.password?.stringValue || '1234',
-                            photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
-                        };
-                        const idx = db.workers.findIndex(x => String(x.id).toUpperCase() === docId.toUpperCase());
-                        if (idx !== -1) db.workers[idx] = w;
-                        else db.workers.push(w);
-                        saveLocalCacheSnapshot();
-                        return w;
+        function getLatestPlanActivationForCompany(companyId, auditDocs = null) {
+            if (!companyId) return null;
+            let latest = null;
+            const considerText = (txt) => {
+                if (!txt || !txt.includes('[WTPLANACT:')) return;
+                const match = String(txt).match(/\[WTPLANACT:([^\]]+)\]/);
+                if (!match || !match[1]) return;
+                try {
+                    const parsed = JSON.parse(decodeURIComponent(match[1]));
+                    if (parsed && parsed.companyId === companyId && parsed.expiryDate) {
+                        const ts = Number(parsed.activatedAt || 0);
+                        if (!latest || ts > Number(latest.activatedAt || 0)) {
+                            latest = parsed;
+                        }
                     }
-                }
-            } catch (e) {}
-            return null;
+                } catch (e) {}
+            };
+
+            if (Array.isArray(auditDocs)) {
+                auditDocs.forEach(doc => considerText(doc.fields?.text?.stringValue || ''));
+            }
+            db.auditLogs.forEach(log => considerText(log.text || ''));
+            return latest;
         }
 
         async function forceSyncAllCloudData(showMsg = false) {
@@ -2990,25 +2969,55 @@
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes, reqRes] = await Promise.all([
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
+                const [compRes, wrkRes, reqRes, logRes] = await Promise.all([
+                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200&t=${Date.now()}`, 2500),
+                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000&t=${Date.now()}`, 2500),
+                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300&t=${Date.now()}`, 2500).catch(() => null),
+                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300&t=${Date.now()}`, 2500).catch(() => null)
                 ]);
+
+                let logDocs = [];
+                if (logRes && logRes.ok) {
+                    const lJson = await logRes.json();
+                    logDocs = lJson.documents || [];
+                    const fetchedLogs = logDocs.map(doc => {
+                        const f = doc.fields || {};
+                        return {
+                            companyId: f.companyId?.stringValue || '',
+                            time: f.time?.stringValue || '',
+                            text: f.text?.stringValue || '',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(l => l.text);
+                    if (fetchedLogs.length > 0) {
+                        db.auditLogs = fetchedLogs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                }
 
                 if (compRes.ok) {
                     const cJson = await compRes.json();
                     const fetchedComps = (cJson.documents || []).map(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        let planVal = f.plan?.stringValue || 'Growth';
+                        let expVal = f.expiryDate?.stringValue || getPlusDays(30);
+                        let statusVal = f.status?.stringValue || 'Active';
+
+                        const actOverride = getLatestPlanActivationForCompany(docId, logDocs);
+                        if (actOverride) {
+                            planVal = actOverride.plan || planVal;
+                            expVal = actOverride.expiryDate || expVal;
+                            statusVal = 'Active';
+                        }
+
                         return {
                             id: docId,
                             name: f.name?.stringValue || docId,
                             adminId: f.adminId?.stringValue || '',
                             adminPass: f.adminPass?.stringValue || '',
-                            plan: f.plan?.stringValue || 'Growth',
-                            expiryDate: f.expiryDate?.stringValue || getPlusDays(30),
-                            status: f.status?.stringValue || 'Active',
+                            plan: planVal,
+                            expiryDate: expVal,
+                            status: statusVal,
                             color: f.color?.stringValue || 'bg-indigo-600',
                             isDeleted: f.isDeleted?.booleanValue || false
                         };
@@ -3018,6 +3027,9 @@
                         db.companies = fetchedComps;
                         if (!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) {
                             activeCompanyId = db.companies[0].id;
+                        }
+                        if (isCompanyAdminLoggedIn && activeCompanyId) {
+                            saveAdminPersistentSession(activeCompanyId);
                         }
                     }
                 }
