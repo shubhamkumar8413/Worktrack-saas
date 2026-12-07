@@ -550,11 +550,11 @@
                     <form onsubmit="saveMerchantUpiSettings(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                         <div class="sm:col-span-5">
                             <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Merchant UPI ID</label>
-                            <input type="text" id="sa-merchant-upi-id" required placeholder="e.g. 6200889059-3@ybl" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="sa-merchant-upi-id" required placeholder="e.g. 6200889059@ybl" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div class="sm:col-span-4">
                             <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Merchant Display Name</label>
-                            <input type="text" id="sa-merchant-upi-name" required placeholder="Ankit kumar" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="sa-merchant-upi-name" required placeholder="WorkTrack SaaS" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div class="sm:col-span-3">
                             <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-sm transition cursor-pointer">
@@ -2429,7 +2429,7 @@
     </div>
 
     <!-- OFFICIAL SUBSCRIPTION CHECKOUT MODAL (DIRECT UPI QR + UTR VERIFICATION) -->
-    <div id="modal-upi-checkout" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-[9999]">
+    <div id="modal-upi-checkout" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl fade-in overflow-hidden max-h-[92vh] flex flex-col">
             <!-- Trusted Bank-Grade Header -->
             <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-2 shrink-0">
@@ -2515,10 +2515,6 @@
                     </button>
                 </form>
 
-                <div id="co-utr-success-banner" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold text-center leading-relaxed">
-                    ✅ Payment proof submitted! Our team will verify your UTR and activate your account within 10 minutes.
-                </div>
-
                 <!-- Company's Recent Payment History -->
                 <div id="co-payment-history-box" class="hidden pt-2 border-t border-slate-100 space-y-2">
                     <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Recent Subscription Payments</div>
@@ -2550,6 +2546,9 @@
             return false;
         }
 
+        // ==========================================
+        // TRIPLE-REDUNDANT 5-DAY WORKER & ADMIN SESSIONS
+        // ==========================================
         const WORKER_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;
         const ADMIN_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;
 
@@ -2879,19 +2878,6 @@
             auditLogs: []
         };
 
-        async function fetchWithTimeout(url, timeoutMs = 2500, fetchOptions = {}) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const res = await fetch(url, { ...fetchOptions, signal: controller.signal, cache: 'no-store' });
-                clearTimeout(timer);
-                return res;
-            } catch (e) {
-                clearTimeout(timer);
-                throw e;
-            }
-        }
-
         function saveLocalCacheSnapshot() {
             try {
                 if (db.companies.length > 0) {
@@ -2948,35 +2934,23 @@
             } catch (e) {}
         }
 
-        function getLatestPlanActivationForCompany(companyId, auditDocs = null) {
-            if (!companyId) return null;
-            let latest = null;
-            const considerText = (txt) => {
-                if (!txt || !txt.includes('[WTPLANACT:')) return;
-                const match = String(txt).match(/\[WTPLANACT:([^\]]+)\]/);
-                if (!match || !match[1]) return;
-                try {
-                    const parsed = JSON.parse(decodeURIComponent(match[1]));
-                    if (parsed && parsed.companyId === companyId && parsed.expiryDate) {
-                        const ts = Number(parsed.activatedAt || 0);
-                        if (!latest || ts > Number(latest.activatedAt || 0)) {
-                            latest = parsed;
-                        }
-                    }
-                } catch (e) {}
-            };
-
-            if (Array.isArray(auditDocs)) {
-                auditDocs.forEach(doc => considerText(doc.fields?.text?.stringValue || ''));
+        async function fetchWithTimeout(url, timeoutMs = 2500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timer);
+                return res;
+            } catch (e) {
+                clearTimeout(timer);
+                throw e;
             }
-            db.auditLogs.forEach(log => considerText(log.text || ''));
-            return latest;
         }
 
         async function fetchSingleWorkerFast(workerIdUpper) {
             const baseRest = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
             try {
-                const res = await fetchWithTimeout(`${baseRest}/wt_workers/${encodeURIComponent(workerIdUpper)}?t=${Date.now()}`, 2200);
+                const res = await fetchWithTimeout(`${baseRest}/wt_workers/${encodeURIComponent(workerIdUpper)}`, 2200);
                 if (res.ok) {
                     const doc = await res.json();
                     const f = doc.fields || {};
@@ -3010,85 +2984,27 @@
             const ind = document.getElementById('sa-cloud-sync-indicator');
             if (ind) ind.innerText = 'Syncing Cloud Companies...';
             const localDeleted = getDeletedCompanyIds();
-            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
 
             try {
-                const [compRes, wrkRes, reqRes, logRes, actQueryRes] = await Promise.all([
-                    fetchWithTimeout(`${projectBase}/documents/wt_companies?pageSize=200&t=${Date.now()}`, 2500),
-                    fetchWithTimeout(`${projectBase}/documents/wt_workers?pageSize=1000&t=${Date.now()}`, 2500),
-                    fetchWithTimeout(`${projectBase}/documents/wt_requests?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, 2500).catch(() => null),
-                    fetchWithTimeout(`${projectBase}/documents/wt_audit_logs?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, 2500).catch(() => null),
-                    activeCompanyId ? fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            structuredQuery: {
-                                from: [{ collectionId: 'wt_audit_logs' }],
-                                where: {
-                                    fieldFilter: {
-                                        field: { fieldPath: 'companyId' },
-                                        op: 'EQUAL',
-                                        value: { stringValue: activeCompanyId }
-                                    }
-                                },
-                                orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-                                limit: 50
-                            }
-                        })
-                    }).catch(() => null) : Promise.resolve(null)
+                const [compRes, wrkRes, reqRes] = await Promise.all([
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
                 ]);
-
-                let logDocs = [];
-                if (logRes && logRes.ok) {
-                    const lJson = await logRes.json();
-                    logDocs = logDocs.concat(lJson.documents || []);
-                }
-                if (actQueryRes && actQueryRes.ok) {
-                    const qRows = await actQueryRes.json();
-                    (Array.isArray(qRows) ? qRows : []).forEach(r => {
-                        if (r.document) logDocs.push(r.document);
-                    });
-                }
-
-                if (logDocs.length > 0) {
-                    const fetchedLogs = logDocs.map(doc => {
-                        const f = doc.fields || {};
-                        return {
-                            companyId: f.companyId?.stringValue || '',
-                            time: f.time?.stringValue || '',
-                            text: f.text?.stringValue || '',
-                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
-                        };
-                    }).filter(l => l.text);
-                    if (fetchedLogs.length > 0) {
-                        db.auditLogs = fetchedLogs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    }
-                }
 
                 if (compRes.ok) {
                     const cJson = await compRes.json();
                     const fetchedComps = (cJson.documents || []).map(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
-                        let planVal = f.plan?.stringValue || 'Growth';
-                        let expVal = f.expiryDate?.stringValue || getPlusDays(30);
-                        let statusVal = f.status?.stringValue || 'Active';
-
-                        const actOverride = getLatestPlanActivationForCompany(docId, logDocs);
-                        if (actOverride) {
-                            planVal = actOverride.plan || planVal;
-                            expVal = actOverride.expiryDate || expVal;
-                            statusVal = 'Active';
-                        }
-
                         return {
                             id: docId,
                             name: f.name?.stringValue || docId,
                             adminId: f.adminId?.stringValue || '',
                             adminPass: f.adminPass?.stringValue || '',
-                            plan: planVal,
-                            expiryDate: expVal,
-                            status: statusVal,
+                            plan: f.plan?.stringValue || 'Growth',
+                            expiryDate: f.expiryDate?.stringValue || getPlusDays(30),
+                            status: f.status?.stringValue || 'Active',
                             color: f.color?.stringValue || 'bg-indigo-600',
                             isDeleted: f.isDeleted?.booleanValue || false
                         };
@@ -3098,9 +3014,6 @@
                         db.companies = fetchedComps;
                         if (!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) {
                             activeCompanyId = db.companies[0].id;
-                        }
-                        if (isCompanyAdminLoggedIn && activeCompanyId) {
-                            saveAdminPersistentSession(activeCompanyId);
                         }
                     }
                 }
@@ -4851,12 +4764,7 @@
             resetIdleSecurityTimer();
             switchCaTab('home');
             renderCompanyAdmin();
-            await Promise.all([
-                loadMerchantUpiSettings(),
-                fetchCompanyPlanActivationCloud(),
-                fetchCompanyRequestsCloud(false)
-            ]);
-            renderCompanyAdmin();
+            fetchCompanyRequestsCloud(false);
             showToast(`Welcome to ${comp.name} Admin Panel!`);
         }
 
@@ -4994,18 +4902,14 @@
         }
 
         function handleRenewClick() {
-            try {
-                const comp = db.companies.find(c => c.id === activeCompanyId);
-                const plan = comp && PLANS[comp.plan] ? comp.plan : 'Growth';
-                const price = PLANS[plan] ? PLANS[plan].price : 999;
-                openUpiCheckoutModal(plan, price);
-            } catch (err) {
-                openUpiCheckoutModal('Growth', 999);
-            }
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const plan = comp && PLANS[comp.plan] ? comp.plan : 'Growth';
+            const price = PLANS[plan] ? PLANS[plan].price : 999;
+            openUpiCheckoutModal(plan, price);
         }
 
         function handleUpgradePlanRequest(targetPlan, targetPrice) {
-            openUpiCheckoutModal(targetPlan || 'Growth', Number(targetPrice) || 999);
+            openUpiCheckoutModal(targetPlan, targetPrice);
         }
 
         // ==========================================
@@ -5019,30 +4923,20 @@
         let activeCheckoutAmount = 999;
         let liveUpiPayments = [];
 
-        async function openUpiCheckoutModal(plan = 'Growth', amount = 999) {
-            const modalEl = document.getElementById('modal-upi-checkout');
-            if (modalEl) {
-                modalEl.classList.remove('hidden');
-                modalEl.classList.add('flex');
+        function openUpiCheckoutModal(plan = 'Growth', amount = 999) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const compLabel = document.getElementById('upi-checkout-comp-label');
+            if (compLabel) {
+                compLabel.innerText = comp ? `${comp.name} (${comp.id})` : 'Company Subscription Renewal';
             }
+            const utrInp = document.getElementById('co-utr-input');
+            if (utrInp) utrInp.value = '';
 
-            try {
-                const comp = db.companies.find(c => c.id === activeCompanyId);
-                const compLabel = document.getElementById('upi-checkout-comp-label');
-                if (compLabel) {
-                    compLabel.innerText = comp ? `${comp.name} (${comp.id})` : 'Company Subscription Renewal';
-                }
-                const utrInp = document.getElementById('co-utr-input');
-                if (utrInp) utrInp.value = '';
-                const bannerEl = document.getElementById('co-utr-success-banner');
-                if (bannerEl) bannerEl.classList.add('hidden');
+            selectCheckoutPlan(plan, amount);
+            renderCompanyCheckoutHistory();
+            openModal('modal-upi-checkout');
 
-                selectCheckoutPlan(plan, amount);
-                renderCompanyCheckoutHistory();
-            } catch (err) {}
-
-            await loadMerchantUpiSettings();
-            selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
+            loadMerchantUpiSettings();
             fetchUpiPaymentsCloud(false);
         }
 
@@ -5116,8 +5010,7 @@
                 utr,
                 status: 'Pending',
                 date: getToday(),
-                createdAt: now,
-                updatedAt: now
+                createdAt: now
             };
 
             const localList = getLocalUpiPayments();
@@ -5148,35 +5041,16 @@
                 });
             } catch (err) {}
 
-            // Guaranteed Cloud Delivery Channel via wt_audit_logs POST
-            try {
-                const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(payObj))}]`;
-                await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: payObj.companyId },
-                            time: { stringValue: `${payObj.date} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                            text: { stringValue: `💳 UPI Payment UTR ${utr} submitted by ${payObj.companyName} (${payObj.plan} ₹${payObj.amount}) ${payTag}` },
-                            createdAt: { integerValue: String(now) }
-                        }
-                    })
-                });
-            } catch (err) {}
-
             if (firestore) {
                 await firestore.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {});
             }
 
             if (btn) btn.disabled = false;
             document.getElementById('co-utr-input').value = '';
-            const bannerEl = document.getElementById('co-utr-success-banner');
-            if (bannerEl) bannerEl.classList.remove('hidden');
             addAuditLog(`Admin submitted ₹${payObj.amount} (${payObj.plan}) UPI payment UTR: ${utr}`);
             renderCompanyCheckoutHistory();
             renderOwnerUpiPaymentsList();
-            showToast('Payment proof submitted! Our team will verify your UTR and activate your account within 10 minutes.');
+            showToast('UTR submitted! Your plan will be activated within 10 minutes after verification.');
         }
 
         function renderCompanyCheckoutHistory() {
@@ -5209,86 +5083,29 @@
         }
 
         async function fetchUpiPaymentsCloud(showMsg = false) {
-            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
             try {
-                const [payRes, logRes, payQueryRes] = await Promise.all([
-                    fetchWithTimeout(`${projectBase}/documents/wt_upi_payments?pageSize=100&orderBy=createdAt%20desc&t=${Date.now()}`, 3000).catch(() => null),
-                    fetchWithTimeout(`${projectBase}/documents/wt_audit_logs?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, 3000).catch(() => null),
-                    fetchWithTimeout(`${projectBase}/documents:runQuery`, 3000, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            structuredQuery: {
-                                from: [{ collectionId: 'wt_upi_payments' }],
-                                orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-                                limit: 100
-                            }
-                        })
-                    }).catch(() => null)
-                ]);
-
-                const mergedMap = new Map();
-                liveUpiPayments.forEach(p => { if (p && p.id) mergedMap.set(p.id, p); });
-
-                const parsePayDoc = (d) => {
-                    if (!d) return;
-                    const f = d.fields || {};
-                    const item = {
-                        id: f.id?.stringValue || d.name.split('/').pop(),
-                        companyId: f.companyId?.stringValue || '',
-                        companyName: f.companyName?.stringValue || '',
-                        plan: f.plan?.stringValue || 'Growth',
-                        amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
-                        utr: f.utr?.stringValue || '',
-                        status: f.status?.stringValue || 'Pending',
-                        date: f.date?.stringValue || today,
-                        createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0),
-                        updatedAt: Number(f.verifiedAt?.integerValue || f.createdAt?.integerValue || 0)
-                    };
-                    if (item.id && item.utr) {
-                        const existing = mergedMap.get(item.id);
-                        if (!existing || item.updatedAt >= (existing.updatedAt || existing.createdAt || 0)) {
-                            mergedMap.set(item.id, item);
-                        }
-                    }
-                };
-
-                if (payRes && payRes.ok) {
-                    const data = await payRes.json();
-                    (data.documents || []).forEach(parsePayDoc);
-                }
-
-                if (payQueryRes && payQueryRes.ok) {
-                    const qRows = await payQueryRes.json();
-                    (Array.isArray(qRows) ? qRows : []).forEach(r => parsePayDoc(r.document));
-                }
-
-                if (logRes && logRes.ok) {
-                    const lJson = await logRes.json();
-                    (lJson.documents || []).forEach(doc => {
-                        const txt = doc.fields?.text?.stringValue || '';
-                        const match = txt.match(/\[WTUPIPAY:([^\]]+)\]/);
-                        if (match && match[1]) {
-                            try {
-                                const parsed = JSON.parse(decodeURIComponent(match[1]));
-                                if (parsed && parsed.id) {
-                                    const existing = mergedMap.get(parsed.id);
-                                    const pTime = Number(parsed.updatedAt || parsed.createdAt || 0);
-                                    const eTime = existing ? Number(existing.updatedAt || existing.createdAt || 0) : -1;
-                                    if (!existing || pTime >= eTime) {
-                                        mergedMap.set(parsed.id, parsed);
-                                    }
-                                }
-                            } catch (err) {}
-                        }
+                const res = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?pageSize=100&t=${Date.now()}`, 2500);
+                if (res.ok) {
+                    const data = await res.json();
+                    const docs = data.documents || [];
+                    liveUpiPayments = docs.map(d => {
+                        const f = d.fields || {};
+                        return {
+                            id: f.id?.stringValue || d.name.split('/').pop(),
+                            companyId: f.companyId?.stringValue || '',
+                            companyName: f.companyName?.stringValue || '',
+                            plan: f.plan?.stringValue || 'Growth',
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
+                            utr: f.utr?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            date: f.date?.stringValue || today,
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
                     });
+                    renderOwnerUpiPaymentsList();
+                    renderCompanyCheckoutHistory();
+                    if (showMsg) showToast(`Synced ${liveUpiPayments.length} UPI payments from Cloud!`);
                 }
-
-                liveUpiPayments = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                saveLocalUpiPayments(liveUpiPayments);
-                renderOwnerUpiPaymentsList();
-                renderCompanyCheckoutHistory();
-                if (showMsg) showToast(`Synced ${liveUpiPayments.length} UPI payments from Cloud!`);
             } catch (e) {
                 if (showMsg) showToast('Network slow, showing cached payments.', true);
             }
@@ -5325,153 +5142,26 @@
             if (idInp) idInp.value = merchantUpiConfig.upiId;
             if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
 
-            let latestTs = Number(localStorage.getItem('wt_merchant_upi_ts') || 0);
-            let foundCloudConfig = null;
-            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
-            const baseDocsUrl = `${projectBase}/documents`;
-
-            const parseUpiFromText = (txt, fallbackTs = 1) => {
-                if (!txt) return null;
-                const match = String(txt).match(/\[WTUPI:([^\]]+)\]/);
-                if (match && match[1]) {
-                    try {
-                        const parsed = JSON.parse(decodeURIComponent(match[1]));
-                        if (parsed && parsed.upiId) {
-                            return {
-                                upiId: String(parsed.upiId).trim(),
-                                merchantName: String(parsed.merchantName || 'WorkTrack SaaS').trim(),
-                                updatedAt: Number(parsed.updatedAt || fallbackTs)
-                            };
-                        }
-                    } catch (e) {}
-                }
-                const plainMatch = String(txt).match(/Owner updated Merchant UPI:\s*([^\s(]+)(?:\s*\(([^)]+)\))?/i);
-                if (plainMatch && plainMatch[1] && plainMatch[1].includes('@')) {
-                    return {
-                        upiId: plainMatch[1].trim(),
-                        merchantName: (plainMatch[2] || 'WorkTrack SaaS').trim(),
-                        updatedAt: Number(fallbackTs)
-                    };
-                }
-                return null;
-            };
-
-            const parseUpiFromFields = (f, fallbackTs = 1) => {
-                if (!f) return null;
-                if (f.upiId?.stringValue && f.upiId.stringValue.includes('@')) {
-                    return {
-                        upiId: f.upiId.stringValue.trim(),
-                        merchantName: (f.merchantName?.stringValue || 'WorkTrack SaaS').trim(),
-                        updatedAt: Number(f.updatedAt?.integerValue || f.updatedAt?.doubleValue || fallbackTs)
-                    };
-                }
-                return parseUpiFromText(f.text?.stringValue || '', fallbackTs);
-            };
-            // 1. Query newest SYSTEM_UPI records in descending order
             try {
-                const qRes = await fetch(`${projectBase}/documents:runQuery`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    cache: 'no-store',
-                    body: JSON.stringify({
-                        structuredQuery: {
-                            from: [{ collectionId: 'wt_audit_logs' }],
-                            where: {
-                                fieldFilter: {
-                                    field: { fieldPath: 'companyId' },
-                                    op: 'EQUAL',
-                                    value: { stringValue: 'SYSTEM_UPI' }
-                                }
-                            },
-                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-                            limit: 30
-                        }
-                    })
-                });
-                if (qRes.ok) {
-                    const qRows = await qRes.json();
-                    (Array.isArray(qRows) ? qRows : []).forEach(row => {
-                        const doc = row.document;
-                        if (!doc) return;
-                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
-                        const parsed = parseUpiFromFields(doc.fields, ts || 1);
-                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
-                            latestTs = parsed.updatedAt;
-                            foundCloudConfig = parsed;
-                        }
-                    });
-                }
-            } catch (e) {}
-
-            // 2. Scan newest 300 audit logs ordered by createdAt desc
-            try {
-                const logRes = await fetch(`${baseDocsUrl}/wt_audit_logs?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, { cache: 'no-store' });
-                if (logRes.ok) {
-                    const lJson = await logRes.json();
-                    (lJson.documents || []).forEach(doc => {
-                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
-                        const parsed = parseUpiFromFields(doc.fields, ts || 1);
-                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
-                            latestTs = parsed.updatedAt;
-                            foundCloudConfig = parsed;
-                        }
-                    });
-                }
-            } catch (e) {}
-
-            // 3. Direct fixed document fallback
-            try {
-                const fixedRes = await fetch(`${baseDocsUrl}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' });
-                if (fixedRes.ok) {
-                    const doc = await fixedRes.json();
-                    const parsed = parseUpiFromFields(doc.fields, 2);
-                    if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
-                        latestTs = parsed.updatedAt;
-                        foundCloudConfig = parsed;
-                    }
-                }
-            } catch (e) {}
-
-            // 4. Direct wt_settings/upi_gateway fallback
-            try {
-                const res = await fetch(`${baseDocsUrl}/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?t=${Date.now()}`, 2500);
                 if (res.ok) {
                     const doc = await res.json();
-                    const parsed = parseUpiFromFields(doc.fields, 1);
-                    if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
-                        latestTs = parsed.updatedAt;
-                        foundCloudConfig = parsed;
+                    const f = doc.fields || {};
+                    if (f.upiId?.stringValue) {
+                        merchantUpiConfig.upiId = f.upiId.stringValue;
+                        merchantUpiConfig.merchantName = f.merchantName?.stringValue || 'WorkTrack SaaS';
+                        try {
+                            localStorage.setItem('wt_merchant_upi_id', merchantUpiConfig.upiId);
+                            localStorage.setItem('wt_merchant_upi_name', merchantUpiConfig.merchantName);
+                        } catch (e) {}
+                        if (idInp) idInp.value = merchantUpiConfig.upiId;
+                        if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
+                        if (!document.getElementById('modal-upi-checkout').classList.contains('hidden')) {
+                            selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
+                        }
                     }
                 }
             } catch (e) {}
-
-            // 3. Direct wt_settings/upi_gateway fallback
-            try {
-                const res = await fetch(`${baseDocsUrl}/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' });
-                if (res.ok) {
-                    const doc = await res.json();
-                    const parsed = parseUpiFromFields(doc.fields, 1);
-                    if (parsed && parsed.updatedAt >= latestTs) {
-                        latestTs = parsed.updatedAt;
-                        foundCloudConfig = parsed;
-                    }
-                }
-            } catch (e) {}
-
-            if (foundCloudConfig && foundCloudConfig.upiId) {
-                merchantUpiConfig.upiId = foundCloudConfig.upiId;
-                merchantUpiConfig.merchantName = foundCloudConfig.merchantName || 'WorkTrack SaaS';
-                try {
-                    localStorage.setItem('wt_merchant_upi_id', merchantUpiConfig.upiId);
-                    localStorage.setItem('wt_merchant_upi_name', merchantUpiConfig.merchantName);
-                    localStorage.setItem('wt_merchant_upi_ts', String(latestTs));
-                } catch (e) {}
-                if (idInp) idInp.value = merchantUpiConfig.upiId;
-                if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
-                if (!document.getElementById('modal-upi-checkout').classList.contains('hidden')) {
-                    selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
-                }
-            }
         }
 
         async function saveMerchantUpiSettings(e) {
@@ -5482,76 +5172,26 @@
                 showToast('Please enter a valid UPI ID (e.g. name@upi)!', true);
                 return;
             }
-            const nowTs = Date.now();
             merchantUpiConfig = { upiId, merchantName };
             try {
                 localStorage.setItem('wt_merchant_upi_id', upiId);
                 localStorage.setItem('wt_merchant_upi_name', merchantName);
-                localStorage.setItem('wt_merchant_upi_ts', String(nowTs));
             } catch (err) {}
 
             let cloudSaved = false;
-            const upiTag = `[WTUPI:${encodeURIComponent(JSON.stringify({ upiId, merchantName, updatedAt: nowTs }))}]`;
-            const baseDocsUrl = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
-            const fixedDocBody = JSON.stringify({
-                fields: {
-                    companyId: { stringValue: 'SYSTEM_UPI' },
-                    upiId: { stringValue: upiId },
-                    merchantName: { stringValue: merchantName },
-                    time: { stringValue: `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                    text: { stringValue: `Owner updated Merchant UPI: ${upiId} (${merchantName}) ${upiTag}` },
-                    updatedAt: { integerValue: String(nowTs) },
-                    createdAt: { integerValue: String(nowTs) }
-                }
-            });
-
             try {
-                const postFixed = await fetch(`${baseDocsUrl}/wt_audit_logs?documentId=WT_MERCHANT_UPI_CONFIG`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: fixedDocBody
-                });
-                if (postFixed.ok) {
-                    cloudSaved = true;
-                } else {
-                    const patchFixed = await fetch(`${baseDocsUrl}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG`, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: fixedDocBody
-                    });
-                    if (patchFixed.ok) cloudSaved = true;
-                }
-            } catch (err) {}
-
-            try {
-                const postLogRes = await fetch(`${baseDocsUrl}/wt_audit_logs`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: 'SYSTEM_UPI' },
-                            time: { stringValue: `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                            text: { stringValue: `Owner updated Merchant UPI: ${upiId} (${merchantName}) ${upiTag}` },
-                            createdAt: { integerValue: String(nowTs) }
-                        }
-                    })
-                });
-                if (postLogRes.ok) cloudSaved = true;
-            } catch (err) {}
-
-            try {
-                const patchRes = await fetch(`${baseDocsUrl}/wt_settings/upi_gateway`, {
+                const restRes = await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?updateMask.fieldPaths=upiId&updateMask.fieldPaths=merchantName&updateMask.fieldPaths=updatedAt', {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         fields: {
                             upiId: { stringValue: upiId },
                             merchantName: { stringValue: merchantName },
-                            updatedAt: { integerValue: String(nowTs) }
+                            updatedAt: { integerValue: String(Date.now()) }
                         }
                     })
                 });
-                if (patchRes.ok) cloudSaved = true;
+                if (restRes.ok) cloudSaved = true;
             } catch (err) {}
 
             const fs = ensureFirestoreInit();
@@ -5559,14 +5199,14 @@
                 await fs.collection('wt_settings').doc('upi_gateway').set({
                     upiId,
                     merchantName,
-                    updatedAt: nowTs
+                    updatedAt: Date.now()
                 }, { merge: true }).then(() => { cloudSaved = true; }).catch(() => {});
             }
 
             if (cloudSaved) {
-                showToast(`Cloud Synced! UPI "${upiId}" (${merchantName}) is now live for all companies & website!`);
+                showToast(`Cloud Synced! UPI "${upiId}" (${merchantName}) is now live everywhere!`);
             } else {
-                showToast('Saved locally, please check internet connection!', true);
+                showToast('Saved locally, but check internet to sync to Cloud!', true);
             }
         }
 
@@ -5625,52 +5265,26 @@
             const pay = allPays.find(p => p.id === payId);
             if (!pay) return;
 
-            const nowDec = Date.now();
             pay.status = decision;
-            pay.updatedAt = nowDec;
             const localList = getLocalUpiPayments();
             const idx = localList.findIndex(x => x.id === payId);
-            if (idx !== -1) {
-                localList[idx].status = decision;
-                localList[idx].updatedAt = nowDec;
-            } else {
-                localList.unshift(pay);
-            }
+            if (idx !== -1) localList[idx].status = decision;
+            else localList.unshift(pay);
             saveLocalUpiPayments(localList);
 
             const cIdx = liveUpiPayments.findIndex(x => x.id === payId);
-            if (cIdx !== -1) {
-                liveUpiPayments[cIdx].status = decision;
-                liveUpiPayments[cIdx].updatedAt = nowDec;
-            }
+            if (cIdx !== -1) liveUpiPayments[cIdx].status = decision;
 
             if (firestore) {
-                await firestore.collection('wt_upi_payments').doc(payId).set({ status: decision, verifiedAt: nowDec }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_upi_payments').doc(payId).set({ status: decision, verifiedAt: Date.now() }, { merge: true }).catch(() => {});
             }
-
-            try {
-                const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(pay))}]`;
-                await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: pay.companyId || 'SYSTEM_UPI' },
-                            time: { stringValue: `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                            text: { stringValue: `Owner ${decision} UPI UTR ${pay.utr} (${pay.companyName}) ${payTag}` },
-                            createdAt: { integerValue: String(nowDec) }
-                        }
-                    })
-                });
-            } catch (err) {}
 
             if (decision === 'Approved' && pay.companyId) {
                 const comp = db.companies.find(c => c.id === pay.companyId);
-                const exp = comp ? formatExpiryInfo(comp.expiryDate) : formatExpiryInfo(null);
-                const baseDate = exp.isExpired ? getToday() : exp.expStr;
-                const nextExpiry = getPlusDays(30, baseDate);
-
                 if (comp) {
+                    const exp = formatExpiryInfo(comp.expiryDate);
+                    const baseDate = exp.isExpired ? getToday() : exp.expStr;
+                    const nextExpiry = getPlusDays(30, baseDate);
                     comp.plan = pay.plan;
                     comp.expiryDate = nextExpiry;
                     comp.status = 'Active';
@@ -5682,32 +5296,7 @@
                         }, { merge: true }).catch(() => {});
                     }
                     saveLocalCacheSnapshot();
-                    if (activeCompanyId === comp.id) {
-                        saveAdminPersistentSession(comp.id, comp);
-                    }
                 }
-
-                try {
-                    const actTag = `[WTPLANACT:${encodeURIComponent(JSON.stringify({
-                        companyId: pay.companyId,
-                        plan: pay.plan,
-                        expiryDate: nextExpiry,
-                        status: 'Active',
-                        activatedAt: nowDec
-                    }))}]`;
-                    await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            fields: {
-                                companyId: { stringValue: pay.companyId },
-                                time: { stringValue: `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                                text: { stringValue: `⚡ Plan Activated: ${pay.companyName} -> ${pay.plan} (+30 Days, Exp: ${nextExpiry}) ${actTag}` },
-                                createdAt: { integerValue: String(nowDec) }
-                            }
-                        })
-                    });
-                } catch (err) {}
             }
 
             renderOwnerUpiPaymentsList();
@@ -5716,71 +5305,6 @@
             showToast(decision === 'Approved'
                 ? `Approved! ${pay.companyName} upgraded to ${pay.plan} & +30 days added!`
                 : 'Payment proof marked as Rejected.');
-        }
-
-        async function fetchCompanyPlanActivationCloud() {
-            if (!activeCompanyId) return;
-            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
-            try {
-                const [qRes, logRes] = await Promise.all([
-                    fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            structuredQuery: {
-                                from: [{ collectionId: 'wt_audit_logs' }],
-                                where: {
-                                    fieldFilter: {
-                                        field: { fieldPath: 'companyId' },
-                                        op: 'EQUAL',
-                                        value: { stringValue: activeCompanyId }
-                                    }
-                                },
-                                orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-                                limit: 50
-                            }
-                        })
-                    }).catch(() => null),
-                    fetchWithTimeout(`${projectBase}/documents/wt_audit_logs?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, 2500).catch(() => null)
-                ]);
-
-                let allDocs = [];
-                if (qRes && qRes.ok) {
-                    const qRows = await qRes.json();
-                    (Array.isArray(qRows) ? qRows : []).forEach(r => { if (r.document) allDocs.push(r.document); });
-                }
-                if (logRes && logRes.ok) {
-                    const lJson = await logRes.json();
-                    allDocs = allDocs.concat(lJson.documents || []);
-                }
-
-                const latestAct = getLatestPlanActivationForCompany(activeCompanyId, allDocs);
-
-                if (latestAct && latestAct.plan && latestAct.expiryDate) {
-                    let comp = db.companies.find(c => c.id === activeCompanyId);
-                    if (!comp) {
-                        comp = {
-                            id: activeCompanyId,
-                            name: activeCompanyId,
-                            plan: latestAct.plan,
-                            expiryDate: latestAct.expiryDate,
-                            status: 'Active',
-                            color: 'bg-indigo-600'
-                        };
-                        db.companies.push(comp);
-                    }
-                    const changed = comp.plan !== latestAct.plan || comp.expiryDate !== latestAct.expiryDate || comp.status !== 'Active';
-                    comp.plan = latestAct.plan;
-                    comp.expiryDate = latestAct.expiryDate;
-                    comp.status = 'Active';
-                    if (changed) {
-                        saveLocalCacheSnapshot();
-                        saveAdminPersistentSession(comp.id, comp);
-                        renderCompanyAdmin();
-                        renderCompanyCheckoutHistory();
-                    }
-                }
-            } catch (e) {}
         }
 
         function getCompanyPendingRequests(companyId) {
@@ -6165,7 +5689,7 @@
                     homeLogsEl.innerHTML = `<p class="text-xs text-slate-400">No recent activity recorded yet.</p>`;
                 } else {
                     homeLogsEl.innerHTML = recentLogs.map(log => {
-                        const cleanHomeText = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
+                        const cleanHomeText = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
                         return `
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                             <div class="font-semibold text-slate-800">${cleanHomeText}</div>
@@ -6560,7 +6084,7 @@
 
             const companyLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             const filteredLogs = companyLogs.filter(log => {
-                const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '').toLowerCase();
+                const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '').toLowerCase();
                 const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
                 const isWrk = txt.includes('added new worker') || txt.includes('deleted worker') || txt.includes('updated worker') || txt.includes('worker');
                 const isAtt = !isAdv && !isWrk;
@@ -6582,7 +6106,7 @@
                 auditList.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs">No logs found in this filter.</div>`;
             } else {
                 auditList.innerHTML = filteredLogs.map(log => {
-                    const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
+                    const txt = (log.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
                     const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
                     const isDel = txt.includes('deleted') || txt.includes('Deleted');
                     const isAdd = txt.includes('added new worker') || txt.includes('updated');
@@ -6634,7 +6158,7 @@
             const logs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             let csv = "Company,Timestamp,Activity Log\n";
             logs.forEach(l => {
-                const cleanCsvText = (l.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
+                const cleanCsvText = (l.text || '').replace(/\s*\[WTREQ:[^\]]+\]/g, '');
                 csv += `"${comp ? comp.name : activeCompanyId}","${l.time}","${cleanCsvText.replace(/"/g, '""')}"\n`;
             });
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
@@ -8783,14 +8307,10 @@
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
             // Deferred Non-Blocking Background Cloud Sync
-            setTimeout(async () => {
+            setTimeout(() => {
                 setupFirestoreRealtimeSync();
-                await forceSyncAllCloudData(false);
-                await loadMerchantUpiSettings();
-                if (isCompanyAdminLoggedIn || loggedInWorkerId) {
-                    await fetchCompanyPlanActivationCloud();
-                    renderCompanyAdmin();
-                }
+                forceSyncAllCloudData(false);
+                loadMerchantUpiSettings();
                 if (isSuperAdminUnlocked) {
                     fetchDemoLeadsNow(false);
                     fetchUpiPaymentsCloud(false);
@@ -8801,7 +8321,6 @@
             setInterval(() => {
                 if (isCompanyAdminLoggedIn || loggedInWorkerId) {
                     fetchCompanyRequestsCloud(false);
-                    fetchCompanyPlanActivationCloud();
                 }
             }, 8000);
         }
