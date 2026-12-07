@@ -356,35 +356,7 @@
                         </div>
                     </div>
 
-                    <!-- Merchant UPI Config Form -->
-                    <div class="relative rounded-2xl bg-white/[0.05] border border-white/10 p-3.5 sm:p-4 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-white flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[10px] font-black shrink-0">1</span>
-                                <span>Merchant UPI Details</span>
-                            </span>
-                            <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1.5 text-[10px] text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
-                            </span>
-                        </div>
-                        <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                            <div class="sm:col-span-5">
-                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant UPI ID</label>
-                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
-                            </div>
-                            <div class="sm:col-span-4">
-                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant Display Name</label>
-                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
-                            </div>
-                            <div class="sm:col-span-3">
-                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-md transition cursor-pointer whitespace-nowrap">
-                                    <i class="fa-solid fa-check mr-1"></i>Save UPI
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Incoming UTR Search & Queue -->
+                    <!-- Incoming UTR Search & Queue (Home Priority) -->
                     <div class="relative space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-extrabold text-white flex items-center gap-2">
@@ -573,6 +545,34 @@
             </div>
 
             <div id="sa-content-settings" class="sa-tab-content hidden fade-in space-y-4">
+                <!-- 1. Merchant UPI ID & Display Name Settings (Last Tab) -->
+                <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[10px] font-black shrink-0">1</span>
+                            <span>Merchant UPI Details</span>
+                        </span>
+                        <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1.5 text-[10px] text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
+                        </span>
+                    </div>
+                    <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                        <div class="sm:col-span-5">
+                            <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant UPI ID</label>
+                            <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant Display Name</label>
+                            <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-md transition cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-check mr-1"></i>Save UPI
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm space-y-4">
                     <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                         <span class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg border border-amber-200">
