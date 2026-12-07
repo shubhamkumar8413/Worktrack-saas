@@ -371,7 +371,7 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Starter%20Plan%20(%E2%82%B9499%2Fmo)." target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition" data-i18n="p1_btn">
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Starter%20Plan%20(%E2%82%B9499%2Fmo)." onclick="openLandingUpiCheckout(event, 'Starter', 499)" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition cursor-pointer" data-i18n="p1_btn">
                         Choose Starter (₹499/mo)
                     </a>
                 </div>
@@ -400,7 +400,7 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Growth%20Plan%20(%E2%82%B9999%2Fmo)." target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition" data-i18n="p2_btn">
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Growth%20Plan%20(%E2%82%B9999%2Fmo)." onclick="openLandingUpiCheckout(event, 'Growth', 999)" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p2_btn">
                         Choose Growth (₹999/mo)
                     </a>
                 </div>
@@ -429,7 +429,7 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Business%20Plan%20(%E2%82%B91%2C399%2Fmo%20-%201000%20Workers)." target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition" data-i18n="p3_btn">
+                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Business%20Plan%20(%E2%82%B91%2C399%2Fmo%20-%201000%20Workers)." onclick="openLandingUpiCheckout(event, 'Business', 1399)" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p3_btn">
                         Choose Business (₹1,399/mo • 1,000 Workers)
                     </a>
                 </div>
@@ -1139,40 +1139,6 @@
             await loadLandingUpiConfig();
             renderModal();
         }
-                }
-            } catch (e) {}
-        }
-
-        async function openLandingUpiCheckout(e, plan, price) {
-            if (e) e.preventDefault();
-            landingCheckoutPlan = plan;
-            landingCheckoutPrice = Number(price) || 999;
-            await loadLandingUpiConfig();
-
-            const upiUri = `upi://pay?pa=${encodeURIComponent(landingMerchantUpi)}&pn=${encodeURIComponent(landingMerchantName)}&am=${landingCheckoutPrice}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + plan + ' Plan')}`;
-            document.getElementById('l-upi-plan-subtitle').innerText = `${plan} Plan • ₹${landingCheckoutPrice.toLocaleString('en-IN')} / Month`;
-            document.getElementById('l-upi-merchant-name').innerText = landingMerchantName;
-            document.getElementById('l-upi-amount-label').innerText = `₹${landingCheckoutPrice.toLocaleString('en-IN')}`;
-            document.getElementById('l-upi-id-text').innerText = landingMerchantUpi;
-            document.getElementById('l-upi-deeplink').href = upiUri;
-            document.getElementById('l-upi-success').classList.add('hidden');
-
-            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
-            try {
-                if (typeof QRious !== 'undefined') {
-                    const c = document.createElement('canvas');
-                    new QRious({ element: c, value: upiUri, size: 260, level: 'M' });
-                    qrSrc = c.toDataURL('image/png');
-                }
-            } catch (err) {}
-            document.getElementById('l-upi-qr-img').src = qrSrc;
-
-            const m = document.getElementById('landing-upi-modal');
-            if (m) {
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            }
-        }
 
         function closeLandingUpiModal() {
             const m = document.getElementById('landing-upi-modal');
@@ -1219,6 +1185,26 @@
                 if (firestore) {
                     await firestore.collection('wt_upi_payments').doc(payId).set(payObj);
                 }
+            } catch (err) {}
+
+            try {
+                await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?documentId=${encodeURIComponent(payId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: payObj.id },
+                            companyId: { stringValue: payObj.companyId },
+                            companyName: { stringValue: payObj.companyName },
+                            plan: { stringValue: payObj.plan },
+                            amount: { integerValue: String(payObj.amount) },
+                            utr: { stringValue: payObj.utr },
+                            status: { stringValue: 'Pending' },
+                            date: { stringValue: payObj.date },
+                            createdAt: { integerValue: String(payObj.createdAt) }
+                        }
+                    })
+                });
             } catch (err) {}
 
             e.target.reset();
