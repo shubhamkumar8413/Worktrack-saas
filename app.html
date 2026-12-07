@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -332,61 +332,77 @@
                 </div>
 
                 <!-- DIRECT UPI GATEWAY SETTINGS & UTR APPROVALS (OWNER) -->
-                <div id="sa-upi-gateway-card" class="bg-slate-900 text-white rounded-3xl border-2 border-emerald-400/50 p-4 sm:p-5 shadow-xl space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                        <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-black uppercase">
-                                <i class="fa-solid fa-qrcode mr-1"></i> 0% FEE DIRECT UPI GATEWAY
+                <div id="sa-upi-gateway-card" class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border border-amber-400/35 p-4 sm:p-6 shadow-2xl space-y-4">
+                    <div class="pointer-events-none absolute -top-24 -right-20 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl"></div>
+
+                    <div class="relative flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-lg shadow-inner shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
                             </span>
-                            <h3 class="text-sm sm:text-base font-black text-white mt-1">Merchant UPI & UTR Payment Approvals</h3>
+                            <div>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/35 text-[9.5px] font-black uppercase tracking-wider">
+                                    <i class="fa-solid fa-sparkles text-[9px]"></i> 0% FEE DIRECT UPI GATEWAY
+                                </span>
+                                <h3 class="text-sm sm:text-lg font-black text-white tracking-tight mt-1">Merchant UPI & UTR Payment Approvals</h3>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <span id="sa-upi-pending-pill" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">0 Pending</span>
-                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-bold transition flex items-center gap-1 cursor-pointer">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span id="sa-upi-pending-pill" class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 text-slate-950 text-[11px] font-black shadow-sm">0 Pending</span>
+                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-extrabold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
                                 <i class="fa-solid fa-rotate"></i> Refresh
                             </button>
                         </div>
                     </div>
 
                     <!-- Merchant UPI Config Form -->
-                    <div class="rounded-2xl bg-white/5 border border-emerald-400/30 p-3.5 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-sliders mr-1"></i>1. Merchant UPI ID & Display Name</span>
-                            <span id="sa-upi-sync-badge" class="text-[10px] text-emerald-300 font-semibold">● Live Cloud Sync</span>
+                    <div class="relative rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-4 space-y-3 shadow-inner">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-emerald-300 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-[10px]">1</span>
+                                Merchant UPI ID & Display Name
+                            </span>
+                            <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1 text-[10px] text-emerald-300 font-bold bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync
+                            </span>
                         </div>
-                        <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                        <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                             <div class="sm:col-span-5">
-                                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Merchant UPI ID</label>
-                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                <label class="block text-[10px] font-extrabold text-indigo-200/85 uppercase tracking-wider mb-1">Merchant UPI ID</label>
+                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/40 transition">
                             </div>
                             <div class="sm:col-span-4">
-                                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Merchant Display Name</label>
-                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                <label class="block text-[10px] font-extrabold text-indigo-200/85 uppercase tracking-wider mb-1">Merchant Display Name</label>
+                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/40 transition">
                             </div>
                             <div class="sm:col-span-3">
-                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition cursor-pointer">
-                                    Save UPI
+                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                                    <i class="fa-solid fa-check mr-1"></i>Save UPI
                                 </button>
                             </div>
                         </form>
                     </div>
 
                     <!-- Incoming UTR Search & Queue -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-amber-300"><i class="fa-solid fa-indian-rupee-sign mr-1"></i>2. Incoming UTR Payment Approvals</span>
-                            <span class="text-[10px] text-slate-400">1-Click Approve = Plan Upgrade + 30 Days</span>
+                    <div class="relative space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="text-xs font-black text-amber-300 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center text-[10px]">2</span>
+                                Incoming UTR Payment Approvals
+                            </span>
+                            <span class="text-[10.5px] font-bold text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">1-Click Approve = Plan Upgrade + 30 Days</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <div class="relative flex-1 flex items-center bg-slate-950 border border-white/20 rounded-xl px-3 py-1.5 focus-within:ring-2 focus-within:ring-amber-400">
-                                <i class="fa-solid fa-magnifying-glass text-amber-400 text-xs mr-2"></i>
+                            <div class="relative flex-1 flex items-center bg-slate-950/90 border border-white/15 focus-within:border-amber-400 rounded-xl px-3.5 py-2 focus-within:ring-2 focus-within:ring-amber-400/40 transition">
+                                <i class="fa-solid fa-magnifying-glass text-amber-400 text-xs mr-2.5"></i>
                                 <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search or paste 12-digit UTR / Company..." class="w-full bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
-                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold whitespace-nowrap cursor-pointer">
+                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-300/25 to-yellow-400/25 hover:from-amber-300/35 hover:to-yellow-400/35 text-amber-200 border border-amber-400/40 text-[10px] font-black whitespace-nowrap cursor-pointer transition">
                                     <i class="fa-regular fa-paste mr-1"></i>Paste UTR
                                 </button>
                             </div>
-                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950/90 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400/40 transition">
                                 <option value="ALL">All Payments</option>
                                 <option value="Pending">⏳ Pending Only</option>
                                 <option value="Approved">✅ Approved</option>
@@ -1029,6 +1045,30 @@
                         <button type="button" onclick="openCompanyBackupModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-clock-rotate-left"></i> Backups / Restore
                         </button>
+                    </div>
+                </div>
+
+                <!-- COMPANY SUBSCRIPTION & RENEWAL HISTORY CARD -->
+                <div class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-receipt"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 truncate">Subscription & Renewal History</h3>
+                                <p class="text-[10.5px] text-slate-500 truncate">Track when you renewed, amount paid, UTR & approval status</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span id="ca-renewal-history-count" class="text-[10px] font-black bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-full">0</span>
+                            <button type="button" onclick="handleRenewClick()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[10.5px] font-extrabold transition flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-plus"></i> Renew
+                            </button>
+                        </div>
+                    </div>
+                    <div id="ca-home-renewal-history" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                        <p class="text-xs text-slate-400 text-center py-3">No renewal or payment history yet.</p>
                     </div>
                 </div>
 
@@ -3488,7 +3528,7 @@
                 adv_btn_deduct: "હપ્તો કાપો (Deduct)",
                 adv_select_worker: "વર્કર પસંદ કરો",
                 adv_curr_rem: "વર્તમાન બાકી એડવાન્સ:",
-                adv_amt_give_lbl: "નવો એડવાન્સ રકમ (₹ માં)",
+                adv_amt_give_lbl: "નવો એડવાंस રકમ (₹ માં)",
                 adv_amt_ded_lbl: "હપ્તા કપાત રકમ (₹ માં)",
                 adv_date_lbl: "તારીખ",
                 adv_note_lbl: "વિગત / હપ્તા નોંધ (વૈકલ્પિક)",
@@ -4984,7 +5024,6 @@
                 }
             } catch (e) {}
 
-            // Also scan liveDemoLeads & db.auditLogs already synced via real-time onSnapshot
             try {
                 liveDemoLeads.forEach(item => {
                     const txt = `${item.name || ''} ${item.company || ''} ${item.city || ''}`;
@@ -5123,12 +5162,9 @@
                     body: JSON.stringify({
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
-                            upiId: { stringValue: upiId },
-                            merchantName: { stringValue: merchantName },
                             time: { stringValue: timeStr },
                             text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
-                            createdAt: { integerValue: String(now) },
-                            updatedAt: { integerValue: String(now) }
+                            createdAt: { integerValue: String(now) }
                         }
                     })
                 }).catch(() => null)
@@ -5169,11 +5205,9 @@
                 }
             };
 
-            // 1. Extract from already synced in-memory logs & demo leads
             db.auditLogs.forEach(l => extractFromTagText(l.text));
             liveDemoLeads.forEach(l => extractFromTagText(`${l.name || ''} ${l.company || ''} ${l.city || ''}`));
 
-            // 2. Fetch directly from wt_upi_payments, wt_audit_logs, and wt_demo_leads
             try {
                 const [pRes, aRes, dRes] = await Promise.all([
                     fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
@@ -5274,32 +5308,34 @@
             listEl.innerHTML = filtered.map(p => {
                 const st = p.status || 'Pending';
                 const badge = st === 'Approved'
-                    ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✅ Approved (+30d)</span>`
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
-                        ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                        : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
-                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400' : '';
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 border border-rose-500/30"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400 shadow-emerald-500/20' : '';
 
                 return `
-                    <div class="rounded-2xl bg-white text-slate-900 p-3.5 space-y-2.5 shadow-md ${exactHighlight}">
+                    <div class="rounded-2xl bg-gradient-to-br from-white via-white to-slate-50/90 text-slate-900 p-4 space-y-2.5 shadow-lg border border-slate-200/90 hover:border-indigo-300 transition ${exactHighlight}">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-xs font-black text-slate-900 truncate">${p.companyName || p.companyId}</div>
-                                <div class="text-[11px] font-extrabold text-indigo-700 mt-0.5">${p.plan} Plan • ₹${Number(p.amount || 0).toLocaleString('en-IN')}</div>
+                                <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${p.companyName || p.companyId}</div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-lg mt-1">
+                                    <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i> ${p.plan} Plan • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                </div>
                             </div>
                             <div class="shrink-0">${badge}</div>
                         </div>
-                        <div class="bg-slate-100 rounded-xl px-3 py-1.5 flex items-center justify-between text-xs font-mono">
-                            <span class="text-slate-600">UTR: <strong class="text-slate-900 select-all">${p.utr}</strong></span>
-                            <span class="text-[10px] text-slate-400">${p.date || ''}</span>
+                        <div class="bg-slate-900 text-white rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-mono border border-slate-800">
+                            <span class="text-slate-300 truncate">UTR: <strong class="text-emerald-300 font-black tracking-wider select-all">${p.utr}</strong></span>
+                            <span class="text-[10px] text-slate-400 shrink-0">${p.date || ''}</span>
                         </div>
                         ${st === 'Pending' ? `
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
-                                    ✅ Approve & +30 Days
+                            <div class="grid grid-cols-2 gap-2 pt-0.5">
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                                    <i class="fa-solid fa-check-double mr-1"></i>Approve & +30 Days
                                 </button>
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
-                                    ❌ Reject
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition cursor-pointer">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Reject
                                 </button>
                             </div>
                         ` : ''}
@@ -5489,25 +5525,64 @@
 
         function renderCaMyUpiHistory() {
             const listEl = document.getElementById('ca-upi-my-history');
-            if (!listEl) return;
             const mine = universalUpiPayments.filter(p => p.companyId === activeCompanyId);
+            if (listEl) {
+                if (mine.length === 0) {
+                    listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No UTR submitted yet.</p>`;
+                } else {
+                    listEl.innerHTML = mine.slice(0, 6).map(p => {
+                        const badge = p.status === 'Approved'
+                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved (+30d)</span>`
+                            : (p.status === 'Rejected'
+                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                        return `
+                            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
+                                <div>
+                                    <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
+                                    <span class="font-mono text-[10px] text-slate-500 block">UTR: ${p.utr} • ${p.date}</span>
+                                </div>
+                                <div>${badge}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+            renderCaHomeRenewalHistory();
+        }
+
+        function renderCaHomeRenewalHistory() {
+            const listEl = document.getElementById('ca-home-renewal-history');
+            const countEl = document.getElementById('ca-renewal-history-count');
+            if (!listEl) return;
+
+            const mine = universalUpiPayments.filter(p => p.companyId === activeCompanyId);
+            if (countEl) countEl.innerText = `${mine.length} ${mine.length === 1 ? 'Record' : 'Records'}`;
+
             if (mine.length === 0) {
-                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No UTR submitted yet.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No renewal or payment history yet. Click "Renew" to submit UTR.</p>`;
                 return;
             }
-            listEl.innerHTML = mine.slice(0, 6).map(p => {
-                const badge = p.status === 'Approved'
-                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved (+30d)</span>`
-                    : (p.status === 'Rejected'
-                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+
+            listEl.innerHTML = mine.map(p => {
+                const st = p.status || 'Pending';
+                const statusBadge = st === 'Approved'
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
+                    : (st === 'Rejected'
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-clock"></i> Pending</span>`);
                 return `
-                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
-                        <div>
-                            <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
-                            <span class="font-mono text-[10px] text-slate-500 block">UTR: ${p.utr} • ${p.date}</span>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-black text-slate-900">${p.plan} Plan</span>
+                                <span class="text-xs font-extrabold text-indigo-700">• ₹${Number(p.amount || 0).toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="text-[10.5px] font-mono text-slate-500 mt-0.5 truncate">
+                                <i class="fa-regular fa-calendar mr-1"></i>${p.date || ''} • UTR: <strong class="text-slate-700">${p.utr}</strong>
+                            </div>
                         </div>
-                        <div>${badge}</div>
+                        <div class="shrink-0">${statusBadge}</div>
                     </div>
                 `;
             }).join('');
@@ -5572,7 +5647,7 @@
                         date: dateStr,
                         createdAt: now,
                         updatedAt: now
-                    }).catch(() => {}),
+                    }, { merge: true }).catch(() => {}),
                     fs.collection('wt_audit_logs').add({
                         companyId: 'SYSTEM_UPI',
                         time: timeStr,
@@ -6034,6 +6109,8 @@
                     }).join('');
                 }
             }
+
+            renderCaHomeRenewalHistory();
 
             const isBackupAllowed = Boolean(planInfo && planInfo.allFeatures);
             const backupPill = document.getElementById('ca-backup-status-pill');
@@ -8638,7 +8715,6 @@
 
             window.median_library_ready();
 
-            // 0ms Instant UI Render from Local Cache
             hydrateFromLocalCache();
             updateCompanySelector();
             handleInitialUrlRoute();
@@ -8646,7 +8722,6 @@
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
-            // Deferred Non-Blocking Background Cloud Sync
             setTimeout(() => {
                 setupFirestoreRealtimeSync();
                 forceSyncAllCloudData(false);
@@ -8675,4 +8750,3 @@
     </script>
 </body>
 </html>
-```
