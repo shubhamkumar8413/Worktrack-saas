@@ -5358,7 +5358,7 @@
                                     value: { stringValue: 'SYSTEM_UPI' }
                                 }
                             },
-                            limit: 30
+                            limit: 100
                         }
                     })
                 });
@@ -5369,7 +5369,7 @@
                         if (!doc) return;
                         const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
                         const parsed = parseUpiFromFields(doc.fields, ts || 1);
-                        if (parsed && parsed.updatedAt >= latestTs) {
+                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
                             latestTs = parsed.updatedAt;
                             foundCloudConfig = parsed;
                         }
@@ -5377,13 +5377,42 @@
                 }
             } catch (e) {}
 
-            // 2. Direct fixed document fallback
+            // 2. Scan recent audit logs (same fallback that succeeded in home.html)
+            try {
+                const logRes = await fetch(`${baseDocsUrl}/wt_audit_logs?pageSize=300&t=${Date.now()}`, { cache: 'no-store' });
+                if (logRes.ok) {
+                    const lJson = await logRes.json();
+                    (lJson.documents || []).forEach(doc => {
+                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
+                        const parsed = parseUpiFromFields(doc.fields, ts || 1);
+                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
+                            latestTs = parsed.updatedAt;
+                            foundCloudConfig = parsed;
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            // 3. Direct fixed document fallback
             try {
                 const fixedRes = await fetch(`${baseDocsUrl}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' });
                 if (fixedRes.ok) {
                     const doc = await fixedRes.json();
                     const parsed = parseUpiFromFields(doc.fields, 2);
-                    if (parsed && parsed.updatedAt >= latestTs) {
+                    if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
+                        latestTs = parsed.updatedAt;
+                        foundCloudConfig = parsed;
+                    }
+                }
+            } catch (e) {}
+
+            // 4. Direct wt_settings/upi_gateway fallback
+            try {
+                const res = await fetch(`${baseDocsUrl}/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const doc = await res.json();
+                    const parsed = parseUpiFromFields(doc.fields, 1);
+                    if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
                         latestTs = parsed.updatedAt;
                         foundCloudConfig = parsed;
                     }
