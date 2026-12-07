@@ -1145,32 +1145,45 @@
         async function loadLandingUpiConfig() {
             let latestTs = Number(localStorage.getItem('wt_merchant_upi_ts') || 0);
             let foundCfg = null;
-            const baseDocsUrl = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
+            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
+            const baseDocsUrl = `${projectBase}/documents`;
 
-            const extractCfg = (f, fallbackTs = 1) => {
-                if (!f) return null;
-                if (f.upiId?.stringValue) {
-                    return {
-                        upiId: f.upiId.stringValue,
-                        merchantName: f.merchantName?.stringValue || 'WorkTrack SaaS',
-                        updatedAt: Number(f.updatedAt?.integerValue || f.updatedAt?.doubleValue || fallbackTs)
-                    };
-                }
-                const txt = f.text?.stringValue || '';
-                const match = txt.match(/\[WTUPI:([^\]]+)\]/);
+            const parseUpiFromText = (txt, fallbackTs = 1) => {
+                if (!txt) return null;
+                const match = String(txt).match(/\[WTUPI:([^\]]+)\]/);
                 if (match && match[1]) {
                     try {
                         const parsed = JSON.parse(decodeURIComponent(match[1]));
                         if (parsed && parsed.upiId) {
                             return {
-                                upiId: parsed.upiId,
-                                merchantName: parsed.merchantName || 'WorkTrack SaaS',
+                                upiId: String(parsed.upiId).trim(),
+                                merchantName: String(parsed.merchantName || 'WorkTrack SaaS').trim(),
                                 updatedAt: Number(parsed.updatedAt || fallbackTs)
                             };
                         }
                     } catch (err) {}
                 }
+                const plainMatch = String(txt).match(/Owner updated Merchant UPI:\s*([^\s(]+)(?:\s*\(([^)]+)\))?/i);
+                if (plainMatch && plainMatch[1] && plainMatch[1].includes('@')) {
+                    return {
+                        upiId: plainMatch[1].trim(),
+                        merchantName: (plainMatch[2] || 'WorkTrack SaaS').trim(),
+                        updatedAt: Number(fallbackTs)
+                    };
+                }
                 return null;
+            };
+
+            const extractCfg = (f, fallbackTs = 1) => {
+                if (!f) return null;
+                if (f.upiId?.stringValue && f.upiId.stringValue.includes('@')) {
+                    return {
+                        upiId: f.upiId.stringValue.trim(),
+                        merchantName: (f.merchantName?.stringValue || 'WorkTrack SaaS').trim(),
+                        updatedAt: Number(f.updatedAt?.integerValue || f.updatedAt?.doubleValue || fallbackTs)
+                    };
+                }
+                return parseUpiFromText(f.text?.stringValue || '', fallbackTs);
             };
 
             try {
@@ -1198,11 +1211,46 @@
             } catch (e) {}
 
             try {
+                const qRes = await fetch(`${projectBase}/documents:runQuery`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'wt_audit_logs' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: 'companyId' },
+                                    op: 'EQUAL',
+                                    value: { stringValue: 'SYSTEM_UPI' }
+                                }
+                            },
+                            limit: 20
+                        }
+                    })
+                });
+                if (qRes.ok) {
+                    const qRows = await qRes.json();
+                    (Array.isArray(qRows) ? qRows : []).forEach(row => {
+                        const doc = row.document;
+                        if (!doc) return;
+                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
+                        const parsed = extractCfg(doc.fields, ts || 1);
+                        if (parsed && parsed.updatedAt >= latestTs) {
+                            latestTs = parsed.updatedAt;
+                            foundCfg = parsed;
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            try {
                 const logRes = await fetch(`${baseDocsUrl}/wt_audit_logs?pageSize=300&t=${Date.now()}`, { cache: 'no-store' });
                 if (logRes.ok) {
                     const lJson = await logRes.json();
                     (lJson.documents || []).forEach(doc => {
-                        const parsed = extractCfg(doc.fields, Number(doc.fields?.createdAt?.integerValue || 0));
+                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
+                        const parsed = extractCfg(doc.fields, ts || 1);
                         if (parsed && parsed.updatedAt >= latestTs) {
                             latestTs = parsed.updatedAt;
                             foundCfg = parsed;
