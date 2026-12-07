@@ -4923,6 +4923,194 @@
         let activeCheckoutAmount = 999;
         let liveUpiPayments = [];
 
+        function openUpiCheckoutModal(plan = 'Growth', amount = 999) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const compLabel = document.getElementById('upi-checkout-comp-label');
+            if (compLabel) {
+                compLabel.innerText = comp ? `${comp.name} (${comp.id})` : 'Company Subscription Renewal';
+            }
+            const utrInp = document.getElementById('co-utr-input');
+            if (utrInp) utrInp.value = '';
+
+            selectCheckoutPlan(plan, amount);
+            renderCompanyCheckoutHistory();
+            openModal('modal-upi-checkout');
+
+            loadMerchantUpiSettings();
+            fetchUpiPaymentsCloud(false);
+        }
+
+        function selectCheckoutPlan(plan, amount) {
+            activeCheckoutPlan = plan;
+            activeCheckoutAmount = Number(amount) || 999;
+
+            ['Starter', 'Growth', 'Business'].forEach(pKey => {
+                const btn = document.getElementById(`co-plan-btn-${pKey}`);
+                if (!btn) return;
+                if (pKey === plan) {
+                    btn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer shadow-xs';
+                } else {
+                    btn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
+                }
+            });
+
+            const mNameEl = document.getElementById('co-merchant-name');
+            const amtEl = document.getElementById('co-amount-display');
+            const upiIdEl = document.getElementById('co-upi-id-display');
+            const deepLinkEl = document.getElementById('co-upi-deeplink');
+            const qrImgEl = document.getElementById('co-upi-qr-img');
+
+            const upiId = merchantUpiConfig.upiId || 'worktracksaas@upi';
+            const mName = merchantUpiConfig.merchantName || 'WorkTrack SaaS';
+            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${activeCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + plan + ' Plan')}`;
+
+            if (mNameEl) mNameEl.innerText = mName;
+            if (amtEl) amtEl.innerText = `₹${activeCheckoutAmount.toLocaleString('en-IN')}`;
+            if (upiIdEl) upiIdEl.innerText = upiId;
+            if (deepLinkEl) deepLinkEl.href = upiUri;
+
+            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiUri)}`;
+            try {
+                if (typeof QRious !== 'undefined') {
+                    const qCanvas = document.createElement('canvas');
+                    new QRious({
+                        element: qCanvas,
+                        value: upiUri,
+                        size: 280,
+                        level: 'M'
+                    });
+                    qrSrc = qCanvas.toDataURL('image/png');
+                }
+            } catch (e) {}
+            if (qrImgEl) qrImgEl.src = qrSrc;
+        }
+
+        function copyCheckoutUpiId() {
+            copyRawText(merchantUpiConfig.upiId || 'worktracksaas@upi', 'Merchant UPI ID');
+        }
+
+        async function submitCompanyUpiPaymentProof(e) {
+            e.preventDefault();
+            if (isRateLimited(1200)) return;
+            const utr = (document.getElementById('co-utr-input')?.value || '').replace(/\D/g, '').slice(0, 12);
+            if (utr.length !== 12) {
+                showToast('Please enter a valid 12-digit UTR number!', true);
+                return;
+            }
+
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const now = Date.now();
+            const payId = `UPI-${now}`;
+            const payObj = {
+                id: payId,
+                companyId: activeCompanyId || 'UNKNOWN',
+                companyName: comp ? comp.name : (activeCompanyId || 'Client Company'),
+                plan: activeCheckoutPlan,
+                amount: activeCheckoutAmount,
+                utr,
+                status: 'Pending',
+                date: getToday(),
+                createdAt: now
+            };
+
+            const localList = getLocalUpiPayments();
+            localList.unshift(payObj);
+            saveLocalUpiPayments(localList);
+            liveUpiPayments.unshift(payObj);
+
+            const btn = document.getElementById('co-utr-submit-btn');
+            if (btn) btn.disabled = true;
+
+            try {
+                await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?documentId=${encodeURIComponent(payId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: payObj.id },
+                            companyId: { stringValue: payObj.companyId },
+                            companyName: { stringValue: payObj.companyName },
+                            plan: { stringValue: payObj.plan },
+                            amount: { integerValue: String(payObj.amount) },
+                            utr: { stringValue: payObj.utr },
+                            status: { stringValue: 'Pending' },
+                            date: { stringValue: payObj.date },
+                            createdAt: { integerValue: String(payObj.createdAt) }
+                        }
+                    })
+                });
+            } catch (err) {}
+
+            if (firestore) {
+                await firestore.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {});
+            }
+
+            if (btn) btn.disabled = false;
+            document.getElementById('co-utr-input').value = '';
+            addAuditLog(`Admin submitted ₹${payObj.amount} (${payObj.plan}) UPI payment UTR: ${utr}`);
+            renderCompanyCheckoutHistory();
+            renderOwnerUpiPaymentsList();
+            showToast('UTR submitted! Your plan will be activated within 10 minutes after verification.');
+        }
+
+        function renderCompanyCheckoutHistory() {
+            const box = document.getElementById('co-payment-history-box');
+            const listEl = document.getElementById('co-payment-history-list');
+            if (!box || !listEl) return;
+
+            const mine = getMergedUpiPayments().filter(p => p.companyId === activeCompanyId);
+            if (mine.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            listEl.innerHTML = mine.slice(0, 5).map(p => {
+                const stBadge = p.status === 'Approved'
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved</span>`
+                    : (p.status === 'Rejected'
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                        <div>
+                            <div class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</div>
+                            <div class="font-mono text-[10px] text-slate-500">UTR: ${p.utr} • ${p.date}</div>
+                        </div>
+                        <div>${stBadge}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function fetchUpiPaymentsCloud(showMsg = false) {
+            try {
+                const res = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?pageSize=100&t=${Date.now()}`, 2500);
+                if (res.ok) {
+                    const data = await res.json();
+                    const docs = data.documents || [];
+                    liveUpiPayments = docs.map(d => {
+                        const f = d.fields || {};
+                        return {
+                            id: f.id?.stringValue || d.name.split('/').pop(),
+                            companyId: f.companyId?.stringValue || '',
+                            companyName: f.companyName?.stringValue || '',
+                            plan: f.plan?.stringValue || 'Growth',
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
+                            utr: f.utr?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            date: f.date?.stringValue || today,
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    });
+                    renderOwnerUpiPaymentsList();
+                    renderCompanyCheckoutHistory();
+                    if (showMsg) showToast(`Synced ${liveUpiPayments.length} UPI payments from Cloud!`);
+                }
+            } catch (e) {
+                if (showMsg) showToast('Network slow, showing cached payments.', true);
+            }
+        }
+
         function getLocalUpiPayments() {
             try {
                 return JSON.parse(localStorage.getItem('wt_upi_payments_local') || '[]');
