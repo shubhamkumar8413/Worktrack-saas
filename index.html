@@ -1089,14 +1089,56 @@
 
         async function loadLandingUpiConfig() {
             try {
-                const res = await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway');
+                const res = await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
                     const doc = await res.json();
                     const f = doc.fields || {};
                     if (f.upiId?.stringValue) {
                         landingMerchantUpi = f.upiId.stringValue;
                         landingMerchantName = f.merchantName?.stringValue || 'WorkTrack SaaS';
+                        try {
+                            localStorage.setItem('wt_merchant_upi_id', landingMerchantUpi);
+                            localStorage.setItem('wt_merchant_upi_name', landingMerchantName);
+                        } catch (e) {}
                     }
+                }
+            } catch (e) {}
+        }
+
+        async function openLandingUpiCheckout(e, plan, price) {
+            if (e) e.preventDefault();
+            landingCheckoutPlan = plan;
+            landingCheckoutPrice = Number(price) || 999;
+
+            const renderModal = () => {
+                const upiUri = `upi://pay?pa=${encodeURIComponent(landingMerchantUpi)}&pn=${encodeURIComponent(landingMerchantName)}&am=${landingCheckoutPrice}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + plan + ' Plan')}`;
+                document.getElementById('l-upi-plan-subtitle').innerText = `${plan} Plan • ₹${landingCheckoutPrice.toLocaleString('en-IN')} / Month`;
+                document.getElementById('l-upi-merchant-name').innerText = landingMerchantName;
+                document.getElementById('l-upi-amount-label').innerText = `₹${landingCheckoutPrice.toLocaleString('en-IN')}`;
+                document.getElementById('l-upi-id-text').innerText = landingMerchantUpi;
+                document.getElementById('l-upi-deeplink').href = upiUri;
+                document.getElementById('l-upi-success').classList.add('hidden');
+
+                let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
+                try {
+                    if (typeof QRious !== 'undefined') {
+                        const c = document.createElement('canvas');
+                        new QRious({ element: c, value: upiUri, size: 260, level: 'M' });
+                        qrSrc = c.toDataURL('image/png');
+                    }
+                } catch (err) {}
+                document.getElementById('l-upi-qr-img').src = qrSrc;
+            };
+
+            renderModal();
+            const m = document.getElementById('landing-upi-modal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+            await loadLandingUpiConfig();
+            renderModal();
+        }
                 }
             } catch (e) {}
         }
