@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis">
     <style>
         html, body {
             background-color: #0f172a;
@@ -2550,9 +2550,6 @@
             return false;
         }
 
-        // ==========================================
-        // TRIPLE-REDUNDANT 5-DAY WORKER & ADMIN SESSIONS
-        // ==========================================
         const WORKER_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;
         const ADMIN_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;
 
@@ -2882,6 +2879,19 @@
             auditLogs: []
         };
 
+        async function fetchWithTimeout(url, timeoutMs = 2500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                clearTimeout(timer);
+                return res;
+            } catch (e) {
+                clearTimeout(timer);
+                throw e;
+            }
+        }
+
         function saveLocalCacheSnapshot() {
             try {
                 if (db.companies.length > 0) {
@@ -2961,6 +2971,39 @@
             }
             db.auditLogs.forEach(log => considerText(log.text || ''));
             return latest;
+        }
+
+        async function fetchSingleWorkerFast(workerIdUpper) {
+            const baseRest = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
+            try {
+                const res = await fetchWithTimeout(`${baseRest}/wt_workers/${encodeURIComponent(workerIdUpper)}?t=${Date.now()}`, 2200);
+                if (res.ok) {
+                    const doc = await res.json();
+                    const f = doc.fields || {};
+                    const docId = f.id?.stringValue || doc.name.split('/').pop();
+                    if (docId) {
+                        const w = {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            name: f.name?.stringValue || '',
+                            dept: f.dept?.stringValue || '',
+                            role: f.role?.stringValue || '',
+                            phone: f.phone?.stringValue || '',
+                            wageType: f.wageType?.stringValue || 'daily',
+                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
+                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
+                            password: f.password?.stringValue || '1234',
+                            photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
+                        };
+                        const idx = db.workers.findIndex(x => String(x.id).toUpperCase() === docId.toUpperCase());
+                        if (idx !== -1) db.workers[idx] = w;
+                        else db.workers.push(w);
+                        saveLocalCacheSnapshot();
+                        return w;
+                    }
+                }
+            } catch (e) {}
+            return null;
         }
 
         async function forceSyncAllCloudData(showMsg = false) {
@@ -4780,7 +4823,12 @@
             resetIdleSecurityTimer();
             switchCaTab('home');
             renderCompanyAdmin();
-            fetchCompanyRequestsCloud(false);
+            await Promise.all([
+                loadMerchantUpiSettings(),
+                fetchCompanyPlanActivationCloud(),
+                fetchCompanyRequestsCloud(false)
+            ]);
+            renderCompanyAdmin();
             showToast(`Welcome to ${comp.name} Admin Panel!`);
         }
 
@@ -4943,7 +4991,7 @@
         let activeCheckoutAmount = 999;
         let liveUpiPayments = [];
 
-        function openUpiCheckoutModal(plan = 'Growth', amount = 999) {
+        async function openUpiCheckoutModal(plan = 'Growth', amount = 999) {
             const modalEl = document.getElementById('modal-upi-checkout');
             if (modalEl) {
                 modalEl.classList.remove('hidden');
@@ -4965,7 +5013,8 @@
                 renderCompanyCheckoutHistory();
             } catch (err) {}
 
-            loadMerchantUpiSettings();
+            await loadMerchantUpiSettings();
+            selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
             fetchUpiPaymentsCloud(false);
         }
 
@@ -5369,7 +5418,6 @@
                 }
             });
 
-            // 1. Upsert fixed document WT_MERCHANT_UPI_CONFIG in wt_audit_logs (POST first, PATCH if already exists)
             try {
                 const postFixed = await fetch(`${baseDocsUrl}/wt_audit_logs?documentId=WT_MERCHANT_UPI_CONFIG`, {
                     method: 'POST',
@@ -5388,7 +5436,6 @@
                 }
             } catch (err) {}
 
-            // 2. Append audit log entry as extra history
             try {
                 const postLogRes = await fetch(`${baseDocsUrl}/wt_audit_logs`, {
                     method: 'POST',
@@ -5405,7 +5452,6 @@
                 if (postLogRes.ok) cloudSaved = true;
             } catch (err) {}
 
-            // 3. Also update wt_settings/upi_gateway & SDK
             try {
                 const patchRes = await fetch(`${baseDocsUrl}/wt_settings/upi_gateway`, {
                     method: 'PATCH',
@@ -6017,7 +6063,7 @@
                     homeLogsEl.innerHTML = `<p class="text-xs text-slate-400">No recent activity recorded yet.</p>`;
                 } else {
                     homeLogsEl.innerHTML = recentLogs.map(log => {
-                        const cleanHomeText = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY):[^\]]+\]/g, '');
+                        const cleanHomeText = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
                         return `
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                             <div class="font-semibold text-slate-800">${cleanHomeText}</div>
@@ -6412,7 +6458,7 @@
 
             const companyLogs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             const filteredLogs = companyLogs.filter(log => {
-                const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY):[^\]]+\]/g, '').toLowerCase();
+                const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '').toLowerCase();
                 const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
                 const isWrk = txt.includes('added new worker') || txt.includes('deleted worker') || txt.includes('updated worker') || txt.includes('worker');
                 const isAtt = !isAdv && !isWrk;
@@ -6434,7 +6480,7 @@
                 auditList.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center text-slate-400 text-xs">No logs found in this filter.</div>`;
             } else {
                 auditList.innerHTML = filteredLogs.map(log => {
-                    const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY):[^\]]+\]/g, '');
+                    const txt = (log.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
                     const isAdv = txt.includes('₹') || txt.includes('advance') || txt.includes('emi') || txt.includes('kharchi') || txt.includes('installment');
                     const isDel = txt.includes('deleted') || txt.includes('Deleted');
                     const isAdd = txt.includes('added new worker') || txt.includes('updated');
@@ -6486,7 +6532,7 @@
             const logs = db.auditLogs.filter(l => l.companyId === activeCompanyId);
             let csv = "Company,Timestamp,Activity Log\n";
             logs.forEach(l => {
-                const cleanCsvText = (l.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY):[^\]]+\]/g, '');
+                const cleanCsvText = (l.text || '').replace(/\s*\[WT(?:REQ|UPI|UPIPAY|PLANACT):[^\]]+\]/g, '');
                 csv += `"${comp ? comp.name : activeCompanyId}","${l.time}","${cleanCsvText.replace(/"/g, '""')}"\n`;
             });
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
@@ -8635,10 +8681,14 @@
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
             // Deferred Non-Blocking Background Cloud Sync
-            setTimeout(() => {
+            setTimeout(async () => {
                 setupFirestoreRealtimeSync();
-                forceSyncAllCloudData(false);
-                loadMerchantUpiSettings();
+                await forceSyncAllCloudData(false);
+                await loadMerchantUpiSettings();
+                if (isCompanyAdminLoggedIn || loggedInWorkerId) {
+                    await fetchCompanyPlanActivationCloud();
+                    renderCompanyAdmin();
+                }
                 if (isSuperAdminUnlocked) {
                     fetchDemoLeadsNow(false);
                     fetchUpiPaymentsCloud(false);
