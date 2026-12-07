@@ -74,6 +74,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
@@ -539,6 +540,75 @@
         <div>24x7 Support & Demo Helpline: <a href="tel:+916200889059" class="text-emerald-400 font-bold">+91 6200889059</a></div>
         <div class="text-[11px] text-slate-500">© 2026 WorkTrack SaaS • Enterprise Cloud Backup & Anti-Bot Protected</div>
     </footer>
+
+    <!-- Official Direct UPI Subscription Checkout Modal -->
+    <div id="landing-upi-modal" data-nosnippet class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </span>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h3 class="text-sm font-black text-white">WorkTrack Official Checkout</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[9px] font-black">VERIFIED</span>
+                        </div>
+                        <p id="l-upi-plan-subtitle" class="text-[11px] text-indigo-200/85">Growth Plan • ₹999 / Month</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLandingUpiModal()" class="text-slate-300 hover:text-white p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-center space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-slate-500">Payee: <strong id="l-upi-merchant-name" class="text-slate-800">WorkTrack SaaS</strong></span>
+                        <span class="font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">0% Gateway Fee</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-2xl border border-slate-200 inline-block shadow-2xs">
+                        <img id="l-upi-qr-img" src="" alt="Official UPI QR" class="w-36 h-36 mx-auto">
+                    </div>
+                    <div class="text-xs font-bold text-slate-700">
+                        Payable Amount: <span id="l-upi-amount-label" class="text-lg font-black text-indigo-700">₹999</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="l-upi-id-text" class="text-[11px] font-mono font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-slate-800 select-all">worktracksaas@upi</span>
+                        <button type="button" onclick="copyLandingUpiId()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Copy UPI</button>
+                    </div>
+                    <a id="l-upi-deeplink" href="#" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App (PhonePe / GPay / Paytm)
+                    </a>
+                </div>
+
+                <form onsubmit="submitLandingUpiPayment(event)" class="space-y-2.5">
+                    <div>
+                        <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Company Name</label>
+                        <input type="text" id="l-upi-comp" required placeholder="e.g. Apex Engineering Works" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">Mobile (10 Digits)</label>
+                            <input type="tel" id="l-upi-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase mb-1">12-Digit UTR No.</label>
+                            <input type="text" id="l-upi-utr" required maxlength="12" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" placeholder="434298120456" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-black text-slate-900">
+                        </div>
+                    </div>
+                    <button type="submit" id="l-upi-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 rounded-2xl text-xs shadow-md transition cursor-pointer">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Submit UTR & Activate Subscription
+                    </button>
+                </form>
+
+                <div id="l-upi-success" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold text-center">
+                    ✅ Payment proof submitted! Our team will verify your UTR and activate your account within 10 minutes.
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Portal Quick Launch Modal (Fallback when previewed standalone without app.html) -->
     <div id="portal-fallback-modal" data-nosnippet class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
@@ -1010,6 +1080,118 @@
             const successBox = document.getElementById('lead-success-msg');
             if (successBox) successBox.classList.remove('hidden');
         }
+
+        // Direct UPI Checkout for Landing Page Pricing Cards
+        let landingCheckoutPlan = 'Growth';
+        let landingCheckoutPrice = 999;
+        let landingMerchantUpi = localStorage.getItem('wt_merchant_upi_id') || 'worktracksaas@upi';
+        let landingMerchantName = localStorage.getItem('wt_merchant_upi_name') || 'WorkTrack SaaS';
+
+        async function loadLandingUpiConfig() {
+            try {
+                const res = await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway');
+                if (res.ok) {
+                    const doc = await res.json();
+                    const f = doc.fields || {};
+                    if (f.upiId?.stringValue) {
+                        landingMerchantUpi = f.upiId.stringValue;
+                        landingMerchantName = f.merchantName?.stringValue || 'WorkTrack SaaS';
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function openLandingUpiCheckout(e, plan, price) {
+            if (e) e.preventDefault();
+            landingCheckoutPlan = plan;
+            landingCheckoutPrice = Number(price) || 999;
+            await loadLandingUpiConfig();
+
+            const upiUri = `upi://pay?pa=${encodeURIComponent(landingMerchantUpi)}&pn=${encodeURIComponent(landingMerchantName)}&am=${landingCheckoutPrice}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + plan + ' Plan')}`;
+            document.getElementById('l-upi-plan-subtitle').innerText = `${plan} Plan • ₹${landingCheckoutPrice.toLocaleString('en-IN')} / Month`;
+            document.getElementById('l-upi-merchant-name').innerText = landingMerchantName;
+            document.getElementById('l-upi-amount-label').innerText = `₹${landingCheckoutPrice.toLocaleString('en-IN')}`;
+            document.getElementById('l-upi-id-text').innerText = landingMerchantUpi;
+            document.getElementById('l-upi-deeplink').href = upiUri;
+            document.getElementById('l-upi-success').classList.add('hidden');
+
+            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
+            try {
+                if (typeof QRious !== 'undefined') {
+                    const c = document.createElement('canvas');
+                    new QRious({ element: c, value: upiUri, size: 260, level: 'M' });
+                    qrSrc = c.toDataURL('image/png');
+                }
+            } catch (err) {}
+            document.getElementById('l-upi-qr-img').src = qrSrc;
+
+            const m = document.getElementById('landing-upi-modal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function closeLandingUpiModal() {
+            const m = document.getElementById('landing-upi-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function copyLandingUpiId() {
+            navigator.clipboard?.writeText(landingMerchantUpi);
+        }
+
+        async function submitLandingUpiPayment(e) {
+            e.preventDefault();
+            const compName = sanitizeText(document.getElementById('l-upi-comp').value, 80);
+            const phone = document.getElementById('l-upi-phone').value.replace(/\D/g, '').slice(0, 10);
+            const utr = document.getElementById('l-upi-utr').value.replace(/\D/g, '').slice(0, 12);
+            if (phone.length !== 10 || utr.length !== 12) return;
+
+            const now = Date.now();
+            const d = new Date();
+            const todayStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const payId = `UPI-${now}`;
+            const payObj = {
+                id: payId,
+                companyId: 'NEW-WEB',
+                companyName: `${compName} (+91 ${phone})`,
+                plan: landingCheckoutPlan,
+                amount: landingCheckoutPrice,
+                utr,
+                status: 'Pending',
+                date: todayStr,
+                createdAt: now
+            };
+
+            try {
+                const localPays = JSON.parse(localStorage.getItem('wt_upi_payments_local') || '[]');
+                localPays.unshift(payObj);
+                localStorage.setItem('wt_upi_payments_local', JSON.stringify(localPays));
+            } catch (err) {}
+
+            try {
+                if (firestore) {
+                    await firestore.collection('wt_upi_payments').doc(payId).set(payObj);
+                }
+            } catch (err) {}
+
+            e.target.reset();
+            document.getElementById('l-upi-success').classList.remove('hidden');
+        }
+
+        // Wire Pricing Buttons to Official UPI Checkout
+        document.addEventListener('DOMContentLoaded', function() {
+            const p1Btn = document.querySelector('[data-i18n="p1_btn"]');
+            const p2Btn = document.querySelector('[data-i18n="p2_btn"]');
+            const p3Btn = document.querySelector('[data-i18n="p3_btn"]');
+            if (p1Btn) p1Btn.onclick = (e) => openLandingUpiCheckout(e, 'Starter', 499);
+            if (p2Btn) p2Btn.onclick = (e) => openLandingUpiCheckout(e, 'Growth', 999);
+            if (p3Btn) p3Btn.onclick = (e) => openLandingUpiCheckout(e, 'Business', 1399);
+        });
 
         // Disable pinch zoom & double-tap zoom
         (function lockLandingZoom() {
