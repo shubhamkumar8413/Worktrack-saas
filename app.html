@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -332,52 +332,52 @@
                 </div>
 
                 <!-- DIRECT UPI GATEWAY SETTINGS & UTR APPROVALS (OWNER) -->
-                <div id="sa-upi-gateway-card" class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border border-amber-400/35 p-4 sm:p-6 shadow-2xl space-y-4">
-                    <div class="pointer-events-none absolute -top-24 -right-20 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
-                    <div class="pointer-events-none absolute -bottom-24 -left-20 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl"></div>
+                <div id="sa-upi-gateway-card" class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950/90 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-4 sm:p-6 shadow-2xl space-y-4">
+                    <div class="pointer-events-none absolute -top-24 -right-20 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-20 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
 
-                    <div class="relative flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-white/10">
-                        <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-lg shadow-inner shrink-0">
+                    <div class="relative flex items-start justify-between gap-2.5 pb-3.5 border-b border-white/10">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-emerald-500/20 border border-white/15 text-emerald-300 flex items-center justify-center text-base shrink-0 mt-0.5">
                                 <i class="fa-solid fa-qrcode"></i>
                             </span>
-                            <div>
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/35 text-[9.5px] font-black uppercase tracking-wider">
-                                    <i class="fa-solid fa-sparkles text-[9px]"></i> 0% FEE DIRECT UPI GATEWAY
+                            <div class="min-w-0">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 text-[9.5px] font-black uppercase tracking-wider whitespace-nowrap">
+                                    <i class="fa-solid fa-bolt text-[8.5px]"></i> 0% FEE DIRECT UPI
                                 </span>
-                                <h3 class="text-sm sm:text-lg font-black text-white tracking-tight mt-1">Merchant UPI & UTR Payment Approvals</h3>
+                                <h3 class="text-sm sm:text-lg font-black text-white tracking-tight mt-1 leading-snug">Merchant UPI & UTR Approvals</h3>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span id="sa-upi-pending-pill" class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 text-slate-950 text-[11px] font-black shadow-sm">0 Pending</span>
-                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-extrabold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
-                                <i class="fa-solid fa-rotate"></i> Refresh
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span id="sa-upi-pending-pill" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-black whitespace-nowrap shadow-xs">0 Pending</span>
+                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-bold transition flex items-center gap-1 backdrop-blur-sm cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-rotate"></i> Sync
                             </button>
                         </div>
                     </div>
 
                     <!-- Merchant UPI Config Form -->
-                    <div class="relative rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-4 space-y-3 shadow-inner">
+                    <div class="relative rounded-2xl bg-white/[0.05] border border-white/10 p-3.5 sm:p-4 space-y-3">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-black text-emerald-300 flex items-center gap-1.5">
-                                <span class="w-5 h-5 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-[10px]">1</span>
-                                Merchant UPI ID & Display Name
+                            <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[10px] font-black shrink-0">1</span>
+                                <span>Merchant UPI Details</span>
                             </span>
-                            <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1 text-[10px] text-emerald-300 font-bold bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud Sync
+                            <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1.5 text-[10px] text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
                             </span>
                         </div>
                         <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                             <div class="sm:col-span-5">
-                                <label class="block text-[10px] font-extrabold text-indigo-200/85 uppercase tracking-wider mb-1">Merchant UPI ID</label>
-                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/40 transition">
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant UPI ID</label>
+                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
                             </div>
                             <div class="sm:col-span-4">
-                                <label class="block text-[10px] font-extrabold text-indigo-200/85 uppercase tracking-wider mb-1">Merchant Display Name</label>
-                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/40 transition">
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant Display Name</label>
+                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
                             </div>
                             <div class="sm:col-span-3">
-                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-md transition cursor-pointer whitespace-nowrap">
                                     <i class="fa-solid fa-check mr-1"></i>Save UPI
                                 </button>
                             </div>
@@ -385,24 +385,24 @@
                     </div>
 
                     <!-- Incoming UTR Search & Queue -->
-                    <div class="relative space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-1.5">
-                            <span class="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                                <span class="w-5 h-5 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center text-[10px]">2</span>
-                                Incoming UTR Payment Approvals
+                    <div class="relative space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-[10px] font-black shrink-0">2</span>
+                                <span>Incoming UTR Payments</span>
                             </span>
-                            <span class="text-[10.5px] font-bold text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">1-Click Approve = Plan Upgrade + 30 Days</span>
+                            <span class="text-[10px] font-bold text-amber-200 bg-amber-400/10 border border-amber-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">Approve = +30 Days</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <div class="relative flex-1 flex items-center bg-slate-950/90 border border-white/15 focus-within:border-amber-400 rounded-xl px-3.5 py-2 focus-within:ring-2 focus-within:ring-amber-400/40 transition">
-                                <i class="fa-solid fa-magnifying-glass text-amber-400 text-xs mr-2.5"></i>
-                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search or paste 12-digit UTR / Company..." class="w-full bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
-                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-300/25 to-yellow-400/25 hover:from-amber-300/35 hover:to-yellow-400/35 text-amber-200 border border-amber-400/40 text-[10px] font-black whitespace-nowrap cursor-pointer transition">
-                                    <i class="fa-regular fa-paste mr-1"></i>Paste UTR
+                            <div class="flex-1 flex items-center bg-slate-950/85 border border-white/15 focus-within:border-amber-400 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-amber-400/35 transition">
+                                <i class="fa-solid fa-magnifying-glass text-amber-300 text-xs mr-2 shrink-0"></i>
+                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
+                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 text-[10px] font-extrabold whitespace-nowrap shrink-0 cursor-pointer transition">
+                                    <i class="fa-regular fa-paste mr-1"></i>Paste
                                 </button>
                             </div>
-                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950/90 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400/40 transition">
+                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950/85 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400/35 transition">
                                 <option value="ALL">All Payments</option>
                                 <option value="Pending">⏳ Pending Only</option>
                                 <option value="Approved">✅ Approved</option>
@@ -5308,33 +5308,33 @@
             listEl.innerHTML = filtered.map(p => {
                 const st = p.status || 'Pending';
                 const badge = st === 'Approved'
-                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
-                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 border border-rose-500/30"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
-                        : `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40"><i class="fa-solid fa-clock"></i> Pending</span>`);
-                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400 shadow-emerald-500/20' : '';
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 whitespace-nowrap"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400/80' : '';
 
                 return `
-                    <div class="rounded-2xl bg-gradient-to-br from-white via-white to-slate-50/90 text-slate-900 p-4 space-y-2.5 shadow-lg border border-slate-200/90 hover:border-indigo-300 transition ${exactHighlight}">
+                    <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.08] text-white p-3.5 sm:p-4 space-y-2.5 border border-white/10 shadow-md transition ${exactHighlight}">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${p.companyName || p.companyId}</div>
-                                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-lg mt-1">
-                                    <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i> ${p.plan} Plan • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                <div class="text-xs sm:text-sm font-black text-white truncate">${p.companyName || p.companyId}</div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-200 bg-indigo-500/20 border border-indigo-400/25 px-2.5 py-0.5 rounded-lg mt-1">
+                                    <i class="fa-solid fa-crown text-amber-300 text-[10px]"></i> ${p.plan} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
                                 </div>
                             </div>
                             <div class="shrink-0">${badge}</div>
                         </div>
-                        <div class="bg-slate-900 text-white rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-mono border border-slate-800">
-                            <span class="text-slate-300 truncate">UTR: <strong class="text-emerald-300 font-black tracking-wider select-all">${p.utr}</strong></span>
+                        <div class="bg-slate-950/90 text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono border border-white/10">
+                            <span class="text-slate-300 truncate">UTR: <strong class="text-emerald-300 font-extrabold tracking-wider select-all">${p.utr}</strong></span>
                             <span class="text-[10px] text-slate-400 shrink-0">${p.date || ''}</span>
                         </div>
                         ${st === 'Pending' ? `
                             <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition cursor-pointer">
-                                    <i class="fa-solid fa-check-double mr-1"></i>Approve & +30 Days
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs font-black shadow-sm transition cursor-pointer">
+                                    <i class="fa-solid fa-check mr-1"></i>Approve (+30d)
                                 </button>
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition cursor-pointer">
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 text-xs font-bold transition cursor-pointer">
                                     <i class="fa-solid fa-xmark mr-1"></i>Reject
                                 </button>
                             </div>
@@ -8750,3 +8750,4 @@
     </script>
 </body>
 </html>
+```
