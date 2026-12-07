@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -352,7 +352,7 @@
                     <div class="rounded-2xl bg-white/5 border border-emerald-400/30 p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-sliders mr-1"></i>1. Merchant UPI ID & Display Name</span>
-                            <span id="sa-upi-sync-badge" class="text-[10px] text-slate-400 font-semibold">● All Devices Synced</span>
+                            <span id="sa-upi-sync-badge" class="text-[10px] text-emerald-300 font-semibold">● Live Cloud Sync</span>
                         </div>
                         <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
                             <div class="sm:col-span-5">
@@ -4968,11 +4968,12 @@
             let maxTs = Number(best?.updatedAt || 0);
 
             try {
-                const [r1, r2] = await Promise.all([
+                const [r1, r2, r3] = await Promise.all([
                     fetch(`${FS_REST_BASE}/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-                    fetch(`${FS_REST_BASE}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+                    fetch(`${FS_REST_BASE}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+                    fetch(`${FS_REST_BASE}/wt_demo_leads/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
                 ]);
-                for (const res of [r1, r2]) {
+                for (const res of [r1, r2, r3]) {
                     if (res && res.ok) {
                         const parsed = parseUpiGatewayDoc(await res.json(), 2);
                         if (parsed && parsed.upiId && parsed.updatedAt >= maxTs) {
@@ -4983,35 +4984,33 @@
                 }
             } catch (e) {}
 
+            // Also scan liveDemoLeads & db.auditLogs already synced via real-time onSnapshot
             try {
-                const qRes = await fetch(`${FS_REST_BASE}:runQuery?t=${Date.now()}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    cache: 'no-store',
-                    body: JSON.stringify({
-                        structuredQuery: {
-                            from: [{ collectionId: 'wt_audit_logs' }],
-                            where: {
-                                fieldFilter: {
-                                    field: { fieldPath: 'companyId' },
-                                    op: 'EQUAL',
-                                    value: { stringValue: 'SYSTEM_UPI' }
-                                }
-                            },
-                            limit: 50
-                        }
-                    })
+                liveDemoLeads.forEach(item => {
+                    const txt = `${item.name || ''} ${item.company || ''} ${item.city || ''}`;
+                    const m = txt.match(/\[WTUPI:([^\]]+)\]/);
+                    if (m && m[1]) {
+                        try {
+                            const p = JSON.parse(decodeURIComponent(m[1]));
+                            if (p && p.upiId && Number(p.updatedAt || 0) >= maxTs) {
+                                maxTs = Number(p.updatedAt || 0);
+                                best = { upiId: String(p.upiId).trim(), merchantName: String(p.merchantName || 'Ankit kumar').trim(), updatedAt: maxTs };
+                            }
+                        } catch (err) {}
+                    }
                 });
-                if (qRes && qRes.ok) {
-                    const rows = await qRes.json();
-                    (Array.isArray(rows) ? rows : []).forEach(row => {
-                        const parsed = parseUpiGatewayDoc(row.document, 2);
-                        if (parsed && parsed.upiId && parsed.updatedAt >= maxTs) {
-                            maxTs = parsed.updatedAt;
-                            best = parsed;
-                        }
-                    });
-                }
+                db.auditLogs.forEach(l => {
+                    const m = String(l.text || '').match(/\[WTUPI:([^\]]+)\]/);
+                    if (m && m[1]) {
+                        try {
+                            const p = JSON.parse(decodeURIComponent(m[1]));
+                            if (p && p.upiId && Number(p.updatedAt || 0) >= maxTs) {
+                                maxTs = Number(p.updatedAt || 0);
+                                best = { upiId: String(p.upiId).trim(), merchantName: String(p.merchantName || 'Ankit kumar').trim(), updatedAt: maxTs };
+                            }
+                        } catch (err) {}
+                    }
+                });
             } catch (e) {}
 
             if (best && best.upiId) {
@@ -5069,6 +5068,18 @@
                         text: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
                         createdAt: now,
                         updatedAt: now
+                    }, { merge: true }).catch(() => {}),
+                    fs.collection('wt_demo_leads').doc('WT_MERCHANT_UPI_CONFIG').set({
+                        id: 'WT_MERCHANT_UPI_CONFIG',
+                        name: merchantName,
+                        company: upiId,
+                        phone: '0000000000',
+                        workers: 'SYSTEM',
+                        city: upiTag,
+                        status: 'SYSTEM_UPI',
+                        date: getToday(),
+                        createdAt: now,
+                        updatedAt: now
                     }, { merge: true }).catch(() => {})
                 ]);
             }
@@ -5086,17 +5097,20 @@
                         }
                     })
                 }).catch(() => null),
-                fetch(`${FS_REST_BASE}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG`, {
+                fetch(`${FS_REST_BASE}/wt_demo_leads/WT_MERCHANT_UPI_CONFIG`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     cache: 'no-store',
                     body: JSON.stringify({
                         fields: {
-                            companyId: { stringValue: 'SYSTEM_UPI' },
-                            upiId: { stringValue: upiId },
-                            merchantName: { stringValue: merchantName },
-                            time: { stringValue: timeStr },
-                            text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
+                            id: { stringValue: 'WT_MERCHANT_UPI_CONFIG' },
+                            name: { stringValue: merchantName },
+                            company: { stringValue: upiId },
+                            phone: { stringValue: '0000000000' },
+                            workers: { stringValue: 'SYSTEM' },
+                            city: { stringValue: upiTag },
+                            status: { stringValue: 'SYSTEM_UPI' },
+                            date: { stringValue: getToday() },
                             createdAt: { integerValue: String(now) },
                             updatedAt: { integerValue: String(now) }
                         }
@@ -5144,10 +5158,31 @@
                 }
             };
 
+            const extractFromTagText = (txt) => {
+                if (!txt) return;
+                const m = String(txt).match(/\[WTUPIPAY:([^\]]+)\]/);
+                if (m && m[1]) {
+                    try {
+                        const parsed = JSON.parse(decodeURIComponent(m[1]));
+                        mergePayItem(parsed);
+                    } catch (e) {}
+                }
+            };
+
+            // 1. Extract from already synced in-memory logs & demo leads
+            db.auditLogs.forEach(l => extractFromTagText(l.text));
+            liveDemoLeads.forEach(l => extractFromTagText(`${l.name || ''} ${l.company || ''} ${l.city || ''}`));
+
+            // 2. Fetch directly from wt_upi_payments, wt_audit_logs, and wt_demo_leads
             try {
-                const res = await fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&t=${Date.now()}`, { cache: 'no-store' });
-                if (res && res.ok) {
-                    const data = await res.json();
+                const [pRes, aRes, dRes] = await Promise.all([
+                    fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+                    fetch(`${FS_REST_BASE}/wt_audit_logs?pageSize=200&t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+                    fetch(`${FS_REST_BASE}/wt_demo_leads?pageSize=200&t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+                ]);
+
+                if (pRes && pRes.ok) {
+                    const data = await pRes.json();
                     (data.documents || []).forEach(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
@@ -5165,38 +5200,19 @@
                         });
                     });
                 }
-            } catch (e) {}
 
-            try {
-                const qRes = await fetch(`${FS_REST_BASE}:runQuery?t=${Date.now()}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    cache: 'no-store',
-                    body: JSON.stringify({
-                        structuredQuery: {
-                            from: [{ collectionId: 'wt_audit_logs' }],
-                            where: {
-                                fieldFilter: {
-                                    field: { fieldPath: 'companyId' },
-                                    op: 'EQUAL',
-                                    value: { stringValue: 'SYSTEM_UPI' }
-                                }
-                            },
-                            limit: 100
-                        }
-                    })
-                });
-                if (qRes && qRes.ok) {
-                    const rows = await qRes.json();
-                    (Array.isArray(rows) ? rows : []).forEach(row => {
-                        const txt = row.document?.fields?.text?.stringValue || '';
-                        const m = txt.match(/\[WTUPIPAY:([^\]]+)\]/);
-                        if (m && m[1]) {
-                            try {
-                                const parsed = JSON.parse(decodeURIComponent(m[1]));
-                                mergePayItem(parsed);
-                            } catch (e) {}
-                        }
+                if (aRes && aRes.ok) {
+                    const aData = await aRes.json();
+                    (aData.documents || []).forEach(doc => {
+                        extractFromTagText(doc.fields?.text?.stringValue || '');
+                    });
+                }
+
+                if (dRes && dRes.ok) {
+                    const dData = await dRes.json();
+                    (dData.documents || []).forEach(doc => {
+                        const f = doc.fields || {};
+                        extractFromTagText(`${f.name?.stringValue || ''} ${f.company?.stringValue || ''} ${f.city?.stringValue || ''}`);
                     });
                 }
             } catch (e) {}
@@ -5306,6 +5322,31 @@
             const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(updatedObj))}]`;
             const timeStr = `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await Promise.all([
+                    fs.collection('wt_upi_payments').doc(payId).set(updatedObj, { merge: true }).catch(() => {}),
+                    fs.collection('wt_demo_leads').doc(`LEAD_${payId}`).set({
+                        id: `LEAD_${payId}`,
+                        name: `UPI ${decision}: ${item.utr}`,
+                        company: item.companyName || item.companyId,
+                        phone: '0000000000',
+                        workers: `${item.plan} ₹${item.amount}`,
+                        city: payTag,
+                        status: `UPI_${decision.toUpperCase()}`,
+                        date: item.date || getToday(),
+                        createdAt: item.createdAt || now,
+                        updatedAt: now
+                    }, { merge: true }).catch(() => {}),
+                    fs.collection('wt_audit_logs').add({
+                        companyId: 'SYSTEM_UPI',
+                        time: timeStr,
+                        text: `💳 Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}`,
+                        createdAt: now
+                    }).catch(() => {})
+                ]);
+            }
+
             await Promise.all([
                 fetch(`${FS_REST_BASE}/wt_upi_payments/${encodeURIComponent(payId)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt`, {
                     method: 'PATCH',
@@ -5314,6 +5355,25 @@
                     body: JSON.stringify({
                         fields: {
                             status: { stringValue: decision },
+                            updatedAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_demo_leads/LEAD_${encodeURIComponent(payId)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: `LEAD_${payId}` },
+                            name: { stringValue: `UPI ${decision}: ${item.utr}` },
+                            company: { stringValue: item.companyName || item.companyId },
+                            phone: { stringValue: '0000000000' },
+                            workers: { stringValue: `${item.plan} ₹${item.amount}` },
+                            city: { stringValue: payTag },
+                            status: { stringValue: `UPI_${decision.toUpperCase()}` },
+                            date: { stringValue: item.date || getToday() },
+                            createdAt: { integerValue: String(item.createdAt || now) },
                             updatedAt: { integerValue: String(now) }
                         }
                     })
@@ -5497,6 +5557,31 @@
             const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(payObj))}]`;
             const timeStr = `${dateStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await Promise.all([
+                    fs.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {}),
+                    fs.collection('wt_demo_leads').doc(`LEAD_${payId}`).set({
+                        id: `LEAD_${payId}`,
+                        name: `UPI Payment: ${utr}`,
+                        company: comp.name,
+                        phone: '0000000000',
+                        workers: `${caCheckoutPlan} ₹${caCheckoutAmount}`,
+                        city: payTag,
+                        status: 'UPI_PENDING',
+                        date: dateStr,
+                        createdAt: now,
+                        updatedAt: now
+                    }).catch(() => {}),
+                    fs.collection('wt_audit_logs').add({
+                        companyId: 'SYSTEM_UPI',
+                        time: timeStr,
+                        text: `💳 UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}`,
+                        createdAt: now
+                    }).catch(() => {})
+                ]);
+            }
+
             await Promise.all([
                 fetch(`${FS_REST_BASE}/wt_upi_payments?documentId=${encodeURIComponent(payId)}`, {
                     method: 'POST',
@@ -5514,6 +5599,25 @@
                             date: { stringValue: payObj.date },
                             createdAt: { integerValue: String(payObj.createdAt) },
                             updatedAt: { integerValue: String(payObj.updatedAt) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_demo_leads?documentId=${encodeURIComponent('LEAD_' + payId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: `LEAD_${payId}` },
+                            name: { stringValue: `UPI Payment: ${utr}` },
+                            company: { stringValue: comp.name },
+                            phone: { stringValue: '0000000000' },
+                            workers: { stringValue: `${caCheckoutPlan} ₹${caCheckoutAmount}` },
+                            city: { stringValue: payTag },
+                            status: { stringValue: 'UPI_PENDING' },
+                            date: { stringValue: dateStr },
+                            createdAt: { integerValue: String(now) },
+                            updatedAt: { integerValue: String(now) }
                         }
                     })
                 }).catch(() => null),
@@ -8495,16 +8599,32 @@
                 if (!snap.empty) {
                     db.auditLogs = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     renderCompanyAdmin();
+                    fetchUniversalUpiPayments();
                 }
             });
 
+            fs.collection('wt_upi_payments').onSnapshot(snap => {
+                if (!snap.empty) {
+                    fetchUniversalUpiPayments();
+                }
+            }, () => {});
+
+            fs.collection('wt_settings').doc('upi_gateway').onSnapshot(doc => {
+                if (doc.exists) {
+                    fetchUniversalMerchantUpi();
+                }
+            }, () => {});
+
             fs.collection('wt_demo_leads').onSnapshot(snap => {
                 if (!snap.empty) {
-                    liveDemoLeads = snap.docs.map(d => {
+                    const allDocs = snap.docs.map(d => {
                         const data = d.data() || {};
                         return { ...data, id: data.id || d.id };
                     });
+                    liveDemoLeads = allDocs.filter(d => !String(d.status || '').startsWith('UPI_') && d.status !== 'SYSTEM_UPI');
                     renderDemoLeadsList();
+                    fetchUniversalMerchantUpi();
+                    fetchUniversalUpiPayments();
                 }
             }, () => {
                 fetchDemoLeadsNow(false);
