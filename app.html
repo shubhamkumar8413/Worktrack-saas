@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -4998,8 +4998,7 @@
                                     value: { stringValue: 'SYSTEM_UPI' }
                                 }
                             },
-                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-                            limit: 10
+                            limit: 50
                         }
                     })
                 });
@@ -5058,8 +5057,24 @@
             const upiTag = `[WTUPI:${encodeURIComponent(JSON.stringify({ upiId, merchantName, updatedAt: now }))}]`;
             const timeStr = `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await Promise.all([
+                    fs.collection('wt_settings').doc('upi_gateway').set({ upiId, merchantName, updatedAt: now }, { merge: true }).catch(() => {}),
+                    fs.collection('wt_audit_logs').doc('WT_MERCHANT_UPI_CONFIG').set({
+                        companyId: 'SYSTEM_UPI',
+                        upiId,
+                        merchantName,
+                        time: timeStr,
+                        text: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
+                        createdAt: now,
+                        updatedAt: now
+                    }, { merge: true }).catch(() => {})
+                ]);
+            }
+
             await Promise.all([
-                fetch(`${FS_REST_BASE}/wt_settings/upi_gateway?updateMask.fieldPaths=upiId&updateMask.fieldPaths=merchantName&updateMask.fieldPaths=updatedAt`, {
+                fetch(`${FS_REST_BASE}/wt_settings/upi_gateway`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     cache: 'no-store',
@@ -5105,10 +5120,6 @@
                 }).catch(() => null)
             ]);
 
-            if (firestore) {
-                firestore.collection('wt_settings').doc('upi_gateway').set({ upiId, merchantName, updatedAt: now }, { merge: true }).catch(() => {});
-            }
-
             if (btn) btn.disabled = false;
             refreshCaCheckoutQrUI();
             const badge = document.getElementById('sa-upi-sync-badge');
@@ -5134,7 +5145,7 @@
             };
 
             try {
-                const res = await fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&orderBy=createdAt%20desc&t=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&t=${Date.now()}`, { cache: 'no-store' });
                 if (res && res.ok) {
                     const data = await res.json();
                     (data.documents || []).forEach(doc => {
@@ -5171,7 +5182,6 @@
                                     value: { stringValue: 'SYSTEM_UPI' }
                                 }
                             },
-                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
                             limit: 100
                         }
                     })
