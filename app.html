@@ -4955,7 +4955,7 @@
             if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
 
             try {
-                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway', 2200);
+                const res = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?t=${Date.now()}`, 2500);
                 if (res.ok) {
                     const doc = await res.json();
                     const f = doc.fields || {};
@@ -4968,6 +4968,9 @@
                         } catch (e) {}
                         if (idInp) idInp.value = merchantUpiConfig.upiId;
                         if (nameInp) nameInp.value = merchantUpiConfig.merchantName;
+                        if (!document.getElementById('modal-upi-checkout').classList.contains('hidden')) {
+                            selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
+                        }
                     }
                 }
             } catch (e) {}
@@ -4987,177 +4990,35 @@
                 localStorage.setItem('wt_merchant_upi_name', merchantName);
             } catch (err) {}
 
-            if (firestore) {
-                await firestore.collection('wt_settings').doc('upi_gateway').set({
+            let cloudSaved = false;
+            try {
+                const restRes = await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?updateMask.fieldPaths=upiId&updateMask.fieldPaths=merchantName&updateMask.fieldPaths=updatedAt', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            upiId: { stringValue: upiId },
+                            merchantName: { stringValue: merchantName },
+                            updatedAt: { integerValue: String(Date.now()) }
+                        }
+                    })
+                });
+                if (restRes.ok) cloudSaved = true;
+            } catch (err) {}
+
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await fs.collection('wt_settings').doc('upi_gateway').set({
                     upiId,
                     merchantName,
                     updatedAt: Date.now()
-                }, { merge: true }).catch(() => {});
-            }
-            showToast('Official Merchant UPI ID updated across all portals!');
-        }
-
-        async function openUpiCheckoutModal(planName = 'Growth', amount = 999) {
-            const comp = db.companies.find(c => c.id === activeCompanyId);
-            if (!comp) return;
-            await loadMerchantUpiSettings();
-            document.getElementById('upi-checkout-comp-label').innerText = `${comp.name} (${comp.id})`;
-            document.getElementById('co-utr-input').value = '';
-            selectCheckoutPlan(planName, amount);
-            renderCompanyCheckoutHistory();
-            openModal('modal-upi-checkout');
-            fetchUpiPaymentsCloud(false);
-        }
-
-        function selectCheckoutPlan(plan, amount) {
-            activeCheckoutPlan = plan;
-            activeCheckoutAmount = Number(amount) || 999;
-
-            document.querySelectorAll('.co-plan-btn').forEach(btn => {
-                btn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
-            });
-            const activeBtn = document.getElementById(`co-plan-btn-${plan}`);
-            if (activeBtn) {
-                activeBtn.className = 'co-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
+                }, { merge: true }).then(() => { cloudSaved = true; }).catch(() => {});
             }
 
-            const upiId = merchantUpiConfig.upiId;
-            const mName = merchantUpiConfig.merchantName;
-            const comp = db.companies.find(c => c.id === activeCompanyId);
-            const note = `WorkTrack ${plan} - ${comp ? comp.id : ''}`;
-            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${activeCheckoutAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
-
-            document.getElementById('co-merchant-name').innerText = mName;
-            document.getElementById('co-amount-display').innerText = `₹${activeCheckoutAmount.toLocaleString('en-IN')}`;
-            document.getElementById('co-upi-id-display').innerText = upiId;
-            document.getElementById('co-upi-deeplink').href = upiUri;
-
-            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiUri)}`;
-            try {
-                if (typeof QRious !== 'undefined') {
-                    const qCanvas = document.createElement('canvas');
-                    new QRious({
-                        element: qCanvas,
-                        value: upiUri,
-                        size: 280,
-                        level: 'M'
-                    });
-                    qrSrc = qCanvas.toDataURL('image/png');
-                }
-            } catch (e) {}
-            document.getElementById('co-upi-qr-img').src = qrSrc;
-        }
-
-        function copyCheckoutUpiId() {
-            copyRawText(merchantUpiConfig.upiId, 'Official Merchant UPI ID');
-        }
-
-        async function submitCompanyUpiPaymentProof(e) {
-            e.preventDefault();
-            if (isRateLimited(1500)) return;
-            const comp = db.companies.find(c => c.id === activeCompanyId);
-            if (!comp) return;
-
-            const utr = document.getElementById('co-utr-input').value.replace(/\D/g, '').slice(0, 12);
-            if (utr.length !== 12) {
-                showToast('Please enter a valid 12-digit UPI UTR / Reference number!', true);
-                return;
-            }
-
-            const existingAll = getMergedUpiPayments();
-            if (existingAll.some(p => p.utr === utr)) {
-                showToast('This 12-digit UTR number has already been submitted!', true);
-                return;
-            }
-
-            const btn = document.getElementById('co-utr-submit-btn');
-            if (btn) btn.disabled = true;
-
-            const now = Date.now();
-            const payId = `UPI-${now}`;
-            const payObj = {
-                id: payId,
-                companyId: comp.id,
-                companyName: comp.name,
-                plan: activeCheckoutPlan,
-                amount: activeCheckoutAmount,
-                utr,
-                status: 'Pending',
-                date: getToday(),
-                createdAt: now
-            };
-
-            const localList = getLocalUpiPayments();
-            localList.unshift(payObj);
-            saveLocalUpiPayments(localList);
-            liveUpiPayments.unshift(payObj);
-
-            if (firestore) {
-                await firestore.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {});
-            }
-
-            addAuditLog(`Admin submitted UPI UTR (${utr}) for ${activeCheckoutPlan} Plan (₹${activeCheckoutAmount})`);
-            document.getElementById('co-utr-input').value = '';
-            if (btn) btn.disabled = false;
-            renderCompanyCheckoutHistory();
-            renderOwnerUpiPaymentsList();
-            showToast('UTR submitted! Your plan will activate as soon as payment is verified.');
-        }
-
-        function renderCompanyCheckoutHistory() {
-            const box = document.getElementById('co-payment-history-box');
-            const list = document.getElementById('co-payment-history-list');
-            if (!box || !list) return;
-
-            const myPays = getMergedUpiPayments().filter(p => p.companyId === activeCompanyId);
-            if (myPays.length === 0) {
-                box.classList.add('hidden');
-                return;
-            }
-            box.classList.remove('hidden');
-            list.innerHTML = myPays.slice(0, 5).map(p => {
-                const badge = p.status === 'Approved'
-                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Active (+30d)</span>`
-                    : (p.status === 'Rejected'
-                        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                        : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Verifying</span>`);
-                return `
-                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
-                        <div class="min-w-0 truncate">
-                            <span class="font-extrabold text-slate-900">${p.plan} (₹${p.amount})</span> • <span class="font-mono text-slate-500">UTR: ${p.utr}</span>
-                        </div>
-                        <div class="shrink-0">${badge}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function fetchUpiPaymentsCloud(showMsg = false) {
-            try {
-                const res = await fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_upi_payments?pageSize=100', 2500);
-                if (res.ok) {
-                    const data = await res.json();
-                    const docs = data.documents || [];
-                    liveUpiPayments = docs.map(d => {
-                        const f = d.fields || {};
-                        return {
-                            id: f.id?.stringValue || d.name.split('/').pop(),
-                            companyId: f.companyId?.stringValue || '',
-                            companyName: f.companyName?.stringValue || '',
-                            plan: f.plan?.stringValue || 'Growth',
-                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
-                            utr: f.utr?.stringValue || '',
-                            status: f.status?.stringValue || 'Pending',
-                            date: f.date?.stringValue || today,
-                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
-                        };
-                    });
-                    renderOwnerUpiPaymentsList();
-                    renderCompanyCheckoutHistory();
-                    if (showMsg) showToast(`Synced ${liveUpiPayments.length} UPI payment proofs!`);
-                }
-            } catch (e) {
-                if (showMsg) showToast('Offline cache shown.', true);
+            if (cloudSaved) {
+                showToast(`Cloud Synced! UPI "${upiId}" (${merchantName}) is now live everywhere!`);
+            } else {
+                showToast('Saved locally, but check internet to sync to Cloud!', true);
             }
         }
 
@@ -8148,22 +8009,21 @@
                 }
             });
 
-            fs.collection('wt_companies').onSnapshot(snap => {
-                if (!snap.empty) {
-                    const localDeleted = getDeletedCompanyIds();
-                    const cloudCompanies = snap.docs
-                        .map(d => d.data())
-                        .filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
-                    if (cloudCompanies.length > 0) {
-                        db.companies = cloudCompanies;
+            fs.collection('wt_settings').doc('upi_gateway').onSnapshot(doc => {
+                if (doc.exists && doc.data().upiId) {
+                    merchantUpiConfig.upiId = doc.data().upiId;
+                    merchantUpiConfig.merchantName = doc.data().merchantName || 'WorkTrack SaaS';
+                    try {
+                        localStorage.setItem('wt_merchant_upi_id', merchantUpiConfig.upiId);
+                        localStorage.setItem('wt_merchant_upi_name', merchantUpiConfig.merchantName);
+                    } catch (e) {}
+                    const idInp = document.getElementById('sa-merchant-upi-id');
+                    const nameInp = document.getElementById('sa-merchant-upi-name');
+                    if (idInp && document.activeElement !== idInp) idInp.value = merchantUpiConfig.upiId;
+                    if (nameInp && document.activeElement !== nameInp) nameInp.value = merchantUpiConfig.merchantName;
+                    if (!document.getElementById('modal-upi-checkout').classList.contains('hidden')) {
+                        selectCheckoutPlan(activeCheckoutPlan, activeCheckoutAmount);
                     }
-                    if (!activeCompanyId || !db.companies.some(c => c.id === activeCompanyId)) {
-                        activeCompanyId = db.companies.length > 0 ? db.companies[0].id : '';
-                    }
-                    saveLocalCacheSnapshot();
-                    updateCompanySelector();
-                    renderSuperAdmin();
-                    renderCompanyAdmin();
                 }
             });
 
