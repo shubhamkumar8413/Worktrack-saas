@@ -1088,63 +1088,55 @@
         let landingMerchantName = localStorage.getItem('wt_merchant_upi_name') || 'WorkTrack SaaS';
 
         async function loadLandingUpiConfig() {
+            let latestTs = Number(localStorage.getItem('wt_merchant_upi_ts') || 0);
+            let foundCfg = null;
+
             try {
                 const res = await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
                     const doc = await res.json();
                     const f = doc.fields || {};
-                    if (f.upiId?.stringValue) {
-                        landingMerchantUpi = f.upiId.stringValue;
-                        landingMerchantName = f.merchantName?.stringValue || 'WorkTrack SaaS';
-                        try {
-                            localStorage.setItem('wt_merchant_upi_id', landingMerchantUpi);
-                            localStorage.setItem('wt_merchant_upi_name', landingMerchantName);
-                        } catch (e) {}
+                    const ts = Number(f.updatedAt?.integerValue || f.updatedAt?.doubleValue || 1);
+                    if (f.upiId?.stringValue && ts >= latestTs) {
+                        latestTs = ts;
+                        foundCfg = {
+                            upiId: f.upiId.stringValue,
+                            merchantName: f.merchantName?.stringValue || 'WorkTrack SaaS',
+                            updatedAt: ts
+                        };
                     }
                 }
             } catch (e) {}
-        }
 
-        async function openLandingUpiCheckout(e, plan, price) {
-            if (e) e.preventDefault();
-            landingCheckoutPlan = plan;
-            landingCheckoutPrice = Number(price) || 999;
+            try {
+                const logRes = await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=200&t=${Date.now()}`, { cache: 'no-store' });
+                if (logRes.ok) {
+                    const lJson = await logRes.json();
+                    (lJson.documents || []).forEach(doc => {
+                        const txt = doc.fields?.text?.stringValue || '';
+                        const match = txt.match(/\[WTUPI:([^\]]+)\]/);
+                        if (match && match[1]) {
+                            try {
+                                const parsed = JSON.parse(decodeURIComponent(match[1]));
+                                const ts = Number(parsed.updatedAt || 0);
+                                if (parsed.upiId && ts >= latestTs) {
+                                    latestTs = ts;
+                                    foundCfg = parsed;
+                                }
+                            } catch (err) {}
+                        }
+                    });
+                }
+            } catch (e) {}
 
-            const renderModal = () => {
-                const upiUri = `upi://pay?pa=${encodeURIComponent(landingMerchantUpi)}&pn=${encodeURIComponent(landingMerchantName)}&am=${landingCheckoutPrice}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + plan + ' Plan')}`;
-                document.getElementById('l-upi-plan-subtitle').innerText = `${plan} Plan • ₹${landingCheckoutPrice.toLocaleString('en-IN')} / Month`;
-                document.getElementById('l-upi-merchant-name').innerText = landingMerchantName;
-                document.getElementById('l-upi-amount-label').innerText = `₹${landingCheckoutPrice.toLocaleString('en-IN')}`;
-                document.getElementById('l-upi-id-text').innerText = landingMerchantUpi;
-                document.getElementById('l-upi-deeplink').href = upiUri;
-                document.getElementById('l-upi-success').classList.add('hidden');
-
-                let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
+            if (foundCfg && foundCfg.upiId) {
+                landingMerchantUpi = foundCfg.upiId;
+                landingMerchantName = foundCfg.merchantName || 'WorkTrack SaaS';
                 try {
-                    if (typeof QRious !== 'undefined') {
-                        const c = document.createElement('canvas');
-                        new QRious({ element: c, value: upiUri, size: 260, level: 'M' });
-                        qrSrc = c.toDataURL('image/png');
-                    }
-                } catch (err) {}
-                document.getElementById('l-upi-qr-img').src = qrSrc;
-            };
-
-            renderModal();
-            const m = document.getElementById('landing-upi-modal');
-            if (m) {
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            }
-            await loadLandingUpiConfig();
-            renderModal();
-        }
-
-        function closeLandingUpiModal() {
-            const m = document.getElementById('landing-upi-modal');
-            if (m) {
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                    localStorage.setItem('wt_merchant_upi_id', landingMerchantUpi);
+                    localStorage.setItem('wt_merchant_upi_name', landingMerchantName);
+                    localStorage.setItem('wt_merchant_upi_ts', String(latestTs));
+                } catch (e) {}
             }
         }
 
