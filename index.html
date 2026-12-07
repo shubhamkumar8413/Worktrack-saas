@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1249,6 +1249,23 @@
                             status: { stringValue: 'Pending' },
                             date: { stringValue: payObj.date },
                             createdAt: { integerValue: String(payObj.createdAt) }
+                        }
+                    })
+                });
+            } catch (err) {}
+
+            // Guaranteed Cloud Sync Channel via wt_audit_logs POST
+            try {
+                const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify({ ...payObj, updatedAt: now }))}]`;
+                await fetch('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: 'NEW-WEB' },
+                            time: { stringValue: `${todayStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
+                            text: { stringValue: `💳 Website Checkout: ${payObj.companyName} submitted ₹${payObj.amount} (${payObj.plan}) UTR: ${utr} ${payTag}` },
+                            createdAt: { integerValue: String(now) }
                         }
                     })
                 });
