@@ -371,9 +371,9 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Starter%20Plan%20(%E2%82%B9499%2Fmo)." onclick="openLandingUpiCheckout(event, 'Starter', 499)" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition cursor-pointer" data-i18n="p1_btn">
+                    <button type="button" onclick="openLandingUpiCheckout(event, 'Starter', 499)" class="w-full bg-white/10 hover:bg-white/20 text-white font-extrabold py-3 rounded-2xl text-xs text-center transition cursor-pointer" data-i18n="p1_btn">
                         Choose Starter (₹499/mo)
-                    </a>
+                    </button>
                 </div>
 
                 <!-- GROWTH PLAN (MOST POPULAR) -->
@@ -400,9 +400,9 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Growth%20Plan%20(%E2%82%B9999%2Fmo)." onclick="openLandingUpiCheckout(event, 'Growth', 999)" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p2_btn">
+                    <button type="button" onclick="openLandingUpiCheckout(event, 'Growth', 999)" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p2_btn">
                         Choose Growth (₹999/mo)
-                    </a>
+                    </button>
                 </div>
 
                 <!-- BUSINESS PLAN (1,000 WORKERS) -->
@@ -429,9 +429,9 @@
                         </ul>
                     </div>
 
-                    <a href="https://wa.me/916200889059?text=Hello%20WorkTrack%20Team%2C%20I%20want%20to%20subscribe%20to%20the%20Business%20Plan%20(%E2%82%B91%2C399%2Fmo%20-%201000%20Workers)." onclick="openLandingUpiCheckout(event, 'Business', 1399)" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p3_btn">
+                    <button type="button" onclick="openLandingUpiCheckout(event, 'Business', 1399)" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-2xl text-xs text-center shadow-lg transition cursor-pointer" data-i18n="p3_btn">
                         Choose Business (₹1,399/mo • 1,000 Workers)
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1086,6 +1086,61 @@
         let landingCheckoutPrice = 999;
         let landingMerchantUpi = localStorage.getItem('wt_merchant_upi_id') || 'worktracksaas@upi';
         let landingMerchantName = localStorage.getItem('wt_merchant_upi_name') || 'WorkTrack SaaS';
+
+        function closeLandingUpiModal() {
+            const modal = document.getElementById('landing-upi-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function refreshLandingUpiModalUI() {
+            const subEl = document.getElementById('l-upi-plan-subtitle');
+            const mNameEl = document.getElementById('l-upi-merchant-name');
+            const amtEl = document.getElementById('l-upi-amount-label');
+            const upiTxtEl = document.getElementById('l-upi-id-text');
+            const deepLinkEl = document.getElementById('l-upi-deeplink');
+            const qrImgEl = document.getElementById('l-upi-qr-img');
+
+            const upiUri = `upi://pay?pa=${encodeURIComponent(landingMerchantUpi)}&pn=${encodeURIComponent(landingMerchantName)}&am=${landingCheckoutPrice}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + landingCheckoutPlan + ' Plan')}`;
+
+            if (subEl) subEl.innerText = `${landingCheckoutPlan} Plan • ₹${landingCheckoutPrice.toLocaleString('en-IN')} / Month`;
+            if (mNameEl) mNameEl.innerText = landingMerchantName;
+            if (amtEl) amtEl.innerText = `₹${landingCheckoutPrice.toLocaleString('en-IN')}`;
+            if (upiTxtEl) upiTxtEl.innerText = landingMerchantUpi;
+            if (deepLinkEl) deepLinkEl.href = upiUri;
+
+            let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(upiUri)}`;
+            try {
+                if (typeof QRious !== 'undefined') {
+                    const canvas = document.createElement('canvas');
+                    new QRious({ element: canvas, value: upiUri, size: 280, level: 'M' });
+                    qrSrc = canvas.toDataURL('image/png');
+                }
+            } catch (e) {}
+            if (qrImgEl) qrImgEl.src = qrSrc;
+        }
+
+        async function openLandingUpiCheckout(e, plan, price) {
+            if (e) e.preventDefault();
+            landingCheckoutPlan = plan || 'Growth';
+            landingCheckoutPrice = Number(price) || 999;
+
+            const successBox = document.getElementById('l-upi-success');
+            if (successBox) successBox.classList.add('hidden');
+
+            refreshLandingUpiModalUI();
+
+            const modal = document.getElementById('landing-upi-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            await loadLandingUpiConfig();
+            refreshLandingUpiModalUI();
+        }
 
         async function loadLandingUpiConfig() {
             let latestTs = Number(localStorage.getItem('wt_merchant_upi_ts') || 0);
