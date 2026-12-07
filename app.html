@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -328,6 +328,75 @@
 
                     <div id="sa-demo-leads-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-0.5">
                         <p class="text-xs text-slate-400 text-center py-3">No new demo requests received yet.</p>
+                    </div>
+                </div>
+
+                <!-- DIRECT UPI GATEWAY SETTINGS & UTR APPROVALS (OWNER) -->
+                <div id="sa-upi-gateway-card" class="bg-slate-900 text-white rounded-3xl border-2 border-emerald-400/50 p-4 sm:p-5 shadow-xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-black uppercase">
+                                <i class="fa-solid fa-qrcode mr-1"></i> 0% FEE DIRECT UPI GATEWAY
+                            </span>
+                            <h3 class="text-sm sm:text-base font-black text-white mt-1">Merchant UPI & UTR Payment Approvals</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="sa-upi-pending-pill" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">0 Pending</span>
+                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-bold transition flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Merchant UPI Config Form -->
+                    <div class="rounded-2xl bg-white/5 border border-emerald-400/30 p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-sliders mr-1"></i>1. Merchant UPI ID & Display Name</span>
+                            <span id="sa-upi-sync-badge" class="text-[10px] text-slate-400 font-semibold">● All Devices Synced</span>
+                        </div>
+                        <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                            <div class="sm:col-span-5">
+                                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Merchant UPI ID</label>
+                                <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Merchant Display Name</label>
+                                <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" id="sa-save-upi-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition cursor-pointer">
+                                    Save UPI
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Incoming UTR Search & Queue -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-amber-300"><i class="fa-solid fa-indian-rupee-sign mr-1"></i>2. Incoming UTR Payment Approvals</span>
+                            <span class="text-[10px] text-slate-400">1-Click Approve = Plan Upgrade + 30 Days</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="relative flex-1 flex items-center bg-slate-950 border border-white/20 rounded-xl px-3 py-1.5 focus-within:ring-2 focus-within:ring-amber-400">
+                                <i class="fa-solid fa-magnifying-glass text-amber-400 text-xs mr-2"></i>
+                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search or paste 12-digit UTR / Company..." class="w-full bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
+                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold whitespace-nowrap cursor-pointer">
+                                    <i class="fa-regular fa-paste mr-1"></i>Paste UTR
+                                </button>
+                            </div>
+                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                <option value="ALL">All Payments</option>
+                                <option value="Pending">⏳ Pending Only</option>
+                                <option value="Approved">✅ Approved</option>
+                                <option value="Rejected">❌ Rejected</option>
+                            </select>
+                        </div>
+
+                        <div id="sa-upi-payments-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
+                            <p class="text-xs text-slate-400 text-center py-4">No UPI payment proofs received yet.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -718,7 +787,7 @@
                     <span id="ca-suspended-msg">This company account is currently <strong>Suspended</strong>. Contact Super Admin to save new data.</span>
                 </div>
                 <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                    <i class="fa-brands fa-whatsapp mr-1"></i> Renew Now
+                    <i class="fa-solid fa-qrcode mr-1"></i> Renew Now
                 </button>
             </div>
 
@@ -787,7 +856,7 @@
                                 <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-mono">0</span>
                             </button>
                             <button type="button" onclick="handleRenewClick()" class="justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> Renew
+                                <i class="fa-solid fa-qrcode text-sm"></i> Renew / Pay UPI
                             </button>
                         </div>
                     </div>
@@ -946,7 +1015,7 @@
                             Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
                         </div>
                         <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 text-[11px] font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp"></i> Upgrade Now
+                            <i class="fa-solid fa-qrcode"></i> Upgrade Now
                         </button>
                     </div>
 
@@ -1185,7 +1254,7 @@
                                 </div>
 
                                 <button type="button" onclick="handleUpgradePlanRequest('Growth', 999)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-2.5 px-2.5 rounded-xl sm:rounded-2xl text-[10.5px] sm:text-xs shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-1 cursor-pointer text-center">
-                                    <i class="fa-brands fa-whatsapp text-xs sm:text-sm shrink-0"></i>
+                                    <i class="fa-solid fa-qrcode text-xs sm:text-sm shrink-0"></i>
                                     <span>₹999 Upgrade</span>
                                 </button>
                             </div>
@@ -1231,7 +1300,7 @@
                                 </div>
 
                                 <button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="w-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black py-2.5 px-2.5 rounded-xl sm:rounded-2xl text-[10.5px] sm:text-xs shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-1 cursor-pointer text-center">
-                                    <i class="fa-brands fa-whatsapp text-xs sm:text-sm shrink-0"></i>
+                                    <i class="fa-solid fa-qrcode text-xs sm:text-sm shrink-0"></i>
                                     <span>₹1,399 Upgrade</span>
                                 </button>
                             </div>
@@ -2161,6 +2230,85 @@
                     <button type="submit" id="wk-req-submit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm">Submit Request</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- COMPANY ADMIN DIRECT UPI CHECKOUT MODAL -->
+    <div id="modal-ca-upi-checkout" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in">
+            <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-black text-white">Renew / Upgrade Subscription</h3>
+                        <p id="ca-upi-comp-subtitle" class="text-[11px] text-indigo-200/85">0% Gateway Fee • Direct UPI</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-ca-upi-checkout')" class="text-slate-300 hover:text-white p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
+                <!-- Plan Selector -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectCaCheckoutPlan('Starter', 499)" id="ca-chk-plan-Starter" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
+                        <div class="text-[11px] font-extrabold text-slate-700">Starter</div>
+                        <div class="text-base font-black text-slate-900 mt-0.5">₹499</div>
+                        <div class="text-[9.5px] text-slate-500">25 Staff</div>
+                    </button>
+                    <button type="button" onclick="selectCaCheckoutPlan('Growth', 999)" id="ca-chk-plan-Growth" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer">
+                        <div class="text-[11px] font-extrabold text-indigo-700">Growth</div>
+                        <div class="text-base font-black text-indigo-950 mt-0.5">₹999</div>
+                        <div class="text-[9.5px] text-indigo-600 font-bold">100 + Payroll</div>
+                    </button>
+                    <button type="button" onclick="selectCaCheckoutPlan('Business', 1399)" id="ca-chk-plan-Business" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
+                        <div class="text-[11px] font-extrabold text-amber-800">Business</div>
+                        <div class="text-base font-black text-slate-900 mt-0.5">₹1,399</div>
+                        <div class="text-[9.5px] text-amber-700 font-bold">1,000 + QR</div>
+                    </button>
+                </div>
+
+                <!-- Dynamic QR & Payee Box -->
+                <div class="rounded-2xl bg-slate-50 border-2 border-dashed border-indigo-300 p-3.5 text-center space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-slate-500">Payee: <strong id="ca-upi-merchant-name" class="text-slate-900">Ankit kumar</strong></span>
+                        <span class="font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Verified UPI</span>
+                    </div>
+                    <div class="bg-white p-2 rounded-2xl border border-slate-200 inline-block shadow-2xs">
+                        <img id="ca-upi-qr-img" src="" alt="Official UPI QR" class="w-36 h-36 mx-auto">
+                    </div>
+                    <div class="text-xs font-bold text-slate-700">
+                        Payable Amount: <span id="ca-upi-amount-label" class="text-lg font-black text-indigo-700">₹999</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="ca-upi-id-text" class="text-[11px] font-mono font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-slate-800 select-all">6200889059-3@ybl</span>
+                        <button type="button" onclick="copyCaMerchantUpi()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Copy UPI</button>
+                    </div>
+                    <a id="ca-upi-deeplink" href="#" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App (PhonePe / GPay / Paytm)
+                    </a>
+                </div>
+
+                <!-- 12-Digit UTR Form -->
+                <form onsubmit="submitCaUpiPaymentProof(event)" class="space-y-2">
+                    <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase">Enter 12-Digit UPI UTR / Ref Number</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="ca-upi-utr-input" required maxlength="12" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" placeholder="e.g. 434298120456" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono font-black tracking-wider text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit" id="ca-upi-submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-md transition cursor-pointer whitespace-nowrap">
+                            Submit UTR
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Company's Own Submitted Payment Status -->
+                <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                    <div class="text-[10.5px] font-extrabold text-slate-500 uppercase">My Submitted Payment History</div>
+                    <div id="ca-upi-my-history" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -3802,6 +3950,7 @@
                 renderSuperAdminAuthState();
                 renderSuperAdmin();
                 fetchDemoLeadsNow(false);
+                syncUniversalUpiAndPayments(false);
                 showToast('Super Admin Control Center unlocked!');
             } else {
                 const res = recordFailedLogin('sa');
@@ -4612,6 +4761,7 @@
             switchCaTab('home');
             renderCompanyAdmin();
             fetchCompanyRequestsCloud(false);
+            syncUniversalUpiAndPayments(false);
             showToast(`Welcome to ${comp.name} Admin Panel!`);
         }
 
@@ -4750,21 +4900,632 @@
 
         function handleRenewClick() {
             const comp = db.companies.find(c => c.id === activeCompanyId);
-            const compName = comp ? comp.name : 'WorkTrack Client';
-            const planName = comp ? `${comp.plan} Plan (₹${PLANS[comp.plan]?.price || 999}/mo)` : '';
-            const msg = encodeURIComponent(`Hello WorkTrack Team, I want to renew the subscription for "${compName}" (${planName}). Please send the payment link.`);
-            window.open(`https://wa.me/916200889059?text=${msg}`, '_blank', 'noopener,noreferrer');
+            const plan = comp && PLANS[comp.plan] ? comp.plan : 'Growth';
+            const price = PLANS[plan]?.price || 999;
+            openCompanyUpiCheckoutModal(plan, price);
         }
 
         function handleUpgradePlanRequest(targetPlan, targetPrice) {
+            openCompanyUpiCheckoutModal(targetPlan, targetPrice);
+        }
+
+        // ==========================================
+        // UNIVERSAL ALL-DEVICE DIRECT UPI & UTR SYSTEM
+        // ==========================================
+        const FS_REST_BASE = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
+        let universalMerchantUpi = {
+            upiId: localStorage.getItem('wt_univ_upi_id') || '6200889059-3@ybl',
+            merchantName: localStorage.getItem('wt_univ_upi_name') || 'Ankit kumar',
+            updatedAt: Number(localStorage.getItem('wt_univ_upi_ts') || 0)
+        };
+        let universalUpiPayments = [];
+        let caCheckoutPlan = 'Growth';
+        let caCheckoutAmount = 999;
+
+        function getLocalUpiPaymentsCache() {
+            try {
+                return JSON.parse(localStorage.getItem('wt_univ_upi_payments') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalUpiPaymentsCache(list) {
+            try {
+                localStorage.setItem('wt_univ_upi_payments', JSON.stringify(list.slice(0, 100)));
+            } catch (e) {}
+        }
+
+        function parseUpiGatewayDoc(doc, fallbackTs = 1) {
+            if (!doc || !doc.fields) return null;
+            const f = doc.fields;
+            if (f.upiId?.stringValue && f.upiId.stringValue.includes('@')) {
+                return {
+                    upiId: f.upiId.stringValue.trim(),
+                    merchantName: (f.merchantName?.stringValue || 'Ankit kumar').trim(),
+                    updatedAt: Number(f.updatedAt?.integerValue || f.createdAt?.integerValue || fallbackTs)
+                };
+            }
+            const txt = f.text?.stringValue || '';
+            const m = txt.match(/\[WTUPI:([^\]]+)\]/);
+            if (m && m[1]) {
+                try {
+                    const p = JSON.parse(decodeURIComponent(m[1]));
+                    if (p && p.upiId && String(p.upiId).includes('@')) {
+                        return {
+                            upiId: String(p.upiId).trim(),
+                            merchantName: String(p.merchantName || 'Ankit kumar').trim(),
+                            updatedAt: Number(p.updatedAt || fallbackTs)
+                        };
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        async function fetchUniversalMerchantUpi() {
+            let best = universalMerchantUpi.upiId ? { ...universalMerchantUpi } : null;
+            let maxTs = Number(best?.updatedAt || 0);
+
+            try {
+                const [r1, r2] = await Promise.all([
+                    fetch(`${FS_REST_BASE}/wt_settings/upi_gateway?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+                    fetch(`${FS_REST_BASE}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+                ]);
+                for (const res of [r1, r2]) {
+                    if (res && res.ok) {
+                        const parsed = parseUpiGatewayDoc(await res.json(), 2);
+                        if (parsed && parsed.upiId && parsed.updatedAt >= maxTs) {
+                            maxTs = parsed.updatedAt;
+                            best = parsed;
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const qRes = await fetch(`${FS_REST_BASE}:runQuery?t=${Date.now()}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'wt_audit_logs' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: 'companyId' },
+                                    op: 'EQUAL',
+                                    value: { stringValue: 'SYSTEM_UPI' }
+                                }
+                            },
+                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+                            limit: 10
+                        }
+                    })
+                });
+                if (qRes && qRes.ok) {
+                    const rows = await qRes.json();
+                    (Array.isArray(rows) ? rows : []).forEach(row => {
+                        const parsed = parseUpiGatewayDoc(row.document, 2);
+                        if (parsed && parsed.upiId && parsed.updatedAt >= maxTs) {
+                            maxTs = parsed.updatedAt;
+                            best = parsed;
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            if (best && best.upiId) {
+                universalMerchantUpi = {
+                    upiId: best.upiId,
+                    merchantName: best.merchantName || 'Ankit kumar',
+                    updatedAt: maxTs
+                };
+                try {
+                    localStorage.setItem('wt_univ_upi_id', universalMerchantUpi.upiId);
+                    localStorage.setItem('wt_univ_upi_name', universalMerchantUpi.merchantName);
+                    localStorage.setItem('wt_univ_upi_ts', String(maxTs));
+                } catch (e) {}
+
+                const saUpiInp = document.getElementById('sa-merchant-upi-input');
+                const saNameInp = document.getElementById('sa-merchant-name-input');
+                if (saUpiInp && document.activeElement !== saUpiInp) saUpiInp.value = universalMerchantUpi.upiId;
+                if (saNameInp && document.activeElement !== saNameInp) saNameInp.value = universalMerchantUpi.merchantName;
+                refreshCaCheckoutQrUI();
+            }
+        }
+
+        async function saveUniversalMerchantUpi(e) {
+            e.preventDefault();
+            const upiId = sanitizeInput(document.getElementById('sa-merchant-upi-input').value, 80).trim();
+            const merchantName = sanitizeInput(document.getElementById('sa-merchant-name-input').value, 80).trim() || 'Ankit kumar';
+            if (!upiId.includes('@')) {
+                showToast('Please enter a valid UPI ID (e.g. name@ybl)!', true);
+                return;
+            }
+
+            const btn = document.getElementById('sa-save-upi-btn');
+            if (btn) btn.disabled = true;
+
+            const now = Date.now();
+            universalMerchantUpi = { upiId, merchantName, updatedAt: now };
+            try {
+                localStorage.setItem('wt_univ_upi_id', upiId);
+                localStorage.setItem('wt_univ_upi_name', merchantName);
+                localStorage.setItem('wt_univ_upi_ts', String(now));
+            } catch (e) {}
+
+            const upiTag = `[WTUPI:${encodeURIComponent(JSON.stringify({ upiId, merchantName, updatedAt: now }))}]`;
+            const timeStr = `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+
+            await Promise.all([
+                fetch(`${FS_REST_BASE}/wt_settings/upi_gateway?updateMask.fieldPaths=upiId&updateMask.fieldPaths=merchantName&updateMask.fieldPaths=updatedAt`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            upiId: { stringValue: upiId },
+                            merchantName: { stringValue: merchantName },
+                            updatedAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_audit_logs/WT_MERCHANT_UPI_CONFIG`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: 'SYSTEM_UPI' },
+                            upiId: { stringValue: upiId },
+                            merchantName: { stringValue: merchantName },
+                            time: { stringValue: timeStr },
+                            text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
+                            createdAt: { integerValue: String(now) },
+                            updatedAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: 'SYSTEM_UPI' },
+                            upiId: { stringValue: upiId },
+                            merchantName: { stringValue: merchantName },
+                            time: { stringValue: timeStr },
+                            text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
+                            createdAt: { integerValue: String(now) },
+                            updatedAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null)
+            ]);
+
+            if (firestore) {
+                firestore.collection('wt_settings').doc('upi_gateway').set({ upiId, merchantName, updatedAt: now }, { merge: true }).catch(() => {});
+            }
+
+            if (btn) btn.disabled = false;
+            refreshCaCheckoutQrUI();
+            const badge = document.getElementById('sa-upi-sync-badge');
+            if (badge) badge.innerText = `● Updated Live (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+            showToast(`Merchant UPI "${upiId}" saved & synced across all devices!`);
+        }
+
+        async function fetchUniversalUpiPayments() {
+            const map = new Map();
+            getLocalUpiPaymentsCache().forEach(p => {
+                if (p && p.id) map.set(p.id, p);
+            });
+            universalUpiPayments.forEach(p => {
+                if (p && p.id) map.set(p.id, p);
+            });
+
+            const mergePayItem = (item) => {
+                if (!item || !item.id) return;
+                const existing = map.get(item.id);
+                if (!existing || (item.updatedAt || item.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+                    map.set(item.id, item);
+                }
+            };
+
+            try {
+                const res = await fetch(`${FS_REST_BASE}/wt_upi_payments?pageSize=200&orderBy=createdAt%20desc&t=${Date.now()}`, { cache: 'no-store' });
+                if (res && res.ok) {
+                    const data = await res.json();
+                    (data.documents || []).forEach(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        mergePayItem({
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            companyName: f.companyName?.stringValue || '',
+                            plan: f.plan?.stringValue || 'Growth',
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
+                            utr: f.utr?.stringValue || '',
+                            status: f.status?.stringValue || 'Pending',
+                            date: f.date?.stringValue || getToday(),
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0),
+                            updatedAt: Number(f.updatedAt?.integerValue || f.createdAt?.integerValue || 0)
+                        });
+                    });
+                }
+            } catch (e) {}
+
+            try {
+                const qRes = await fetch(`${FS_REST_BASE}:runQuery?t=${Date.now()}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'wt_audit_logs' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: 'companyId' },
+                                    op: 'EQUAL',
+                                    value: { stringValue: 'SYSTEM_UPI' }
+                                }
+                            },
+                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+                            limit: 100
+                        }
+                    })
+                });
+                if (qRes && qRes.ok) {
+                    const rows = await qRes.json();
+                    (Array.isArray(rows) ? rows : []).forEach(row => {
+                        const txt = row.document?.fields?.text?.stringValue || '';
+                        const m = txt.match(/\[WTUPIPAY:([^\]]+)\]/);
+                        if (m && m[1]) {
+                            try {
+                                const parsed = JSON.parse(decodeURIComponent(m[1]));
+                                mergePayItem(parsed);
+                            } catch (e) {}
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            universalUpiPayments = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveLocalUpiPaymentsCache(universalUpiPayments);
+            renderOwnerUpiPaymentsList();
+            renderCaMyUpiHistory();
+        }
+
+        async function syncUniversalUpiAndPayments(showMsg = false) {
+            await Promise.all([
+                fetchUniversalMerchantUpi(),
+                fetchUniversalUpiPayments()
+            ]);
+            if (showMsg) showToast('UPI settings & UTR payment proofs synced from Cloud!');
+        }
+
+        async function pasteUtrToOwnerSearch() {
+            const inp = document.getElementById('sa-utr-search-input');
+            if (!inp) return;
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    inp.value = text.trim();
+                    renderOwnerUpiPaymentsList();
+                    showToast(`Pasted "${text.trim()}" in UTR search!`);
+                    return;
+                }
+            } catch (e) {}
+            inp.focus();
+            showToast('Long-press & paste your copied UTR into the search box!');
+        }
+
+        function renderOwnerUpiPaymentsList() {
+            const listEl = document.getElementById('sa-upi-payments-list');
+            const pendingPill = document.getElementById('sa-upi-pending-pill');
+            if (!listEl) return;
+
+            const pendingCount = universalUpiPayments.filter(p => p.status === 'Pending').length;
+            if (pendingPill) pendingPill.innerText = `${pendingCount} Pending`;
+
+            const searchQ = (document.getElementById('sa-utr-search-input')?.value || '').trim().toLowerCase();
+            const statusF = document.getElementById('sa-utr-filter-select')?.value || 'ALL';
+
+            const filtered = universalUpiPayments.filter(p => {
+                const st = p.status || 'Pending';
+                const matchesStatus = statusF === 'ALL' || st === statusF;
+                const hay = `${p.utr || ''} ${p.companyName || ''} ${p.companyId || ''} ${p.plan || ''}`.toLowerCase();
+                const matchesSearch = !searchQ || hay.includes(searchQ);
+                return matchesStatus && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="rounded-2xl bg-white/5 border border-white/10 p-5 text-center text-xs text-slate-400">No matching UTR or payment request found.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const st = p.status || 'Pending';
+                const badge = st === 'Approved'
+                    ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✅ Approved (+30d)</span>`
+                    : (st === 'Rejected'
+                        ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400' : '';
+
+                return `
+                    <div class="rounded-2xl bg-white text-slate-900 p-3.5 space-y-2.5 shadow-md ${exactHighlight}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-slate-900 truncate">${p.companyName || p.companyId}</div>
+                                <div class="text-[11px] font-extrabold text-indigo-700 mt-0.5">${p.plan} Plan • ₹${Number(p.amount || 0).toLocaleString('en-IN')}</div>
+                            </div>
+                            <div class="shrink-0">${badge}</div>
+                        </div>
+                        <div class="bg-slate-100 rounded-xl px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-600">UTR: <strong class="text-slate-900 select-all">${p.utr}</strong></span>
+                            <span class="text-[10px] text-slate-400">${p.date || ''}</span>
+                        </div>
+                        ${st === 'Pending' ? `
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                                    ✅ Approve & +30 Days
+                                </button>
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                                    ❌ Reject
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleOwnerUpiDecision(payId, decision) {
+            const item = universalUpiPayments.find(p => p.id === payId);
+            if (!item) return;
+
+            const now = Date.now();
+            item.status = decision;
+            item.updatedAt = now;
+            saveLocalUpiPaymentsCache(universalUpiPayments);
+            renderOwnerUpiPaymentsList();
+
+            const updatedObj = { ...item, status: decision, updatedAt: now };
+            const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(updatedObj))}]`;
+            const timeStr = `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+
+            await Promise.all([
+                fetch(`${FS_REST_BASE}/wt_upi_payments/${encodeURIComponent(payId)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            status: { stringValue: decision },
+                            updatedAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: 'SYSTEM_UPI' },
+                            time: { stringValue: timeStr },
+                            text: { stringValue: `💳 Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}` },
+                            createdAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null)
+            ]);
+
+            if (decision === 'Approved') {
+                const comp = db.companies.find(c => c.id === item.companyId);
+                if (comp) {
+                    const validPlan = PLANS[item.plan] ? item.plan : comp.plan;
+                    const exp = formatExpiryInfo(comp.expiryDate);
+                    const baseDate = exp.isExpired ? getToday() : exp.expStr;
+                    const nextExpiry = getPlusDays(30, baseDate);
+                    comp.plan = validPlan;
+                    comp.expiryDate = nextExpiry;
+                    comp.status = 'Active';
+
+                    if (firestore) {
+                        await firestore.collection('wt_companies').doc(comp.id).set({
+                            plan: validPlan,
+                            expiryDate: nextExpiry,
+                            status: 'Active'
+                        }, { merge: true }).catch(() => {});
+                    }
+                    await fetch(`${FS_REST_BASE}/wt_companies/${encodeURIComponent(comp.id)}?updateMask.fieldPaths=plan&updateMask.fieldPaths=expiryDate&updateMask.fieldPaths=status`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        cache: 'no-store',
+                        body: JSON.stringify({
+                            fields: {
+                                plan: { stringValue: validPlan },
+                                expiryDate: { stringValue: nextExpiry },
+                                status: { stringValue: 'Active' }
+                            }
+                        })
+                    }).catch(() => null);
+
+                    saveLocalCacheSnapshot();
+                    renderSuperAdmin();
+                    renderCompanyAdmin();
+                    showToast(`Approved! ${comp.name} upgraded to ${validPlan} & +30 days added!`);
+                } else {
+                    showToast(`Payment UTR ${item.utr} approved!`);
+                }
+            } else {
+                showToast(`Payment UTR ${item.utr} marked as Rejected.`);
+            }
+        }
+
+        function selectCaCheckoutPlan(plan, amount) {
+            caCheckoutPlan = plan;
+            caCheckoutAmount = amount;
+            document.querySelectorAll('.ca-chk-plan-btn').forEach(btn => {
+                btn.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
+            });
+            const active = document.getElementById(`ca-chk-plan-${plan}`);
+            if (active) {
+                active.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
+            }
+            refreshCaCheckoutQrUI();
+        }
+
+        function refreshCaCheckoutQrUI() {
+            const upiId = universalMerchantUpi.upiId || '6200889059-3@ybl';
+            const mName = universalMerchantUpi.merchantName || 'Ankit kumar';
             const comp = db.companies.find(c => c.id === activeCompanyId);
             const compName = comp ? comp.name : 'WorkTrack Client';
-            const compId = comp ? comp.id : '';
-            const workerCap = targetPlan === 'Business' ? '1,000 Workers' : '100 Workers';
-            const msg = encodeURIComponent(
-                `Hello WorkTrack Team, I want to upgrade my company "${compName}" (ID: ${compId}) to ${targetPlan} Plan (₹${targetPrice}/mo — ${workerCap}). Please activate the upgrade.`
-            );
-            window.open(`https://wa.me/916200889059?text=${msg}`, '_blank', 'noopener,noreferrer');
+
+            const subEl = document.getElementById('ca-upi-comp-subtitle');
+            if (subEl) subEl.innerText = `${compName} • ${caCheckoutPlan} Plan`;
+            const nameEl = document.getElementById('ca-upi-merchant-name');
+            if (nameEl) nameEl.innerText = mName;
+            const amtEl = document.getElementById('ca-upi-amount-label');
+            if (amtEl) amtEl.innerText = `₹${caCheckoutAmount.toLocaleString('en-IN')}`;
+            const idEl = document.getElementById('ca-upi-id-text');
+            if (idEl) idEl.innerText = upiId;
+
+            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${caCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + caCheckoutPlan + ' - ' + compName)}`;
+            const linkEl = document.getElementById('ca-upi-deeplink');
+            if (linkEl) linkEl.href = upiUri;
+
+            const qrImg = document.getElementById('ca-upi-qr-img');
+            if (qrImg) {
+                let qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
+                try {
+                    if (typeof QRious !== 'undefined') {
+                        const c = document.createElement('canvas');
+                        new QRious({ element: c, value: upiUri, size: 260, level: 'M' });
+                        qrSrc = c.toDataURL('image/png');
+                    }
+                } catch (e) {}
+                qrImg.src = qrSrc;
+            }
+        }
+
+        function copyCaMerchantUpi() {
+            const upi = universalMerchantUpi.upiId || '6200889059-3@ybl';
+            copyRawText(upi, 'Merchant UPI ID');
+        }
+
+        function renderCaMyUpiHistory() {
+            const listEl = document.getElementById('ca-upi-my-history');
+            if (!listEl) return;
+            const mine = universalUpiPayments.filter(p => p.companyId === activeCompanyId);
+            if (mine.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No UTR submitted yet.</p>`;
+                return;
+            }
+            listEl.innerHTML = mine.slice(0, 6).map(p => {
+                const badge = p.status === 'Approved'
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved (+30d)</span>`
+                    : (p.status === 'Rejected'
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                return `
+                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
+                        <div>
+                            <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
+                            <span class="font-mono text-[10px] text-slate-500 block">UTR: ${p.utr} • ${p.date}</span>
+                        </div>
+                        <div>${badge}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openCompanyUpiCheckoutModal(plan = 'Growth', amount = 999) {
+            selectCaCheckoutPlan(plan, Number(amount) || 999);
+            document.getElementById('ca-upi-utr-input').value = '';
+            renderCaMyUpiHistory();
+            openModal('modal-ca-upi-checkout');
+            await syncUniversalUpiAndPayments(false);
+        }
+
+        async function submitCaUpiPaymentProof(e) {
+            e.preventDefault();
+            const utr = document.getElementById('ca-upi-utr-input').value.replace(/\D/g, '').slice(0, 12);
+            if (utr.length !== 12) {
+                showToast('Please enter exact 12-digit UTR number!', true);
+                return;
+            }
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            if (!comp) return;
+
+            const btn = document.getElementById('ca-upi-submit-btn');
+            if (btn) btn.disabled = true;
+
+            const now = Date.now();
+            const payId = `UPI-${now}`;
+            const dateStr = getToday();
+            const payObj = {
+                id: payId,
+                companyId: comp.id,
+                companyName: comp.name,
+                plan: caCheckoutPlan,
+                amount: caCheckoutAmount,
+                utr,
+                status: 'Pending',
+                date: dateStr,
+                createdAt: now,
+                updatedAt: now
+            };
+
+            universalUpiPayments.unshift(payObj);
+            saveLocalUpiPaymentsCache(universalUpiPayments);
+            renderCaMyUpiHistory();
+
+            const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(payObj))}]`;
+            const timeStr = `${dateStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+
+            await Promise.all([
+                fetch(`${FS_REST_BASE}/wt_upi_payments?documentId=${encodeURIComponent(payId)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: payObj.id },
+                            companyId: { stringValue: payObj.companyId },
+                            companyName: { stringValue: payObj.companyName },
+                            plan: { stringValue: payObj.plan },
+                            amount: { integerValue: String(payObj.amount) },
+                            utr: { stringValue: payObj.utr },
+                            status: { stringValue: 'Pending' },
+                            date: { stringValue: payObj.date },
+                            createdAt: { integerValue: String(payObj.createdAt) },
+                            updatedAt: { integerValue: String(payObj.updatedAt) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: 'SYSTEM_UPI' },
+                            time: { stringValue: timeStr },
+                            text: { stringValue: `💳 UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
+                            createdAt: { integerValue: String(now) }
+                        }
+                    })
+                }).catch(() => null)
+            ]);
+
+            addAuditLog(`Admin submitted UPI UTR ${utr} for ${caCheckoutPlan} Plan (₹${caCheckoutAmount})`);
+            if (btn) btn.disabled = false;
+            document.getElementById('ca-upi-utr-input').value = '';
+            showToast('12-Digit UTR submitted! Owner will verify & activate +30 days shortly.');
         }
 
         function getCompanyPendingRequests(companyId) {
@@ -5186,7 +5947,7 @@
                     qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
                 } else {
                     qrDesc.innerText = 'This feature is available only on Business (₹1,399/mo • 1,000 Workers) plan';
-                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp"></i> ₹1,399 Upgrade</button>`;
+                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode"></i> ₹1,399 Upgrade</button>`;
                 }
             }
 
@@ -7759,6 +8520,7 @@
             setTimeout(() => {
                 setupFirestoreRealtimeSync();
                 forceSyncAllCloudData(false);
+                syncUniversalUpiAndPayments(false);
                 if (isSuperAdminUnlocked) {
                     fetchDemoLeadsNow(false);
                     loadCloudBackupsList(false);
@@ -7768,6 +8530,9 @@
             setInterval(() => {
                 if (isCompanyAdminLoggedIn || loggedInWorkerId) {
                     fetchCompanyRequestsCloud(false);
+                }
+                if (isSuperAdminUnlocked || isCompanyAdminLoggedIn) {
+                    syncUniversalUpiAndPayments(false);
                 }
             }, 8000);
         }
@@ -7780,3 +8545,4 @@
     </script>
 </body>
 </html>
+```
