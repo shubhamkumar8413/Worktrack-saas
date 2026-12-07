@@ -1225,7 +1225,8 @@
                                     value: { stringValue: 'SYSTEM_UPI' }
                                 }
                             },
-                            limit: 20
+                            orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+                            limit: 30
                         }
                     })
                 });
@@ -1236,7 +1237,22 @@
                         if (!doc) return;
                         const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
                         const parsed = extractCfg(doc.fields, ts || 1);
-                        if (parsed && parsed.updatedAt >= latestTs) {
+                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
+                            latestTs = parsed.updatedAt;
+                            foundCfg = parsed;
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            try {
+                const logRes = await fetch(`${baseDocsUrl}/wt_audit_logs?pageSize=300&orderBy=createdAt%20desc&t=${Date.now()}`, { cache: 'no-store' });
+                if (logRes.ok) {
+                    const lJson = await logRes.json();
+                    (lJson.documents || []).forEach(doc => {
+                        const ts = Number(doc.fields?.createdAt?.integerValue || doc.fields?.updatedAt?.integerValue || 0);
+                        const parsed = extractCfg(doc.fields, ts || 1);
+                        if (parsed && parsed.upiId && parsed.upiId !== 'worktracksaas@upi' && parsed.updatedAt >= latestTs) {
                             latestTs = parsed.updatedAt;
                             foundCfg = parsed;
                         }
