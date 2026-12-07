@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <style>
         html, body {
             background-color: #0f172a;
@@ -2879,11 +2879,11 @@
             auditLogs: []
         };
 
-        async function fetchWithTimeout(url, timeoutMs = 2500) {
+        async function fetchWithTimeout(url, timeoutMs = 2500, fetchOptions = {}) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
-                const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                const res = await fetch(url, { ...fetchOptions, signal: controller.signal, cache: 'no-store' });
                 clearTimeout(timer);
                 return res;
             } catch (e) {
@@ -3010,19 +3010,46 @@
             const ind = document.getElementById('sa-cloud-sync-indicator');
             if (ind) ind.innerText = 'Syncing Cloud Companies...';
             const localDeleted = getDeletedCompanyIds();
+            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
 
             try {
-                const [compRes, wrkRes, reqRes, logRes] = await Promise.all([
-                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200&t=${Date.now()}`, 2500),
-                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000&t=${Date.now()}`, 2500),
-                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300&t=${Date.now()}`, 2500).catch(() => null),
-                    fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300&t=${Date.now()}`, 2500).catch(() => null)
+                const [compRes, wrkRes, reqRes, logRes, actQueryRes] = await Promise.all([
+                    fetchWithTimeout(`${projectBase}/documents/wt_companies?pageSize=200&t=${Date.now()}`, 2500),
+                    fetchWithTimeout(`${projectBase}/documents/wt_workers?pageSize=1000&t=${Date.now()}`, 2500),
+                    fetchWithTimeout(`${projectBase}/documents/wt_requests?pageSize=300&t=${Date.now()}`, 2500).catch(() => null),
+                    fetchWithTimeout(`${projectBase}/documents/wt_audit_logs?pageSize=300&t=${Date.now()}`, 2500).catch(() => null),
+                    activeCompanyId ? fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            structuredQuery: {
+                                from: [{ collectionId: 'wt_audit_logs' }],
+                                where: {
+                                    fieldFilter: {
+                                        field: { fieldPath: 'companyId' },
+                                        op: 'EQUAL',
+                                        value: { stringValue: activeCompanyId }
+                                    }
+                                },
+                                limit: 50
+                            }
+                        })
+                    }).catch(() => null) : Promise.resolve(null)
                 ]);
 
                 let logDocs = [];
                 if (logRes && logRes.ok) {
                     const lJson = await logRes.json();
-                    logDocs = lJson.documents || [];
+                    logDocs = logDocs.concat(lJson.documents || []);
+                }
+                if (actQueryRes && actQueryRes.ok) {
+                    const qRows = await actQueryRes.json();
+                    (Array.isArray(qRows) ? qRows : []).forEach(r => {
+                        if (r.document) logDocs.push(r.document);
+                    });
+                }
+
+                if (logDocs.length > 0) {
                     const fetchedLogs = logDocs.map(doc => {
                         const f = doc.fields || {};
                         return {
@@ -5340,7 +5367,23 @@
             } catch (e) {}
 
             try {
-                const qRes = await fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500);
+                const qRes = await fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        structuredQuery: {
+                            from: [{ collectionId: 'wt_audit_logs' }],
+                            where: {
+                                fieldFilter: {
+                                    field: { fieldPath: 'companyId' },
+                                    op: 'EQUAL',
+                                    value: { stringValue: 'SYSTEM_UPI' }
+                                }
+                            },
+                            limit: 30
+                        }
+                    })
+                });
                 if (qRes && qRes.ok) {
                     const qRows = await qRes.json();
                     (Array.isArray(qRows) ? qRows : []).forEach(row => {
@@ -5633,26 +5676,40 @@
 
         async function fetchCompanyPlanActivationCloud() {
             if (!activeCompanyId) return;
+            const projectBase = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)';
             try {
-                const logRes = await fetchWithTimeout(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300&t=${Date.now()}`, 2500);
-                if (!logRes.ok) return;
-                const lJson = await logRes.json();
-                let latestAct = null;
-
-                (lJson.documents || []).forEach(doc => {
-                    const txt = doc.fields?.text?.stringValue || '';
-                    const match = txt.match(/\[WTPLANACT:([^\]]+)\]/);
-                    if (match && match[1]) {
-                        try {
-                            const parsed = JSON.parse(decodeURIComponent(match[1]));
-                            if (parsed && parsed.companyId === activeCompanyId) {
-                                if (!latestAct || (parsed.activatedAt || 0) > (latestAct.activatedAt || 0)) {
-                                    latestAct = parsed;
-                                }
+                const [qRes, logRes] = await Promise.all([
+                    fetchWithTimeout(`${projectBase}/documents:runQuery`, 2500, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            structuredQuery: {
+                                from: [{ collectionId: 'wt_audit_logs' }],
+                                where: {
+                                    fieldFilter: {
+                                        field: { fieldPath: 'companyId' },
+                                        op: 'EQUAL',
+                                        value: { stringValue: activeCompanyId }
+                                    }
+                                },
+                                limit: 50
                             }
-                        } catch (e) {}
-                    }
-                });
+                        })
+                    }).catch(() => null),
+                    fetchWithTimeout(`${projectBase}/documents/wt_audit_logs?pageSize=300&t=${Date.now()}`, 2500).catch(() => null)
+                ]);
+
+                let allDocs = [];
+                if (qRes && qRes.ok) {
+                    const qRows = await qRes.json();
+                    (Array.isArray(qRows) ? qRows : []).forEach(r => { if (r.document) allDocs.push(r.document); });
+                }
+                if (logRes && logRes.ok) {
+                    const lJson = await logRes.json();
+                    allDocs = allDocs.concat(lJson.documents || []);
+                }
+
+                const latestAct = getLatestPlanActivationForCompany(activeCompanyId, allDocs);
 
                 if (latestAct && latestAct.plan && latestAct.expiryDate) {
                     let comp = db.companies.find(c => c.id === activeCompanyId);
