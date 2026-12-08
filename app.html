@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -72,7 +72,7 @@
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
@@ -81,15 +81,16 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #0f172a;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        .fade-in { animation: fadeIn 0.2s ease-out; }
+        .fade-in { animation: fadeIn 0.18s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(3px); }
             to { opacity: 1; transform: translateY(0); }
@@ -99,41 +100,41 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white min-h-screen flex flex-col">
 
-    <!-- Premium Rich Branded App Top Header -->
-    <header id="demo-top-bar" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-white/10">
+    <!-- Clean Bespoke White App Top Header -->
+    <header id="demo-top-bar" class="bg-white/95 backdrop-blur-md text-slate-900 px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-slate-200/90">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="relative shrink-0">
-                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/4f46e5/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover shadow-md ring-2 ring-white/20 bg-indigo-600">
-                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900" title="Cloud Sync Active"></span>
+                    <img id="header-brand-icon" src="icon-admin.png" alt="WorkTrack" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-slate-900">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" title="Cloud Sync Active"></span>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <span id="header-brand-title" class="font-extrabold text-xs sm:text-base text-white tracking-tight truncate">WorkTrack</span>
-                        <span id="header-role-pill" class="hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 shrink-0">PRO</span>
+                        <span id="header-brand-title" class="font-extrabold text-sm sm:text-base text-slate-950 tracking-tight truncate">worktrack</span>
+                        <span id="header-role-pill" class="hidden sm:inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 shrink-0">PRO</span>
                     </div>
-                    <span id="header-portal-subtitle" class="hidden sm:block text-[11px] text-slate-300/90 font-medium truncate">Attendance & Payroll App</span>
+                    <span id="header-portal-subtitle" class="hidden sm:block text-[11px] text-slate-500 font-medium truncate">Attendance & Payroll Suite</span>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div id="portal-quick-tabs" class="flex items-center bg-white/10 backdrop-blur-sm p-0.5 rounded-xl border border-white/15">
-                    <button type="button" onclick="switchRole('company_admin')" id="btn-role-company" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-indigo-950 shadow-xs whitespace-nowrap">
+                <div id="portal-quick-tabs" class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200">
+                    <button type="button" onclick="switchRole('company_admin')" id="btn-role-company" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-slate-950 shadow-2xs whitespace-nowrap">
                         <span data-i18n="role_company">Company Admin</span>
                     </button>
-                    <button type="button" onclick="switchRole('worker')" id="btn-role-worker" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-200 hover:text-white whitespace-nowrap">
+                    <button type="button" onclick="switchRole('worker')" id="btn-role-worker" class="role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-600 hover:text-slate-950 whitespace-nowrap">
                         <span data-i18n="role_worker">Worker</span>
                     </button>
                 </div>
 
-                <div class="flex items-center bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-2 py-1.5">
-                    <i class="fa-solid fa-globe text-indigo-300 text-xs mr-1"></i>
-                    <select onchange="setAppLanguage(this.value)" class="lang-selector bg-transparent text-white text-[11px] font-bold focus:outline-none cursor-pointer">
-                        <option value="en" class="text-slate-900">English</option>
-                        <option value="hi" class="text-slate-900">हिंदी</option>
-                        <option value="gu" class="text-slate-900">ગુજરાતી</option>
+                <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-2 py-1.5">
+                    <i class="fa-solid fa-globe text-slate-500 text-xs mr-1"></i>
+                    <select onchange="setAppLanguage(this.value)" class="lang-selector bg-transparent text-slate-800 text-[11px] font-bold focus:outline-none cursor-pointer">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
                     </select>
                 </div>
             </div>
@@ -183,23 +184,22 @@
                 Return to Main Portal
             </button>
         </div>
-
-        <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] overflow-hidden mt-3">
-            <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white px-6 pt-7 pb-6 text-center">
+        <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mt-4">
+            <div class="bg-slate-50 border-b border-slate-200/80 px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-amber-400/60 bg-amber-400">
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                    <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto border border-slate-200 shadow-xs bg-slate-900">
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-900 text-amber-400 text-[10px] flex items-center justify-center ring-2 ring-white">
                         <i class="fa-solid fa-crown"></i>
                     </span>
                 </div>
 
                 <div>
-                    <span class="inline-flex items-center gap-1 bg-amber-400/20 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
+                    <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
                         <i class="fa-solid fa-lock text-[9px]"></i> OWNER ACCESS ONLY
                     </span>
                 </div>
-                <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="sa_login_title">Super Admin Security Login</h2>
-                <p class="relative text-xs text-amber-100/80 mt-1" data-i18n="sa_login_sub">Enter your master password to open control center</p>
+                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="sa_login_title">Super Admin Security Login</h2>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="sa_login_sub">Enter your master password to open control center</p>
             </div>
 
             <div class="p-6 sm:p-7">
@@ -208,37 +208,37 @@
                 <form onsubmit="handleSuperAdminLogin(event)" class="space-y-4">
                     <input type="text" id="sa-hp-trap" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Super Admin Master Password</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Super Admin Master Password</label>
                         <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-amber-600 text-sm"><i class="fa-solid fa-key"></i></span>
-                            <input type="password" id="sa-login-pass" required placeholder="••••••••" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-11 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
-                            <button type="button" onclick="togglePasswordVisibility('sa-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-amber-600 transition">
+                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-key"></i></span>
+                            <input type="password" id="sa-login-pass" required placeholder="••••••••" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-11 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:border-slate-950 transition">
+                            <button type="button" onclick="togglePasswordVisibility('sa-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-800 transition">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" id="sa-login-submit-btn" class="w-full bg-gradient-to-r from-slate-900 via-slate-800 to-amber-950 hover:from-slate-800 hover:to-amber-900 disabled:bg-slate-400 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-slate-900/25 border border-amber-400/20 transition text-sm flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-unlock-keyhole text-amber-400"></i> <span data-i18n="sa_unlock_btn">Unlock Control Center</span>
+                    <button type="submit" id="sa-login-submit-btn" class="w-full bg-slate-950 hover:bg-slate-800 disabled:bg-slate-400 text-white font-bold py-3.5 rounded-xl shadow-xs transition text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-unlock-keyhole text-emerald-400"></i> <span data-i18n="sa_unlock_btn">Unlock Control Center</span>
                     </button>
                 </form>
 
-                <div class="mt-4 rounded-2xl bg-amber-50/80 border border-amber-200/90 p-3 flex items-center justify-between gap-2.5">
+                <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center text-sm shrink-0">
+                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
                             <i class="fa-brands fa-android text-base"></i>
                         </span>
                         <div class="min-w-0">
-                            <div class="text-xs font-extrabold text-slate-900 truncate">WT Owner Android APK</div>
-                            <div class="text-[10px] text-slate-600 truncate">Download direct APK for Android phone</div>
+                            <div class="text-xs font-bold text-slate-900 truncate">WT Owner Android APK</div>
+                            <div class="text-[10px] text-slate-500 truncate">Download direct APK for Android phone</div>
                         </div>
                     </div>
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk" download="WT Owner.apk" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/30 px-3 py-2 rounded-xl text-[11px] font-extrabold transition flex items-center gap-1.5 whitespace-nowrap">
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Owner.apk" download="WT Owner.apk" class="shrink-0 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 px-3 py-2 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-download"></i> APK
                     </a>
                 </div>
 
                 <div id="sa-back-btn-box" class="mt-4 text-center">
-                    <button type="button" onclick="switchRole('company_admin')" class="text-xs text-slate-500 hover:text-indigo-600 font-semibold">
+                    <button type="button" onclick="switchRole('company_admin')" class="text-xs text-slate-500 hover:text-slate-900 font-semibold">
                         ← Back to Company Admin
                     </button>
                 </div>
@@ -247,50 +247,51 @@
 
         <div id="sa-dashboard-wrapper" class="hidden pb-24">
             <div id="sa-content-home" class="sa-tab-content fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-5 sm:p-6 shadow-xl border border-amber-400/25">
-                    <div class="relative flex items-start justify-between gap-3">
+                <!-- Clean Bespoke White Executive Owner Card -->
+                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
+                    <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/0f172a?text=WT';" class="w-14 h-14 rounded-2xl object-cover shadow-lg shrink-0 ring-2 ring-amber-400/40 bg-amber-400">
+                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=WT';" class="w-13 h-13 rounded-2xl object-cover shrink-0 border border-slate-200 bg-slate-900">
                             <div class="min-w-0">
-                                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                                    <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> SaaS Founder & Owner
+                                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                                    <i class="fa-solid fa-crown text-amber-600 text-[9px]"></i> SaaS Founder & Owner
                                 </span>
-                                <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-1 truncate">WorkTrack Control Center</h1>
-                                <p class="text-[11px] text-slate-300/90 mt-0.5 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="sa-cloud-sync-indicator">Live Cloud Sync • Protected</span>
+                                <h1 class="text-lg sm:text-xl font-extrabold text-slate-950 tracking-tight mt-1 truncate">WorkTrack Control Center</h1>
+                                <p class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span id="sa-cloud-sync-indicator">Live Cloud Sync • Protected</span>
                                 </p>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
-                                <i class="fa-solid fa-rotate"></i>
+                            <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-rotate text-emerald-600"></i>
                                 <span class="hidden sm:inline">Sync Cloud</span>
                             </button>
-                            <button type="button" onclick="logoutSuperAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 backdrop-blur-sm cursor-pointer">
+                            <button type="button" onclick="logoutSuperAdmin()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-lock"></i>
                                 <span class="hidden sm:inline" data-i18n="sa_lock_btn">Lock Panel</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="relative mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-3">
-                        <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
-                            <span class="text-[10px] text-amber-200/80 uppercase font-semibold block">Annual Revenue (Est. ARR)</span>
-                            <span id="sa-home-arr" class="text-base font-extrabold text-amber-300 mt-0.5 block">₹0 / year</span>
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-2 gap-3">
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Annual Revenue (Est. ARR)</span>
+                            <span id="sa-home-arr" class="text-base font-extrabold text-slate-950 mt-0.5 block">₹0 / year</span>
                         </div>
-                        <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
-                            <span class="text-[10px] text-emerald-200/80 uppercase font-semibold block">Company Status</span>
-                            <span id="sa-home-active-ratio" class="text-sm font-extrabold text-emerald-300 mt-0.5 block">0 Active • 0 Hold</span>
+                        <div class="bg-emerald-50/60 rounded-2xl p-3 border border-emerald-200/70">
+                            <span class="text-[10px] text-emerald-800 uppercase font-bold block">Company Status</span>
+                            <span id="sa-home-active-ratio" class="text-sm font-extrabold text-emerald-700 mt-0.5 block">0 Active • 0 Hold</span>
                         </div>
                     </div>
 
-                    <div class="relative mt-4 grid grid-cols-2 gap-2.5">
-                        <button type="button" onclick="openModal('modal-add-company')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-plus"></i> <span data-i18n="sa_add_comp">Add New Company</span>
+                    <div class="mt-4 grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openModal('modal-add-company')" class="bg-slate-950 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-plus text-emerald-400"></i> <span data-i18n="sa_add_comp">Add New Company</span>
                         </button>
-                        <button type="button" onclick="switchSaTab('companies')" class="bg-white/15 hover:bg-white/20 text-white border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold backdrop-blur-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-building-circle-check text-amber-300"></i> <span>View All Companies</span>
+                        <button type="button" onclick="switchSaTab('companies')" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-building-circle-check text-slate-600"></i> <span>View All Companies</span>
                         </button>
                     </div>
                 </div>
@@ -338,43 +339,40 @@
 
                     <div class="relative flex items-start justify-between gap-2.5 pb-3.5 border-b border-white/10">
                         <div class="flex items-start gap-3 min-w-0">
-                            <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-emerald-500/20 border border-white/15 text-emerald-300 flex items-center justify-center text-base shrink-0 mt-0.5">
+                            <span class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 flex items-center justify-center text-base shrink-0 mt-0.5">
                                 <i class="fa-solid fa-qrcode"></i>
                             </span>
                             <div class="min-w-0">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 text-[9.5px] font-black uppercase tracking-wider whitespace-nowrap">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap">
                                     <i class="fa-solid fa-bolt text-[8.5px]"></i> 0% FEE DIRECT UPI
                                 </span>
-                                <h3 class="text-sm sm:text-lg font-black text-white tracking-tight mt-1 leading-snug">Merchant UPI & UTR Approvals</h3>
+                                <h3 class="text-sm sm:text-lg font-extrabold text-white tracking-tight mt-1 leading-snug">Incoming UTR Payment Approvals</h3>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="sa-upi-pending-pill" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-black whitespace-nowrap shadow-xs">0 Pending</span>
-                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 text-[11px] font-bold transition flex items-center gap-1 backdrop-blur-sm cursor-pointer whitespace-nowrap">
-                                <i class="fa-solid fa-rotate"></i> Sync
+                            <span id="sa-upi-pending-pill" class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 text-[10.5px] font-extrabold whitespace-nowrap">0 Pending</span>
+                            <button type="button" onclick="syncUniversalUpiAndPayments(true)" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-[11px] font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-rotate text-emerald-400"></i> Sync
                             </button>
                         </div>
                     </div>
 
-                    <!-- Incoming UTR Search & Queue (Home Priority) -->
+                    <!-- Incoming UTR Search & Queue -->
                     <div class="relative space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-white flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-[10px] font-black shrink-0">2</span>
-                                <span>Incoming UTR Payments</span>
-                            </span>
-                            <span class="text-[10px] font-bold text-amber-200 bg-amber-400/10 border border-amber-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">Approve = +30 Days</span>
+                            <span class="text-xs font-bold text-indigo-200">1-Click Approve = Plan Upgrade + 30 Days</span>
+                            <span class="text-[10px] font-bold text-emerald-300 bg-emerald-400/15 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">Auto-Sync</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <div class="flex-1 flex items-center bg-slate-950/85 border border-white/15 focus-within:border-amber-400 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-amber-400/35 transition">
-                                <i class="fa-solid fa-magnifying-glass text-amber-300 text-xs mr-2 shrink-0"></i>
+                            <div class="flex-1 flex items-center bg-slate-900/90 border border-white/15 focus-within:border-emerald-400 rounded-xl px-3 py-2 transition">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2 shrink-0"></i>
                                 <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
-                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 text-[10px] font-extrabold whitespace-nowrap shrink-0 cursor-pointer transition">
+                                <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shrink-0 cursor-pointer transition">
                                     <i class="fa-regular fa-paste mr-1"></i>Paste
                                 </button>
                             </div>
-                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-950/85 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-amber-400/35 transition">
+                            <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none transition">
                                 <option value="ALL">All Payments</option>
                                 <option value="Pending">⏳ Pending Only</option>
                                 <option value="Approved">✅ Approved</option>
@@ -545,28 +543,30 @@
             </div>
 
             <div id="sa-content-settings" class="sa-tab-content hidden fade-in space-y-4">
-                <!-- 1. Merchant UPI ID & Display Name Settings (Last Tab) -->
-                <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-5 shadow-xl space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-white flex items-center gap-2">
-                            <span class="w-5 h-5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[10px] font-black shrink-0">1</span>
+                <!-- 1. Merchant UPI ID & Display Name Settings (Clean Bespoke Card) -->
+                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                        <span class="text-sm font-extrabold text-slate-950 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </span>
                             <span>Merchant UPI Details</span>
                         </span>
-                        <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1.5 text-[10px] text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
+                        <span id="sa-upi-sync-badge" class="inline-flex items-center gap-1.5 text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Sync
                         </span>
                     </div>
                     <form onsubmit="saveUniversalMerchantUpi(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                         <div class="sm:col-span-5">
-                            <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant UPI ID</label>
-                            <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Merchant UPI ID</label>
+                            <input type="text" id="sa-merchant-upi-input" value="6200889059-3@ybl" required placeholder="yourname@ybl" class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-slate-950 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-slate-900 focus:outline-none transition">
                         </div>
                         <div class="sm:col-span-4">
-                            <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mb-1">Merchant Display Name</label>
-                            <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-950/85 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-400/35 transition">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Merchant Display Name</label>
+                            <input type="text" id="sa-merchant-name-input" value="Ankit kumar" required placeholder="Merchant Name" class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-slate-950 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none transition">
                         </div>
                         <div class="sm:col-span-3">
-                            <button type="submit" id="sa-save-upi-btn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black py-2.5 px-3.5 rounded-xl text-xs shadow-md transition cursor-pointer whitespace-nowrap">
+                            <button type="submit" id="sa-save-upi-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs transition cursor-pointer whitespace-nowrap">
                                 <i class="fa-solid fa-check mr-1"></i>Save UPI
                             </button>
                         </div>
@@ -718,20 +718,20 @@
     <!-- ========================================== -->
     <div id="view-company_admin" class="role-view hidden max-w-7xl mx-auto p-3.5 sm:p-6 fade-in">
 
-        <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(30,27,75,0.18)] overflow-hidden mt-3">
-            <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white px-6 pt-7 pb-6 text-center">
+        <div id="ca-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mt-4">
+            <div class="bg-slate-50 border-b border-slate-200/80 px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/100x100/4f46e5/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-indigo-400/50 bg-indigo-600">
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                    <img src="icon-admin.png" alt="WorkTrack Admin" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto border border-slate-200 shadow-xs bg-slate-900">
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center ring-2 ring-white">
                         <i class="fa-solid fa-shield-halved"></i>
                     </span>
                 </div>
 
                 <div>
-                    <span id="ca-login-comp-badge" class="hidden inline-block bg-indigo-400/20 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
+                    <span id="ca-login-comp-badge" class="hidden inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
                 </div>
-                <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="ca_login_title">Company Admin Login</h2>
-                <p class="relative text-xs text-indigo-200/90 mt-1" data-i18n="ca_login_sub">Enter Admin ID and Password to open dashboard</p>
+                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="ca_login_title">Company Admin Login</h2>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="ca_login_sub">Enter Admin ID and Password to open dashboard</p>
             </div>
 
             <div class="p-6 sm:p-7">
@@ -740,38 +740,38 @@
                 <form onsubmit="handleCompanyAdminLogin(event)" class="space-y-4">
                     <input type="text" id="ca-hp-trap" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Admin ID</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Admin ID</label>
                         <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-indigo-500 text-sm"><i class="fa-solid fa-building-user"></i></span>
-                            <input type="text" id="ca-login-id" required placeholder="admin@apex" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-building-user"></i></span>
+                            <input type="text" id="ca-login-id" required placeholder="admin@apex" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:border-slate-950 transition">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Admin Password</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Admin Password</label>
                         <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-indigo-500 text-sm"><i class="fa-solid fa-key"></i></span>
-                            <input type="password" id="ca-login-pass" required placeholder="••••" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-11 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
-                            <button type="button" onclick="togglePasswordVisibility('ca-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-indigo-600 transition">
+                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-key"></i></span>
+                            <input type="password" id="ca-login-pass" required placeholder="••••" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-11 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:border-slate-950 transition">
+                            <button type="button" onclick="togglePasswordVisibility('ca-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-800 transition">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" id="ca-login-submit-btn" class="w-full bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:to-blue-600 disabled:bg-slate-400 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-indigo-600/25 transition text-sm flex items-center justify-center gap-2 cursor-pointer">
-                        <span data-i18n="ca_login_btn">Open Admin Panel</span> <i class="fa-solid fa-arrow-right"></i>
+                    <button type="submit" id="ca-login-submit-btn" class="w-full bg-slate-950 hover:bg-slate-800 disabled:bg-slate-400 text-white font-bold py-3.5 rounded-xl shadow-xs transition text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <span data-i18n="ca_login_btn">Open Admin Panel</span> <i class="fa-solid fa-arrow-right text-emerald-400"></i>
                     </button>
                 </form>
 
-                <div class="mt-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/90 p-3 flex items-center justify-between gap-2.5">
+                <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
                             <i class="fa-brands fa-android text-base"></i>
                         </span>
                         <div class="min-w-0">
-                            <div class="text-xs font-extrabold text-indigo-950 truncate">WT Admin Android App</div>
-                            <div class="text-[10px] text-slate-600 truncate">Download APK to install on phone</div>
+                            <div class="text-xs font-bold text-slate-900 truncate">WT Admin Android App</div>
+                            <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
                         </div>
                     </div>
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT Admin.apk" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-xl text-[11px] font-extrabold shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Admin.apk" download="WT Admin.apk" class="shrink-0 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 px-3 py-2 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-download"></i> APK
                     </a>
                 </div>
@@ -808,105 +808,117 @@
             </div>
 
             <div id="ca-content-home" class="ca-tab-content fade-in space-y-4">
-                <!-- Executive Glassmorphic Company Hero Card -->
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-2xl border border-indigo-400/25">
-                    <div class="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full bg-indigo-500/25 blur-3xl"></div>
-                    <div class="pointer-events-none absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-amber-400/15 blur-3xl"></div>
-
-                    <div class="relative flex items-start justify-between gap-3">
+                <!-- Clean Bespoke White Company Hero Card -->
+                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
+                    <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <div class="relative shrink-0">
-                                <div id="ca-company-logo" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center text-2xl font-black shadow-lg ring-2 ring-white/25">
+                                <div id="ca-company-logo" class="w-13 h-13 rounded-2xl bg-slate-950 text-white flex items-center justify-center text-xl font-extrabold">
                                     A
                                 </div>
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-slate-950 text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center ring-2 ring-white">
                                     <i class="fa-solid fa-check"></i>
                                 </span>
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span id="ca-plan-badge" class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 whitespace-nowrap">
-                                        <i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> GROWTH • 0/100
+                                    <span id="ca-plan-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
+                                        <i class="fa-solid fa-crown text-amber-600 text-[9px]"></i> GROWTH • 0/100
                                     </span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 whitespace-nowrap">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live
                                     </span>
                                 </div>
-                                <h1 id="ca-company-name" class="text-lg sm:text-2xl font-black text-white tracking-tight mt-1 truncate">Company Name</h1>
-                                <p class="text-[11px] text-indigo-200/80 mt-0.5 truncate" data-i18n="ca_header_sub">Company Admin Dashboard • Attendance & Overtime Management</p>
+                                <h1 id="ca-company-name" class="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight mt-1 truncate">Company Name</h1>
+                                <p class="text-[11px] text-slate-500 mt-0.5 truncate" data-i18n="ca_header_sub">Company Admin Dashboard • Attendance & Overtime Management</p>
                             </div>
                         </div>
 
-                        <button type="button" onclick="logoutCompanyAdmin()" class="bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 backdrop-blur-sm cursor-pointer">
+                        <button type="button" onclick="logoutCompanyAdmin()" class="bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer">
                             <i class="fa-solid fa-right-from-bracket"></i>
                             <span class="hidden sm:inline" data-i18n="w_logout">Logout</span>
                         </button>
                     </div>
 
-                    <div class="relative mt-4 rounded-2xl bg-white/5 border border-white/10 p-3">
+                    <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
                         <div class="flex items-center justify-between text-[11px] mb-1.5">
-                            <span class="text-indigo-200 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-users text-sky-400 text-xs"></i> Plan Worker Capacity (Worker Limit)
+                            <span class="text-slate-600 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-users text-slate-500 text-xs"></i> Plan Worker Capacity
                             </span>
-                            <span id="ca-home-capacity-text" class="font-mono font-extrabold text-white bg-white/10 px-2 py-0.5 rounded-lg">0 / 100 Workers</span>
+                            <span id="ca-home-capacity-text" class="font-mono font-bold text-slate-900 bg-white border border-slate-200 px-2 py-0.5 rounded-lg">0 / 100 Workers</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-900/80 rounded-full overflow-hidden">
-                            <div id="ca-home-capacity-bar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 rounded-full transition-all duration-500" style="width: 10%"></div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="ca-home-capacity-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 10%"></div>
                         </div>
                     </div>
 
-                    <div id="ca-expiry-box" class="relative mt-3.5 rounded-2xl p-3.5 sm:p-4 border border-amber-300/30 bg-white/5 backdrop-blur-md space-y-3">
+                    <div id="ca-expiry-box" class="mt-3.5 rounded-2xl p-3.5 sm:p-4 border border-slate-200 bg-slate-50/70 space-y-3">
                         <div class="flex items-center gap-3">
-                            <span id="ca-expiry-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-300/35 flex items-center justify-center text-base shrink-0">
+                            <span id="ca-expiry-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center text-base shrink-0">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </span>
                             <div class="min-w-0">
-                                <span class="text-[10px] text-amber-200/80 uppercase font-bold tracking-wider block">Subscription Validity (Expiry Date)</span>
-                                <span id="ca-expiry-date-text" class="text-xs sm:text-sm font-black text-white block mt-0.5">--</span>
+                                <span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Subscription Validity (Expiry Date)</span>
+                                <span id="ca-expiry-date-text" class="text-xs sm:text-sm font-extrabold text-slate-950 block mt-0.5">--</span>
                             </div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-white/10">
-                            <button type="button" onclick="openAdminRequestsModal()" class="justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-bell"></i>
+                        <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-200/80">
+                            <button type="button" onclick="openAdminRequestsModal()" class="justify-center bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-bell text-amber-600"></i>
                                 <span>Requests</span>
-                                <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-mono">0</span>
+                                <span id="ca-pending-req-badge" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-white text-[10px] font-mono">0</span>
                             </button>
-                            <button type="button" onclick="handleRenewClick()" class="justify-center bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-xs px-3 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+                            <button type="button" onclick="handleRenewClick()" class="justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-qrcode text-sm"></i> Renew / Pay UPI
                             </button>
                         </div>
                     </div>
 
-                    <div class="relative mt-3.5 grid grid-cols-2 gap-2.5">
-                        <button type="button" onclick="openAddWorkerModal()" class="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-400 hover:to-blue-500 text-white py-3 px-3 rounded-2xl text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_worker">Add New Worker</span>
+                    <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openAddWorkerModal()" class="bg-slate-950 hover:bg-slate-800 text-white py-3 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-user-plus text-emerald-400"></i> <span data-i18n="btn_add_worker">Add New Worker</span>
                         </button>
-                        <button type="button" onclick="openCompanyLinksModal(activeCompanyId, true)" class="bg-white/10 hover:bg-white/15 text-white border border-white/15 py-3 px-3 rounded-2xl text-xs font-extrabold backdrop-blur-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-share-nodes text-emerald-300"></i> <span data-i18n="ca_share_worker">Share Worker Link</span>
+                        <button type="button" onclick="openCompanyLinksModal(activeCompanyId, true)" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-3 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-share-nodes text-emerald-600"></i> <span data-i18n="ca_share_worker">Share Worker Link</span>
                         </button>
                     </div>
                 </div>
-
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-chart-pie"></i>
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (CLEAN BESPOKE) -->
+                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-cloud-shield"></i>
                             </span>
-                            <div>
-                                <h3 class="text-xs font-bold text-slate-800">Today's Attendance Progress (Attendance Rate)</h3>
-                                <p id="ca-home-date-label" class="text-[11px] text-slate-400">Live update for today</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Company Cloud Backup & Safe Restore</h3>
+                                <p class="text-[10.5px] text-slate-500 truncate">Keep a secure backup of all workers, attendance & advance records</p>
                             </div>
                         </div>
-                        <span id="ca-home-att-percent" class="text-lg font-extrabold text-emerald-600">0%</span>
+                        <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                            Protected
+                        </span>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div id="ca-home-att-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+
+                    <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="text-[11px] text-amber-900 leading-snug">
+                            <strong class="text-amber-950 block"><i class="fa-solid fa-crown text-amber-600 mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
+                            Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
+                        </div>
+                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-qrcode text-emerald-400"></i> Upgrade Now
+                        </button>
                     </div>
-                    <div class="flex items-center justify-between mt-2.5 text-[11px]">
-                        <span id="ca-home-unmarked-note" class="text-slate-500 font-medium">Status of all workers</span>
-                        <button type="button" onclick="switchCaTab('attendance')" class="text-indigo-600 font-bold hover:underline">
-                            Mark Attendance →
+
+                    <div id="ca-backup-actions-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="createCompanyCloudBackup()" class="bg-slate-950 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save Cloud Backup
+                        </button>
+                        <button type="button" onclick="downloadCompanyBackupJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-download text-emerald-600"></i> Download Backup
+                        </button>
+                        <button type="button" onclick="openCompanyBackupModal()" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Backups / Restore
                         </button>
                     </div>
                 </div>
@@ -1008,46 +1020,6 @@
                     </a>
                 </div>
 
-                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD -->
-                <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl border border-indigo-400/25 p-4 sm:p-5 shadow-lg space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-indigo-500/25 border border-indigo-400/35 text-indigo-300 flex items-center justify-center text-sm shrink-0">
-                                <i class="fa-solid fa-cloud-shield"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <h3 class="text-xs sm:text-sm font-extrabold text-white truncate">Company Cloud Backup & Safe Restore</h3>
-                                <p class="text-[10.5px] text-indigo-200/80 truncate">Keep a secure backup of all your company's workers, attendance & advance records</p>
-                            </div>
-                        </div>
-                        <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0">
-                            Protected
-                        </span>
-                    </div>
-
-                    <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-400/15 border border-amber-400/35 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="text-[11px] text-amber-100 leading-snug">
-                            <strong class="text-amber-300 block"><i class="fa-solid fa-crown mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
-                            Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
-                        </div>
-                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 text-[11px] font-black px-3.5 py-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-                            <i class="fa-solid fa-qrcode"></i> Upgrade Now
-                        </button>
-                    </div>
-
-                    <div id="ca-backup-actions-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <button type="button" onclick="createCompanyCloudBackup()" class="bg-indigo-500 hover:bg-indigo-400 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Cloud Backup
-                        </button>
-                        <button type="button" onclick="downloadCompanyBackupJSON()" class="bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-download"></i> Download Backup
-                        </button>
-                        <button type="button" onclick="openCompanyBackupModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-clock-rotate-left"></i> Backups / Restore
-                        </button>
-                    </div>
-                </div>
-
                 <!-- COMPANY SUBSCRIPTION & RENEWAL HISTORY CARD -->
                 <div class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between gap-2">
@@ -1088,110 +1060,85 @@
             <div id="ca-main-card" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <!-- TAB 1: ATTENDANCE & OT -->
                 <div id="ca-content-attendance" class="ca-tab-content fade-in">
-                    <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-6 border-b border-indigo-500/20">
-                        <div class="relative space-y-3.5">
+                    <div class="bg-slate-50 text-slate-900 p-4 sm:p-6 border-b border-slate-200">
+                        <div class="space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-indigo-300 flex items-center justify-center text-sm shrink-0 shadow-inner">
+                                    <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center text-sm shrink-0">
                                         <i class="fa-solid fa-clipboard-user"></i>
                                     </span>
                                     <div class="min-w-0">
-                                        <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Daily Attendance & OT Control</h3>
-                                        <p class="text-[10.5px] text-indigo-200/80 truncate">Select a date and manage attendance or reports in one click</p>
+                                        <h3 class="text-sm sm:text-base font-extrabold text-slate-950 tracking-tight truncate">Daily Attendance & OT Control</h3>
+                                        <p class="text-[10.5px] text-slate-500 truncate">Select a date and manage attendance or reports in one click</p>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <button type="button" onclick="exportCSV()" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/15 px-2.5 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-sm transition flex items-center gap-1.5 cursor-pointer" title="Daily CSV Export">
-                                        <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                                    <button type="button" onclick="exportCSV()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer" title="Daily CSV Export">
+                                        <i class="fa-solid fa-file-excel text-emerald-600"></i>
                                         <span data-i18n="btn_export">Daily CSV</span>
                                     </button>
-                                    <button type="button" onclick="exportMonthlyCSV()" class="bg-white/10 hover:bg-white/20 active:scale-[0.98] text-indigo-200 hover:text-white border border-white/15 px-2.5 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-sm transition flex items-center gap-1.5 cursor-pointer" title="Monthly CSV Export">
-                                        <i class="fa-solid fa-calendar-days text-sky-300"></i>
+                                    <button type="button" onclick="exportMonthlyCSV()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 cursor-pointer" title="Monthly CSV Export">
+                                        <i class="fa-solid fa-calendar-days text-slate-600"></i>
                                         <span data-i18n="btn_export_month">Monthly CSV</span>
                                     </button>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
-                                <div class="sm:col-span-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-inner">
+                                <div class="sm:col-span-7 bg-white border border-slate-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <span class="w-8 h-8 rounded-xl bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-xs shrink-0">
+                                        <span class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center text-xs shrink-0">
                                             <i class="fa-regular fa-calendar-check"></i>
                                         </span>
                                         <div class="min-w-0">
-                                            <label for="ca-date-picker" class="block text-[9.5px] font-extrabold text-indigo-200/80 uppercase tracking-wider" data-i18n="select_date">Date:</label>
-                                            <input type="date" id="ca-date-picker" onchange="renderCompanyAdmin()" class="text-xs sm:text-sm font-black text-white bg-transparent focus:outline-none cursor-pointer [color-scheme:dark]">
+                                            <label for="ca-date-picker" class="block text-[9.5px] font-bold text-slate-500 uppercase tracking-wider" data-i18n="select_date">Date:</label>
+                                            <input type="date" id="ca-date-picker" onchange="renderCompanyAdmin()" class="text-xs sm:text-sm font-extrabold text-slate-950 bg-transparent focus:outline-none cursor-pointer">
                                         </div>
                                     </div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0">
-                                        <i class="fa-solid fa-circle text-[6px] mr-1 animate-pulse"></i>LIVE
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                                        <i class="fa-solid fa-circle text-[6px] mr-1"></i>LIVE
                                     </span>
                                 </div>
 
-                                <label class="md:hidden sm:col-span-5 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition select-none">
-                                    <span class="flex items-center gap-2 text-xs font-extrabold text-white">
-                                        <i class="fa-solid fa-list-check text-emerald-300"></i>
+                                <label class="md:hidden sm:col-span-5 bg-white hover:bg-slate-100 border border-slate-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition select-none">
+                                    <span class="flex items-center gap-2 text-xs font-bold text-slate-800">
+                                        <i class="fa-solid fa-list-check text-emerald-600"></i>
                                         <span>Select All</span>
                                     </span>
-                                    <input type="checkbox" id="ca-select-all-mobile" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded-md border-white/40 text-emerald-500 focus:ring-emerald-400 bg-white/20 cursor-pointer">
+                                    <input type="checkbox" id="ca-select-all-mobile" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
                                 </label>
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-                                <button type="button" onclick="markAllPresent()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 active:scale-[0.98] text-white px-3.5 py-3 rounded-2xl text-xs font-extrabold shadow-lg shadow-emerald-950/40 border border-emerald-300/30 transition flex items-center justify-center gap-2 cursor-pointer">
-                                    <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-[11px] shrink-0">
-                                        <i class="fa-solid fa-check-double"></i>
-                                    </span>
+                                <button type="button" onclick="markAllPresent()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-check-double"></i>
                                     <span class="truncate" data-i18n="btn_mark_all">Mark Selected Present</span>
                                 </button>
 
-                                <button type="button" onclick="openAddWorkerModal()" class="bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:from-indigo-400 hover:to-blue-500 active:scale-[0.98] text-white px-3.5 py-3 rounded-2xl text-xs font-extrabold shadow-lg shadow-indigo-950/40 border border-indigo-300/30 transition flex items-center justify-center gap-2 cursor-pointer">
-                                    <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-[11px] shrink-0">
-                                        <i class="fa-solid fa-user-plus"></i>
-                                    </span>
+                                <button type="button" onclick="openAddWorkerModal()" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-user-plus text-emerald-400"></i>
                                     <span class="truncate" data-i18n="btn_add_worker">Add New Worker</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- QR CODE GATE ATTENDANCE BANNER RIGHT ABOVE WORKERS LIST -->
-                    <div id="ca-qr-gate-card" class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 border-b-2 border-amber-300/90 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-10 h-10 rounded-2xl bg-amber-400/25 text-amber-800 border border-amber-300 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-qrcode"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900">QR Code Gate Attendance</h3>
-                                    <span class="px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40 text-[9.5px] font-black uppercase">BUSINESS ₹1,399</span>
-                                </div>
-                                <p id="ca-qr-gate-desc" class="text-[11px] text-slate-600 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
-                            </div>
-                        </div>
-                        <div id="ca-qr-gate-actions" class="shrink-0">
-                            <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="ca-attendance-cards" class="md:hidden p-3.5 space-y-3 bg-slate-100/70"></div>
+                    <div id="ca-attendance-cards" class="md:hidden p-3.5 space-y-3 bg-slate-50/70"></div>
 
                     <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
-                                    <th class="py-3.5 px-3 w-10 text-center">
-                                        <input type="checkbox" id="ca-select-all-workers" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                    <th class="py-3.5 px-3 text-center w-10">
+                                        <input type="checkbox" id="ca-select-all-workers" onchange="toggleSelectAllWorkers(this.checked)" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" title="Select All">
                                     </th>
-                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_worker">Worker</th>
-                                    <th class="py-3.5 px-4 whitespace-nowrap">Monthly Summary</th>
-                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_dept">Department</th>
-                                    <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="th_status">Attendance Status</th>
-                                    <th class="py-3.5 px-4 whitespace-nowrap">OT (Hrs) / Pieces</th>
-                                    <th class="py-3.5 px-4 text-right whitespace-nowrap" data-i18n="th_save">Action</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_worker">Worker</th>
+                                    <th class="py-3.5 px-4">Monthly Summary</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_dept">Department</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_status">Attendance Status</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_ot">Overtime (OT Hrs)</th>
+                                    <th class="py-3.5 px-4 text-right" data-i18n="th_save">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="ca-attendance-list" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -1487,20 +1434,20 @@
     <!-- ========================================== -->
     <div id="view-worker" class="role-view hidden max-w-md mx-auto p-4 sm:py-6 fade-in">
 
-        <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(6,78,59,0.25)] overflow-hidden mt-3">
-            <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white px-6 pt-7 pb-6 text-center">
+        <div id="worker-login-box" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mt-4">
+            <div class="bg-slate-50 border-b border-slate-200/80 px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
-                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-xl ring-2 ring-emerald-400/60 bg-emerald-600">
-                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center ring-2 ring-slate-950 shadow">
+                    <img src="icon-worker.png" alt="WorkTrack Worker" onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=WT';" class="w-16 h-16 rounded-2xl object-cover mx-auto border border-slate-200 shadow-xs bg-emerald-600">
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center ring-2 ring-white">
                         <i class="fa-solid fa-check"></i>
                     </span>
                 </div>
 
                 <div>
-                    <span id="w-login-company-badge" class="hidden inline-block bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
+                    <span id="w-login-company-badge" class="hidden inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
                 </div>
-                <h2 class="relative text-xl font-black text-white tracking-tight" data-i18n="w_login_title">Worker Portal Login</h2>
-                <p class="relative text-xs text-emerald-200/90 mt-1" data-i18n="w_login_sub">Login to view your attendance and overtime records</p>
+                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="w_login_title">Worker Portal Login</h2>
+                <p class="text-xs text-slate-500 mt-1" data-i18n="w_login_sub">Login to view your attendance and overtime records</p>
             </div>
 
             <div class="p-6 sm:p-7">
@@ -1509,38 +1456,38 @@
                 <form onsubmit="handleWorkerLogin(event)" class="space-y-4">
                     <input type="text" id="w-hp-trap" name="staff_homepage" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
                         <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-emerald-600 text-sm"><i class="fa-solid fa-id-badge"></i></span>
-                            <input type="text" id="w-login-id" required placeholder="W-101" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 uppercase tracking-wide transition">
+                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-id-badge"></i></span>
+                            <input type="text" id="w-login-id" required placeholder="W-101" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 uppercase tracking-wide transition">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Password / PIN</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password / PIN</label>
                         <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-emerald-600 text-sm"><i class="fa-solid fa-lock"></i></span>
-                            <input type="password" id="w-login-pass" required placeholder="••••" class="w-full bg-slate-50/70 focus:bg-white border border-slate-300 rounded-2xl pl-10 pr-11 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
-                            <button type="button" onclick="togglePasswordVisibility('w-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-emerald-600 transition">
+                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="w-login-pass" required placeholder="••••" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-11 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 transition">
+                            <button type="button" onclick="togglePasswordVisibility('w-login-pass', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-800 transition">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" id="w-login-submit-btn" class="w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-600 disabled:bg-slate-400 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="submit" id="w-login-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-bold py-3.5 rounded-xl shadow-xs transition text-sm flex items-center justify-center gap-2 cursor-pointer">
                         <span data-i18n="w_login_btn">Login</span> <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </form>
 
-                <div class="mt-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/90 p-3 flex items-center justify-between gap-2.5">
+                <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
                             <i class="fa-brands fa-android text-base"></i>
                         </span>
                         <div class="min-w-0">
-                            <div class="text-xs font-extrabold text-emerald-950 truncate">WT Worker Android App</div>
-                            <div class="text-[10px] text-slate-600 truncate">Download APK to install on phone</div>
+                            <div class="text-xs font-bold text-slate-900 truncate">WT Worker Android App</div>
+                            <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
                         </div>
                     </div>
-                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk" download="WT Worker.apk" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-[11px] font-extrabold shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                    <a href="https://github.com/shubhamkumar8413/Worktrack-saas/raw/main/WT%20Worker.apk" download="WT Worker.apk" class="shrink-0 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 px-3 py-2 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-download"></i> APK
                     </a>
                 </div>
@@ -1549,28 +1496,29 @@
 
         <div id="worker-dashboard-box" class="hidden pb-24">
             <div id="w-content-home" class="w-tab-content fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-5 shadow-xl border border-emerald-400/25">
-                    <div class="relative flex items-center justify-between mb-4">
-                        <span id="wd-company" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full backdrop-blur-sm border border-white/15">
-                            <i class="fa-solid fa-building text-emerald-300"></i> Company
+                <!-- Clean Bespoke White Staff Profile Card -->
+                <div class="rounded-3xl bg-white text-slate-900 p-5 shadow-2xs border border-slate-200/90">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="wd-company" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-slate-100 text-slate-800 px-3 py-1 rounded-full border border-slate-200">
+                            <i class="fa-solid fa-building text-emerald-600"></i> Company
                         </span>
-                        <button type="button" onclick="logoutWorker()" class="text-xs bg-white/10 hover:bg-rose-500/30 text-rose-200 hover:text-white border border-white/15 px-3 py-1.5 rounded-xl font-semibold transition flex items-center gap-1.5">
+                        <button type="button" onclick="logoutWorker()" class="text-xs bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 px-3 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="w_logout">Logout</span>
                         </button>
                     </div>
 
-                    <div class="relative flex items-center gap-3.5">
-                        <img id="wd-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Worker" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400/50 bg-white shadow-lg shrink-0">
+                    <div class="flex items-center gap-3.5">
+                        <img id="wd-photo" src="https://placehold.co/100x100/0f172a/ffffff?text=W" alt="Worker" class="w-15 h-15 rounded-2xl object-cover border border-slate-200 bg-slate-100 shrink-0">
                         <div class="min-w-0">
-                            <h2 id="wd-name" class="text-lg font-extrabold text-white truncate">Worker Name</h2>
-                            <p id="wd-role" class="text-xs text-emerald-200 font-medium mt-0.5 truncate">ID: W-101 • Staff</p>
-                            <p class="text-[11px] text-slate-300 mt-1 font-mono"><i class="fa-solid fa-phone mr-1 text-emerald-400"></i> <span id="wd-phone">9876543210</span></p>
+                            <h2 id="wd-name" class="text-lg font-extrabold text-slate-950 truncate">Worker Name</h2>
+                            <p id="wd-role" class="text-xs text-slate-600 font-semibold mt-0.5 truncate">ID: W-101 • Staff</p>
+                            <p class="text-[11px] text-slate-500 mt-1 font-mono"><i class="fa-solid fa-phone mr-1 text-emerald-600"></i> <span id="wd-phone">9876543210</span></p>
                         </div>
                     </div>
 
-                    <div class="relative mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs">
-                        <span class="text-indigo-200/90 font-medium"><i class="fa-regular fa-calendar-check mr-1"></i> Today's Attendance:</span>
-                        <span id="wd-today-status-badge" class="font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px]">Not Marked</span>
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-600 font-semibold"><i class="fa-regular fa-calendar-check mr-1 text-emerald-600"></i> Today's Attendance:</span>
+                        <span id="wd-today-status-badge" class="font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[11px]">Not Marked</span>
                     </div>
                 </div>
 
@@ -1714,14 +1662,14 @@
             </div>
 
             <div id="w-content-kharchi" class="w-tab-content hidden fade-in space-y-4">
-                <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-3xl p-5 shadow-lg border border-emerald-400/20 space-y-3">
+                <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-sm border border-slate-800 space-y-3">
                     <div class="space-y-2">
-                        <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider block" data-i18n="w_sal_box_title">Monthly Salary & Installment Summary</span>
-                        <input type="month" id="wd-sal-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs font-extrabold text-white focus:outline-none">
+                        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider block" data-i18n="w_sal_box_title">Monthly Salary & Installment Summary</span>
+                        <input type="month" id="wd-sal-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
                     </div>
-                    <div class="flex items-center justify-between text-[11px] text-emerald-200">
+                    <div class="flex items-center justify-between text-[11px] text-slate-300">
                         <span>Selected Month Summary:</span>
-                        <span id="wd-calc-days-badge" class="bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">0 days • 0 OT</span>
+                        <span id="wd-calc-days-badge" class="bg-white/10 px-2.5 py-0.5 rounded-full font-semibold">0 days • 0 OT</span>
                     </div>
                     <div class="space-y-1.5 text-xs pt-1 border-t border-white/10">
                         <div class="flex justify-between text-slate-300">
@@ -1732,7 +1680,7 @@
                             <span data-i18n="w_sal_ded_lbl">Selected Month Installment Deducted:</span>
                             <span id="wd-calc-adv" class="font-bold">- ₹0</span>
                         </div>
-                        <div class="flex justify-between text-sm pt-2 border-t border-white/15 font-extrabold text-emerald-300">
+                        <div class="flex justify-between text-sm pt-2 border-t border-white/15 font-extrabold text-emerald-400">
                             <span data-i18n="w_sal_net_lbl">Selected Month Net Payable Salary:</span>
                             <span id="wd-calc-net">₹0</span>
                         </div>
@@ -1776,75 +1724,75 @@
             </div>
 
             <div id="w-content-idcard" class="w-tab-content hidden fade-in space-y-4">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white p-5 sm:p-6 shadow-2xl border border-emerald-400/30">
-                    <div class="relative flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-sm border-2 border-slate-900">
+                    <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-200">
                         <div class="min-w-0">
-                            <span class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                            <span class="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                                 <i class="fa-solid fa-shield-check text-[9px]"></i> VERIFIED STAFF PASS
                             </span>
-                            <div id="wd-card-company" class="text-sm sm:text-base font-black text-white tracking-tight mt-1 truncate">WORKTRACK VERIFIED STAFF</div>
+                            <div id="wd-card-company" class="text-sm sm:text-base font-extrabold text-slate-950 tracking-tight mt-1 truncate">WORKTRACK VERIFIED STAFF</div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-extrabold text-emerald-200 shrink-0">
+                        <span class="px-2.5 py-1 rounded-xl bg-slate-950 text-[10px] font-extrabold text-white shrink-0">
                             ID CARD
                         </span>
                     </div>
 
-                    <div class="relative flex flex-col items-center text-center pt-5 pb-4">
+                    <div class="flex flex-col items-center text-center pt-5 pb-4">
                         <div class="relative mb-3">
-                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-indigo-700 text-white flex items-center justify-center text-3xl font-black tracking-wide shadow-xl ring-4 ring-emerald-400/35 overflow-hidden">
+                            <div class="w-24 h-24 rounded-2xl bg-slate-950 text-white flex items-center justify-center text-3xl font-extrabold tracking-wide overflow-hidden">
                                 <span id="wd-card-initials">WK</span>
-                                <img id="wd-card-photo" src="https://placehold.co/100x100/ffffff/059669?text=W" alt="Staff" class="hidden w-full h-full object-cover">
+                                <img id="wd-card-photo" src="https://placehold.co/100x100/0f172a/ffffff?text=W" alt="Staff" class="hidden w-full h-full object-cover">
                             </div>
-                            <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-xs font-black ring-2 ring-slate-950 shadow-md">
+                            <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
                                 <i class="fa-solid fa-check"></i>
                             </span>
                         </div>
 
-                        <h3 id="wd-card-name" class="text-xl font-black text-white tracking-tight">Worker Name</h3>
-                        <span id="wd-card-dept" class="mt-1 inline-block px-3 py-0.5 rounded-full bg-white/10 text-emerald-200 text-xs font-bold">
+                        <h3 id="wd-card-name" class="text-xl font-extrabold text-slate-950 tracking-tight">Worker Name</h3>
+                        <span id="wd-card-dept" class="mt-1 inline-block px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold">
                             Department
                         </span>
                     </div>
 
-                    <div class="relative rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-id-badge text-emerald-400"></i> Employee ID
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                            <span class="text-slate-500 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-id-badge text-emerald-600"></i> Employee ID
                             </span>
-                            <span id="wd-card-id" class="font-mono font-black text-emerald-300 bg-slate-950/50 px-2.5 py-0.5 rounded-lg border border-emerald-400/20">
+                            <span id="wd-card-id" class="font-mono font-extrabold text-slate-950 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">
                                 W-101
                             </span>
                         </div>
 
-                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-phone text-sky-400"></i> Mobile No
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                            <span class="text-slate-500 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-slate-600"></i> Mobile No
                             </span>
-                            <span id="wd-card-phone" class="font-mono font-bold text-white">
+                            <span id="wd-card-phone" class="font-mono font-bold text-slate-900">
                                 9876543210
                             </span>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3 pb-2 border-b border-white/10">
-                            <span class="text-slate-300 font-semibold flex items-center gap-1.5 shrink-0">
-                                <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i> Wage / OT
+                        <div class="flex items-start justify-between gap-3 pb-2 border-b border-slate-200/80">
+                            <span class="text-slate-500 font-semibold flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-indian-rupee-sign text-amber-600"></i> Wage / OT
                             </span>
-                            <span id="wd-card-rates" class="font-bold text-amber-300 text-right leading-snug">
+                            <span id="wd-card-rates" class="font-bold text-slate-900 text-right leading-snug">
                                 ₹500/day • ₹75/hr
                             </span>
                         </div>
 
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-300 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-circle-check text-emerald-400"></i> Verification
+                            <span class="text-slate-500 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> Verification
                             </span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active Staff
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active Staff
                             </span>
                         </div>
                     </div>
 
-                    <button type="button" onclick="logoutWorker()" class="relative mt-4 w-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer">
+                    <button type="button" onclick="logoutWorker()" class="mt-4 w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer">
                         <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout from Portal
                     </button>
                 </div>
@@ -5301,40 +5249,40 @@
             });
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="rounded-2xl bg-white/5 border border-white/10 p-5 text-center text-xs text-slate-400">No matching UTR or payment request found.</div>`;
+                listEl.innerHTML = `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center text-xs text-slate-400">No matching UTR or payment request found.</div>`;
                 return;
             }
 
             listEl.innerHTML = filtered.map(p => {
                 const st = p.status || 'Pending';
                 const badge = st === 'Approved'
-                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
-                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
-                        : `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 whitespace-nowrap"><i class="fa-solid fa-clock"></i> Pending</span>`);
-                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-400/80' : '';
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300 whitespace-nowrap"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-500' : '';
 
                 return `
-                    <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.08] text-white p-3.5 sm:p-4 space-y-2.5 border border-white/10 shadow-md transition ${exactHighlight}">
+                    <div class="rounded-2xl bg-slate-50/80 hover:bg-slate-50 text-slate-900 p-3.5 sm:p-4 space-y-2.5 border border-slate-200/90 transition ${exactHighlight}">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-black text-white truncate">${p.companyName || p.companyId}</div>
-                                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-200 bg-indigo-500/20 border border-indigo-400/25 px-2.5 py-0.5 rounded-lg mt-1">
-                                    <i class="fa-solid fa-crown text-amber-300 text-[10px]"></i> ${p.plan} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">${p.companyName || p.companyId}</div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg mt-1">
+                                    <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${p.plan} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
                                 </div>
                             </div>
                             <div class="shrink-0">${badge}</div>
                         </div>
-                        <div class="bg-slate-950/90 text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono border border-white/10">
-                            <span class="text-slate-300 truncate">UTR: <strong class="text-emerald-300 font-extrabold tracking-wider select-all">${p.utr}</strong></span>
+                        <div class="bg-white text-slate-900 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono border border-slate-200">
+                            <span class="text-slate-500 truncate">UTR: <strong class="text-slate-950 font-extrabold tracking-wider select-all">${p.utr}</strong></span>
                             <span class="text-[10px] text-slate-400 shrink-0">${p.date || ''}</span>
                         </div>
                         ${st === 'Pending' ? `
                             <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs font-black shadow-sm transition cursor-pointer">
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
                                     <i class="fa-solid fa-check mr-1"></i>Approve (+30d)
                                 </button>
-                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 text-xs font-bold transition cursor-pointer">
+                                <button type="button" onclick="handleOwnerUpiDecision('${p.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
                                     <i class="fa-solid fa-xmark mr-1"></i>Reject
                                 </button>
                             </div>
@@ -8750,4 +8698,3 @@
     </script>
 </body>
 </html>
-```
