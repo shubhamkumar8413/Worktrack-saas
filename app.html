@@ -250,7 +250,7 @@
                 <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=WT';" class="w-13 h-13 rounded-2xl object-cover shrink-0 border border-slate-200 bg-slate-900">
+                            <img src="icon-owner.png" alt="WorkTrack Owner" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=WT';" class="w-12 h-12 rounded-2xl object-cover shrink-0 border border-slate-200 bg-slate-900">
                             <div class="min-w-0">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                                     <i class="fa-solid fa-crown text-amber-600 text-[9px]"></i> SaaS Founder & Owner
@@ -901,6 +901,29 @@
                     </div>
                 </div>
 
+                <!-- TODAY'S PRESENT PERCENTAGE PROGRESS CARD -->
+                <div onclick="switchCaTab('attendance')" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:border-emerald-300 transition space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-chart-simple"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <span class="text-xs font-extrabold text-slate-950 block truncate">Today's Attendance Rate</span>
+                                <span id="ca-home-date-label" class="text-[10.5px] font-mono text-slate-500 block">Date: --</span>
+                            </div>
+                        </div>
+                        <span id="ca-home-att-percent" class="text-lg sm:text-xl font-extrabold text-emerald-600 font-mono">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+                        <div id="ca-home-att-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+                        <span id="ca-home-unmarked-note">0 workers pending attendance</span>
+                        <span class="text-emerald-700 font-bold">Mark / View →</span>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                     <div onclick="switchCaTab('workers')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:border-indigo-300 transition">
                         <div class="flex items-center justify-between mb-2">
@@ -1034,7 +1057,7 @@
                     </div>
                 </div>
 
-                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (MOVED TO BOTTOM OF HOME TAB) -->
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (BOTTOM OF HOME TAB) -->
                 <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -1180,6 +1203,15 @@
                                 <i class="fa-solid fa-plus mr-1"></i> <span data-i18n="btn_add_worker">Add New Worker</span>
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Search Worker by Worker ID (or Name / Mobile / Dept) -->
+                    <div class="mb-4 flex items-center gap-2 bg-slate-50 border border-slate-200 focus-within:border-indigo-500 focus-within:bg-white rounded-2xl px-3.5 py-2 transition">
+                        <i class="fa-solid fa-id-badge text-indigo-600 text-sm shrink-0"></i>
+                        <input type="text" id="ca-worker-id-search" oninput="renderCompanyAdmin()" placeholder="Search by Worker ID (e.g. W-101), name, mobile or department..." class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none">
+                        <button type="button" onclick="clearWorkerIdSearch()" id="ca-worker-search-clear" class="hidden px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold cursor-pointer shrink-0">
+                            Clear
+                        </button>
                     </div>
 
                     <div id="ca-workers-cards" class="md:hidden space-y-3"></div>
@@ -4991,7 +5023,8 @@
             const wageType = worker.wageType || 'daily';
             const baseRate = Number(worker.dailyRate) || 500;
             const otRate = Number(worker.otRate) || 75;
-            const daysInMonth = getDaysInSelectedMonth(monthPrefix);
+            const targetMonth = String(monthPrefix || getToday().slice(0, 7)).slice(0, 7);
+            const daysInMonth = getDaysInSelectedMonth(targetMonth);
 
             let monthPresent = 0;
             let monthAbsent = 0;
@@ -4999,8 +5032,10 @@
             let monthOT = 0;
 
             Object.keys(db.attendance).forEach(k => {
-                if (k.startsWith(`${companyId}_${monthPrefix}`)) {
-                    const rec = db.attendance[k][worker.id];
+                const expectedPrefix = `${companyId}_${targetMonth}-`;
+                if (k.startsWith(expectedPrefix)) {
+                    const dayObj = db.attendance[k] || {};
+                    const rec = dayObj[worker.id];
                     if (rec) {
                         if (rec.status === 'Present') monthPresent++;
                         else if (rec.status === 'Half-Day') monthHalfDay++;
@@ -5044,11 +5079,11 @@
             const remainingBalance = Math.max(0, totalTaken - totalDeductedAllTime);
 
             const monthDeducted = workerAdvs
-                .filter(a => a.type === 'DEDUCTED' && a.date.startsWith(monthPrefix))
+                .filter(a => a.type === 'DEDUCTED' && String(a.date || '').startsWith(targetMonth))
                 .reduce((sum, a) => sum + Number(a.amount), 0);
 
             const monthNewAdvance = workerAdvs
-                .filter(a => (a.type || 'GIVEN') === 'GIVEN' && a.date.startsWith(monthPrefix))
+                .filter(a => (a.type || 'GIVEN') === 'GIVEN' && String(a.date || '').startsWith(targetMonth))
                 .reduce((sum, a) => sum + Number(a.amount), 0);
 
             const netPay = Math.max(0, grossPay - monthDeducted);
@@ -6133,15 +6168,30 @@
             if (!monthPicker.value) monthPicker.value = today.slice(0, 7);
             const workersMonthPicker = document.getElementById('ca-workers-month-picker');
             if (workersMonthPicker && !workersMonthPicker.value) workersMonthPicker.value = monthPicker.value;
-            const selectedMonth = monthPicker.value;
+            const selectedMonth = (monthPicker.value || today.slice(0, 7)).slice(0, 7);
 
-            const compWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
+            const allCompWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
+            const workerSearchInp = document.getElementById('ca-worker-id-search');
+            const workerSearchClear = document.getElementById('ca-worker-search-clear');
+            const workerSearchQuery = (workerSearchInp?.value || '').trim().toLowerCase();
+            if (workerSearchClear) {
+                workerSearchClear.classList.toggle('hidden', !workerSearchQuery);
+            }
+            const compWorkers = workerSearchQuery
+                ? allCompWorkers.filter(w =>
+                    String(w.id || '').toLowerCase().includes(workerSearchQuery) ||
+                    String(w.name || '').toLowerCase().includes(workerSearchQuery) ||
+                    String(w.phone || '').toLowerCase().includes(workerSearchQuery) ||
+                    String(w.dept || '').toLowerCase().includes(workerSearchQuery)
+                )
+                : allCompWorkers;
+
             const planInfo = PLANS[comp.plan];
             const expInfo = formatExpiryInfo(comp.expiryDate);
 
             document.getElementById('ca-company-logo').innerText = comp.name.charAt(0).toUpperCase();
             document.getElementById('ca-company-name').innerText = comp.name;
-            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()} • ${compWorkers.length}/${planInfo.limit}`;
+            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()} • ${allCompWorkers.length}/${planInfo.limit}`;
 
             const expDateText = document.getElementById('ca-expiry-date-text');
             if (expDateText) {
@@ -6157,8 +6207,8 @@
             const capText = document.getElementById('ca-home-capacity-text');
             const capBar = document.getElementById('ca-home-capacity-bar');
             if (capText && capBar) {
-                capText.innerText = `${compWorkers.length} / ${planInfo.limit} Workers`;
-                const capPct = Math.min(100, Math.round((compWorkers.length / planInfo.limit) * 100));
+                capText.innerText = `${allCompWorkers.length} / ${planInfo.limit} Workers`;
+                const capPct = Math.min(100, Math.round((allCompWorkers.length / planInfo.limit) * 100));
                 capBar.style.width = `${capPct}%`;
             }
 
@@ -6181,7 +6231,7 @@
             let absentCount = 0;
             let totalOT = 0;
 
-            compWorkers.forEach(w => {
+            allCompWorkers.forEach(w => {
                 const rec = dayRecords[w.id];
                 if (rec) {
                     if (rec.status === 'Present' || rec.status === 'Half-Day') presentCount++;
@@ -6190,10 +6240,25 @@
                 }
             });
 
-            document.getElementById('ca-stat-total').innerText = compWorkers.length;
+            document.getElementById('ca-stat-total').innerText = allCompWorkers.length;
             document.getElementById('ca-stat-present').innerText = presentCount;
             document.getElementById('ca-stat-absent').innerText = absentCount;
             document.getElementById('ca-stat-ot').innerText = `${totalOT} hrs`;
+
+            const attRatePct = allCompWorkers.length > 0 ? Math.round((presentCount / allCompWorkers.length) * 100) : 0;
+            const attPctEl = document.getElementById('ca-home-att-percent');
+            const attBarEl = document.getElementById('ca-home-att-bar');
+            const attDateLbl = document.getElementById('ca-home-date-label');
+            const unmarkedNote = document.getElementById('ca-home-unmarked-note');
+            if (attPctEl) attPctEl.innerText = `${attRatePct}%`;
+            if (attBarEl) attBarEl.style.width = `${attRatePct}%`;
+            if (attDateLbl) attDateLbl.innerText = `Date: ${selectedDate}`;
+            if (unmarkedNote) {
+                const unmarked = Math.max(0, allCompWorkers.length - (presentCount + absentCount));
+                unmarkedNote.innerText = unmarked > 0
+                    ? `${unmarked} workers pending attendance`
+                    : `All ${allCompWorkers.length} workers marked`;
+            }
 
             const homeMonthTitle = document.getElementById('ca-home-month-summary-title');
             if (homeMonthTitle) {
@@ -6204,7 +6269,7 @@
 
             let monthTotalAdv = 0;
             let monthTotalNetSal = 0;
-            compWorkers.forEach(w => {
+            allCompWorkers.forEach(w => {
                 const pay = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                 monthTotalAdv += pay.monthNewAdvance;
                 monthTotalNetSal += pay.netPay;
@@ -6274,13 +6339,13 @@
             if (selAllDesk) selAllDesk.checked = false;
             if (selAllMob) selAllMob.checked = false;
 
-            if (compWorkers.length === 0) {
+            if (allCompWorkers.length === 0) {
                 attTbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-sm">No workers found in this company. Click "Add New Worker" above.</td></tr>`;
                 if (attCards) {
                     attCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-white rounded-2xl border border-slate-200/80">No workers found in this company. Click "Add New Worker" above.</div>`;
                 }
             } else {
-                compWorkers.forEach(w => {
+                allCompWorkers.forEach(w => {
                     const rec = dayRecords[w.id] || { status: '', ot: 0 };
                     const paySum = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                     const isPiece = (w.wageType === 'piece');
@@ -6415,9 +6480,9 @@
             if (workersCards) workersCards.innerHTML = '';
 
             if (compWorkers.length === 0) {
-                workersTbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">No workers registered yet.</td></tr>`;
+                workersTbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">${workerSearchQuery ? `No worker found matching "${workerSearchQuery}".` : 'No workers registered yet.'}</td></tr>`;
                 if (workersCards) {
-                    workersCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">No workers registered yet.</div>`;
+                    workersCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">${workerSearchQuery ? `No worker found matching "${workerSearchQuery}".` : 'No workers registered yet.'}</div>`;
                 }
             } else {
                 compWorkers.forEach(w => {
@@ -6523,13 +6588,13 @@
                 payTbody.innerHTML = '';
                 if (payCards) payCards.innerHTML = '';
 
-                if (compWorkers.length === 0) {
+                if (allCompWorkers.length === 0) {
                     payTbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-sm">Add workers first to view salary details.</td></tr>`;
                     if (payCards) {
                         payCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">Add workers first to view salary details.</div>`;
                     }
                 } else {
-                    compWorkers.forEach(w => {
+                    allCompWorkers.forEach(w => {
                         const pay = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                         const isPiece = (w.wageType === 'piece');
 
@@ -6785,12 +6850,19 @@
             if (selAllMob) selAllMob.checked = isChecked;
         }
 
+        function clearWorkerIdSearch() {
+            const inp = document.getElementById('ca-worker-id-search');
+            if (inp) inp.value = '';
+            renderCompanyAdmin();
+        }
+
         function syncCompanyAdminMonth(newMonth) {
             if (!newMonth) return;
+            const cleanMonth = String(newMonth).slice(0, 7);
             const p1 = document.getElementById('ca-month-picker');
             const p2 = document.getElementById('ca-workers-month-picker');
-            if (p1 && p1.value !== newMonth) p1.value = newMonth;
-            if (p2 && p2.value !== newMonth) p2.value = newMonth;
+            if (p1 && p1.value !== cleanMonth) p1.value = cleanMonth;
+            if (p2 && p2.value !== cleanMonth) p2.value = cleanMonth;
             renderCompanyAdmin();
         }
 
@@ -7734,9 +7806,10 @@
 
         function syncWorkerMonthPicker(newMonth) {
             if (!newMonth) return;
+            const cleanMonth = String(newMonth).slice(0, 7);
             ['wd-month-picker', 'wd-att-month-picker', 'wd-sal-month-picker'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el && el.value !== newMonth) el.value = newMonth;
+                if (el && el.value !== cleanMonth) el.value = cleanMonth;
             });
             renderWorkerDashboard();
         }
@@ -7917,8 +7990,15 @@
             }
 
             const wMonthPicker = document.getElementById('wd-month-picker');
-            if (wMonthPicker && !wMonthPicker.value) wMonthPicker.value = today.slice(0, 7);
-            const selectedMonth = wMonthPicker ? wMonthPicker.value : today.slice(0, 7);
+            const wAttPicker = document.getElementById('wd-att-month-picker');
+            const wSalPicker = document.getElementById('wd-sal-month-picker');
+            const activeTabMonth = currentWTab === 'attendance' && wAttPicker?.value
+                ? wAttPicker.value
+                : (currentWTab === 'kharchi' && wSalPicker?.value
+                    ? wSalPicker.value
+                    : (wMonthPicker?.value || today.slice(0, 7)));
+            const selectedMonth = String(activeTabMonth || today.slice(0, 7)).slice(0, 7);
+            if (wMonthPicker && wMonthPicker.value !== selectedMonth) wMonthPicker.value = selectedMonth;
             ['wd-att-month-picker', 'wd-sal-month-picker'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el && el.value !== selectedMonth) el.value = selectedMonth;
@@ -7964,7 +8044,7 @@
             historyList.innerHTML = '';
 
             const dates = Object.keys(db.attendance)
-                .filter(k => k.startsWith(`${worker.companyId}_${selectedMonth}`))
+                .filter(k => k.startsWith(`${worker.companyId}_${selectedMonth}-`))
                 .map(k => k.replace(`${worker.companyId}_`, ''))
                 .sort()
                 .reverse();
@@ -8025,18 +8105,23 @@
             if (pay.workerAdvs.length === 0) {
                 advListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No advance or installment transactions recorded yet.</p>`;
             } else {
-                advListEl.innerHTML = pay.workerAdvs.map(a => {
-                    const isDed = a.type === 'DEDUCTED';
-                    return `
-                        <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
-                            <div>
-                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
+                const monthPassbookEntries = pay.workerAdvs.filter(a => String(a.date || '').startsWith(selectedMonth));
+                if (monthPassbookEntries.length === 0) {
+                    advListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No advance or installment transactions in ${selectedMonth}.</p>`;
+                } else {
+                    advListEl.innerHTML = monthPassbookEntries.map(a => {
+                        const isDed = a.type === 'DEDUCTED';
+                        return `
+                            <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
+                                <div>
+                                    <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
+                                </div>
+                                <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
                             </div>
-                            <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
-                        </div>
-                    `;
-                }).join('');
+                        `;
+                    }).join('');
+                }
             }
         }
 
