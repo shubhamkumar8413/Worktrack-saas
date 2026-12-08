@@ -3093,6 +3093,36 @@
             } catch (e) {}
         }
 
+        function saveLocalLedgerCache() {
+            try {
+                localStorage.setItem('wt_cached_advances', JSON.stringify(db.advances || []));
+                localStorage.setItem('wt_cached_attendance', JSON.stringify(db.attendance || {}));
+            } catch (e) {}
+        }
+
+        function hydrateFromLocalCache() {
+            try {
+                const cachedComps = JSON.parse(localStorage.getItem('wt_cached_companies') || '[]');
+                const cachedWorkers = JSON.parse(localStorage.getItem('wt_cached_workers') || '[]');
+                const cachedAdvs = JSON.parse(localStorage.getItem('wt_cached_advances') || '[]');
+                const cachedAtt = JSON.parse(localStorage.getItem('wt_cached_attendance') || '{}');
+                const localDeleted = getDeletedCompanyIds();
+                if (Array.isArray(cachedComps) && cachedComps.length > 0 && db.companies.length === 0) {
+                    db.companies = cachedComps.filter(c => !c.isDeleted && c.status !== 'Deleted' && !localDeleted.includes(c.id));
+                    if (db.companies.length > 0 && !activeCompanyId) activeCompanyId = db.companies[0].id;
+                }
+                if (Array.isArray(cachedWorkers) && cachedWorkers.length > 0 && db.workers.length === 0) {
+                    db.workers = cachedWorkers;
+                }
+                if (Array.isArray(cachedAdvs) && cachedAdvs.length > 0 && db.advances.length === 0) {
+                    db.advances = cachedAdvs;
+                }
+                if (cachedAtt && typeof cachedAtt === 'object' && Object.keys(cachedAtt).length > 0 && Object.keys(db.attendance).length === 0) {
+                    db.attendance = cachedAtt;
+                }
+            } catch (e) {}
+        }
+
         function hydrateFromLocalCache() {
             try {
                 const cachedComps = JSON.parse(localStorage.getItem('wt_cached_companies') || '[]');
@@ -3190,10 +3220,12 @@
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes, reqRes] = await Promise.all([
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
+                const [compRes, wrkRes, reqRes, advRes, attRes] = await Promise.all([
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 3000),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 3000),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 3000).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_advances?pageSize=1000', 3000).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=2000', 3000).catch(() => null)
                 ]);
 
                 if (compRes.ok) {
@@ -3269,7 +3301,52 @@
                     }
                 }
 
+                if (advRes && advRes.ok) {
+                    const aJson = await advRes.json();
+                    const fetchedAdvs = (aJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            workerId: f.workerId?.stringValue || '',
+                            type: f.type?.stringValue || 'GIVEN',
+                            amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 0),
+                            date: f.date?.stringValue || today,
+                            note: f.note?.stringValue || '',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(a => a.id && a.workerId);
+                    if (fetchedAdvs.length > 0) {
+                        const advMap = new Map();
+                        db.advances.forEach(a => advMap.set(a.id, a));
+                        fetchedAdvs.forEach(a => advMap.set(a.id, a));
+                        db.advances = Array.from(advMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                }
+
+                if (attRes && attRes.ok) {
+                    const attJson = await attRes.json();
+                    const docs = attJson.documents || [];
+                    if (docs.length > 0) {
+                        docs.forEach(doc => {
+                            const f = doc.fields || {};
+                            const cid = f.companyId?.stringValue || '';
+                            const dt = f.date?.stringValue || '';
+                            const wid = f.workerId?.stringValue || '';
+                            const st = f.status?.stringValue || '';
+                            const otVal = Number(f.ot?.integerValue || f.ot?.doubleValue || 0);
+                            if (cid && dt && wid) {
+                                const k = `${cid}_${dt}`;
+                                if (!db.attendance[k]) db.attendance[k] = {};
+                                db.attendance[k][wid] = { status: st, ot: otVal };
+                            }
+                        });
+                    }
+                }
+
                 saveLocalCacheSnapshot();
+                saveLocalLedgerCache();
                 if (ind) ind.innerText = `Live Cloud Sync (${db.companies.length} Companies) • Protected`;
                 renderSuperAdmin();
                 updateCompanySelector();
@@ -5019,12 +5096,14 @@
         }
 
         function calculateWorkerPaySummary(worker, monthPrefix, companyId) {
-            const compWorkers = db.workers.filter(w => w.companyId === companyId);
+            const compWorkers = db.workers.filter(w => String(w.companyId || '').trim().toLowerCase() === String(companyId || '').trim().toLowerCase());
             const wageType = worker.wageType || 'daily';
             const baseRate = Number(worker.dailyRate) || 500;
             const otRate = Number(worker.otRate) || 75;
             const targetMonth = String(monthPrefix || getToday().slice(0, 7)).slice(0, 7);
             const daysInMonth = getDaysInSelectedMonth(targetMonth);
+            const targetCidLower = String(companyId || '').trim().toLowerCase();
+            const targetWidLower = String(worker.id || '').trim().toLowerCase();
 
             let monthPresent = 0;
             let monthAbsent = 0;
@@ -5032,10 +5111,12 @@
             let monthOT = 0;
 
             Object.keys(db.attendance).forEach(k => {
-                const expectedPrefix = `${companyId}_${targetMonth}-`;
-                if (k.startsWith(expectedPrefix)) {
+                const kLower = k.toLowerCase();
+                const expectedPrefix = `${targetCidLower}_${targetMonth}-`;
+                if (kLower.startsWith(expectedPrefix)) {
                     const dayObj = db.attendance[k] || {};
-                    const rec = dayObj[worker.id];
+                    const matchedKey = Object.keys(dayObj).find(wk => String(wk).trim().toLowerCase() === targetWidLower);
+                    const rec = matchedKey ? dayObj[matchedKey] : null;
                     if (rec) {
                         if (rec.status === 'Present') monthPresent++;
                         else if (rec.status === 'Half-Day') monthHalfDay++;
@@ -5068,7 +5149,10 @@
                 rateSummaryText = `₹${baseRate}/day + ₹${otRate}/hr`;
             }
 
-            const workerAdvs = db.advances.filter(a => a.companyId === companyId && a.workerId === worker.id);
+            const workerAdvs = db.advances.filter(a =>
+                String(a.companyId || '').trim().toLowerCase() === targetCidLower &&
+                String(a.workerId || '').trim().toLowerCase() === targetWidLower
+            );
             const fallbackWorkerId = compWorkers.length > 0 ? compWorkers[0].id : worker.id;
             const totalTaken = workerAdvs
                 .filter(a => (a.type || 'GIVEN') === 'GIVEN')
@@ -7448,8 +7532,25 @@
                 await firestore.collection('wt_advances').doc(advId).set(advObj).catch(() => {});
                 await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            fetch(`${FS_REST_BASE}/wt_advances/${encodeURIComponent(advId)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        id: { stringValue: advId },
+                        companyId: { stringValue: activeCompanyId },
+                        workerId: { stringValue: workerId },
+                        type: { stringValue: entryType },
+                        amount: { integerValue: String(amount) },
+                        date: { stringValue: date },
+                        note: { stringValue: advObj.note },
+                        createdAt: { integerValue: String(advObj.createdAt) }
+                    }
+                })
+            }).catch(() => {});
 
             db.advances.unshift(advObj);
+            saveLocalLedgerCache();
             db.auditLogs.unshift(logObj);
 
             closeModal('modal-add-advance');
@@ -7610,27 +7711,58 @@
             const fileName = `${slipNoText}.pdf`;
 
             if (typeof html2pdf !== 'undefined') {
+                // Clone into a clean, non-scrolled wrapper so mobile WebView / html2canvas never renders a blank white page
+                const exportHost = document.createElement('div');
+                exportHost.style.position = 'fixed';
+                exportHost.style.left = '0';
+                exportHost.style.top = '0';
+                exportHost.style.width = '720px';
+                exportHost.style.backgroundColor = '#ffffff';
+                exportHost.style.color = '#0f172a';
+                exportHost.style.padding = '20px';
+                exportHost.style.zIndex = '-1';
+                exportHost.style.opacity = '1';
+
+                const clonedSlip = slipEl.cloneNode(true);
+                clonedSlip.style.width = '100%';
+                clonedSlip.style.backgroundColor = '#ffffff';
+                clonedSlip.style.color = '#0f172a';
+                clonedSlip.style.boxShadow = 'none';
+                exportHost.appendChild(clonedSlip);
+                document.body.appendChild(exportHost);
+
                 const opt = {
-                    margin: [10, 10, 10, 10],
+                    margin: [8, 8, 8, 8],
                     filename: fileName,
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true, logging: false },
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        scrollX: 0,
+                        scrollY: 0,
+                        windowWidth: 760
+                    },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
                 };
 
-                html2pdf().set(opt).from(slipEl).save().then(() => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = oldHtml;
-                    }
-                    showToast(`Official Salary Slip (${fileName}) downloaded!`);
-                }).catch(() => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = oldHtml;
-                    }
-                    showToast('Error downloading PDF!', true);
-                });
+                setTimeout(() => {
+                    html2pdf().set(opt).from(exportHost).save().then(() => {
+                        if (exportHost.parentNode) document.body.removeChild(exportHost);
+                        if (btn) {
+                            btn.disabled = false;
+                            btn.innerHTML = oldHtml;
+                        }
+                        showToast(`Official Salary Slip (${fileName}) downloaded!`);
+                    }).catch(() => {
+                        if (exportHost.parentNode) document.body.removeChild(exportHost);
+                        if (btn) {
+                            btn.disabled = false;
+                            btn.innerHTML = oldHtml;
+                        }
+                        showToast('Error downloading PDF!', true);
+                    });
+                }, 120);
             } else {
                 if (btn) {
                     btn.disabled = false;
@@ -7799,6 +7931,10 @@
                     pill.classList.remove('bg-transparent');
                     pill.classList.add('bg-emerald-100', 'text-emerald-700');
                 }
+            }
+
+            if (tab === 'kharchi' || tab === 'attendance') {
+                forceSyncAllCloudData(false);
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
