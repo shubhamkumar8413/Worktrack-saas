@@ -923,6 +923,27 @@
                     </div>
                 </div>
 
+                <!-- FACTORY GATE QR POSTER CARD (PERMANENT + DAILY QR) -->
+                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-base shrink-0">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Factory Gate QR Code Poster</h3>
+                                <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0">BUSINESS</span>
+                            </div>
+                            <p id="ca-qr-gate-desc" class="text-[11px] text-slate-500 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
+                        </div>
+                    </div>
+                    <div id="ca-qr-gate-actions" class="shrink-0">
+                        <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-qrcode text-emerald-400"></i> Open Gate QR Poster
+                        </button>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                     <div onclick="switchCaTab('workers')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:border-indigo-300 transition">
                         <div class="flex items-center justify-between mb-2">
@@ -3072,10 +3093,11 @@
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes, reqRes] = await Promise.all([
+                const [compRes, wrkRes, reqRes, attRes] = await Promise.all([
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 2500).catch(() => null)
                 ]);
 
                 if (compRes.ok) {
@@ -3148,6 +3170,36 @@
                     }).filter(r => r.id && r.companyId);
                     if (fetchedReqs.length > 0) {
                         db.requests = fetchedReqs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                }
+
+                if (attRes && attRes.ok) {
+                    const aJson = await attRes.json();
+                    const docs = aJson.documents || [];
+                    if (docs.length > 0) {
+                        const mergedAtt = { ...db.attendance };
+                        docs.forEach(doc => {
+                            const f = doc.fields || {};
+                            const cid = f.companyId?.stringValue || '';
+                            const dt = f.date?.stringValue || '';
+                            const wid = f.workerId?.stringValue || '';
+                            if (cid && dt && wid) {
+                                const k = `${cid}_${dt}`;
+                                if (!mergedAtt[k]) mergedAtt[k] = {};
+                                const expTs = Number(f.photoExpireAt?.integerValue || f.photoExpireAt?.doubleValue || 0);
+                                const isExpiredPhoto = expTs > 0 && Date.now() > expTs;
+                                mergedAtt[k][wid] = {
+                                    status: f.status?.stringValue || 'Present',
+                                    ot: Number(f.ot?.integerValue || f.ot?.doubleValue || 0),
+                                    selfiePhoto: isExpiredPhoto ? '' : (f.selfiePhoto?.stringValue || ''),
+                                    selfieTime: f.selfieTime?.stringValue || '',
+                                    gpsLat: f.gpsLat?.stringValue || '',
+                                    gpsLng: f.gpsLng?.stringValue || '',
+                                    gpsLabel: f.gpsLabel?.stringValue || ''
+                                };
+                            }
+                        });
+                        db.attendance = mergedAtt;
                     }
                 }
 
@@ -5810,10 +5862,41 @@
 
         async function fetchCompanyRequestsCloud(showMsg = false) {
             try {
-                const [reqRes, logRes] = await Promise.all([
+                const [reqRes, logRes, attRes] = await Promise.all([
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300', 2500).catch(() => null)
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300', 2500).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 2500).catch(() => null)
                 ]);
+
+                if (attRes && attRes.ok) {
+                    const aJson = await attRes.json();
+                    const docs = aJson.documents || [];
+                    if (docs.length > 0) {
+                        const mergedAtt = { ...db.attendance };
+                        docs.forEach(doc => {
+                            const f = doc.fields || {};
+                            const cid = f.companyId?.stringValue || '';
+                            const dt = f.date?.stringValue || '';
+                            const wid = f.workerId?.stringValue || '';
+                            if (cid && dt && wid) {
+                                const k = `${cid}_${dt}`;
+                                if (!mergedAtt[k]) mergedAtt[k] = {};
+                                const expTs = Number(f.photoExpireAt?.integerValue || f.photoExpireAt?.doubleValue || 0);
+                                const isExpiredPhoto = expTs > 0 && Date.now() > expTs;
+                                mergedAtt[k][wid] = {
+                                    status: f.status?.stringValue || 'Present',
+                                    ot: Number(f.ot?.integerValue || f.ot?.doubleValue || 0),
+                                    selfiePhoto: isExpiredPhoto ? '' : (f.selfiePhoto?.stringValue || ''),
+                                    selfieTime: f.selfieTime?.stringValue || '',
+                                    gpsLat: f.gpsLat?.stringValue || '',
+                                    gpsLng: f.gpsLng?.stringValue || '',
+                                    gpsLabel: f.gpsLabel?.stringValue || ''
+                                };
+                            }
+                        });
+                        db.attendance = mergedAtt;
+                    }
+                }
 
                 if (reqRes && reqRes.ok) {
                     const rJson = await reqRes.json();
@@ -8736,8 +8819,9 @@
                 createdAt: Date.now()
             };
 
-            if (firestore) {
-                await firestore.collection('wt_attendance').doc(docId).set({
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await fs.collection('wt_attendance').doc(docId).set({
                     companyId: worker.companyId,
                     date: todayStr,
                     workerId: worker.id,
@@ -8750,13 +8834,51 @@
                     gpsLabel: wkSelfieGps.label,
                     photoExpireAt: expireAt
                 }, { merge: true }).catch(() => {});
-                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                await fs.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+
+            // Dual REST API Sync so Admin sees Selfie + GPS immediately even in WebView/APK
+            await Promise.all([
+                fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(docId)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: worker.companyId },
+                            date: { stringValue: todayStr },
+                            workerId: { stringValue: worker.id },
+                            status: { stringValue: 'Present' },
+                            ot: { integerValue: String(prevOt) },
+                            selfiePhoto: { stringValue: wkCapturedSelfie },
+                            selfieTime: { stringValue: nowTime },
+                            gpsLat: { stringValue: String(wkSelfieGps.lat || '') },
+                            gpsLng: { stringValue: String(wkSelfieGps.lng || '') },
+                            gpsLabel: { stringValue: String(wkSelfieGps.label || '') },
+                            photoExpireAt: { integerValue: String(expireAt) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: worker.companyId },
+                            time: { stringValue: logObj.time },
+                            text: { stringValue: logObj.text },
+                            createdAt: { integerValue: String(logObj.createdAt) }
+                        }
+                    })
+                }).catch(() => null)
+            ]);
 
             db.auditLogs.unshift(logObj);
             if (btn) btn.disabled = false;
             closeWorkerSelfieAttendanceModal();
             renderWorkerDashboard();
+            renderCompanyAdmin();
             showToast(`✅ Present marked with Selfie (${wkCapturedKb} KB) & GPS!`);
         }
 
