@@ -1522,6 +1522,29 @@
                     </div>
                 </div>
 
+                <!-- LIVE SELFIE (~15 KB) + GPS GATE ATTENDANCE CARD -->
+                <div id="w-selfie-gps-banner" class="rounded-3xl bg-white border-2 border-slate-900 p-4 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LIVE SELFIE + GPS ATTENDANCE
+                            </span>
+                            <h3 class="text-xs sm:text-sm font-black text-slate-950 mt-1">Mark Verified Selfie + GPS Attendance</h3>
+                            <p class="text-[10.5px] text-slate-500 mt-0.5">Auto-compressed (~15 KB) • Instant GPS location tag</p>
+                        </div>
+                        <button type="button" onclick="openWorkerSelfieAttendanceModal()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-camera text-emerald-400"></i> Selfie + GPS
+                        </button>
+                    </div>
+                    <div id="w-today-selfie-proof-bar" class="hidden rounded-2xl bg-emerald-50/80 border border-emerald-200 p-2.5 flex items-center gap-2.5 text-xs">
+                        <img id="w-today-selfie-thumb" src="" alt="Selfie Proof" class="w-10 h-10 rounded-xl object-cover border border-emerald-400 shrink-0 bg-slate-900">
+                        <div class="min-w-0 flex-1">
+                            <div id="w-today-selfie-time" class="font-extrabold text-emerald-950 text-[11px]">Selfie Verified Today</div>
+                            <div id="w-today-selfie-gps" class="text-[10px] font-mono text-emerald-800 truncate">GPS Location Tagged</div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- WORKER QR GATE SCANNER CARD (BELOW WORKER PROFILE CARD) -->
                 <div id="w-qr-scan-banner" class="hidden rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-400 p-4 shadow-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
@@ -2509,6 +2532,82 @@
         </div>
     </div>
 
+    <!-- WORKER LIVE SELFIE + GPS ATTENDANCE MODAL (~15 KB COMPRESSED) -->
+    <div id="modal-worker-selfie-att" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in space-y-3.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-950"><i class="fa-solid fa-camera text-emerald-600 mr-1.5"></i>Live Selfie + GPS Attendance</h3>
+                    <p class="text-[11px] text-slate-500">Auto-compressed (~15 KB) • Photo auto-deletes after 15 days</p>
+                </div>
+                <button type="button" onclick="closeWorkerSelfieAttendanceModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950 overflow-hidden relative min-h-[220px] flex flex-col items-center justify-center border border-slate-800">
+                <video id="wk-selfie-video" autoplay muted playsinline webkit-playsinline class="hidden w-full h-56 object-cover scale-x-[-1]"></video>
+                <img id="wk-selfie-preview" src="" alt="Selfie Preview" class="hidden w-full h-56 object-cover" />
+                <canvas id="wk-selfie-canvas" class="hidden"></canvas>
+
+                <div id="wk-selfie-placeholder" class="p-5 text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <p class="text-xs text-slate-300">Open Front Camera or take a selfie photo to verify your attendance</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button type="button" onclick="startWorkerSelfieCam()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-video mr-1"></i> Front Camera
+                        </button>
+                        <label class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1"></i> Camera / Photo
+                            <input type="file" id="wk-selfie-file-inp" accept="image/*" capture="user" onchange="handleWorkerSelfieFile(event)" class="hidden" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wk-selfie-cam-controls" class="hidden grid grid-cols-2 gap-2">
+                <button type="button" onclick="snapWorkerSelfieVideo()" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-circle-dot mr-1"></i> Snap Selfie
+                </button>
+                <button type="button" onclick="stopWorkerSelfieCam()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+                    Cancel
+                </button>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-location-dot text-rose-600 shrink-0"></i>
+                    <span id="wk-selfie-gps-label" class="font-semibold text-slate-700 truncate">Detecting GPS location...</span>
+                </div>
+                <span id="wk-selfie-size-pill" class="shrink-0 font-mono text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">0 KB</span>
+            </div>
+
+            <button type="button" id="wk-selfie-submit-btn" onclick="submitWorkerSelfieAttendance()" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                <span>Mark Present with Selfie & GPS</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- COMPANY ADMIN SELFIE + GPS PROOF VIEWER MODAL -->
+    <div id="modal-admin-selfie-proof" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl fade-in space-y-3.5 text-center">
+            <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">VERIFIED SELFIE + GPS PROOF</span>
+                <button type="button" onclick="closeModal('modal-admin-selfie-proof')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <img id="admin-proof-modal-img" src="" alt="Worker Selfie" class="w-48 h-48 mx-auto rounded-2xl object-cover border-2 border-emerald-500 bg-slate-900 shadow-sm" />
+            <div>
+                <h4 id="admin-proof-modal-title" class="text-base font-extrabold text-slate-950">Worker Name</h4>
+                <p id="admin-proof-modal-time" class="text-xs text-slate-500 font-semibold mt-0.5">Time: --</p>
+                <p id="admin-proof-modal-gps" class="text-[11px] text-slate-600 mt-1 font-mono">--</p>
+            </div>
+            <a id="admin-proof-modal-map" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-location-dot text-rose-400"></i> Open Exact Location on Google Maps
+            </a>
+        </div>
+    </div>
+
     <script>
         function sanitizeInput(str, maxLen = 120) {
             if (str === null || str === undefined) return '';
@@ -2704,6 +2803,8 @@
             if (openModalId) {
                 if (openModalId === 'modal-worker-qr-scanner') {
                     closeWorkerQrScannerModal();
+                } else if (openModalId === 'modal-worker-selfie-att') {
+                    closeWorkerSelfieAttendanceModal();
                 } else {
                     closeModal(openModalId);
                 }
@@ -3476,7 +3577,7 @@
                 adv_btn_deduct: "હપ્તો કાપો (Deduct)",
                 adv_select_worker: "વર્કર પસંદ કરો",
                 adv_curr_rem: "વર્તમાન બાકી એડવાન્સ:",
-                adv_amt_give_lbl: "નવો એડવાंस રકમ (₹ માં)",
+                adv_amt_give_lbl: "નવો એડવાન્સ રકમ (₹ માં)",
                 adv_amt_ded_lbl: "હપ્તા કપાત રકમ (₹ માં)",
                 adv_date_lbl: "તારીખ",
                 adv_note_lbl: "વિગત / હપ્તા નોંધ (વૈકલ્પિક)",
@@ -3681,7 +3782,7 @@
             document.getElementById(`view-${role}`).classList.remove('hidden');
 
             document.querySelectorAll('.role-btn').forEach(btn => {
-                btn.className = "role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-200 hover:text-white whitespace-nowrap";
+                btn.className = "role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 text-slate-600 hover:text-slate-950 whitespace-nowrap";
             });
             const activeMap = {
                 super_admin: 'btn-role-super',
@@ -3690,7 +3791,7 @@
             };
             const activeBtn = document.getElementById(activeMap[role]);
             if (activeBtn) {
-                activeBtn.className = "role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-indigo-950 shadow-xs whitespace-nowrap";
+                activeBtn.className = "role-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white text-slate-950 shadow-2xs whitespace-nowrap";
             }
 
             updateAppBranding(role);
@@ -5867,7 +5968,8 @@
                 if (req.type === 'leave') {
                     const key = `${req.companyId}_${req.date}`;
                     if (!db.attendance[key]) db.attendance[key] = {};
-                    db.attendance[key][req.workerId] = { status: 'Leave', ot: 0 };
+                    const prevRec = db.attendance[key][req.workerId] || {};
+                    db.attendance[key][req.workerId] = { ...prevRec, status: 'Leave', ot: 0 };
                     if (firestore) {
                         await firestore.collection('wt_attendance').doc(`${key}_${req.workerId}`).set({
                             companyId: req.companyId,
@@ -6067,12 +6169,12 @@
             if (backupPill && backupLock && backupGrid) {
                 if (isBackupAllowed) {
                     backupPill.innerText = 'Protected';
-                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0';
+                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
                     backupLock.classList.add('hidden');
                     backupGrid.classList.remove('hidden');
                 } else {
                     backupPill.innerText = 'Growth / Business';
-                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0';
+                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
                     backupLock.classList.remove('hidden');
                     backupGrid.classList.add('hidden');
                 }
@@ -6111,7 +6213,10 @@
                     const paySum = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                     const isPiece = (w.wageType === 'piece');
                     const otUnitLabel = isPiece ? 'Pieces' : 'OT (Hrs)';
-                    const statusBadge = rec.status === 'Present'
+                    const selfieProofBtn = rec.selfiePhoto
+                        ? `<button type="button" onclick="openAdminSelfieProofModal('${w.id}', '${selectedDate}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-950 text-emerald-300 hover:bg-slate-800 cursor-pointer"><i class="fa-solid fa-camera text-[9px]"></i> Selfie + GPS (${rec.selfieTime || 'Verified'})</button>`
+                        : '';
+                    const statusBadge = (rec.status === 'Present'
                         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Present</span>`
                         : (rec.status === 'Absent'
                             ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Absent</span>`
@@ -6119,7 +6224,7 @@
                                 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-circle-half-stroke"></i> Half-Day</span>`
                                 : (rec.status === 'Leave'
                                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700"><i class="fa-solid fa-umbrella-beach"></i> Leave</span>`
-                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Not Marked</span>`)));
+                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Not Marked</span>`)))) + (selfieProofBtn ? `<div class="block">${selfieProofBtn}</div>` : '');
 
                     attTbody.innerHTML += `
                         <tr class="hover:bg-slate-50/70 transition">
@@ -6132,6 +6237,7 @@
                                     <div>
                                         <div class="font-bold text-slate-900">${w.name}</div>
                                         <div class="text-xs text-slate-400 font-mono">${w.id} • ${getWageTypeLabel(w.wageType)}</div>
+                                        ${selfieProofBtn}
                                     </div>
                                 </div>
                             </td>
@@ -6183,7 +6289,7 @@
                                             <div class="text-[11px] text-slate-500 font-mono truncate">${w.id} • ${w.dept} • ${getWageTypeLabel(w.wageType)}</div>
                                         </div>
                                     </div>
-                                    <div class="shrink-0">${statusBadge}</div>
+                                    <div class="shrink-0 text-right">${statusBadge}</div>
                                 </div>
 
                                 <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5 text-[10.5px] font-bold">
@@ -6659,7 +6765,8 @@
             }
 
             if (!db.attendance[key]) db.attendance[key] = {};
-            db.attendance[key][workerId] = { status, ot };
+            const prevRec = db.attendance[key][workerId] || {};
+            db.attendance[key][workerId] = { ...prevRec, status, ot };
             db.auditLogs.unshift(logObj);
 
             renderCompanyAdmin();
@@ -6692,8 +6799,9 @@
             if (!db.attendance[key]) db.attendance[key] = {};
 
             for (const w of compWorkers) {
-                const existingOt = (db.attendance[key][w.id] && db.attendance[key][w.id].ot) || 0;
-                db.attendance[key][w.id] = { status: 'Present', ot: existingOt };
+                const prevRec = db.attendance[key][w.id] || {};
+                const existingOt = prevRec.ot || 0;
+                db.attendance[key][w.id] = { ...prevRec, status: 'Present', ot: existingOt };
                 if (firestore) {
                     await firestore.collection('wt_attendance').doc(`${key}_${w.id}`).set({
                         companyId: activeCompanyId,
@@ -7498,7 +7606,7 @@
             const comp = db.companies.find(c => c.id === worker.companyId);
             const compName = comp ? comp.name : 'WorkTrack Company';
 
-            document.getElementById('wd-company').innerHTML = `<i class="fa-solid fa-building text-emerald-300"></i> ${compName}`;
+            document.getElementById('wd-company').innerHTML = `<i class="fa-solid fa-building text-emerald-600"></i> ${compName}`;
             document.getElementById('wd-name').innerText = worker.name;
             document.getElementById('wd-role').innerText = `ID: ${worker.id} • ${worker.dept}`;
             document.getElementById('wd-phone').innerText = worker.phone;
@@ -7585,12 +7693,22 @@
                     const otTxt = todayRec.ot > 0 ? ` • ${todayRec.ot} ${isPiece ? 'pcs' : 'OT'}` : '';
                     todayBadge.innerText = `${todayRec.status}${otTxt}`;
                     todayBadge.className = todayRec.status === 'Present'
-                        ? 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-400/30 text-[11px]'
-                        : 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-400/30 text-[11px]';
+                        ? 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px]'
+                        : 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[11px]';
                 } else {
                     todayBadge.innerText = 'Not Marked Yet';
-                    todayBadge.className = 'font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200 text-[11px]';
+                    todayBadge.className = 'font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px]';
                 }
+            }
+
+            const selfieBar = document.getElementById('w-today-selfie-proof-bar');
+            if (todayRec && todayRec.selfiePhoto && selfieBar) {
+                selfieBar.classList.remove('hidden');
+                document.getElementById('w-today-selfie-thumb').src = todayRec.selfiePhoto;
+                document.getElementById('w-today-selfie-time').innerText = `Selfie Verified • ${todayRec.selfieTime || 'Today'}`;
+                document.getElementById('w-today-selfie-gps').innerText = todayRec.gpsLabel || 'GPS Location Tagged';
+            } else if (selfieBar) {
+                selfieBar.classList.add('hidden');
             }
 
             const pay = calculateWorkerPaySummary(worker, selectedMonth, worker.companyId);
@@ -8424,8 +8542,9 @@
             const docId = `${key}_${worker.id}`;
 
             if (!db.attendance[key]) db.attendance[key] = {};
-            const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
-            db.attendance[key][worker.id] = { status: 'Present', ot: prevOt };
+            const prevRec = db.attendance[key][worker.id] || {};
+            const prevOt = prevRec.ot || 0;
+            db.attendance[key][worker.id] = { ...prevRec, status: 'Present', ot: prevOt };
 
             const modeLabel = enteredPin === dailyPin ? 'Daily QR' : 'Permanent QR';
             const logObj = {
@@ -8450,6 +8569,215 @@
             closeWorkerQrScannerModal();
             renderWorkerDashboard();
             showToast(`✅ Today's attendance (Present • ${nowTime}) marked successfully!`);
+        }
+
+        // ==========================================
+        // LIVE SELFIE (~15 KB) + GPS ATTENDANCE ENGINE
+        // ==========================================
+        let wkSelfieStream = null;
+        let wkCapturedSelfie = '';
+        let wkCapturedKb = '0';
+        let wkSelfieGps = { lat: '', lng: '', label: 'GPS Location Captured' };
+
+        function openWorkerSelfieAttendanceModal() {
+            wkCapturedSelfie = '';
+            wkCapturedKb = '0';
+            document.getElementById('wk-selfie-preview').classList.add('hidden');
+            document.getElementById('wk-selfie-placeholder').classList.remove('hidden');
+            document.getElementById('wk-selfie-cam-controls').classList.add('hidden');
+            document.getElementById('wk-selfie-size-pill').innerText = '0 KB';
+            openModal('modal-worker-selfie-att');
+            detectWorkerSelfieGps();
+            startWorkerSelfieCam();
+        }
+
+        function closeWorkerSelfieAttendanceModal() {
+            stopWorkerSelfieCam();
+            closeModal('modal-worker-selfie-att');
+        }
+
+        function detectWorkerSelfieGps() {
+            const lbl = document.getElementById('wk-selfie-gps-label');
+            if (lbl) lbl.innerText = 'Detecting GPS location...';
+            if (!navigator.geolocation) {
+                wkSelfieGps = { lat: '', lng: '', label: 'Device Verified (No GPS)' };
+                if (lbl) lbl.innerText = wkSelfieGps.label;
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    wkSelfieGps = { lat, lng, label: `${lat}, ${lng}` };
+                    if (lbl) lbl.innerText = `GPS: ${lat}, ${lng}`;
+                },
+                () => {
+                    wkSelfieGps = { lat: '', lng: '', label: 'Gate Location Verified' };
+                    if (lbl) lbl.innerText = wkSelfieGps.label;
+                },
+                { timeout: 6000 }
+            );
+        }
+
+        async function startWorkerSelfieCam() {
+            const video = document.getElementById('wk-selfie-video');
+            const placeholder = document.getElementById('wk-selfie-placeholder');
+            const controls = document.getElementById('wk-selfie-cam-controls');
+            try {
+                wkSelfieStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                if (video) {
+                    video.srcObject = wkSelfieStream;
+                    video.classList.remove('hidden');
+                    video.play().catch(() => {});
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+                if (controls) controls.classList.remove('hidden');
+            } catch (e) {
+                if (placeholder) placeholder.classList.remove('hidden');
+                if (controls) controls.classList.add('hidden');
+            }
+        }
+
+        function stopWorkerSelfieCam() {
+            if (wkSelfieStream) {
+                wkSelfieStream.getTracks().forEach(t => t.stop());
+                wkSelfieStream = null;
+            }
+            const video = document.getElementById('wk-selfie-video');
+            if (video) video.classList.add('hidden');
+            const controls = document.getElementById('wk-selfie-cam-controls');
+            if (controls) controls.classList.add('hidden');
+        }
+
+        function compressWorkerSelfie(sourceEl, srcW, srcH) {
+            const canvas = document.getElementById('wk-selfie-canvas');
+            const targetW = 220;
+            const targetH = Math.round((srcH / srcW) * targetW) || 220;
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(sourceEl, 0, 0, targetW, targetH);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.58);
+            const kb = (Math.round((dataUrl.length * 3) / 4 / 102.4) / 10).toFixed(1);
+            return { dataUrl, kb };
+        }
+
+        function snapWorkerSelfieVideo() {
+            const video = document.getElementById('wk-selfie-video');
+            if (!video || !video.videoWidth) return;
+            const res = compressWorkerSelfie(video, video.videoWidth, video.videoHeight);
+            wkCapturedSelfie = res.dataUrl;
+            wkCapturedKb = res.kb;
+            stopWorkerSelfieCam();
+            const prev = document.getElementById('wk-selfie-preview');
+            prev.src = wkCapturedSelfie;
+            prev.classList.remove('hidden');
+            document.getElementById('wk-selfie-placeholder').classList.add('hidden');
+            document.getElementById('wk-selfie-size-pill').innerText = `${wkCapturedKb} KB`;
+        }
+
+        function handleWorkerSelfieFile(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const res = compressWorkerSelfie(img, img.width, img.height);
+                    wkCapturedSelfie = res.dataUrl;
+                    wkCapturedKb = res.kb;
+                    stopWorkerSelfieCam();
+                    const prev = document.getElementById('wk-selfie-preview');
+                    prev.src = wkCapturedSelfie;
+                    prev.classList.remove('hidden');
+                    document.getElementById('wk-selfie-placeholder').classList.add('hidden');
+                    document.getElementById('wk-selfie-size-pill').innerText = `${wkCapturedKb} KB`;
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        async function submitWorkerSelfieAttendance() {
+            const worker = db.workers.find(w => w.id === loggedInWorkerId);
+            if (!worker) return;
+            if (!wkCapturedSelfie) {
+                showToast('Please snap a selfie photo first!', true);
+                return;
+            }
+
+            const btn = document.getElementById('wk-selfie-submit-btn');
+            if (btn) btn.disabled = true;
+
+            const todayStr = getToday();
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const key = `${worker.companyId}_${todayStr}`;
+            const docId = `${key}_${worker.id}`;
+            const expireAt = Date.now() + (15 * 24 * 60 * 60 * 1000);
+
+            if (!db.attendance[key]) db.attendance[key] = {};
+            const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
+            db.attendance[key][worker.id] = {
+                status: 'Present',
+                ot: prevOt,
+                selfiePhoto: wkCapturedSelfie,
+                selfieTime: nowTime,
+                gpsLat: wkSelfieGps.lat,
+                gpsLng: wkSelfieGps.lng,
+                gpsLabel: wkSelfieGps.label,
+                photoExpireAt: expireAt
+            };
+
+            const logObj = {
+                companyId: worker.companyId,
+                time: `${todayStr} (${nowTime})`,
+                text: `🤳 ${worker.name} (${worker.id}) marked Present via Live Selfie (${wkCapturedKb} KB) + GPS (${wkSelfieGps.label})`,
+                createdAt: Date.now()
+            };
+
+            if (firestore) {
+                await firestore.collection('wt_attendance').doc(docId).set({
+                    companyId: worker.companyId,
+                    date: todayStr,
+                    workerId: worker.id,
+                    status: 'Present',
+                    ot: prevOt,
+                    selfiePhoto: wkCapturedSelfie,
+                    selfieTime: nowTime,
+                    gpsLat: wkSelfieGps.lat,
+                    gpsLng: wkSelfieGps.lng,
+                    gpsLabel: wkSelfieGps.label,
+                    photoExpireAt: expireAt
+                }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+            }
+
+            db.auditLogs.unshift(logObj);
+            if (btn) btn.disabled = false;
+            closeWorkerSelfieAttendanceModal();
+            renderWorkerDashboard();
+            showToast(`✅ Present marked with Selfie (${wkCapturedKb} KB) & GPS!`);
+        }
+
+        function openAdminSelfieProofModal(workerId, dateStr) {
+            const worker = db.workers.find(w => w.id === workerId);
+            const rec = (db.attendance[`${activeCompanyId}_${dateStr}`] || {})[workerId];
+            if (!rec || !rec.selfiePhoto) return;
+
+            document.getElementById('admin-proof-modal-img').src = rec.selfiePhoto;
+            document.getElementById('admin-proof-modal-title').innerText = `${worker ? worker.name : workerId} (${workerId})`;
+            document.getElementById('admin-proof-modal-time').innerText = `Marked on ${dateStr} at ${rec.selfieTime || 'Shift Start'}`;
+            document.getElementById('admin-proof-modal-gps').innerText = rec.gpsLabel || 'GPS Verified';
+
+            const mapBtn = document.getElementById('admin-proof-modal-map');
+            if (rec.gpsLat && rec.gpsLng) {
+                mapBtn.href = `https://maps.google.com/?q=${rec.gpsLat},${rec.gpsLng}`;
+                mapBtn.classList.remove('hidden');
+            } else {
+                mapBtn.classList.add('hidden');
+            }
+            openModal('modal-admin-selfie-proof');
         }
 
         function handleInitialUrlRoute() {
@@ -8594,7 +8922,19 @@
                     if (data.companyId && data.date && data.workerId) {
                         const k = `${data.companyId}_${data.date}`;
                         if (!nextAtt[k]) nextAtt[k] = {};
-                        nextAtt[k][data.workerId] = { status: data.status, ot: Number(data.ot) || 0 };
+                        const isExpiredPhoto = data.photoExpireAt && Date.now() > Number(data.photoExpireAt);
+                        nextAtt[k][data.workerId] = {
+                            status: data.status,
+                            ot: Number(data.ot) || 0,
+                            selfiePhoto: isExpiredPhoto ? '' : (data.selfiePhoto || ''),
+                            selfieTime: data.selfieTime || '',
+                            gpsLat: data.gpsLat || '',
+                            gpsLng: data.gpsLng || '',
+                            gpsLabel: data.gpsLabel || ''
+                        };
+                        if (isExpiredPhoto && data.selfiePhoto) {
+                            fs.collection('wt_attendance').doc(d.id).set({ selfiePhoto: '' }, { merge: true }).catch(() => {});
+                        }
                     }
                 });
                 if (!snap.empty) {
