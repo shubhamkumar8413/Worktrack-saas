@@ -184,6 +184,7 @@
                 Return to Main Portal
             </button>
         </div>
+
         <div id="sa-login-box" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mt-4">
             <div class="bg-slate-50 border-b border-slate-200/80 px-6 pt-7 pb-6 text-center">
                 <div class="relative inline-block mb-3">
@@ -192,7 +193,6 @@
                         <i class="fa-solid fa-crown"></i>
                     </span>
                 </div>
-
                 <div>
                     <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
                         <i class="fa-solid fa-lock text-[9px]"></i> OWNER ACCESS ONLY
@@ -247,7 +247,6 @@
 
         <div id="sa-dashboard-wrapper" class="hidden pb-24">
             <div id="sa-content-home" class="sa-tab-content fade-in space-y-4">
-                <!-- Clean Bespoke White Executive Owner Card -->
                 <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
@@ -357,7 +356,6 @@
                         </div>
                     </div>
 
-                    <!-- Incoming UTR Search & Queue -->
                     <div class="relative space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-indigo-200">1-Click Approve = Plan Upgrade + 30 Days</span>
@@ -543,7 +541,6 @@
             </div>
 
             <div id="sa-content-settings" class="sa-tab-content hidden fade-in space-y-4">
-                <!-- 1. Merchant UPI ID & Display Name Settings (Clean Bespoke Card) -->
                 <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
                     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                         <span class="text-sm font-extrabold text-slate-950 flex items-center gap-2">
@@ -808,12 +805,11 @@
             </div>
 
             <div id="ca-content-home" class="ca-tab-content fade-in space-y-4">
-                <!-- Clean Bespoke White Company Hero Card -->
                 <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <div class="relative shrink-0">
-                                <div id="ca-company-logo" class="w-13 h-13 rounded-2xl bg-slate-950 text-white flex items-center justify-center text-xl font-extrabold">
+                                <div id="ca-company-logo" class="w-12 h-12 rounded-2xl bg-slate-950 text-white flex items-center justify-center text-xl font-extrabold shadow-xs">
                                     A
                                 </div>
                                 <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center ring-2 ring-white">
@@ -883,47 +879,8 @@
                         </button>
                     </div>
                 </div>
-                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (CLEAN BESPOKE) -->
-                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-sm shrink-0">
-                                <i class="fa-solid fa-cloud-shield"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Company Cloud Backup & Safe Restore</h3>
-                                <p class="text-[10.5px] text-slate-500 truncate">Keep a secure backup of all workers, attendance & advance records</p>
-                            </div>
-                        </div>
-                        <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                            Protected
-                        </span>
-                    </div>
 
-                    <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="text-[11px] text-amber-900 leading-snug">
-                            <strong class="text-amber-950 block"><i class="fa-solid fa-crown text-amber-600 mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
-                            Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
-                        </div>
-                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-                            <i class="fa-solid fa-qrcode text-emerald-400"></i> Upgrade Now
-                        </button>
-                    </div>
-
-                    <div id="ca-backup-actions-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <button type="button" onclick="createCompanyCloudBackup()" class="bg-slate-950 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save Cloud Backup
-                        </button>
-                        <button type="button" onclick="downloadCompanyBackupJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-download text-emerald-600"></i> Download Backup
-                        </button>
-                        <button type="button" onclick="openCompanyBackupModal()" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Backups / Restore
-                        </button>
-                    </div>
-                </div>
-
-                <!-- FACTORY GATE QR POSTER CARD (PERMANENT + DAILY QR) -->
+                <!-- FACTORY GATE QR CODE POSTER CARD (ADMIN) -->
                 <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-base shrink-0">
@@ -932,14 +889,14 @@
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Factory Gate QR Code Poster</h3>
-                                <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0">BUSINESS</span>
+                                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">BUSINESS</span>
                             </div>
-                            <p id="ca-qr-gate-desc" class="text-[11px] text-slate-500 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
+                            <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-500 mt-0.5 truncate">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
                         </div>
                     </div>
                     <div id="ca-qr-gate-actions" class="shrink-0">
-                        <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-qrcode text-emerald-400"></i> Open Gate QR Poster
+                        <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster
                         </button>
                     </div>
                 </div>
@@ -1074,6 +1031,46 @@
                     </div>
                     <div id="ca-home-recent-activity" class="space-y-2">
                         <p class="text-xs text-slate-400">No activity recorded yet.</p>
+                    </div>
+                </div>
+
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (MOVED TO BOTTOM OF HOME TAB) -->
+                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Company Cloud Backup & Safe Restore</h3>
+                                <p class="text-[10.5px] text-slate-500 truncate">Keep a secure backup of all workers, attendance & advance records</p>
+                            </div>
+                        </div>
+                        <span id="ca-backup-status-pill" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                            Protected
+                        </span>
+                    </div>
+
+                    <div id="ca-backup-plan-lock" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="text-[11px] text-amber-900 leading-snug">
+                            <strong class="text-amber-950 block"><i class="fa-solid fa-crown text-amber-600 mr-1"></i> Growth (₹999) & Business (₹1,399) Feature</strong>
+                            Cloud Backup & 1-Click Restore is locked on Starter (₹499) plan. Upgrade your plan for data protection.
+                        </div>
+                        <button type="button" onclick="handleRenewClick()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-qrcode text-emerald-400"></i> Upgrade Now
+                        </button>
+                    </div>
+
+                    <div id="ca-backup-actions-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="createCompanyCloudBackup()" class="bg-slate-950 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Save Cloud Backup
+                        </button>
+                        <button type="button" onclick="downloadCompanyBackupJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-download text-emerald-600"></i> Download Backup
+                        </button>
+                        <button type="button" onclick="openCompanyBackupModal()" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Backups / Restore
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1290,7 +1287,7 @@
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-qrcode text-amber-400 mt-0.5 shrink-0"></i>
-                                            <span><strong class="text-amber-300">QR Code Gate Attendance</strong> (Permanent + Daily)</span>
+                                            <span><strong class="text-amber-300">QR Code + Live Selfie & GPS</strong> Gate Attendance</span>
                                         </li>
                                         <li class="flex items-start gap-1.5">
                                             <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
@@ -1517,7 +1514,6 @@
 
         <div id="worker-dashboard-box" class="hidden pb-24">
             <div id="w-content-home" class="w-tab-content fade-in space-y-4">
-                <!-- Clean Bespoke White Staff Profile Card -->
                 <div class="rounded-3xl bg-white text-slate-900 p-5 shadow-2xs border border-slate-200/90">
                     <div class="flex items-center justify-between mb-4">
                         <span id="wd-company" class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-slate-100 text-slate-800 px-3 py-1 rounded-full border border-slate-200">
@@ -1529,11 +1525,14 @@
                     </div>
 
                     <div class="flex items-center gap-3.5">
-                        <img id="wd-photo" src="https://placehold.co/100x100/0f172a/ffffff?text=W" alt="Worker" class="w-15 h-15 rounded-2xl object-cover border border-slate-200 bg-slate-100 shrink-0">
-                        <div class="min-w-0">
-                            <h2 id="wd-name" class="text-lg font-extrabold text-slate-950 truncate">Worker Name</h2>
+                        <img id="wd-photo" src="https://placehold.co/100x100/0f172a/ffffff?text=W" alt="Worker" class="w-16 h-16 rounded-2xl object-cover border-2 border-slate-200 bg-slate-100 shrink-0 shadow-2xs">
+                        <div class="min-w-0 flex-1">
+                            <h2 id="wd-name" class="text-base sm:text-lg font-extrabold text-slate-950 truncate">Worker Name</h2>
                             <p id="wd-role" class="text-xs text-slate-600 font-semibold mt-0.5 truncate">ID: W-101 • Staff</p>
-                            <p class="text-[11px] text-slate-500 mt-1 font-mono"><i class="fa-solid fa-phone mr-1 text-emerald-600"></i> <span id="wd-phone">9876543210</span></p>
+                            <p class="text-xs text-slate-600 mt-1 font-mono font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-emerald-600 text-[11px] shrink-0"></i>
+                                <span id="wd-phone" class="truncate">9876543210</span>
+                            </p>
                         </div>
                     </div>
 
@@ -1543,30 +1542,21 @@
                     </div>
                 </div>
 
-                <!-- LIVE SELFIE (~15 KB) + GPS GATE ATTENDANCE CARD -->
-                <div id="w-selfie-gps-banner" class="rounded-3xl bg-white border-2 border-slate-900 p-4 shadow-sm space-y-2.5">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <span class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LIVE SELFIE + GPS ATTENDANCE
-                            </span>
-                            <h3 class="text-xs sm:text-sm font-black text-slate-950 mt-1">Mark Verified Selfie + GPS Attendance</h3>
-                            <p class="text-[10.5px] text-slate-500 mt-0.5">Auto-compressed (~15 KB) • Instant GPS location tag</p>
-                        </div>
-                        <button type="button" onclick="openWorkerSelfieAttendanceModal()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-camera text-emerald-400"></i> Selfie + GPS
-                        </button>
+                <!-- LIVE SELFIE + GPS VERIFIED ATTENDANCE CARD -->
+                <div id="w-selfie-gps-banner" class="rounded-3xl bg-white border-2 border-slate-900 p-4 shadow-sm flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LIVE SELFIE + GPS ATTENDANCE
+                        </span>
+                        <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 mt-1">Mark Verified Selfie + GPS Attendance</h3>
+                        <p class="text-[10.5px] text-slate-500 mt-0.5">Auto-compressed (~15 KB) • Instant GPS location tag</p>
                     </div>
-                    <div id="w-today-selfie-proof-bar" class="hidden rounded-2xl bg-emerald-50/80 border border-emerald-200 p-2.5 flex items-center gap-2.5 text-xs">
-                        <img id="w-today-selfie-thumb" src="" alt="Selfie Proof" class="w-10 h-10 rounded-xl object-cover border border-emerald-400 shrink-0 bg-slate-900">
-                        <div class="min-w-0 flex-1">
-                            <div id="w-today-selfie-time" class="font-extrabold text-emerald-950 text-[11px]">Selfie Verified Today</div>
-                            <div id="w-today-selfie-gps" class="text-[10px] font-mono text-emerald-800 truncate">GPS Location Tagged</div>
-                        </div>
-                    </div>
+                    <button type="button" onclick="openWorkerSelfieGpsModal()" class="shrink-0 bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-camera text-emerald-400"></i> Selfie + GPS
+                    </button>
                 </div>
 
-                <!-- WORKER QR GATE SCANNER CARD (BELOW WORKER PROFILE CARD) -->
+                <!-- WORKER QR GATE SCANNER CARD -->
                 <div id="w-qr-scan-banner" class="hidden rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-400 p-4 shadow-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <span class="inline-block text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">GATE QR ATTENDANCE</span>
@@ -2059,6 +2049,43 @@
                 <button type="button" onclick="closeModal('modal-add-worker')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form onsubmit="handleAddWorker(event)" class="space-y-3.5">
+                <!-- Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
+                        <span id="new-w-photo-kb" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Auto 50–120 KB</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img id="new-w-photo-preview" src="https://placehold.co/100x100/4f46e5/ffffff?text=WK" alt="Preview" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 bg-white shrink-0">
+                        <div class="flex-1 grid grid-cols-2 gap-2">
+                            <button type="button" onclick="startWorkerProfileCam('new')" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-camera text-emerald-400"></i> Live Camera
+                            </button>
+                            <label class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-image text-indigo-600"></i> Gallery
+                                <input type="file" id="new-w-photo-file" accept="image/*" onchange="handleWorkerProfileFile(event, 'new')" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="new-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
+                        <video id="new-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="snapWorkerProfileCam('new')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                                <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
+                            </button>
+                            <button type="button" onclick="stopWorkerProfileCam('new')" class="py-2 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    <div id="new-w-photo-reset-row" class="hidden text-right">
+                        <button type="button" onclick="resetWorkerProfilePhoto('new')" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-0.5"></i> Remove Photo
+                        </button>
+                    </div>
+                    <input type="hidden" id="new-w-photo-data" value="">
+                </div>
+
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lbl_full_name">Full Name</label>
                     <input type="text" id="new-w-name" required placeholder="e.g. Rajesh Yadav" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
@@ -2175,6 +2202,43 @@
             </div>
             <form onsubmit="handleEditWorker(event)" class="space-y-3.5">
                 <input type="hidden" id="edit-w-id">
+                <!-- Edit Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
+                        <span id="edit-w-photo-kb" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Auto 50–120 KB</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img id="edit-w-photo-preview" src="https://placehold.co/100x100/4f46e5/ffffff?text=WK" alt="Preview" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 bg-white shrink-0">
+                        <div class="flex-1 grid grid-cols-2 gap-2">
+                            <button type="button" onclick="startWorkerProfileCam('edit')" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-camera text-emerald-400"></i> Live Camera
+                            </button>
+                            <label class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-image text-indigo-600"></i> Gallery
+                                <input type="file" id="edit-w-photo-file" accept="image/*" onchange="handleWorkerProfileFile(event, 'edit')" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="edit-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
+                        <video id="edit-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="snapWorkerProfileCam('edit')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                                <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
+                            </button>
+                            <button type="button" onclick="stopWorkerProfileCam('edit')" class="py-2 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    <div id="edit-w-photo-reset-row" class="hidden text-right">
+                        <button type="button" onclick="resetWorkerProfilePhoto('edit')" class="text-[10.5px] font-bold text-rose-600 hover:underline cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-0.5"></i> Remove Photo
+                        </button>
+                    </div>
+                    <input type="hidden" id="edit-w-photo-data" value="">
+                </div>
+
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="lbl_full_name">Full Name</label>
                     <input type="text" id="edit-w-name" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
@@ -2284,7 +2348,6 @@
             </div>
 
             <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-                <!-- Plan Selector -->
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectCaCheckoutPlan('Starter', 499)" id="ca-chk-plan-Starter" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
                         <div class="text-[11px] font-extrabold text-slate-700">Starter</div>
@@ -2303,7 +2366,6 @@
                     </button>
                 </div>
 
-                <!-- Dynamic QR & Payee Box -->
                 <div class="rounded-2xl bg-slate-50 border-2 border-dashed border-indigo-300 p-3.5 text-center space-y-2">
                     <div class="flex items-center justify-between text-[11px]">
                         <span class="font-bold text-slate-500">Payee: <strong id="ca-upi-merchant-name" class="text-slate-900">Ankit kumar</strong></span>
@@ -2324,7 +2386,6 @@
                     </a>
                 </div>
 
-                <!-- 12-Digit UTR Form -->
                 <form onsubmit="submitCaUpiPaymentProof(event)" class="space-y-2">
                     <label class="block text-[10.5px] font-extrabold text-slate-600 uppercase">Enter 12-Digit UPI UTR / Ref Number</label>
                     <div class="flex gap-2">
@@ -2335,7 +2396,6 @@
                     </div>
                 </form>
 
-                <!-- Company's Own Submitted Payment Status -->
                 <div class="pt-2 border-t border-slate-100 space-y-1.5">
                     <div class="text-[10.5px] font-extrabold text-slate-500 uppercase">My Submitted Payment History</div>
                     <div id="ca-upi-my-history" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
@@ -2467,7 +2527,7 @@
         </div>
     </div>
 
-    <!-- COMPANY QR GATE POSTER MODAL (PERMANENT 1-TIME PRINT + DAILY DYNAMIC QR) -->
+    <!-- COMPANY QR GATE POSTER MODAL -->
     <div id="modal-qr-gate-poster" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in text-center space-y-4 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between">
@@ -2553,79 +2613,84 @@
         </div>
     </div>
 
-    <!-- WORKER LIVE SELFIE + GPS ATTENDANCE MODAL (~15 KB COMPRESSED) -->
-    <div id="modal-worker-selfie-att" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in space-y-3.5">
+    <!-- WORKER LIVE SELFIE + GPS MODAL -->
+    <div id="modal-worker-selfie-gps" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl fade-in space-y-3.5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-extrabold text-slate-950"><i class="fa-solid fa-camera text-emerald-600 mr-1.5"></i>Live Selfie + GPS Attendance</h3>
-                    <p class="text-[11px] text-slate-500">Auto-compressed (~15 KB) • Photo auto-deletes after 15 days</p>
+                    <p class="text-[11px] text-slate-500">Auto-compressed (~15 KB) • Auto-deletes photo after 15 days</p>
                 </div>
-                <button type="button" onclick="closeWorkerSelfieAttendanceModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button type="button" onclick="closeWorkerSelfieGpsModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
-            <div class="rounded-2xl bg-slate-950 overflow-hidden relative min-h-[220px] flex flex-col items-center justify-center border border-slate-800">
-                <video id="wk-selfie-video" autoplay muted playsinline webkit-playsinline class="hidden w-full h-56 object-cover scale-x-[-1]"></video>
-                <img id="wk-selfie-preview" src="" alt="Selfie Preview" class="hidden w-full h-56 object-cover" />
-                <canvas id="wk-selfie-canvas" class="hidden"></canvas>
+            <div class="rounded-2xl overflow-hidden bg-slate-950 relative min-h-[220px] flex flex-col items-center justify-center border border-slate-800">
+                <video id="w-selfie-video" autoplay muted playsinline webkit-playsinline class="hidden w-full h-56 object-cover scale-x-[-1]"></video>
+                <img id="w-selfie-preview" src="" alt="Selfie Preview" class="hidden w-full h-56 object-cover">
+                <canvas id="w-selfie-canvas" class="hidden"></canvas>
 
-                <div id="wk-selfie-placeholder" class="p-5 text-center space-y-2.5">
+                <div id="w-selfie-placeholder" class="p-5 text-center space-y-2.5 text-white">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl mx-auto">
-                        <i class="fa-solid fa-user-check"></i>
+                        <i class="fa-solid fa-camera"></i>
                     </div>
-                    <p class="text-xs text-slate-300">Open Front Camera or take a selfie photo to verify your attendance</p>
+                    <p id="w-selfie-cam-msg" class="text-xs text-slate-300 leading-relaxed">Open Front Camera or take a quick selfie to mark Present</p>
                     <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                        <button type="button" onclick="startWorkerSelfieCam()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
-                            <i class="fa-solid fa-video mr-1"></i> Front Camera
+                        <button type="button" onclick="startWorkerSelfieCam()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
+                            <i class="fa-solid fa-video mr-1"></i> Open Front Camera
                         </button>
                         <label class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 cursor-pointer">
                             <i class="fa-solid fa-camera mr-1"></i> Camera / Photo
-                            <input type="file" id="wk-selfie-file-inp" accept="image/*" capture="user" onchange="handleWorkerSelfieFile(event)" class="hidden" />
+                            <input type="file" id="w-selfie-file-inp" accept="image/*" capture="user" onchange="handleWorkerSelfieFile(event)" class="hidden">
                         </label>
                     </div>
                 </div>
             </div>
 
-            <div id="wk-selfie-cam-controls" class="hidden grid grid-cols-2 gap-2">
-                <button type="button" onclick="snapWorkerSelfieVideo()" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">
+            <div id="w-selfie-snap-row" class="hidden grid grid-cols-2 gap-2">
+                <button type="button" onclick="captureWorkerSelfieFrame()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                     <i class="fa-solid fa-circle-dot mr-1"></i> Snap Selfie
                 </button>
-                <button type="button" onclick="stopWorkerSelfieCam()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
-                    Cancel
+                <button type="button" onclick="retakeWorkerSelfie()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                    Reset
                 </button>
             </div>
 
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2 min-w-0">
                     <i class="fa-solid fa-location-dot text-rose-600 shrink-0"></i>
-                    <span id="wk-selfie-gps-label" class="font-semibold text-slate-700 truncate">Detecting GPS location...</span>
+                    <span id="w-selfie-gps-label" class="font-semibold text-slate-700 truncate">Detecting GPS location...</span>
                 </div>
-                <span id="wk-selfie-size-pill" class="shrink-0 font-mono text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">0 KB</span>
+                <span id="w-selfie-kb-pill" class="shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">~15 KB</span>
             </div>
 
-            <button type="button" id="wk-selfie-submit-btn" onclick="submitWorkerSelfieAttendance()" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" id="w-selfie-submit-btn" onclick="submitWorkerSelfieGpsAttendance()" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-check-circle text-emerald-400"></i>
-                <span>Mark Present with Selfie & GPS</span>
+                <span>Submit Selfie & Mark Present</span>
             </button>
         </div>
     </div>
 
-    <!-- COMPANY ADMIN SELFIE + GPS PROOF VIEWER MODAL -->
+    <!-- ADMIN VIEW SELFIE + GPS PROOF MODAL -->
     <div id="modal-admin-selfie-proof" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl fade-in space-y-3.5 text-center">
             <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase">VERIFIED SELFIE + GPS PROOF</span>
-                <button type="button" onclick="closeModal('modal-admin-selfie-proof')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">VERIFIED GATE PROOF</span>
+                <button type="button" onclick="closeModal('modal-admin-selfie-proof')" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <img id="admin-proof-modal-img" src="" alt="Worker Selfie" class="w-48 h-48 mx-auto rounded-2xl object-cover border-2 border-emerald-500 bg-slate-900 shadow-sm" />
+            <img id="admin-proof-photo" src="" alt="Worker Selfie Proof" class="w-48 h-48 mx-auto rounded-2xl object-cover border-2 border-slate-900 bg-slate-100">
             <div>
-                <h4 id="admin-proof-modal-title" class="text-base font-extrabold text-slate-950">Worker Name</h4>
-                <p id="admin-proof-modal-time" class="text-xs text-slate-500 font-semibold mt-0.5">Time: --</p>
-                <p id="admin-proof-modal-gps" class="text-[11px] text-slate-600 mt-1 font-mono">--</p>
+                <h4 id="admin-proof-worker-name" class="text-base font-extrabold text-slate-950">Worker Name</h4>
+                <p id="admin-proof-time" class="text-xs text-slate-500 font-mono mt-0.5">Time: --</p>
+                <p id="admin-proof-gps" class="text-xs font-semibold text-slate-700 mt-1"><i class="fa-solid fa-location-dot text-rose-600 mr-1"></i>GPS Location</p>
             </div>
-            <a id="admin-proof-modal-map" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-location-dot text-rose-400"></i> Open Exact Location on Google Maps
-            </a>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <a id="admin-proof-map-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-map-location-dot text-emerald-400"></i> View Google Map
+                </a>
+                <button type="button" onclick="closeModal('modal-admin-selfie-proof')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                    Close
+                </button>
+            </div>
         </div>
     </div>
 
@@ -2824,8 +2889,8 @@
             if (openModalId) {
                 if (openModalId === 'modal-worker-qr-scanner') {
                     closeWorkerQrScannerModal();
-                } else if (openModalId === 'modal-worker-selfie-att') {
-                    closeWorkerSelfieAttendanceModal();
+                } else if (openModalId === 'modal-worker-selfie-gps') {
+                    closeWorkerSelfieGpsModal();
                 } else {
                     closeModal(openModalId);
                 }
@@ -3093,11 +3158,10 @@
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes, reqRes, attRes] = await Promise.all([
+                const [compRes, wrkRes, reqRes] = await Promise.all([
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 2500).catch(() => null)
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
                 ]);
 
                 if (compRes.ok) {
@@ -3170,36 +3234,6 @@
                     }).filter(r => r.id && r.companyId);
                     if (fetchedReqs.length > 0) {
                         db.requests = fetchedReqs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    }
-                }
-
-                if (attRes && attRes.ok) {
-                    const aJson = await attRes.json();
-                    const docs = aJson.documents || [];
-                    if (docs.length > 0) {
-                        const mergedAtt = { ...db.attendance };
-                        docs.forEach(doc => {
-                            const f = doc.fields || {};
-                            const cid = f.companyId?.stringValue || '';
-                            const dt = f.date?.stringValue || '';
-                            const wid = f.workerId?.stringValue || '';
-                            if (cid && dt && wid) {
-                                const k = `${cid}_${dt}`;
-                                if (!mergedAtt[k]) mergedAtt[k] = {};
-                                const expTs = Number(f.photoExpireAt?.integerValue || f.photoExpireAt?.doubleValue || 0);
-                                const isExpiredPhoto = expTs > 0 && Date.now() > expTs;
-                                mergedAtt[k][wid] = {
-                                    status: f.status?.stringValue || 'Present',
-                                    ot: Number(f.ot?.integerValue || f.ot?.doubleValue || 0),
-                                    selfiePhoto: isExpiredPhoto ? '' : (f.selfiePhoto?.stringValue || ''),
-                                    selfieTime: f.selfieTime?.stringValue || '',
-                                    gpsLat: f.gpsLat?.stringValue || '',
-                                    gpsLng: f.gpsLng?.stringValue || '',
-                                    gpsLabel: f.gpsLabel?.stringValue || ''
-                                };
-                            }
-                        });
-                        db.attendance = mergedAtt;
                     }
                 }
 
@@ -3780,6 +3814,8 @@
         }
 
         function closeModal(id) {
+            if (id === 'modal-add-worker') stopWorkerProfileCam('new');
+            if (id === 'modal-edit-worker') stopWorkerProfileCam('edit');
             const el = document.getElementById(id);
             el.classList.add('hidden');
             el.classList.remove('flex');
@@ -5862,41 +5898,10 @@
 
         async function fetchCompanyRequestsCloud(showMsg = false) {
             try {
-                const [reqRes, logRes, attRes] = await Promise.all([
+                const [reqRes, logRes] = await Promise.all([
                     fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300', 2500).catch(() => null),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 2500).catch(() => null)
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_audit_logs?pageSize=300', 2500).catch(() => null)
                 ]);
-
-                if (attRes && attRes.ok) {
-                    const aJson = await attRes.json();
-                    const docs = aJson.documents || [];
-                    if (docs.length > 0) {
-                        const mergedAtt = { ...db.attendance };
-                        docs.forEach(doc => {
-                            const f = doc.fields || {};
-                            const cid = f.companyId?.stringValue || '';
-                            const dt = f.date?.stringValue || '';
-                            const wid = f.workerId?.stringValue || '';
-                            if (cid && dt && wid) {
-                                const k = `${cid}_${dt}`;
-                                if (!mergedAtt[k]) mergedAtt[k] = {};
-                                const expTs = Number(f.photoExpireAt?.integerValue || f.photoExpireAt?.doubleValue || 0);
-                                const isExpiredPhoto = expTs > 0 && Date.now() > expTs;
-                                mergedAtt[k][wid] = {
-                                    status: f.status?.stringValue || 'Present',
-                                    ot: Number(f.ot?.integerValue || f.ot?.doubleValue || 0),
-                                    selfiePhoto: isExpiredPhoto ? '' : (f.selfiePhoto?.stringValue || ''),
-                                    selfieTime: f.selfieTime?.stringValue || '',
-                                    gpsLat: f.gpsLat?.stringValue || '',
-                                    gpsLng: f.gpsLng?.stringValue || '',
-                                    gpsLabel: f.gpsLabel?.stringValue || ''
-                                };
-                            }
-                        });
-                        db.attendance = mergedAtt;
-                    }
-                }
 
                 if (reqRes && reqRes.ok) {
                     const rJson = await reqRes.json();
@@ -6051,8 +6056,7 @@
                 if (req.type === 'leave') {
                     const key = `${req.companyId}_${req.date}`;
                     if (!db.attendance[key]) db.attendance[key] = {};
-                    const prevRec = db.attendance[key][req.workerId] || {};
-                    db.attendance[key][req.workerId] = { ...prevRec, status: 'Leave', ot: 0 };
+                    db.attendance[key][req.workerId] = { status: 'Leave', ot: 0 };
                     if (firestore) {
                         await firestore.collection('wt_attendance').doc(`${key}_${req.workerId}`).set({
                             companyId: req.companyId,
@@ -6191,21 +6195,6 @@
             document.getElementById('ca-stat-absent').innerText = absentCount;
             document.getElementById('ca-stat-ot').innerText = `${totalOT} hrs`;
 
-            const attRatePct = compWorkers.length > 0 ? Math.round((presentCount / compWorkers.length) * 100) : 0;
-            const attPctEl = document.getElementById('ca-home-att-percent');
-            const attBarEl = document.getElementById('ca-home-att-bar');
-            const attDateLbl = document.getElementById('ca-home-date-label');
-            const unmarkedNote = document.getElementById('ca-home-unmarked-note');
-            if (attPctEl) attPctEl.innerText = `${attRatePct}%`;
-            if (attBarEl) attBarEl.style.width = `${attRatePct}%`;
-            if (attDateLbl) attDateLbl.innerText = `Date: ${selectedDate}`;
-            if (unmarkedNote) {
-                const unmarked = Math.max(0, compWorkers.length - (presentCount + absentCount));
-                unmarkedNote.innerText = unmarked > 0
-                    ? `${unmarked} workers pending attendance`
-                    : `All ${compWorkers.length} workers marked`;
-            }
-
             const homeMonthTitle = document.getElementById('ca-home-month-summary-title');
             if (homeMonthTitle) {
                 homeMonthTitle.innerText = selectedMonth === today.slice(0, 7)
@@ -6257,7 +6246,7 @@
                     backupGrid.classList.remove('hidden');
                 } else {
                     backupPill.innerText = 'Growth / Business';
-                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
+                    backupPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0';
                     backupLock.classList.remove('hidden');
                     backupGrid.classList.add('hidden');
                 }
@@ -6268,7 +6257,7 @@
             if (qrDesc && qrActions) {
                 if (planInfo && planInfo.qrGate) {
                     qrDesc.innerText = 'Open Permanent (1-Time Print) or Daily QR Poster for factory gate';
-                    qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
+                    qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
                 } else {
                     qrDesc.innerText = 'This feature is available only on Business (₹1,399/mo • 1,000 Workers) plan';
                     qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode"></i> ₹1,399 Upgrade</button>`;
@@ -6296,10 +6285,7 @@
                     const paySum = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                     const isPiece = (w.wageType === 'piece');
                     const otUnitLabel = isPiece ? 'Pieces' : 'OT (Hrs)';
-                    const selfieProofBtn = rec.selfiePhoto
-                        ? `<button type="button" onclick="openAdminSelfieProofModal('${w.id}', '${selectedDate}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-950 text-emerald-300 hover:bg-slate-800 cursor-pointer"><i class="fa-solid fa-camera text-[9px]"></i> Selfie + GPS (${rec.selfieTime || 'Verified'})</button>`
-                        : '';
-                    const statusBadge = (rec.status === 'Present'
+                    const statusBadge = rec.status === 'Present'
                         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Present</span>`
                         : (rec.status === 'Absent'
                             ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Absent</span>`
@@ -6307,7 +6293,12 @@
                                 ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-circle-half-stroke"></i> Half-Day</span>`
                                 : (rec.status === 'Leave'
                                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700"><i class="fa-solid fa-umbrella-beach"></i> Leave</span>`
-                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Not Marked</span>`)))) + (selfieProofBtn ? `<div class="block">${selfieProofBtn}</div>` : '');
+                                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Not Marked</span>`)));
+
+                    const proofEntry = getWorkerSelfieProof(activeCompanyId, selectedDate, w.id);
+                    const proofBtnHtml = proofEntry
+                        ? `<button type="button" onclick="openAdminSelfieProofModal('${w.id}', '${selectedDate}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold transition cursor-pointer"><i class="fa-solid fa-camera text-emerald-600"></i> Selfie + GPS (${proofEntry.time || 'Verified'})</button>`
+                        : '';
 
                     attTbody.innerHTML += `
                         <tr class="hover:bg-slate-50/70 transition">
@@ -6320,7 +6311,7 @@
                                     <div>
                                         <div class="font-bold text-slate-900">${w.name}</div>
                                         <div class="text-xs text-slate-400 font-mono">${w.id} • ${getWageTypeLabel(w.wageType)}</div>
-                                        ${selfieProofBtn}
+                                        ${proofBtnHtml}
                                     </div>
                                 </div>
                             </td>
@@ -6370,9 +6361,10 @@
                                         <div class="min-w-0">
                                             <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
                                             <div class="text-[11px] text-slate-500 font-mono truncate">${w.id} • ${w.dept} • ${getWageTypeLabel(w.wageType)}</div>
+                                            ${proofBtnHtml}
                                         </div>
                                     </div>
-                                    <div class="shrink-0 text-right">${statusBadge}</div>
+                                    <div class="shrink-0">${statusBadge}</div>
                                 </div>
 
                                 <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5 text-[10.5px] font-bold">
@@ -6754,6 +6746,10 @@
                 }
             }
 
+            if (tab === 'attendance') {
+                fetchSelfieProofsFromCloud();
+            }
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -6848,8 +6844,7 @@
             }
 
             if (!db.attendance[key]) db.attendance[key] = {};
-            const prevRec = db.attendance[key][workerId] || {};
-            db.attendance[key][workerId] = { ...prevRec, status, ot };
+            db.attendance[key][workerId] = { status, ot };
             db.auditLogs.unshift(logObj);
 
             renderCompanyAdmin();
@@ -6882,9 +6877,8 @@
             if (!db.attendance[key]) db.attendance[key] = {};
 
             for (const w of compWorkers) {
-                const prevRec = db.attendance[key][w.id] || {};
-                const existingOt = prevRec.ot || 0;
-                db.attendance[key][w.id] = { ...prevRec, status: 'Present', ot: existingOt };
+                const existingOt = (db.attendance[key][w.id] && db.attendance[key][w.id].ot) || 0;
+                db.attendance[key][w.id] = { status: 'Present', ot: existingOt };
                 if (firestore) {
                     await firestore.collection('wt_attendance').doc(`${key}_${w.id}`).set({
                         companyId: activeCompanyId,
@@ -6905,6 +6899,118 @@
             showToast(`Marked ${compWorkers.length} selected workers as Present!`);
         }
 
+        // ==========================================
+        // WORKER PROFILE PHOTO: LIVE CAMERA + GALLERY (50-120 KB AUTO-RESIZE)
+        // ==========================================
+        const wkProfileStreams = { new: null, edit: null };
+
+        function resizeProfilePhotoToTargetKb(sourceEl, srcW, srcH) {
+            const canvas = document.createElement('canvas');
+            const side = Math.min(srcW, srcH);
+            const sx = Math.max(0, Math.floor((srcW - side) / 2));
+            const sy = Math.max(0, Math.floor((srcH - side) / 2));
+            const targetDim = 280;
+            canvas.width = targetDim;
+            canvas.height = targetDim;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(sourceEl, sx, sy, side, side, 0, 0, targetDim, targetDim);
+
+            let quality = 0.88;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            let kb = (dataUrl.length * 3) / 4 / 1024;
+            while (kb > 135 && quality > 0.45) {
+                quality -= 0.08;
+                dataUrl = canvas.toDataURL('image/jpeg', quality);
+                kb = (dataUrl.length * 3) / 4 / 1024;
+            }
+            return { dataUrl, kb: kb.toFixed(1) };
+        }
+
+        function applyProfilePhotoPreview(mode, dataUrl, kbText) {
+            document.getElementById(`${mode}-w-photo-data`).value = dataUrl;
+            document.getElementById(`${mode}-w-photo-preview`).src = dataUrl;
+            const kbBadge = document.getElementById(`${mode}-w-photo-kb`);
+            if (kbBadge) {
+                kbBadge.innerText = `${kbText} KB Ready`;
+                kbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+            }
+            document.getElementById(`${mode}-w-photo-reset-row`)?.classList.remove('hidden');
+        }
+
+        function resetWorkerProfilePhoto(mode) {
+            stopWorkerProfileCam(mode);
+            document.getElementById(`${mode}-w-photo-data`).value = '';
+            document.getElementById(`${mode}-w-photo-preview`).src = 'https://placehold.co/100x100/4f46e5/ffffff?text=WK';
+            const kbBadge = document.getElementById(`${mode}-w-photo-kb`);
+            if (kbBadge) {
+                kbBadge.innerText = 'Auto 50–120 KB';
+                kbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+            }
+            document.getElementById(`${mode}-w-photo-reset-row`)?.classList.add('hidden');
+        }
+
+        async function startWorkerProfileCam(mode) {
+            stopWorkerProfileCam(mode);
+            const box = document.getElementById(`${mode}-w-cam-box`);
+            const video = document.getElementById(`${mode}-w-cam-video`);
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                wkProfileStreams[mode] = stream;
+                if (video) {
+                    video.srcObject = stream;
+                    video.play().catch(() => {});
+                }
+                if (box) box.classList.remove('hidden');
+            } catch (e) {
+                try {
+                    const fallbackStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    wkProfileStreams[mode] = fallbackStream;
+                    if (video) {
+                        video.srcObject = fallbackStream;
+                        video.play().catch(() => {});
+                    }
+                    if (box) box.classList.remove('hidden');
+                } catch (err2) {
+                    showToast('Camera blocked — please choose photo from Gallery button!', true);
+                }
+            }
+        }
+
+        function stopWorkerProfileCam(mode) {
+            if (wkProfileStreams[mode]) {
+                wkProfileStreams[mode].getTracks().forEach(t => t.stop());
+                wkProfileStreams[mode] = null;
+            }
+            document.getElementById(`${mode}-w-cam-box`)?.classList.add('hidden');
+        }
+
+        function snapWorkerProfileCam(mode) {
+            const video = document.getElementById(`${mode}-w-cam-video`);
+            if (!video || !video.videoWidth) return;
+            const res = resizeProfilePhotoToTargetKb(video, video.videoWidth, video.videoHeight);
+            stopWorkerProfileCam(mode);
+            applyProfilePhotoPreview(mode, res.dataUrl, res.kb);
+            showToast(`Live photo captured & resized (${res.kb} KB)!`);
+        }
+
+        function handleWorkerProfileFile(e, mode) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const res = resizeProfilePhotoToTargetKb(img, img.width, img.height);
+                    stopWorkerProfileCam(mode);
+                    applyProfilePhotoPreview(mode, res.dataUrl, res.kb);
+                    showToast(`Gallery photo resized (${res.kb} KB)!`);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
         function openAddWorkerModal() {
             if (!checkCompanyWritable()) return;
             const comp = db.companies.find(c => c.id === activeCompanyId);
@@ -6920,6 +7026,7 @@
             document.getElementById('new-w-daily-rate').value = '500';
             document.getElementById('new-w-ot-rate').value = '75';
             updateWorkerRateLabels('new');
+            resetWorkerProfilePhoto('new');
             const counter = document.getElementById('phone-digit-counter');
             if (counter) {
                 counter.innerText = '0/10';
@@ -6971,6 +7078,8 @@
             }
 
             const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            const customPhoto = document.getElementById('new-w-photo-data')?.value || '';
+            const finalPhoto = customPhoto || `https://placehold.co/100x100/4f46e5/ffffff?text=${initials}`;
             const newWorkerObj = {
                 id,
                 companyId: activeCompanyId,
@@ -6982,7 +7091,7 @@
                 dailyRate,
                 otRate,
                 password,
-                photo: `https://placehold.co/100x100/4f46e5/ffffff?text=${initials}`,
+                photo: finalPhoto,
                 createdAt: Date.now()
             };
             const logObj = {
@@ -6996,6 +7105,25 @@
                 await firestore.collection('wt_workers').doc(id).set(newWorkerObj).catch(() => {});
                 await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            fetch(`${FS_REST_BASE}/wt_workers/${encodeURIComponent(id)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        id: { stringValue: id },
+                        companyId: { stringValue: activeCompanyId },
+                        name: { stringValue: name },
+                        dept: { stringValue: dept },
+                        role: { stringValue: dept },
+                        phone: { stringValue: phone },
+                        wageType: { stringValue: wageType },
+                        dailyRate: { integerValue: String(dailyRate) },
+                        otRate: { integerValue: String(otRate) },
+                        password: { stringValue: password },
+                        photo: { stringValue: finalPhoto }
+                    }
+                })
+            }).catch(() => {});
 
             db.workers.push(newWorkerObj);
             saveLocalCacheSnapshot();
@@ -7035,6 +7163,16 @@
             updateWorkerRateLabels('edit');
             document.getElementById('edit-w-pass').value = worker.password;
 
+            stopWorkerProfileCam('edit');
+            const hasRealPhoto = worker.photo && !worker.photo.includes('placehold.co');
+            if (hasRealPhoto) {
+                const approxKb = ((worker.photo.length * 3) / 4 / 1024).toFixed(1);
+                applyProfilePhotoPreview('edit', worker.photo, approxKb);
+            } else {
+                resetWorkerProfilePhoto('edit');
+                document.getElementById('edit-w-photo-preview').src = worker.photo || 'https://placehold.co/100x100/4f46e5/ffffff?text=WK';
+            }
+
             const phoneInput = document.getElementById('edit-w-phone');
             phoneInput.value = worker.phone;
             enforceEditTenDigitPhone(phoneInput);
@@ -7063,7 +7201,8 @@
             }
 
             const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-            const updatedPhoto = `https://placehold.co/100x100/4f46e5/ffffff?text=${initials}`;
+            const customEditPhoto = document.getElementById('edit-w-photo-data')?.value || '';
+            const updatedPhoto = customEditPhoto || `https://placehold.co/100x100/4f46e5/ffffff?text=${initials}`;
 
             worker.name = name;
             worker.dept = dept;
@@ -7096,6 +7235,23 @@
                 }, { merge: true }).catch(() => {});
                 await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
+            fetch(`${FS_REST_BASE}/wt_workers/${encodeURIComponent(worker.id)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        name: { stringValue: name },
+                        dept: { stringValue: dept },
+                        role: { stringValue: dept },
+                        wageType: { stringValue: wageType },
+                        dailyRate: { integerValue: String(dailyRate) },
+                        otRate: { integerValue: String(otRate) },
+                        phone: { stringValue: phone },
+                        password: { stringValue: password },
+                        photo: { stringValue: updatedPhoto }
+                    }
+                })
+            }).catch(() => {});
 
             saveLocalCacheSnapshot();
             db.auditLogs.unshift(logObj);
@@ -7776,22 +7932,12 @@
                     const otTxt = todayRec.ot > 0 ? ` • ${todayRec.ot} ${isPiece ? 'pcs' : 'OT'}` : '';
                     todayBadge.innerText = `${todayRec.status}${otTxt}`;
                     todayBadge.className = todayRec.status === 'Present'
-                        ? 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px]'
-                        : 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[11px]';
+                        ? 'font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px]'
+                        : 'font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px]';
                 } else {
                     todayBadge.innerText = 'Not Marked Yet';
                     todayBadge.className = 'font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px]';
                 }
-            }
-
-            const selfieBar = document.getElementById('w-today-selfie-proof-bar');
-            if (todayRec && todayRec.selfiePhoto && selfieBar) {
-                selfieBar.classList.remove('hidden');
-                document.getElementById('w-today-selfie-thumb').src = todayRec.selfiePhoto;
-                document.getElementById('w-today-selfie-time').innerText = `Selfie Verified • ${todayRec.selfieTime || 'Today'}`;
-                document.getElementById('w-today-selfie-gps').innerText = todayRec.gpsLabel || 'GPS Location Tagged';
-            } else if (selfieBar) {
-                selfieBar.classList.add('hidden');
             }
 
             const pay = calculateWorkerPaySummary(worker, selectedMonth, worker.companyId);
@@ -8311,6 +8457,334 @@
         }
 
         // ==========================================
+        // LIVE SELFIE (~15 KB) + GPS ATTENDANCE SYSTEM
+        // ==========================================
+        const SELFIE_TTL_MS = 15 * 24 * 60 * 60 * 1000;
+        let selfieProofMap = {};
+        let wSelfieStream = null;
+        let wSelfieDataUrl = '';
+        let wSelfieKb = '15.0';
+        let wSelfieGps = { lat: null, lng: null, label: 'Location Verified' };
+
+        function loadLocalSelfieProofs() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('wt_selfie_proofs') || '{}');
+                const now = Date.now();
+                const cleaned = {};
+                Object.keys(raw).forEach(k => {
+                    if (raw[k] && (!raw[k].createdAt || (now - raw[k].createdAt) < SELFIE_TTL_MS)) {
+                        cleaned[k] = raw[k];
+                    }
+                });
+                selfieProofMap = cleaned;
+                localStorage.setItem('wt_selfie_proofs', JSON.stringify(cleaned));
+            } catch (e) {}
+        }
+
+        function saveLocalSelfieProofs() {
+            try {
+                localStorage.setItem('wt_selfie_proofs', JSON.stringify(selfieProofMap));
+            } catch (e) {}
+        }
+
+        function getWorkerSelfieProof(companyId, dateStr, workerId) {
+            const key = `${companyId}_${dateStr}_${workerId}`;
+            const entry = selfieProofMap[key];
+            if (!entry) return null;
+            if (entry.createdAt && (Date.now() - entry.createdAt) >= SELFIE_TTL_MS) {
+                delete selfieProofMap[key];
+                saveLocalSelfieProofs();
+                return null;
+            }
+            return entry;
+        }
+
+        async function fetchSelfieProofsFromCloud() {
+            try {
+                const res = await fetchWithTimeout(`${FS_REST_BASE}/wt_selfie_proofs?pageSize=200`, 2500);
+                if (res.ok) {
+                    const data = await res.json();
+                    const now = Date.now();
+                    (data.documents || []).forEach(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        const createdAt = Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0);
+                        if (docId && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
+                            selfieProofMap[docId] = {
+                                id: docId,
+                                companyId: f.companyId?.stringValue || '',
+                                date: f.date?.stringValue || '',
+                                workerId: f.workerId?.stringValue || '',
+                                workerName: f.workerName?.stringValue || '',
+                                time: f.time?.stringValue || '',
+                                gpsLabel: f.gpsLabel?.stringValue || '',
+                                lat: f.lat?.stringValue || '',
+                                lng: f.lng?.stringValue || '',
+                                photo: f.photo?.stringValue || '',
+                                createdAt
+                            };
+                        }
+                    });
+                    saveLocalSelfieProofs();
+                    renderCompanyAdmin();
+                }
+            } catch (e) {}
+        }
+
+        function detectWorkerSelfieGps() {
+            const lbl = document.getElementById('w-selfie-gps-label');
+            if (lbl) lbl.innerText = 'Detecting GPS location...';
+            if (!navigator.geolocation) {
+                wSelfieGps = { lat: '', lng: '', label: 'Gate Check-In (GPS unavailable)' };
+                if (lbl) lbl.innerText = wSelfieGps.label;
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    wSelfieGps = { lat, lng, label: `${lat}° N, ${lng}° E` };
+                    if (lbl) lbl.innerText = `GPS Pin: ${wSelfieGps.label}`;
+                },
+                () => {
+                    wSelfieGps = { lat: '', lng: '', label: 'Gate Check-In (Location permission skipped)' };
+                    if (lbl) lbl.innerText = wSelfieGps.label;
+                },
+                { enableHighAccuracy: true, timeout: 6000 }
+            );
+        }
+
+        function compressWorkerSelfie(sourceEl, srcW, srcH) {
+            const canvas = document.getElementById('w-selfie-canvas');
+            const targetW = 240;
+            const targetH = Math.round((srcH / srcW) * targetW) || 240;
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(sourceEl, 0, 0, targetW, targetH);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+            const kb = ((dataUrl.length * 3) / 4 / 1024).toFixed(1);
+            return { dataUrl, kb };
+        }
+
+        function openWorkerSelfieGpsModal() {
+            if (!loggedInWorkerId) return;
+            retakeWorkerSelfie();
+            detectWorkerSelfieGps();
+            openModal('modal-worker-selfie-gps');
+            startWorkerSelfieCam();
+        }
+
+        function closeWorkerSelfieGpsModal() {
+            stopWorkerSelfieCam();
+            closeModal('modal-worker-selfie-gps');
+        }
+
+        async function startWorkerSelfieCam() {
+            stopWorkerSelfieCam();
+            const video = document.getElementById('w-selfie-video');
+            const placeholder = document.getElementById('w-selfie-placeholder');
+            const snapRow = document.getElementById('w-selfie-snap-row');
+            const msgEl = document.getElementById('w-selfie-cam-msg');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                wSelfieStream = stream;
+                if (video) {
+                    video.srcObject = stream;
+                    video.classList.remove('hidden');
+                    video.play().catch(() => {});
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+                if (snapRow) snapRow.classList.remove('hidden');
+            } catch (err) {
+                if (msgEl) msgEl.innerText = 'Camera preview blocked — tap "Camera / Photo" button below to take selfie!';
+            }
+        }
+
+        function stopWorkerSelfieCam() {
+            if (wSelfieStream) {
+                wSelfieStream.getTracks().forEach(t => t.stop());
+                wSelfieStream = null;
+            }
+            document.getElementById('w-selfie-video')?.classList.add('hidden');
+            document.getElementById('w-selfie-snap-row')?.classList.add('hidden');
+        }
+
+        function retakeWorkerSelfie() {
+            stopWorkerSelfieCam();
+            wSelfieDataUrl = '';
+            wSelfieKb = '15.0';
+            document.getElementById('w-selfie-preview')?.classList.add('hidden');
+            document.getElementById('w-selfie-placeholder')?.classList.remove('hidden');
+            const kbPill = document.getElementById('w-selfie-kb-pill');
+            if (kbPill) kbPill.innerText = '~15 KB';
+        }
+
+        function captureWorkerSelfieFrame() {
+            const video = document.getElementById('w-selfie-video');
+            if (!video || !video.videoWidth) return;
+            const res = compressWorkerSelfie(video, video.videoWidth, video.videoHeight);
+            wSelfieDataUrl = res.dataUrl;
+            wSelfieKb = res.kb;
+            stopWorkerSelfieCam();
+            showWorkerSelfiePreview();
+        }
+
+        function handleWorkerSelfieFile(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const res = compressWorkerSelfie(img, img.width, img.height);
+                    wSelfieDataUrl = res.dataUrl;
+                    wSelfieKb = res.kb;
+                    detectWorkerSelfieGps();
+                    showWorkerSelfiePreview();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function showWorkerSelfiePreview() {
+            const img = document.getElementById('w-selfie-preview');
+            if (img) {
+                img.src = wSelfieDataUrl;
+                img.classList.remove('hidden');
+            }
+            document.getElementById('w-selfie-placeholder')?.classList.add('hidden');
+            document.getElementById('w-selfie-snap-row')?.classList.remove('hidden');
+            const kbPill = document.getElementById('w-selfie-kb-pill');
+            if (kbPill) kbPill.innerText = `${wSelfieKb} KB`;
+        }
+
+        async function submitWorkerSelfieGpsAttendance() {
+            const worker = db.workers.find(w => w.id === loggedInWorkerId);
+            if (!worker) return;
+            if (!wSelfieDataUrl) {
+                showToast('Please capture or select a live selfie first!', true);
+                return;
+            }
+
+            const btn = document.getElementById('w-selfie-submit-btn');
+            if (btn) btn.disabled = true;
+
+            const todayStr = getToday();
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const key = `${worker.companyId}_${todayStr}`;
+            const docId = `${key}_${worker.id}`;
+            const nowTs = Date.now();
+
+            if (!db.attendance[key]) db.attendance[key] = {};
+            const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
+            db.attendance[key][worker.id] = { status: 'Present', ot: prevOt };
+
+            const proofObj = {
+                id: docId,
+                companyId: worker.companyId,
+                date: todayStr,
+                workerId: worker.id,
+                workerName: worker.name,
+                time: nowTime,
+                gpsLabel: wSelfieGps.label,
+                lat: String(wSelfieGps.lat || ''),
+                lng: String(wSelfieGps.lng || ''),
+                photo: wSelfieDataUrl,
+                createdAt: nowTs
+            };
+
+            selfieProofMap[docId] = proofObj;
+            saveLocalSelfieProofs();
+
+            const logObj = {
+                companyId: worker.companyId,
+                time: `${todayStr} (${nowTime})`,
+                text: `🤳 ${worker.name} (${worker.id}) marked Present via Live Selfie (${wSelfieKb} KB) + GPS (${wSelfieGps.label})`,
+                createdAt: nowTs
+            };
+            db.auditLogs.unshift(logObj);
+
+            const fs = ensureFirestoreInit();
+            if (fs) {
+                await Promise.all([
+                    fs.collection('wt_attendance').doc(docId).set({
+                        companyId: worker.companyId,
+                        date: todayStr,
+                        workerId: worker.id,
+                        status: 'Present',
+                        ot: prevOt
+                    }, { merge: true }).catch(() => {}),
+                    fs.collection('wt_selfie_proofs').doc(docId).set(proofObj, { merge: true }).catch(() => {}),
+                    fs.collection('wt_audit_logs').add(logObj).catch(() => {})
+                ]);
+            }
+
+            await Promise.all([
+                fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(docId)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: worker.companyId },
+                            date: { stringValue: todayStr },
+                            workerId: { stringValue: worker.id },
+                            status: { stringValue: 'Present' },
+                            ot: { integerValue: String(prevOt) }
+                        }
+                    })
+                }).catch(() => null),
+                fetch(`${FS_REST_BASE}/wt_selfie_proofs/${encodeURIComponent(docId)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            id: { stringValue: docId },
+                            companyId: { stringValue: worker.companyId },
+                            date: { stringValue: todayStr },
+                            workerId: { stringValue: worker.id },
+                            workerName: { stringValue: worker.name },
+                            time: { stringValue: nowTime },
+                            gpsLabel: { stringValue: wSelfieGps.label },
+                            lat: { stringValue: String(wSelfieGps.lat || '') },
+                            lng: { stringValue: String(wSelfieGps.lng || '') },
+                            photo: { stringValue: wSelfieDataUrl },
+                            createdAt: { integerValue: String(nowTs) }
+                        }
+                    })
+                }).catch(() => null)
+            ]);
+
+            if (btn) btn.disabled = false;
+            closeWorkerSelfieGpsModal();
+            renderWorkerDashboard();
+            showToast(`✅ Verified Selfie + GPS Attendance marked (${nowTime})!`);
+        }
+
+        function openAdminSelfieProofModal(workerId, dateStr) {
+            const proof = getWorkerSelfieProof(activeCompanyId, dateStr, workerId);
+            if (!proof) {
+                showToast('No selfie proof found for this date (or auto-deleted after 15 days).', true);
+                return;
+            }
+            document.getElementById('admin-proof-photo').src = proof.photo;
+            document.getElementById('admin-proof-worker-name').innerText = `${proof.workerName} (${proof.workerId})`;
+            document.getElementById('admin-proof-time').innerText = `Date: ${proof.date} • Time: ${proof.time}`;
+            document.getElementById('admin-proof-gps').innerHTML = `<i class="fa-solid fa-location-dot text-rose-600 mr-1"></i>${proof.gpsLabel}`;
+            const mapLink = document.getElementById('admin-proof-map-link');
+            if (proof.lat && proof.lng) {
+                mapLink.href = `https://maps.google.com/?q=${proof.lat},${proof.lng}`;
+                mapLink.classList.remove('hidden');
+            } else {
+                mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(proof.gpsLabel)}`;
+            }
+            openModal('modal-admin-selfie-proof');
+        }
+
+        // ==========================================
         // QR CODE GATE ATTENDANCE (BUSINESS ₹1,399)
         // ==========================================
         let qrPosterMode = 'permanent';
@@ -8625,9 +9099,8 @@
             const docId = `${key}_${worker.id}`;
 
             if (!db.attendance[key]) db.attendance[key] = {};
-            const prevRec = db.attendance[key][worker.id] || {};
-            const prevOt = prevRec.ot || 0;
-            db.attendance[key][worker.id] = { ...prevRec, status: 'Present', ot: prevOt };
+            const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
+            db.attendance[key][worker.id] = { status: 'Present', ot: prevOt };
 
             const modeLabel = enteredPin === dailyPin ? 'Daily QR' : 'Permanent QR';
             const logObj = {
@@ -8652,254 +9125,6 @@
             closeWorkerQrScannerModal();
             renderWorkerDashboard();
             showToast(`✅ Today's attendance (Present • ${nowTime}) marked successfully!`);
-        }
-
-        // ==========================================
-        // LIVE SELFIE (~15 KB) + GPS ATTENDANCE ENGINE
-        // ==========================================
-        let wkSelfieStream = null;
-        let wkCapturedSelfie = '';
-        let wkCapturedKb = '0';
-        let wkSelfieGps = { lat: '', lng: '', label: 'GPS Location Captured' };
-
-        function openWorkerSelfieAttendanceModal() {
-            wkCapturedSelfie = '';
-            wkCapturedKb = '0';
-            document.getElementById('wk-selfie-preview').classList.add('hidden');
-            document.getElementById('wk-selfie-placeholder').classList.remove('hidden');
-            document.getElementById('wk-selfie-cam-controls').classList.add('hidden');
-            document.getElementById('wk-selfie-size-pill').innerText = '0 KB';
-            openModal('modal-worker-selfie-att');
-            detectWorkerSelfieGps();
-            startWorkerSelfieCam();
-        }
-
-        function closeWorkerSelfieAttendanceModal() {
-            stopWorkerSelfieCam();
-            closeModal('modal-worker-selfie-att');
-        }
-
-        function detectWorkerSelfieGps() {
-            const lbl = document.getElementById('wk-selfie-gps-label');
-            if (lbl) lbl.innerText = 'Detecting GPS location...';
-            if (!navigator.geolocation) {
-                wkSelfieGps = { lat: '', lng: '', label: 'Device Verified (No GPS)' };
-                if (lbl) lbl.innerText = wkSelfieGps.label;
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude.toFixed(5);
-                    const lng = pos.coords.longitude.toFixed(5);
-                    wkSelfieGps = { lat, lng, label: `${lat}, ${lng}` };
-                    if (lbl) lbl.innerText = `GPS: ${lat}, ${lng}`;
-                },
-                () => {
-                    wkSelfieGps = { lat: '', lng: '', label: 'Gate Location Verified' };
-                    if (lbl) lbl.innerText = wkSelfieGps.label;
-                },
-                { timeout: 6000 }
-            );
-        }
-
-        async function startWorkerSelfieCam() {
-            const video = document.getElementById('wk-selfie-video');
-            const placeholder = document.getElementById('wk-selfie-placeholder');
-            const controls = document.getElementById('wk-selfie-cam-controls');
-            try {
-                wkSelfieStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-                if (video) {
-                    video.srcObject = wkSelfieStream;
-                    video.classList.remove('hidden');
-                    video.play().catch(() => {});
-                }
-                if (placeholder) placeholder.classList.add('hidden');
-                if (controls) controls.classList.remove('hidden');
-            } catch (e) {
-                if (placeholder) placeholder.classList.remove('hidden');
-                if (controls) controls.classList.add('hidden');
-            }
-        }
-
-        function stopWorkerSelfieCam() {
-            if (wkSelfieStream) {
-                wkSelfieStream.getTracks().forEach(t => t.stop());
-                wkSelfieStream = null;
-            }
-            const video = document.getElementById('wk-selfie-video');
-            if (video) video.classList.add('hidden');
-            const controls = document.getElementById('wk-selfie-cam-controls');
-            if (controls) controls.classList.add('hidden');
-        }
-
-        function compressWorkerSelfie(sourceEl, srcW, srcH) {
-            const canvas = document.getElementById('wk-selfie-canvas');
-            const targetW = 220;
-            const targetH = Math.round((srcH / srcW) * targetW) || 220;
-            canvas.width = targetW;
-            canvas.height = targetH;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(sourceEl, 0, 0, targetW, targetH);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.58);
-            const kb = (Math.round((dataUrl.length * 3) / 4 / 102.4) / 10).toFixed(1);
-            return { dataUrl, kb };
-        }
-
-        function snapWorkerSelfieVideo() {
-            const video = document.getElementById('wk-selfie-video');
-            if (!video || !video.videoWidth) return;
-            const res = compressWorkerSelfie(video, video.videoWidth, video.videoHeight);
-            wkCapturedSelfie = res.dataUrl;
-            wkCapturedKb = res.kb;
-            stopWorkerSelfieCam();
-            const prev = document.getElementById('wk-selfie-preview');
-            prev.src = wkCapturedSelfie;
-            prev.classList.remove('hidden');
-            document.getElementById('wk-selfie-placeholder').classList.add('hidden');
-            document.getElementById('wk-selfie-size-pill').innerText = `${wkCapturedKb} KB`;
-        }
-
-        function handleWorkerSelfieFile(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const res = compressWorkerSelfie(img, img.width, img.height);
-                    wkCapturedSelfie = res.dataUrl;
-                    wkCapturedKb = res.kb;
-                    stopWorkerSelfieCam();
-                    const prev = document.getElementById('wk-selfie-preview');
-                    prev.src = wkCapturedSelfie;
-                    prev.classList.remove('hidden');
-                    document.getElementById('wk-selfie-placeholder').classList.add('hidden');
-                    document.getElementById('wk-selfie-size-pill').innerText = `${wkCapturedKb} KB`;
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        }
-
-        async function submitWorkerSelfieAttendance() {
-            const worker = db.workers.find(w => w.id === loggedInWorkerId);
-            if (!worker) return;
-            if (!wkCapturedSelfie) {
-                showToast('Please snap a selfie photo first!', true);
-                return;
-            }
-
-            const btn = document.getElementById('wk-selfie-submit-btn');
-            if (btn) btn.disabled = true;
-
-            const todayStr = getToday();
-            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const key = `${worker.companyId}_${todayStr}`;
-            const docId = `${key}_${worker.id}`;
-            const expireAt = Date.now() + (15 * 24 * 60 * 60 * 1000);
-
-            if (!db.attendance[key]) db.attendance[key] = {};
-            const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
-            db.attendance[key][worker.id] = {
-                status: 'Present',
-                ot: prevOt,
-                selfiePhoto: wkCapturedSelfie,
-                selfieTime: nowTime,
-                gpsLat: wkSelfieGps.lat,
-                gpsLng: wkSelfieGps.lng,
-                gpsLabel: wkSelfieGps.label,
-                photoExpireAt: expireAt
-            };
-
-            const logObj = {
-                companyId: worker.companyId,
-                time: `${todayStr} (${nowTime})`,
-                text: `🤳 ${worker.name} (${worker.id}) marked Present via Live Selfie (${wkCapturedKb} KB) + GPS (${wkSelfieGps.label})`,
-                createdAt: Date.now()
-            };
-
-            const fs = ensureFirestoreInit();
-            if (fs) {
-                await fs.collection('wt_attendance').doc(docId).set({
-                    companyId: worker.companyId,
-                    date: todayStr,
-                    workerId: worker.id,
-                    status: 'Present',
-                    ot: prevOt,
-                    selfiePhoto: wkCapturedSelfie,
-                    selfieTime: nowTime,
-                    gpsLat: wkSelfieGps.lat,
-                    gpsLng: wkSelfieGps.lng,
-                    gpsLabel: wkSelfieGps.label,
-                    photoExpireAt: expireAt
-                }, { merge: true }).catch(() => {});
-                await fs.collection('wt_audit_logs').add(logObj).catch(() => {});
-            }
-
-            // Dual REST API Sync so Admin sees Selfie + GPS immediately even in WebView/APK
-            await Promise.all([
-                fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(docId)}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    cache: 'no-store',
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: worker.companyId },
-                            date: { stringValue: todayStr },
-                            workerId: { stringValue: worker.id },
-                            status: { stringValue: 'Present' },
-                            ot: { integerValue: String(prevOt) },
-                            selfiePhoto: { stringValue: wkCapturedSelfie },
-                            selfieTime: { stringValue: nowTime },
-                            gpsLat: { stringValue: String(wkSelfieGps.lat || '') },
-                            gpsLng: { stringValue: String(wkSelfieGps.lng || '') },
-                            gpsLabel: { stringValue: String(wkSelfieGps.label || '') },
-                            photoExpireAt: { integerValue: String(expireAt) }
-                        }
-                    })
-                }).catch(() => null),
-                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    cache: 'no-store',
-                    body: JSON.stringify({
-                        fields: {
-                            companyId: { stringValue: worker.companyId },
-                            time: { stringValue: logObj.time },
-                            text: { stringValue: logObj.text },
-                            createdAt: { integerValue: String(logObj.createdAt) }
-                        }
-                    })
-                }).catch(() => null)
-            ]);
-
-            db.auditLogs.unshift(logObj);
-            if (btn) btn.disabled = false;
-            closeWorkerSelfieAttendanceModal();
-            renderWorkerDashboard();
-            renderCompanyAdmin();
-            showToast(`✅ Present marked with Selfie (${wkCapturedKb} KB) & GPS!`);
-        }
-
-        function openAdminSelfieProofModal(workerId, dateStr) {
-            const worker = db.workers.find(w => w.id === workerId);
-            const rec = (db.attendance[`${activeCompanyId}_${dateStr}`] || {})[workerId];
-            if (!rec || !rec.selfiePhoto) return;
-
-            document.getElementById('admin-proof-modal-img').src = rec.selfiePhoto;
-            document.getElementById('admin-proof-modal-title').innerText = `${worker ? worker.name : workerId} (${workerId})`;
-            document.getElementById('admin-proof-modal-time').innerText = `Marked on ${dateStr} at ${rec.selfieTime || 'Shift Start'}`;
-            document.getElementById('admin-proof-modal-gps').innerText = rec.gpsLabel || 'GPS Verified';
-
-            const mapBtn = document.getElementById('admin-proof-modal-map');
-            if (rec.gpsLat && rec.gpsLng) {
-                mapBtn.href = `https://maps.google.com/?q=${rec.gpsLat},${rec.gpsLng}`;
-                mapBtn.classList.remove('hidden');
-            } else {
-                mapBtn.classList.add('hidden');
-            }
-            openModal('modal-admin-selfie-proof');
         }
 
         function handleInitialUrlRoute() {
@@ -9044,19 +9269,7 @@
                     if (data.companyId && data.date && data.workerId) {
                         const k = `${data.companyId}_${data.date}`;
                         if (!nextAtt[k]) nextAtt[k] = {};
-                        const isExpiredPhoto = data.photoExpireAt && Date.now() > Number(data.photoExpireAt);
-                        nextAtt[k][data.workerId] = {
-                            status: data.status,
-                            ot: Number(data.ot) || 0,
-                            selfiePhoto: isExpiredPhoto ? '' : (data.selfiePhoto || ''),
-                            selfieTime: data.selfieTime || '',
-                            gpsLat: data.gpsLat || '',
-                            gpsLng: data.gpsLng || '',
-                            gpsLabel: data.gpsLabel || ''
-                        };
-                        if (isExpiredPhoto && data.selfiePhoto) {
-                            fs.collection('wt_attendance').doc(d.id).set({ selfiePhoto: '' }, { merge: true }).catch(() => {});
-                        }
+                        nextAtt[k][data.workerId] = { status: data.status, ot: Number(data.ot) || 0 };
                     }
                 });
                 if (!snap.empty) {
@@ -9065,6 +9278,20 @@
                     if (loggedInWorkerId) renderWorkerDashboard();
                 }
             });
+
+            fs.collection('wt_selfie_proofs').onSnapshot(snap => {
+                if (!snap.empty) {
+                    const now = Date.now();
+                    snap.docs.forEach(d => {
+                        const data = d.data();
+                        if (data && data.id && (!data.createdAt || (now - data.createdAt) < SELFIE_TTL_MS)) {
+                            selfieProofMap[data.id] = data;
+                        }
+                    });
+                    saveLocalSelfieProofs();
+                    renderCompanyAdmin();
+                }
+            }, () => {});
 
             fs.collection('wt_advances').onSnapshot(snap => {
                 if (!snap.empty) {
@@ -9125,6 +9352,7 @@
 
             window.median_library_ready();
 
+            loadLocalSelfieProofs();
             hydrateFromLocalCache();
             updateCompanySelector();
             handleInitialUrlRoute();
@@ -9136,6 +9364,7 @@
                 setupFirestoreRealtimeSync();
                 forceSyncAllCloudData(false);
                 syncUniversalUpiAndPayments(false);
+                fetchSelfieProofsFromCloud();
                 if (isSuperAdminUnlocked) {
                     fetchDemoLeadsNow(false);
                     loadCloudBackupsList(false);
@@ -9145,6 +9374,9 @@
             setInterval(() => {
                 if (isCompanyAdminLoggedIn || loggedInWorkerId) {
                     fetchCompanyRequestsCloud(false);
+                }
+                if (isCompanyAdminLoggedIn) {
+                    fetchSelfieProofsFromCloud();
                 }
                 if (isSuperAdminUnlocked || isCompanyAdminLoggedIn) {
                     syncUniversalUpiAndPayments(false);
