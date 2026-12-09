@@ -224,9 +224,7 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
-                            <i class="fa-brands fa-android text-base"></i>
-                        </span>
+                        <img src="icon-owner.png" alt="WT Owner" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-slate-900 shrink-0">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 truncate">WT Owner Android APK</div>
                             <div class="text-[10px] text-slate-500 truncate">Download direct APK for Android phone</div>
@@ -760,9 +758,7 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
-                            <i class="fa-brands fa-android text-base"></i>
-                        </span>
+                        <img src="icon-admin.png" alt="WT Admin" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-slate-900 shrink-0">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 truncate">WT Admin Android App</div>
                             <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
@@ -1538,9 +1534,7 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
-                            <i class="fa-brands fa-android text-base"></i>
-                        </span>
+                        <img src="icon-worker.png" alt="WT Worker" onerror="this.onerror=null; this.src='https://placehold.co/80x80/059669/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-emerald-600 shrink-0">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 truncate">WT Worker Android App</div>
                             <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
@@ -2127,7 +2121,13 @@
                         </div>
                     </div>
                     <div id="new-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
-                        <video id="new-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                        <div class="relative">
+                            <video id="new-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                            <button type="button" onclick="toggleWorkerProfileCamFacing('new')" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-slate-900/85 hover:bg-slate-900 text-white border border-white/20 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-camera-rotate text-emerald-400"></i>
+                                <span id="new-w-cam-facing-lbl">Back Cam</span>
+                            </button>
+                        </div>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="snapWorkerProfileCam('new')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                                 <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
@@ -2280,7 +2280,13 @@
                         </div>
                     </div>
                     <div id="edit-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
-                        <video id="edit-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                        <div class="relative">
+                            <video id="edit-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
+                            <button type="button" onclick="toggleWorkerProfileCamFacing('edit')" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-slate-900/85 hover:bg-slate-900 text-white border border-white/20 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-camera-rotate text-emerald-400"></i>
+                                <span id="edit-w-cam-facing-lbl">Back Cam</span>
+                            </button>
+                        </div>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="snapWorkerProfileCam('edit')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                                 <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
@@ -7251,8 +7257,9 @@
         // WORKER PROFILE PHOTO: LIVE CAMERA + GALLERY (50-120 KB AUTO-RESIZE)
         // ==========================================
         const wkProfileStreams = { new: null, edit: null };
+        const wkProfileFacing = { new: 'environment', edit: 'environment' };
 
-        function resizeProfilePhotoToTargetKb(sourceEl, srcW, srcH) {
+        function resizeProfilePhotoToTargetKb(sourceEl, srcW, srcH, mirrorHorizontal = false) {
             const canvas = document.createElement('canvas');
             const side = Math.min(srcW, srcH);
             const sx = Math.max(0, Math.floor((srcW - side) / 2));
@@ -7261,6 +7268,10 @@
             canvas.width = targetDim;
             canvas.height = targetDim;
             const ctx = canvas.getContext('2d');
+            if (mirrorHorizontal) {
+                ctx.translate(targetDim, 0);
+                ctx.scale(-1, 1);
+            }
             ctx.drawImage(sourceEl, sx, sy, side, side, 0, 0, targetDim, targetDim);
 
             let quality = 0.88;
@@ -7297,12 +7308,35 @@
             document.getElementById(`${mode}-w-photo-reset-row`)?.classList.add('hidden');
         }
 
-        async function startWorkerProfileCam(mode) {
+        function updateWorkerProfileCamUi(mode) {
+            const video = document.getElementById(`${mode}-w-cam-video`);
+            const lbl = document.getElementById(`${mode}-w-cam-facing-lbl`);
+            const isFront = wkProfileFacing[mode] === 'user';
+            if (video) {
+                video.classList.toggle('scale-x-[-1]', isFront);
+            }
+            if (lbl) {
+                lbl.innerText = isFront ? 'Front Cam (Flip)' : 'Back Cam (Flip)';
+            }
+        }
+
+        async function toggleWorkerProfileCamFacing(mode) {
+            wkProfileFacing[mode] = wkProfileFacing[mode] === 'user' ? 'environment' : 'user';
+            await startWorkerProfileCam(mode, wkProfileFacing[mode]);
+        }
+
+        async function startWorkerProfileCam(mode, preferredFacing = null) {
             stopWorkerProfileCam(mode);
+            if (preferredFacing) {
+                wkProfileFacing[mode] = preferredFacing;
+            }
+            const facing = wkProfileFacing[mode] || 'environment';
             const box = document.getElementById(`${mode}-w-cam-box`);
             const video = document.getElementById(`${mode}-w-cam-video`);
+            updateWorkerProfileCamUi(mode);
+
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } } });
                 wkProfileStreams[mode] = stream;
                 if (video) {
                     video.srcObject = stream;
@@ -7335,10 +7369,11 @@
         function snapWorkerProfileCam(mode) {
             const video = document.getElementById(`${mode}-w-cam-video`);
             if (!video || !video.videoWidth) return;
-            const res = resizeProfilePhotoToTargetKb(video, video.videoWidth, video.videoHeight);
+            const isFront = wkProfileFacing[mode] === 'user';
+            const res = resizeProfilePhotoToTargetKb(video, video.videoWidth, video.videoHeight, isFront);
             stopWorkerProfileCam(mode);
             applyProfilePhotoPreview(mode, res.dataUrl, res.kb);
-            showToast(`Live photo captured & resized (${res.kb} KB)!`);
+            showToast(`Live photo captured (${isFront ? 'Front' : 'Back'} Cam • ${res.kb} KB)!`);
         }
 
         function handleWorkerProfileFile(e, mode) {
