@@ -2903,7 +2903,7 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // UNIVERSAL 3-STEP ANDROID BACK BUTTON & HISTORY GUARD
+        // UNIVERSAL 3-STEP ANDROID BACK BUTTON HANDLER
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
@@ -2988,40 +2988,8 @@
         }
 
         function pushHistoryBackGuardState() {
-            try {
-                if (window.history && typeof window.history.pushState === 'function') {
-                    // Use pure hash fragment (#wt-nav) so Android WebView never triggers a network reload or "No Internet" error
-                    if (window.location.hash !== '#wt-nav') {
-                        window.history.pushState({ wtGuard: true }, '', '#wt-nav');
-                    }
-                }
-            } catch (e) {}
+            // Intentionally disabled: Android APK WebViews intercept browser history & reload the page on back press
         }
-
-        window.addEventListener('popstate', function() {
-            const handledInApp = handleInAppStepBack();
-            if (handledInApp) {
-                // If user still has another open modal or isn't on Home yet, keep hash guard ready
-                const stillNeedsGuard = Boolean(getTopOpenModalId()) ||
-                    (loggedInWorkerId && currentWTab !== 'home') ||
-                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
-                    (isSuperAdminUnlocked && currentSaTab !== 'home');
-                if (stillNeedsGuard) {
-                    setTimeout(pushHistoryBackGuardState, 40);
-                }
-                return;
-            }
-
-            // Already on Home screen: handle double-back exit cleanly without reloading WebView
-            const now = Date.now();
-            if (now - lastExitBackPressTs < 2500) {
-                triggerNativeAndroidExit();
-                return;
-            }
-            lastExitBackPressTs = now;
-            showToast('Press back again to exit');
-            setTimeout(pushHistoryBackGuardState, 40);
-        });
 
         window.gonative_back_button = function() {
             processUniversalAndroidBack();
@@ -9758,7 +9726,6 @@
             if (appBooted) return;
             appBooted = true;
 
-            pushHistoryBackGuardState();
             window.median_library_ready();
 
             loadLocalSelfieProofs();
