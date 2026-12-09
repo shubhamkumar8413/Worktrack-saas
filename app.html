@@ -883,9 +883,9 @@
                             <i class="fa-solid fa-qrcode"></i>
                         </span>
                         <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Factory Gate QR Code Poster</h3>
-                                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">BUSINESS</span>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">QR Code + Live Selfie & GPS Attendance</h3>
+                                <span id="ca-qr-gate-badge" class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">ADD-ON / BUSINESS</span>
                             </div>
                             <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-600 mt-0.5 truncate">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
                         </div>
@@ -2413,7 +2413,7 @@
             </div>
 
             <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-                <div class="grid grid-cols-3 gap-2">
+                <div id="ca-chk-plans-grid" class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectCaCheckoutPlan('Starter', 499)" id="ca-chk-plan-Starter" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
                         <div class="text-[11px] font-extrabold text-slate-700">Starter</div>
                         <div class="text-base font-black text-slate-900 mt-0.5">₹499</div>
@@ -2428,6 +2428,28 @@
                         <div class="text-[11px] font-extrabold text-amber-800">Business</div>
                         <div class="text-base font-black text-slate-900 mt-0.5">₹1,399</div>
                         <div class="text-[9.5px] text-amber-700 font-bold">1,000 + QR</div>
+                    </button>
+                </div>
+
+                <!-- Exclusive ₹299 Add-On Card (Visible ONLY for Starter ₹499 & Growth ₹999 companies) -->
+                <div id="ca-chk-addon-wrap" class="hidden">
+                    <button type="button" onclick="selectCaCheckoutPlan('QR_Selfie_Addon', 299)" id="ca-chk-plan-QR_Selfie_Addon" class="ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-50 via-white to-amber-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-black text-slate-950">QR + Live Selfie & GPS Add-On</span>
+                                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">ADD-ON PACK</span>
+                                </div>
+                                <div class="text-[10.5px] text-slate-600 truncate">Unlock Gate QR Scanner + Live Photo & GPS on your current plan</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-base font-black text-emerald-700">₹299</div>
+                            <div class="text-[9.5px] font-bold text-slate-500">/ mo</div>
+                        </div>
                     </button>
                 </div>
 
@@ -3209,6 +3231,17 @@
             Business: { price: 1399, limit: 1000, allFeatures: true, qrGate: true }
         };
 
+        function hasQrAndSelfieAccess(comp) {
+            if (!comp) return false;
+            const planInfo = PLANS[comp.plan];
+            return Boolean((planInfo && planInfo.qrGate) || comp.qrGateAddon === true);
+        }
+
+        function getPlanDisplayName(planKey) {
+            if (planKey === 'QR_Selfie_Addon') return 'QR + Selfie & GPS Add-On';
+            return planKey || 'Growth';
+        }
+
         let superAdminPassword = localStorage.getItem('wt_sa_pass') || 'admin@1234';
         let isSuperAdminUnlocked = sessionStorage.getItem('wt_sa_unlocked') === 'true';
         let activeCompanyId = '';
@@ -3372,6 +3405,7 @@
                             adminId: f.adminId?.stringValue || '',
                             adminPass: f.adminPass?.stringValue || '',
                             plan: f.plan?.stringValue || 'Growth',
+                            qrGateAddon: Boolean(f.qrGateAddon?.booleanValue),
                             expiryDate: f.expiryDate?.stringValue || getPlusDays(30),
                             status: f.status?.stringValue || 'Active',
                             color: f.color?.stringValue || 'bg-indigo-600',
@@ -4091,14 +4125,6 @@
             if (!stillInner) releaseInAppHistoryStep();
         }
 
-        function closeModal(id) {
-            if (id === 'modal-add-worker') stopWorkerProfileCam('new');
-            if (id === 'modal-edit-worker') stopWorkerProfileCam('edit');
-            const el = document.getElementById(id);
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-        }
-
         function updateAppBranding(role) {
             const iconEl = document.getElementById('header-brand-icon');
             const titleEl = document.getElementById('header-brand-title');
@@ -4783,11 +4809,14 @@
                         </td>
                         <td class="py-4 px-6">
                             <div class="flex flex-col gap-1">
-                                <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <option value="Starter" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter (₹499/mo)</option>
-                                    <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth (₹999/mo)</option>
-                                    <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business (₹1,399/mo)</option>
-                                </select>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="Starter" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter (₹499/mo)</option>
+                                        <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth (₹999/mo)</option>
+                                        <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business (₹1,399/mo)</option>
+                                    </select>
+                                    ${comp.plan !== 'Business' ? `<button type="button" onclick="toggleCompanyQrAddon('${comp.id}')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold border transition cursor-pointer ${comp.qrGateAddon ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50'}" title="Toggle ₹299 QR + Selfie & GPS Add-On">${comp.qrGateAddon ? 'QR+Selfie ON' : '+₹299 Add-On'}</button>` : ''}
+                                </div>
                                 <div class="flex items-center gap-1.5">
                                     <input type="date" value="${exp.expStr}" onchange="updateCompanyExpiryDate('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-700 bg-slate-50">
                                     <button type="button" onclick="renewCompanyPlan('${comp.id}', 30)" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition" title="Extend 30 days">+30d</button>
@@ -4860,6 +4889,14 @@
                                         <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth Plan — ₹999 / mo (100 Workers)</option>
                                         <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business Plan — ₹1,399 / mo (1,000 Workers)</option>
                                     </select>
+                                    ${comp.plan !== 'Business' ? `
+                                        <div class="mt-2 flex items-center justify-between bg-white/10 rounded-xl px-3 py-1.5 border border-white/15">
+                                            <span class="text-[10.5px] font-bold text-emerald-200">QR + Selfie & GPS Add-On (₹299)</span>
+                                            <button type="button" onclick="toggleCompanyQrAddon('${comp.id}')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer ${comp.qrGateAddon ? 'bg-emerald-400 text-slate-950' : 'bg-white/20 text-white'}">
+                                                ${comp.qrGateAddon ? 'ACTIVE' : 'OFF (Tap to Enable)'}
+                                            </button>
+                                        </div>
+                                    ` : ''}
                                 </div>
 
                                 <div class="grid grid-cols-12 gap-2 items-end pt-1 border-t border-white/10">
@@ -5026,14 +5063,33 @@
             const comp = db.companies.find(c => c.id === compId);
             if (!comp) return;
             comp.plan = newPlan;
+            if (newPlan === 'Business') comp.qrGateAddon = false;
             if (firestore) {
-                await firestore.collection('wt_companies').doc(compId).set({ plan: newPlan }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_companies').doc(compId).set({
+                    plan: newPlan,
+                    qrGateAddon: Boolean(comp.qrGateAddon)
+                }, { merge: true }).catch(() => {});
             }
             saveLocalCacheSnapshot();
             renderSuperAdmin();
             updateCompanySelector();
             renderCompanyAdmin();
             showToast(`${comp.name} plan changed to ${newPlan}!`);
+        }
+
+        async function toggleCompanyQrAddon(compId) {
+            const comp = db.companies.find(c => c.id === compId);
+            if (!comp) return;
+            comp.qrGateAddon = !comp.qrGateAddon;
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).set({
+                    qrGateAddon: Boolean(comp.qrGateAddon)
+                }, { merge: true }).catch(() => {});
+            }
+            saveLocalCacheSnapshot();
+            renderSuperAdmin();
+            renderCompanyAdmin();
+            showToast(`${comp.name}: QR + Selfie & GPS Add-On is now ${comp.qrGateAddon ? 'ACTIVE' : 'OFF'}!`);
         }
 
         async function toggleCompanyStatus(compId) {
@@ -5775,7 +5831,7 @@
                                 </div>
                                 <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate mt-1">${p.companyName || p.companyId}</div>
                                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg mt-1">
-                                    <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${p.plan} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                    <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${getPlanDisplayName(p.plan)} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
                                 </div>
                             </div>
                             <div class="shrink-0">${badge}</div>
@@ -5887,28 +5943,33 @@
             if (decision === 'Approved') {
                 const comp = db.companies.find(c => c.id === item.companyId);
                 if (comp) {
-                    const validPlan = PLANS[item.plan] ? item.plan : comp.plan;
+                    const isAddonOrder = item.plan === 'QR_Selfie_Addon' || Number(item.amount) === 299;
+                    const validPlan = isAddonOrder ? comp.plan : (PLANS[item.plan] ? item.plan : comp.plan);
+                    const nextAddonState = isAddonOrder ? true : (validPlan === 'Business' ? false : Boolean(comp.qrGateAddon));
                     const exp = formatExpiryInfo(comp.expiryDate);
                     const baseDate = exp.isExpired ? getToday() : exp.expStr;
-                    const nextExpiry = getPlusDays(30, baseDate);
+                    const nextExpiry = isAddonOrder ? (exp.isExpired ? getPlusDays(30) : exp.expStr) : getPlusDays(30, baseDate);
                     comp.plan = validPlan;
+                    comp.qrGateAddon = nextAddonState;
                     comp.expiryDate = nextExpiry;
                     comp.status = 'Active';
 
                     if (firestore) {
                         await firestore.collection('wt_companies').doc(comp.id).set({
                             plan: validPlan,
+                            qrGateAddon: nextAddonState,
                             expiryDate: nextExpiry,
                             status: 'Active'
                         }, { merge: true }).catch(() => {});
                     }
-                    await fetch(`${FS_REST_BASE}/wt_companies/${encodeURIComponent(comp.id)}?updateMask.fieldPaths=plan&updateMask.fieldPaths=expiryDate&updateMask.fieldPaths=status`, {
+                    await fetch(`${FS_REST_BASE}/wt_companies/${encodeURIComponent(comp.id)}?updateMask.fieldPaths=plan&updateMask.fieldPaths=qrGateAddon&updateMask.fieldPaths=expiryDate&updateMask.fieldPaths=status`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
                         cache: 'no-store',
                         body: JSON.stringify({
                             fields: {
                                 plan: { stringValue: validPlan },
+                                qrGateAddon: { booleanValue: nextAddonState },
                                 expiryDate: { stringValue: nextExpiry },
                                 status: { stringValue: 'Active' }
                             }
@@ -5918,7 +5979,9 @@
                     saveLocalCacheSnapshot();
                     renderSuperAdmin();
                     renderCompanyAdmin();
-                    showToast(`Approved! ${comp.name} upgraded to ${validPlan} & +30 days added!`);
+                    showToast(isAddonOrder
+                        ? `Approved! ${comp.name} QR + Live Selfie & GPS Add-On unlocked!`
+                        : `Approved! ${comp.name} upgraded to ${validPlan} & +30 days added!`);
                 } else {
                     showToast(`Payment UTR ${item.utr} approved!`);
                 }
@@ -5931,11 +5994,19 @@
             caCheckoutPlan = plan;
             caCheckoutAmount = amount;
             document.querySelectorAll('.ca-chk-plan-btn').forEach(btn => {
-                btn.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
+                if (btn.id === 'ca-chk-plan-QR_Selfie_Addon') {
+                    btn.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 via-white to-amber-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer';
+                } else {
+                    btn.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
+                }
             });
             const active = document.getElementById(`ca-chk-plan-${plan}`);
             if (active) {
-                active.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
+                if (plan === 'QR_Selfie_Addon') {
+                    active.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-600 ring-2 ring-emerald-400/40 bg-emerald-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer';
+                } else {
+                    active.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
+                }
             }
             refreshCaCheckoutQrUI();
         }
@@ -5945,9 +6016,10 @@
             const mName = universalMerchantUpi.merchantName || 'Ankit kumar';
             const comp = db.companies.find(c => c.id === activeCompanyId);
             const compName = comp ? comp.name : 'WorkTrack Client';
+            const planLabel = getPlanDisplayName(caCheckoutPlan);
 
             const subEl = document.getElementById('ca-upi-comp-subtitle');
-            if (subEl) subEl.innerText = `${compName} • ${caCheckoutPlan} Plan`;
+            if (subEl) subEl.innerText = `${compName} • ${planLabel}`;
             const nameEl = document.getElementById('ca-upi-merchant-name');
             if (nameEl) nameEl.innerText = mName;
             const amtEl = document.getElementById('ca-upi-amount-label');
@@ -5955,7 +6027,7 @@
             const idEl = document.getElementById('ca-upi-id-text');
             if (idEl) idEl.innerText = upiId;
 
-            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${caCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + caCheckoutPlan + ' - ' + compName)}`;
+            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${caCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + planLabel + ' - ' + compName)}`;
             const linkEl = document.getElementById('ca-upi-deeplink');
             if (linkEl) linkEl.href = upiUri;
 
@@ -5997,7 +6069,7 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="font-mono text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">${oid}</span>
-                                        <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
+                                        <span class="font-bold text-slate-800">${getPlanDisplayName(p.plan)} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
                                     </div>
                                     <span class="font-mono text-[10px] text-slate-500 block mt-0.5">UTR: ${p.utr} • ${p.date}</span>
                                 </div>
@@ -6041,7 +6113,7 @@
                                 </button>
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs font-black text-slate-900">${p.plan} Plan</span>
+                                <span class="text-xs font-black text-slate-900">${getPlanDisplayName(p.plan)}</span>
                                 <span class="text-xs font-extrabold text-indigo-700">• ₹${Number(p.amount || 0).toLocaleString('en-IN')}</span>
                             </div>
                             <div class="text-[10.5px] font-mono text-slate-500 mt-0.5 truncate">
@@ -6055,6 +6127,12 @@
         }
 
         async function openCompanyUpiCheckoutModal(plan = 'Growth', amount = 999) {
+            const comp = db.companies.find(c => c.id === activeCompanyId);
+            const addonWrap = document.getElementById('ca-chk-addon-wrap');
+            if (addonWrap) {
+                const showAddonOption = Boolean(comp && (comp.plan === 'Starter' || comp.plan === 'Growth') && !comp.qrGateAddon);
+                addonWrap.classList.toggle('hidden', !showAddonOption);
+            }
             selectCaCheckoutPlan(plan, Number(amount) || 999);
             document.getElementById('ca-upi-utr-input').value = '';
             document.getElementById('ca-upi-order-receipt')?.classList.add('hidden');
@@ -6502,8 +6580,8 @@
 
             document.getElementById('ca-company-logo').innerText = comp.name.charAt(0).toUpperCase();
             document.getElementById('ca-company-name').innerText = comp.name;
-            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()} • ${compWorkers.length}/${planInfo.limit}`;
-
+            const addonPillHtml = (comp.plan !== 'Business' && comp.qrGateAddon) ? ' + QR/SELFIE' : '';
+            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()}${addonPillHtml} • ${compWorkers.length}/${planInfo.limit}`;
             const expDateText = document.getElementById('ca-expiry-date-text');
             if (expDateText) {
                 expDateText.innerText = expInfo.isExpired
@@ -6629,13 +6707,23 @@
 
             const qrDesc = document.getElementById('ca-qr-gate-desc');
             const qrActions = document.getElementById('ca-qr-gate-actions');
+            const qrBadge = document.getElementById('ca-qr-gate-badge');
+            const hasQrSelfie = hasQrAndSelfieAccess(comp);
             if (qrDesc && qrActions) {
-                if (planInfo && planInfo.qrGate) {
+                if (hasQrSelfie) {
+                    if (qrBadge) {
+                        qrBadge.innerText = comp.plan === 'Business' ? 'BUSINESS ACTIVE' : '₹299 ADD-ON ACTIVE';
+                        qrBadge.className = 'text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    }
                     qrDesc.innerText = 'Open Permanent (1-Time Print) or Daily QR Poster for factory gate';
                     qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
                 } else {
-                    qrDesc.innerText = 'This feature is available only on Business (₹1,399/mo • 1,000 Workers) plan';
-                    qrActions.innerHTML = `<button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode"></i> ₹1,399 Upgrade</button>`;
+                    if (qrBadge) {
+                        qrBadge.innerText = '₹299 ADD-ON';
+                        qrBadge.className = 'text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40';
+                    }
+                    qrDesc.innerText = 'Unlock Gate QR Scanner + Live Selfie & GPS Attendance for just ₹299/mo on your current plan';
+                    qrActions.innerHTML = `<button type="button" onclick="openCompanyUpiCheckoutModal('QR_Selfie_Addon', 299)" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"><i class="fa-solid fa-qrcode"></i> Unlock ₹299/mo</button>`;
                 }
             }
 
@@ -8354,10 +8442,14 @@
             document.getElementById('wd-phone').innerText = worker.phone;
             document.getElementById('wd-photo').src = worker.photo;
 
-            const compPlanInfo = comp ? PLANS[comp.plan] : null;
+            const hasGateFeatures = hasQrAndSelfieAccess(comp);
+            const wSelfieBanner = document.getElementById('w-selfie-gps-banner');
+            if (wSelfieBanner) {
+                wSelfieBanner.classList.toggle('hidden', !hasGateFeatures);
+            }
             const wQrBanner = document.getElementById('w-qr-scan-banner');
             if (wQrBanner) {
-                wQrBanner.classList.toggle('hidden', !(compPlanInfo && compPlanInfo.qrGate));
+                wQrBanner.classList.toggle('hidden', !hasGateFeatures);
             }
 
             const myReqs = getCompanyPendingRequests(worker.companyId).filter(r =>
@@ -9378,9 +9470,8 @@
         function openCompanyQrPosterModal(mode = 'permanent') {
             const comp = db.companies.find(c => c.id === activeCompanyId);
             if (!comp) return;
-            const planInfo = PLANS[comp.plan];
-            if (!planInfo || !planInfo.qrGate) {
-                showToast('QR Code Gate Attendance is available only on Business (₹1,399/mo) plan!', true);
+            if (!hasQrAndSelfieAccess(comp)) {
+                showToast('Unlock the ₹299/mo QR + Live Selfie & GPS Add-On (or upgrade to Business) first!', true);
                 return;
             }
             switchQrPosterMode(mode);
@@ -9649,8 +9740,7 @@
                 return;
             }
             const comp = db.companies.find(c => c.id === worker.companyId);
-            const planInfo = comp ? PLANS[comp.plan] : null;
-            if (!planInfo || !planInfo.qrGate) {
+            if (!hasQrAndSelfieAccess(comp)) {
                 qrScanProcessing = false;
                 showToast('QR Gate Attendance is not enabled for your company.', true);
                 return;
