@@ -320,9 +320,9 @@
                         </div>
                         <select id="sa-demo-status-filter" onchange="renderDemoLeadsList()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
                             <option value="ALL">All Leads</option>
-                            <option value="New">🆕 New</option>
-                            <option value="Contacted">📞 Contacted</option>
-                            <option value="Converted">✅ Converted</option>
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Converted">Converted</option>
                         </select>
                     </div>
 
@@ -372,9 +372,9 @@
                             </div>
                             <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none transition">
                                 <option value="ALL">All Payments</option>
-                                <option value="Pending">⏳ Pending Only</option>
-                                <option value="Approved">✅ Approved</option>
-                                <option value="Rejected">❌ Rejected</option>
+                                <option value="Pending">Pending Only</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
                             </select>
                         </div>
 
@@ -482,9 +482,9 @@
                             </div>
                             <select id="sa-company-filter" onchange="renderSuperAdmin()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <option value="ALL">All Status</option>
-                                <option value="Active">✅ Active Only</option>
-                                <option value="Expired">⏰ Expired Only</option>
-                                <option value="Suspended">⛔ Suspended Only</option>
+                                <option value="Active">Active Only</option>
+                                <option value="Expired">Expired Only</option>
+                                <option value="Suspended">Suspended Only</option>
                             </select>
                         </div>
                     </div>
@@ -1263,7 +1263,7 @@
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                                         <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] sm:text-[10px] font-extrabold uppercase">
-                                            ⭐ POPULAR
+                                            <i class="fa-solid fa-star text-indigo-600 mr-0.5"></i> POPULAR
                                         </span>
                                         <span class="text-[9.5px] sm:text-xs font-extrabold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">
                                             100 Workers
@@ -1309,7 +1309,7 @@
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                                         <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] sm:text-[10px] font-extrabold uppercase">
-                                            👑 PRO MAX
+                                            <i class="fa-solid fa-crown text-amber-300 mr-0.5"></i> PRO MAX
                                         </span>
                                         <span class="text-[9.5px] sm:text-xs font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.5 rounded-md">
                                             1,000 Workers
@@ -1426,9 +1426,9 @@
                             </div>
                             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
                                 <button type="button" onclick="setAuditFilter('ALL')" id="audit-filter-ALL" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-500 text-white shadow-xs whitespace-nowrap transition" data-i18n="audit_f_all">All Logs</button>
-                                <button type="button" onclick="setAuditFilter('ATTENDANCE')" id="audit-filter-ATTENDANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_att">✅ Attendance/OT</button>
-                                <button type="button" onclick="setAuditFilter('ADVANCE')" id="audit-filter-ADVANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_adv">💰 Advance/EMI</button>
-                                <button type="button" onclick="setAuditFilter('WORKER')" id="audit-filter-WORKER" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_wrk">👷 Workers</button>
+                                <button type="button" onclick="setAuditFilter('ATTENDANCE')" id="audit-filter-ATTENDANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i><span data-i18n="audit_f_att">Attendance/OT</span></button>
+                                <button type="button" onclick="setAuditFilter('ADVANCE')" id="audit-filter-ADVANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-indian-rupee-sign text-amber-400 mr-1"></i><span data-i18n="audit_f_adv">Advance/EMI</span></button>
+                                <button type="button" onclick="setAuditFilter('WORKER')" id="audit-filter-WORKER" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-users text-sky-400 mr-1"></i><span data-i18n="audit_f_wrk">Workers</span></button>
                             </div>
                         </div>
                     </div>
@@ -1733,8 +1733,8 @@
                             <input type="month" id="wd-att-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full min-w-0 bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-2.5 text-xs font-extrabold text-indigo-700 focus:outline-none">
                             <select id="wd-att-filter" onchange="renderWorkerDashboard()" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none">
                                 <option value="ALL" data-i18n="w_filter_all">All Days</option>
-                                <option value="Present">✅ Present</option>
-                                <option value="Absent">❌ Absent</option>
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
                             </select>
                         </div>
                     </div>
@@ -2596,10 +2596,10 @@
 
             <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
                 <button type="button" id="qr-mode-btn-permanent" onclick="switchQrPosterMode('permanent')" class="py-2 px-2.5 rounded-xl text-[11px] font-black bg-indigo-600 text-white shadow-xs transition cursor-pointer">
-                    📌 Permanent (1-Time Print)
+                    <i class="fa-solid fa-thumbtack mr-1"></i> Permanent (1-Time Print)
                 </button>
                 <button type="button" id="qr-mode-btn-daily" onclick="switchQrPosterMode('daily')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    🔄 Daily QR (Changes Daily)
+                    <i class="fa-solid fa-rotate mr-1"></i> Daily QR (Changes Daily)
                 </button>
             </div>
 
@@ -3595,9 +3595,9 @@
                 audit_dl_btn: "Download Log CSV",
                 audit_search_ph: "Search worker name, ID or change...",
                 audit_f_all: "All Logs",
-                audit_f_att: "✅ Attendance/OT",
-                audit_f_adv: "💰 Advance/EMI",
-                audit_f_wrk: "👷 Workers",
+                audit_f_att: "Attendance/OT",
+                audit_f_adv: "Advance/EMI",
+                audit_f_wrk: "Workers",
                 audit_badge_adv: "Advance / EMI",
                 audit_badge_del: "Worker Deleted",
                 audit_badge_add: "Worker Added",
@@ -3626,8 +3626,8 @@
                 w_loan_paid: "Total EMI Paid",
                 w_loan_rem: "Remaining Balance",
                 w_passbook_title: "Advance & Installment Passbook",
-                w_pb_paid: "✅ Installment Paid (Deducted from Salary)",
-                w_pb_taken: "💰 New Advance Taken",
+                w_pb_paid: "Installment Paid (Deducted from Salary)",
+                w_pb_taken: "New Advance Taken",
                 w_tab_idcard: "ID Card",
                 unit_days: "Days",
                 unit_hours: "Hours",
@@ -3728,9 +3728,9 @@
                 audit_dl_btn: "Log रिपोर्ट डाउनलोड",
                 audit_search_ph: "वर्कर का नाम, ID या बदलाव खोजें...",
                 audit_f_all: "सभी (All)",
-                audit_f_att: "✅ हाज़िरी/OT",
-                audit_f_adv: "💰 खर्ची/एडवांस",
-                audit_f_wrk: "👷 वर्कर्स",
+                audit_f_att: "हाज़िरी/OT",
+                audit_f_adv: "खर्ची/एडवांस",
+                audit_f_wrk: "वर्कर्स",
                 audit_badge_adv: "खर्ची / एडवांस",
                 audit_badge_del: "वर्कर हटाया गया",
                 audit_badge_add: "नया वर्कर",
@@ -3759,8 +3759,8 @@
                 w_loan_paid: "कुल किस्त जमा",
                 w_loan_rem: "बकाया एडवांस",
                 w_passbook_title: "एडवांस व किस्त कटौती पासबुक (Passbook)",
-                w_pb_paid: "✅ किस्त जमा (सैलरी से कटौती)",
-                w_pb_taken: "💰 नया एडवांस लिया",
+                w_pb_paid: "किस्त जमा (सैलरी से कटौती)",
+                w_pb_taken: "नया एडवांस लिया",
                 w_tab_idcard: "ID Card",
                 unit_days: "दिन",
                 unit_hours: "घंटे",
@@ -3861,9 +3861,9 @@
                 audit_dl_btn: "Log રિપોર્ટ ડાઉનલોડ",
                 audit_search_ph: "વર્કરનું નામ, ID અથવા ફેરફાર શોધો...",
                 audit_f_all: "બધા (All)",
-                audit_f_att: "✅ હાજરી/OT",
-                audit_f_adv: "💰 ખર્ચી/એડવાન્સ",
-                audit_f_wrk: "👷 વર્કર્સ",
+                audit_f_att: "હાજરી/OT",
+                audit_f_adv: "ખર્ચી/એડવાન્સ",
+                audit_f_wrk: "વર્કર્સ",
                 audit_badge_adv: "ખર્ચી / એડવાન્સ",
                 audit_badge_del: "વર્કર દૂર કર્યા",
                 audit_badge_add: "નવો વર્કર",
@@ -3892,8 +3892,8 @@
                 w_loan_paid: "કુલ હપ્તો જમા",
                 w_loan_rem: "બાકી એડવાન્સ",
                 w_passbook_title: "એડવાન્સ અને હપ્તા કપાત પાસબુક (Passbook)",
-                w_pb_paid: "✅ હપ્તો જમા (પગારમાંથી કપાત)",
-                w_pb_taken: "💰 નવો એડવાન્સ લીધો",
+                w_pb_paid: "હપ્તો જમા (પગારમાંથી કપાત)",
+                w_pb_taken: "નવો એડવાન્સ લીધો",
                 w_tab_idcard: "ID Card",
                 unit_days: "દિવસ",
                 unit_hours: "કલાક",
@@ -4857,7 +4857,7 @@
                                 <div class="flex items-center justify-between pt-1 text-[11px]">
                                     <span class="text-slate-300 font-medium">Validity Status:</span>
                                     <span class="font-extrabold px-2.5 py-0.5 rounded-full ${exp.isExpired ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : (exp.diffDays <= 5 ? 'bg-amber-400/25 text-amber-200 border border-amber-400/40' : 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/35')}">
-                                        ${exp.isExpired ? `⚠️ Expired (${Math.abs(exp.diffDays)} days ago)` : `⏳ ${exp.diffDays} days left`}
+                                        ${exp.isExpired ? `<i class="fa-solid fa-triangle-exclamation mr-1"></i>Expired (${Math.abs(exp.diffDays)} days ago)` : `<i class="fa-solid fa-hourglass-half mr-1"></i>${exp.diffDays} days left`}
                                     </span>
                                 </div>
                             </div>
@@ -5509,7 +5509,7 @@
                         upiId,
                         merchantName,
                         time: timeStr,
-                        text: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
+                        text: `Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
                         createdAt: now,
                         updatedAt: now
                     }, { merge: true }).catch(() => {}),
@@ -5568,7 +5568,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
+                            text: { stringValue: `Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -5782,7 +5782,7 @@
                     fs.collection('wt_audit_logs').add({
                         companyId: 'SYSTEM_UPI',
                         time: timeStr,
-                        text: `💳 Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}`,
+                        text: `Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}`,
                         createdAt: now
                     }).catch(() => {})
                 ]);
@@ -5827,7 +5827,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `💳 Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}` },
+                            text: { stringValue: `Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -5937,10 +5937,10 @@
                 } else {
                     listEl.innerHTML = mine.slice(0, 6).map(p => {
                         const badge = p.status === 'Approved'
-                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved (+30d)</span>`
+                            ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                             : (p.status === 'Rejected'
-                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                                : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
                         return `
                             <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
                                 <div>
@@ -6109,7 +6109,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `💳 UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
+                            text: { stringValue: `UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -6244,13 +6244,13 @@
             listEl.innerHTML = allReqs.map(req => {
                 const isPending = req.status === 'Pending';
                 const statusBadge = req.status === 'Approved'
-                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved</span>`
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved</span>`
                     : (req.status === 'Rejected'
-                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
                 const typeBadge = req.type === 'advance'
-                    ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">💰 Advance: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
-                    : `<span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">🏖️ Leave Request</span>`;
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200"><i class="fa-solid fa-hand-holding-dollar"></i> Advance: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200"><i class="fa-solid fa-calendar-minus"></i> Leave Request</span>`;
                 return `
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-2">
@@ -6264,11 +6264,11 @@
                         <p class="text-xs text-slate-600 bg-white p-2 rounded-xl border border-slate-100">Reason: ${req.reason}</p>
                         ${isPending ? `
                             <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
-                                    ✅ Approve
+                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-check"></i> Approve
                                 </button>
-                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
-                                    ❌ Reject
+                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-xmark"></i> Reject
                                 </button>
                             </div>
                         ` : ''}
@@ -6634,10 +6634,10 @@
                             <td class="py-3.5 px-4">
                                 <select id="att-status-${w.id}" onchange="syncAttendanceField('${w.id}', 'status', this.value)" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                     <option value="" ${rec.status === '' ? 'selected' : ''}>-- Select --</option>
-                                    <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>✅ Present</option>
-                                    <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>🌗 Half-Day</option>
-                                    <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
-                                    <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>🏖️ Leave</option>
+                                    <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>Present</option>
+                                    <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>Half-Day</option>
+                                    <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>Absent</option>
+                                    <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>Leave</option>
                                 </select>
                             </td>
                             <td class="py-3.5 px-4">
@@ -6691,10 +6691,10 @@
                                         <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
                                         <select id="att-status-m-${w.id}" onchange="syncAttendanceField('${w.id}', 'status', this.value)" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                             <option value="" ${rec.status === '' ? 'selected' : ''}>-- Select --</option>
-                                            <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>✅ Present</option>
-                                            <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>🌗 Half-Day</option>
-                                            <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
-                                            <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>🏖️ Leave</option>
+                                            <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>Present</option>
+                                            <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>Half-Day</option>
+                                            <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>Absent</option>
+                                            <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>Leave</option>
                                         </select>
                                     </div>
                                     <div class="col-span-5">
@@ -8214,7 +8214,7 @@
             const auditEntry = {
                 companyId: reqObj.companyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `📩 ${worker.name} (${reqObj.workerId}) submitted a request for ${labelTxt} ${mirrorTag}`,
+                text: `${worker.name} (${reqObj.workerId}) submitted a request for ${labelTxt} ${mirrorTag}`,
                 createdAt: nowTs
             };
             db.auditLogs.unshift(auditEntry);
@@ -8273,11 +8273,13 @@
                 } else {
                     myReqList.innerHTML = myReqs.slice(0, 5).map(r => {
                         const stBadge = r.status === 'Approved'
-                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved</span>`
+                            ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved</span>`
                             : (r.status === 'Rejected'
-                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
-                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
-                        const label = r.type === 'advance' ? `💰 Advance ₹${Number(r.amount).toLocaleString('en-IN')}` : `🏖️ Leave`;
+                                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
+                                : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                        const label = r.type === 'advance'
+                            ? `<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1"></i>Advance ₹${Number(r.amount).toLocaleString('en-IN')}`
+                            : `<i class="fa-solid fa-calendar-minus text-amber-600 mr-1"></i>Leave`;
                         return `
                             <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                                 <div class="min-w-0 truncate">
@@ -8398,10 +8400,10 @@
                     const rec = recKey ? dayBucket[recKey] : null;
                     if (!rec) return;
                     const badge = rec.status === 'Present'
-                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">✅ Present</span>`
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70"><i class="fa-solid fa-circle-check"></i> Present</span>`
                         : (rec.status === 'Absent'
-                            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/70">❌ Absent</span>`
-                            : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200/70">${rec.status}</span>`);
+                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/70"><i class="fa-solid fa-circle-xmark"></i> Absent</span>`
+                            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200/70"><i class="fa-solid fa-circle-info"></i> ${rec.status}</span>`);
 
                     historyList.innerHTML += `
                         <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
@@ -8446,7 +8448,10 @@
                     return `
                         <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
                             <div>
-                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
+                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'} flex items-center gap-1.5">
+                                    <i class="fa-solid ${isDed ? 'fa-circle-check text-emerald-600' : 'fa-hand-holding-dollar text-rose-600'}"></i>
+                                    <span>${isDed ? t('w_pb_paid') : t('w_pb_taken')}</span>
+                                </div>
                                 <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
                             </div>
                             <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
@@ -9158,7 +9163,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${todayStr} (${nowTime})`,
-                text: `🤳 ${worker.name} (${worker.id}) marked Present via Live Selfie (${wSelfieKb} KB) + GPS (${wSelfieGps.label})`,
+                text: `${worker.name} (${worker.id}) marked Present via Live Selfie (${wSelfieKb} KB) + GPS (${wSelfieGps.label})`,
                 createdAt: nowTs
             };
             db.auditLogs.unshift(logObj);
@@ -9575,7 +9580,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${todayStr} (${nowTime})`,
-                text: `📷 ${worker.name} (${worker.id}) marked Present by scanning ${modeLabel}`,
+                text: `${worker.name} (${worker.id}) marked Present by scanning ${modeLabel}`,
                 createdAt: Date.now()
             };
 
@@ -9593,7 +9598,7 @@
             db.auditLogs.unshift(logObj);
             closeWorkerQrScannerModal();
             renderWorkerDashboard();
-            showToast(`✅ Today's attendance (Present • ${nowTime}) marked successfully!`);
+            showToast(`Today's attendance (Present • ${nowTime}) marked successfully!`);
         }
 
         function handleInitialUrlRoute() {
