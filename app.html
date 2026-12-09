@@ -805,7 +805,7 @@
             </div>
 
             <div id="ca-content-home" class="ca-tab-content fade-in space-y-4">
-                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-2xs border border-slate-200/90">
+                <div class="rounded-3xl bg-white text-slate-900 p-5 sm:p-6 shadow-sm border-2 border-slate-900">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <div class="relative shrink-0">
@@ -881,17 +881,17 @@
                 </div>
 
                 <!-- FACTORY GATE QR CODE POSTER CARD (ADMIN) -->
-                <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 text-slate-900 border-2 border-amber-400 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-base shrink-0">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center text-base shrink-0">
                             <i class="fa-solid fa-qrcode"></i>
                         </span>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Factory Gate QR Code Poster</h3>
-                                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">BUSINESS</span>
+                                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">BUSINESS</span>
                             </div>
-                            <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-500 mt-0.5 truncate">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
+                            <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-600 mt-0.5 truncate">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
                         </div>
                     </div>
                     <div id="ca-qr-gate-actions" class="shrink-0">
@@ -902,25 +902,25 @@
                 </div>
 
                 <!-- TODAY'S ATTENDANCE RATE (%) PROGRESS CARD -->
-                <div onclick="switchCaTab('attendance')" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:border-emerald-300 transition space-y-2.5">
+                <div onclick="switchCaTab('attendance')" class="cursor-pointer bg-emerald-50/40 hover:bg-emerald-50/70 rounded-3xl border-2 border-emerald-300 p-4 sm:p-5 shadow-sm transition space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-sm shrink-0">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center text-sm shrink-0">
                                 <i class="fa-solid fa-chart-simple"></i>
                             </span>
                             <div class="min-w-0">
                                 <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">Today's Attendance Rate</h3>
-                                <p id="ca-att-rate-date-sub" class="text-[10.5px] text-slate-500 font-mono truncate">Date: --</p>
+                                <p id="ca-att-rate-date" class="text-[10.5px] text-slate-500 font-mono truncate">Date: --</p>
                             </div>
                         </div>
-                        <span id="ca-att-rate-pct" class="text-lg sm:text-xl font-black text-emerald-600 font-mono shrink-0">0%</span>
+                        <span id="ca-att-rate-pct" class="text-lg sm:text-xl font-black text-emerald-700 shrink-0">0%</span>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                    <div class="w-full h-2.5 bg-white border border-emerald-200 rounded-full overflow-hidden">
                         <div id="ca-att-rate-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
-                    <div class="flex items-center justify-between text-[11px] font-semibold">
-                        <span id="ca-att-unmarked-txt" class="text-slate-500">0 workers pending attendance</span>
-                        <span class="text-indigo-600 font-bold">Mark / View →</span>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                        <span id="ca-att-rate-pending-txt">0 workers pending attendance</span>
+                        <span class="text-emerald-700 font-extrabold">Mark / View →</span>
                     </div>
                 </div>
 
@@ -1057,7 +1057,7 @@
                     </div>
                 </div>
 
-                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD -->
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (MOVED TO BOTTOM OF HOME TAB) -->
                 <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -1189,7 +1189,7 @@
 
                 <!-- TAB 2: WORKERS LIST -->
                 <div id="ca-content-workers" class="ca-tab-content hidden fade-in p-4 sm:p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                         <div>
                             <h3 class="font-bold text-slate-900" data-i18n="workers_dir_title">Registered Workers Directory</h3>
                             <p class="text-xs text-slate-500" data-i18n="workers_dir_sub">Login ID, Password and profile details of all workers</p>
@@ -1205,18 +1205,13 @@
                         </div>
                     </div>
 
-                    <!-- WORKER ID SEARCH BOX -->
-                    <div class="mb-4 bg-slate-50 border border-slate-200/90 rounded-2xl p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                        <div class="relative flex-1">
-                            <i class="fa-solid fa-magnifying-glass text-indigo-500 text-xs absolute left-3.5 top-3"></i>
-                            <input type="text" id="ca-worker-id-search" oninput="renderCompanyAdmin()" placeholder="Search Worker by ID (e.g. W-101), Name, Dept or Mobile..." class="w-full bg-white border border-slate-300 focus:border-indigo-500 rounded-xl pl-9 pr-8 py-2 text-xs font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                            <button type="button" id="ca-worker-search-clear" onclick="clearWorkerIdSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-rose-600 p-0.5 cursor-pointer" title="Clear Search">
-                                <i class="fa-solid fa-circle-xmark text-sm"></i>
-                            </button>
-                        </div>
-                        <span id="ca-worker-search-count" class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-xl text-center shrink-0">
-                            0 Workers
-                        </span>
+                    <!-- Worker ID / Name Search Bar -->
+                    <div class="mb-4 flex items-center gap-2 bg-slate-50 border border-slate-200 focus-within:border-indigo-500 focus-within:bg-white rounded-2xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs shrink-0"></i>
+                        <input type="text" id="ca-workers-search-input" oninput="renderCompanyAdmin()" placeholder="Search by Worker ID (e.g. W-101) or Name..." class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none">
+                        <button type="button" id="ca-workers-search-clear" onclick="clearWorkersSearch()" class="hidden text-[11px] font-bold text-slate-500 hover:text-slate-900 px-2 py-0.5 rounded-lg bg-slate-200/70 shrink-0 cursor-pointer">
+                            Clear
+                        </button>
                     </div>
 
                     <div id="ca-workers-cards" class="md:hidden space-y-3"></div>
@@ -1735,12 +1730,7 @@
             <div id="w-content-kharchi" class="w-tab-content hidden fade-in space-y-4">
                 <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-sm border border-slate-800 space-y-3">
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider block" data-i18n="w_sal_box_title">Monthly Salary & Installment Summary</span>
-                            <button type="button" onclick="syncWorkerPayrollData(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-300 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
-                                <i class="fa-solid fa-rotate"></i> Refresh
-                            </button>
-                        </div>
+                        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider block" data-i18n="w_sal_box_title">Monthly Salary & Installment Summary</span>
                         <input type="month" id="wd-sal-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-slate-300">
@@ -2091,6 +2081,7 @@
                 <button type="button" onclick="closeModal('modal-add-worker')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form onsubmit="handleAddWorker(event)" class="space-y-3.5">
+                <!-- Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
@@ -2243,6 +2234,7 @@
             </div>
             <form onsubmit="handleEditWorker(event)" class="space-y-3.5">
                 <input type="hidden" id="edit-w-id">
+                <!-- Edit Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
@@ -2911,7 +2903,7 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // UNIVERSAL 3-STEP ANDROID BACK BUTTON SYSTEM
+        // UNIVERSAL 3-STEP ANDROID BACK BUTTON & HISTORY GUARD
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
@@ -2929,6 +2921,7 @@
         }
 
         function handleInAppStepBack() {
+            // STEP 1: Close topmost open modal/popup
             const openModalId = getTopOpenModalId();
             if (openModalId) {
                 if (openModalId === 'modal-worker-qr-scanner') {
@@ -2941,6 +2934,7 @@
                 return true;
             }
 
+            // STEP 2: Return to Home tab from any inner tab
             if (loggedInWorkerId && currentWTab !== 'home') {
                 switchWTab('home');
                 return true;
@@ -2976,10 +2970,13 @@
             } catch (e) {}
         }
 
-        function handleUniversalHardwareBack() {
+        function processUniversalAndroidBack() {
+            // Step 1 & Step 2
             if (handleInAppStepBack()) {
                 return true;
             }
+
+            // Step 3: Double-Tap Back to Exit on Home screen
             const now = Date.now();
             if (now - lastExitBackPressTs < 2500) {
                 triggerNativeAndroidExit();
@@ -2990,23 +2987,26 @@
             return true;
         }
 
-        function pushAndroidBackGuardState() {
+        function pushHistoryBackGuardState() {
             try {
                 if (window.history && typeof window.history.pushState === 'function') {
-                    window.history.pushState({ wtGuard: true }, '', window.location.href);
+                    window.history.pushState({ wtGuard: true, ts: Date.now() }, '', window.location.href);
                 }
             } catch (e) {}
         }
 
         window.addEventListener('popstate', function() {
-            const stayInApp = handleUniversalHardwareBack();
+            const stayInApp = processUniversalAndroidBack();
             if (stayInApp) {
-                pushAndroidBackGuardState();
+                pushHistoryBackGuardState();
             }
         });
 
         window.gonative_back_button = function() {
-            handleUniversalHardwareBack();
+            const stayInApp = processUniversalAndroidBack();
+            if (stayInApp) {
+                pushHistoryBackGuardState();
+            }
         };
 
         window.median_library_ready = function() {
@@ -3027,8 +3027,10 @@
         };
 
         document.addEventListener('backbutton', function(e) {
-            if (handleUniversalHardwareBack()) {
-                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const stayInApp = processUniversalAndroidBack();
+            if (stayInApp) {
+                pushHistoryBackGuardState();
             }
         }, false);
 
@@ -3162,7 +3164,7 @@
                 if (Array.isArray(cachedWorkers) && cachedWorkers.length > 0 && db.workers.length === 0) {
                     db.workers = cachedWorkers;
                 }
-                if (cachedAtt && typeof cachedAtt === 'object' && Object.keys(db.attendance).length === 0) {
+                if (cachedAtt && typeof cachedAtt === 'object' && Object.keys(cachedAtt).length > 0 && Object.keys(db.attendance).length === 0) {
                     db.attendance = cachedAtt;
                 }
                 if (Array.isArray(cachedAdv) && cachedAdv.length > 0 && db.advances.length === 0) {
@@ -3201,7 +3203,7 @@
             } catch (e) {}
         }
 
-        async function fetchWithTimeout(url, timeoutMs = 2800) {
+        async function fetchWithTimeout(url, timeoutMs = 2500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -3247,105 +3249,18 @@
             return null;
         }
 
-        async function syncWorkerPayrollData(showMsg = false) {
-            try {
-                const [attRes, advRes] = await Promise.all([
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 3000).catch(() => null),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_advances?pageSize=1000', 3000).catch(() => null)
-                ]);
-
-                const now = Date.now();
-                let proofUpdated = false;
-
-                if (attRes && attRes.ok) {
-                    const aJson = await attRes.json();
-                    const docs = aJson.documents || [];
-                    if (docs.length > 0) {
-                        const nextAtt = { ...db.attendance };
-                        docs.forEach(doc => {
-                            const f = doc.fields || {};
-                            const cid = f.companyId?.stringValue || '';
-                            const dt = f.date?.stringValue || '';
-                            const wid = f.workerId?.stringValue || '';
-                            const st = f.status?.stringValue || '';
-                            const otVal = Number(f.ot?.doubleValue ?? f.ot?.integerValue ?? 0);
-                            if (cid && dt && wid) {
-                                const k = `${cid}_${dt}`;
-                                if (!nextAtt[k]) nextAtt[k] = {};
-                                nextAtt[k][wid] = { status: st, ot: otVal };
-
-                                const photoVal = f.selfiePhoto?.stringValue || '';
-                                const createdAt = Number(f.selfieCreatedAt?.integerValue || f.selfieCreatedAt?.doubleValue || 0);
-                                if (photoVal && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
-                                    const proofId = `${cid}_${dt}_${wid}`;
-                                    selfieProofMap[proofId] = {
-                                        id: proofId,
-                                        companyId: cid,
-                                        date: dt,
-                                        workerId: wid,
-                                        workerName: f.workerName?.stringValue || wid,
-                                        time: f.selfieTime?.stringValue || 'Verified',
-                                        gpsLabel: f.selfieGps?.stringValue || 'Location Verified',
-                                        lat: f.selfieLat?.stringValue || '',
-                                        lng: f.selfieLng?.stringValue || '',
-                                        photo: photoVal,
-                                        createdAt: createdAt || now
-                                    };
-                                    proofUpdated = true;
-                                }
-                            }
-                        });
-                        db.attendance = nextAtt;
-                    }
-                }
-
-                if (advRes && advRes.ok) {
-                    const advJson = await advRes.json();
-                    const docs = advJson.documents || [];
-                    const advMap = new Map();
-                    db.advances.forEach(a => { if (a && a.id) advMap.set(a.id, a); });
-                    docs.forEach(doc => {
-                        const f = doc.fields || {};
-                        const docId = f.id?.stringValue || doc.name.split('/').pop();
-                        const item = {
-                            id: docId,
-                            companyId: f.companyId?.stringValue || '',
-                            workerId: f.workerId?.stringValue || '',
-                            type: f.type?.stringValue || 'GIVEN',
-                            amount: Number(f.amount?.doubleValue ?? f.amount?.integerValue ?? 0),
-                            date: f.date?.stringValue || today,
-                            note: f.note?.stringValue || '',
-                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
-                        };
-                        if (item.id && item.companyId && item.workerId) {
-                            advMap.set(item.id, item);
-                        }
-                    });
-                    if (advMap.size > 0) {
-                        db.advances = Array.from(advMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    }
-                }
-
-                if (proofUpdated) saveLocalSelfieProofs();
-                saveLocalCacheSnapshot();
-                renderCompanyAdmin();
-                if (loggedInWorkerId) renderWorkerDashboard();
-                if (showMsg) showToast('Attendance, Selfie Proofs & Kharchi synced from Cloud!');
-            } catch (e) {
-                if (showMsg) showToast('Network slow, showing cached data.', true);
-            }
-        }
-
         async function forceSyncAllCloudData(showMsg = false) {
             const ind = document.getElementById('sa-cloud-sync-indicator');
             if (ind) ind.innerText = 'Syncing Cloud Companies...';
             const localDeleted = getDeletedCompanyIds();
 
             try {
-                const [compRes, wrkRes, reqRes] = await Promise.all([
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2500),
-                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2500).catch(() => null)
+                const [compRes, wrkRes, attRes, advRes, reqRes] = await Promise.all([
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_companies?pageSize=200', 2800),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_workers?pageSize=1000', 2800),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_attendance?pageSize=1000', 2800).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_advances?pageSize=1000', 2800).catch(() => null),
+                    fetchWithTimeout('https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_requests?pageSize=300', 2800).catch(() => null)
                 ]);
 
                 if (compRes.ok) {
@@ -3398,6 +3313,73 @@
                     }
                 }
 
+                if (attRes && attRes.ok) {
+                    const aJson = await attRes.json();
+                    const docs = aJson.documents || [];
+                    if (docs.length > 0) {
+                        const now = Date.now();
+                        const nextAtt = { ...db.attendance };
+                        docs.forEach(doc => {
+                            const f = doc.fields || {};
+                            const cid = f.companyId?.stringValue || '';
+                            const dt = f.date?.stringValue || '';
+                            const wid = f.workerId?.stringValue || '';
+                            if (cid && dt && wid) {
+                                const k = `${cid}_${dt}`;
+                                if (!nextAtt[k]) nextAtt[k] = {};
+                                nextAtt[k][wid] = {
+                                    status: f.status?.stringValue || '',
+                                    ot: Number(f.ot?.doubleValue || f.ot?.integerValue || 0)
+                                };
+                                const sPhoto = f.selfiePhoto?.stringValue || '';
+                                const sCreated = Number(f.selfieCreatedAt?.integerValue || f.selfieCreatedAt?.doubleValue || 0);
+                                if (sPhoto && (!sCreated || (now - sCreated) < SELFIE_TTL_MS)) {
+                                    const proofId = `${cid}_${dt}_${wid}`;
+                                    selfieProofMap[proofId] = {
+                                        id: proofId,
+                                        companyId: cid,
+                                        date: dt,
+                                        workerId: wid,
+                                        workerName: f.selfieWorkerName?.stringValue || wid,
+                                        time: f.selfieTime?.stringValue || 'Verified',
+                                        gpsLabel: f.selfieGpsLabel?.stringValue || 'Gate Check-In',
+                                        lat: f.selfieLat?.stringValue || '',
+                                        lng: f.selfieLng?.stringValue || '',
+                                        photo: sPhoto,
+                                        createdAt: sCreated || now
+                                    };
+                                }
+                            }
+                        });
+                        db.attendance = nextAtt;
+                        saveLocalSelfieProofs();
+                    }
+                }
+
+                if (advRes && advRes.ok) {
+                    const advJson = await advRes.json();
+                    const fetchedAdvs = (advJson.documents || []).map(doc => {
+                        const f = doc.fields || {};
+                        const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        return {
+                            id: docId,
+                            companyId: f.companyId?.stringValue || '',
+                            workerId: f.workerId?.stringValue || '',
+                            type: f.type?.stringValue || 'GIVEN',
+                            amount: Number(f.amount?.doubleValue || f.amount?.integerValue || 0),
+                            date: f.date?.stringValue || today,
+                            note: f.note?.stringValue || '',
+                            createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
+                        };
+                    }).filter(a => a.id && a.companyId && a.workerId);
+                    if (fetchedAdvs.length > 0) {
+                        const advMap = new Map();
+                        db.advances.forEach(a => advMap.set(a.id, a));
+                        fetchedAdvs.forEach(a => advMap.set(a.id, a));
+                        db.advances = Array.from(advMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                }
+
                 if (reqRes && reqRes.ok) {
                     const rJson = await reqRes.json();
                     const fetchedReqs = (rJson.documents || []).map(doc => {
@@ -3420,8 +3402,6 @@
                         db.requests = fetchedReqs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     }
                 }
-
-                await syncWorkerPayrollData(false);
 
                 saveLocalCacheSnapshot();
                 if (ind) ind.innerText = `Live Cloud Sync (${db.companies.length} Companies) • Protected`;
@@ -3997,6 +3977,7 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
+            pushHistoryBackGuardState();
         }
 
         function closeModal(id) {
@@ -4093,6 +4074,7 @@
 
         function switchSaTab(tab) {
             currentSaTab = tab;
+            if (tab !== 'home') pushHistoryBackGuardState();
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -4411,7 +4393,7 @@
                             date: f.date?.stringValue || today,
                             createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
                         };
-                    }).filter(d => !String(d.status || '').startsWith('UPI_') && d.status !== 'SYSTEM_UPI');
+                    });
                     liveDemoLeads = parsed;
                     if (statusBadge) {
                         statusBadge.innerText = `● Cloud Live (${parsed.length})`;
@@ -4540,7 +4522,7 @@
 
             db.companies.forEach(c => {
                 const exp = formatExpiryInfo(c.expiryDate);
-                if (c.status === 'Active' && !exp.isExpired && PLANS[c.plan]) {
+                if (c.status === 'Active' && !exp.isExpired) {
                     mrr += PLANS[c.plan].price;
                     activeCount++;
                 } else {
@@ -4667,7 +4649,7 @@
 
             filteredCompanies.forEach(comp => {
                 const workerCount = db.workers.filter(w => w.companyId === comp.id).length;
-                const limit = PLANS[comp.plan] ? PLANS[comp.plan].limit : 100;
+                const limit = PLANS[comp.plan].limit;
                 const exp = formatExpiryInfo(comp.expiryDate);
                 const isEffActive = comp.status === 'Active' && !exp.isExpired;
 
@@ -5123,7 +5105,6 @@
             resetIdleSecurityTimer();
             switchCaTab('home');
             renderCompanyAdmin();
-            syncWorkerPayrollData(false);
             fetchCompanyRequestsCloud(false);
             syncUniversalUpiAndPayments(false);
             showToast(`Welcome to ${comp.name} Admin Panel!`);
@@ -5174,30 +5155,27 @@
         }
 
         function calculateWorkerPaySummary(worker, monthPrefix, companyId) {
-            const targetCid = String(companyId || '').trim().toUpperCase();
-            const targetWid = String(worker.id || '').trim().toUpperCase();
-            const compWorkers = db.workers.filter(w => String(w.companyId || '').trim().toUpperCase() === targetCid);
+            const normCid = String(companyId || '').trim().toLowerCase();
+            const normWid = String(worker.id || '').trim().toUpperCase();
+            const targetMonth = String(monthPrefix || today.slice(0, 7)).slice(0, 7);
+
+            const compWorkers = db.workers.filter(w => String(w.companyId || '').trim().toLowerCase() === normCid);
             const wageType = worker.wageType || 'daily';
             const baseRate = Number(worker.dailyRate) || 500;
             const otRate = Number(worker.otRate) || 75;
-            const daysInMonth = getDaysInSelectedMonth(monthPrefix);
+            const daysInMonth = getDaysInSelectedMonth(targetMonth);
 
             let monthPresent = 0;
             let monthAbsent = 0;
             let monthHalfDay = 0;
             let monthOT = 0;
 
-            const exactAttPrefix = `${companyId}_${monthPrefix}`;
-            const upperAttPrefix = `${targetCid}_${monthPrefix}`;
-
             Object.keys(db.attendance).forEach(k => {
-                if (k.startsWith(exactAttPrefix) || k.toUpperCase().startsWith(upperAttPrefix)) {
-                    const dayObj = db.attendance[k] || {};
-                    let rec = dayObj[worker.id];
-                    if (!rec) {
-                        const matchedWKey = Object.keys(dayObj).find(wk => String(wk || '').trim().toUpperCase() === targetWid);
-                        if (matchedWKey) rec = dayObj[matchedWKey];
-                    }
+                const kLower = k.toLowerCase();
+                if (kLower.startsWith(`${normCid}_${targetMonth}`)) {
+                    const dayBucket = db.attendance[k] || {};
+                    const recKey = Object.keys(dayBucket).find(idKey => String(idKey).trim().toUpperCase() === normWid);
+                    const rec = recKey ? dayBucket[recKey] : null;
                     if (rec) {
                         if (rec.status === 'Present') monthPresent++;
                         else if (rec.status === 'Half-Day') monthHalfDay++;
@@ -5231,25 +5209,25 @@
             }
 
             const workerAdvs = db.advances.filter(a =>
-                String(a.companyId || '').trim().toUpperCase() === targetCid &&
-                String(a.workerId || '').trim().toUpperCase() === targetWid
+                String(a.companyId || '').trim().toLowerCase() === normCid &&
+                String(a.workerId || '').trim().toUpperCase() === normWid
             );
             const fallbackWorkerId = compWorkers.length > 0 ? compWorkers[0].id : worker.id;
             const totalTaken = workerAdvs
                 .filter(a => (a.type || 'GIVEN') === 'GIVEN')
-                .reduce((sum, a) => sum + Number(a.amount), 0);
+                .reduce((sum, a) => sum + Number(a.amount || 0), 0);
             const totalDeductedAllTime = workerAdvs
                 .filter(a => a.type === 'DEDUCTED')
-                .reduce((sum, a) => sum + Number(a.amount), 0);
+                .reduce((sum, a) => sum + Number(a.amount || 0), 0);
             const remainingBalance = Math.max(0, totalTaken - totalDeductedAllTime);
 
             const monthDeducted = workerAdvs
-                .filter(a => a.type === 'DEDUCTED' && String(a.date || '').startsWith(monthPrefix))
-                .reduce((sum, a) => sum + Number(a.amount), 0);
+                .filter(a => a.type === 'DEDUCTED' && String(a.date || '').startsWith(targetMonth))
+                .reduce((sum, a) => sum + Number(a.amount || 0), 0);
 
             const monthNewAdvance = workerAdvs
-                .filter(a => (a.type || 'GIVEN') === 'GIVEN' && String(a.date || '').startsWith(monthPrefix))
-                .reduce((sum, a) => sum + Number(a.amount), 0);
+                .filter(a => (a.type || 'GIVEN') === 'GIVEN' && String(a.date || '').startsWith(targetMonth))
+                .reduce((sum, a) => sum + Number(a.amount || 0), 0);
 
             const netPay = Math.max(0, grossPay - monthDeducted);
 
@@ -6288,8 +6266,8 @@
                         body: JSON.stringify({
                             fields: {
                                 id: { stringValue: advId },
-                                companyId: { stringValue: req.companyId },
-                                workerId: { stringValue: req.workerId },
+                                companyId: { stringValue: advObj.companyId },
+                                workerId: { stringValue: advObj.workerId },
                                 type: { stringValue: 'GIVEN' },
                                 amount: { doubleValue: advObj.amount },
                                 date: { stringValue: advObj.date },
@@ -6309,6 +6287,12 @@
             renderAdminRequestsModal();
             renderCompanyAdmin();
             showToast(`Request marked as ${decision}!`);
+        }
+
+        function clearWorkersSearch() {
+            const inp = document.getElementById('ca-workers-search-input');
+            if (inp) inp.value = '';
+            renderCompanyAdmin();
         }
 
         function renderCompanyAdmin() {
@@ -6353,7 +6337,7 @@
             const selectedMonth = monthPicker.value;
 
             const compWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
-            const planInfo = PLANS[comp.plan] || PLANS.Growth;
+            const planInfo = PLANS[comp.plan];
             const expInfo = formatExpiryInfo(comp.expiryDate);
 
             document.getElementById('ca-company-logo').innerText = comp.name.charAt(0).toUpperCase();
@@ -6397,33 +6381,34 @@
             let presentCount = 0;
             let absentCount = 0;
             let totalOT = 0;
+            let markedCount = 0;
 
             compWorkers.forEach(w => {
                 const rec = dayRecords[w.id];
-                if (rec) {
+                if (rec && rec.status) {
+                    markedCount++;
                     if (rec.status === 'Present' || rec.status === 'Half-Day') presentCount++;
                     if (rec.status === 'Absent' || rec.status === 'Leave') absentCount++;
                     totalOT += (Number(rec.ot) || 0);
                 }
             });
 
+            // Update Today's Attendance Rate (%) Card
+            const attRatePct = compWorkers.length > 0 ? Math.round((presentCount / compWorkers.length) * 100) : 0;
+            const pendingWorkersCount = Math.max(0, compWorkers.length - markedCount);
+            const rateDateEl = document.getElementById('ca-att-rate-date');
+            const ratePctEl = document.getElementById('ca-att-rate-pct');
+            const rateBarEl = document.getElementById('ca-att-rate-bar');
+            const ratePendEl = document.getElementById('ca-att-rate-pending-txt');
+            if (rateDateEl) rateDateEl.innerText = `Date: ${selectedDate}`;
+            if (ratePctEl) ratePctEl.innerText = `${attRatePct}%`;
+            if (rateBarEl) rateBarEl.style.width = `${attRatePct}%`;
+            if (ratePendEl) ratePendEl.innerText = `${pendingWorkersCount} worker${pendingWorkersCount === 1 ? '' : 's'} pending attendance`;
+
             document.getElementById('ca-stat-total').innerText = compWorkers.length;
             document.getElementById('ca-stat-present').innerText = presentCount;
             document.getElementById('ca-stat-absent').innerText = absentCount;
             document.getElementById('ca-stat-ot').innerText = `${totalOT} hrs`;
-
-            // Update Today's Attendance Rate (%) card
-            const rateDateSub = document.getElementById('ca-att-rate-date-sub');
-            const ratePctEl = document.getElementById('ca-att-rate-pct');
-            const rateBarEl = document.getElementById('ca-att-rate-bar');
-            const unmarkedEl = document.getElementById('ca-att-unmarked-txt');
-            const attRatePct = compWorkers.length > 0 ? Math.round((presentCount / compWorkers.length) * 100) : 0;
-            const markedCount = compWorkers.filter(w => dayRecords[w.id] && dayRecords[w.id].status).length;
-            const pendingAttCount = Math.max(0, compWorkers.length - markedCount);
-            if (rateDateSub) rateDateSub.innerText = `Date: ${selectedDate}`;
-            if (ratePctEl) ratePctEl.innerText = `${attRatePct}%`;
-            if (rateBarEl) rateBarEl.style.width = `${attRatePct}%`;
-            if (unmarkedEl) unmarkedEl.innerText = `${pendingAttCount} workers pending attendance`;
 
             const homeMonthTitle = document.getElementById('ca-home-month-summary-title');
             if (homeMonthTitle) {
@@ -6527,9 +6512,9 @@
 
                     const proofEntry = getWorkerSelfieProof(activeCompanyId, selectedDate, w.id);
                     const proofBtnHtml = proofEntry
-                        ? `<button type="button" onclick="openAdminSelfieProofModal('${w.id}', '${selectedDate}')" class="mt-1.5 inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-extrabold transition cursor-pointer shadow-2xs">
-                            <img src="${proofEntry.photo}" alt="Selfie" class="w-5 h-5 rounded-lg object-cover border border-emerald-500 shrink-0">
-                            <span>Selfie + GPS (${proofEntry.time || 'Verified'})</span>
+                        ? `<button type="button" onclick="openAdminSelfieProofModal('${w.id}', '${selectedDate}')" class="mt-1.5 inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold transition cursor-pointer">
+                               <img src="${proofEntry.photo}" alt="Selfie" class="w-5 h-5 rounded-md object-cover border border-emerald-500 shrink-0">
+                               <span>Selfie + GPS (${proofEntry.time || 'Verified'})</span>
                            </button>`
                         : '';
 
@@ -6540,7 +6525,7 @@
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    <img src="${w.photo}" alt="${w.name}" loading="lazy" class="w-9 h-9 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0">
+                                    <img src="${proofEntry ? proofEntry.photo : w.photo}" alt="${w.name}" loading="lazy" class="w-9 h-9 rounded-full object-cover border ${proofEntry ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} bg-slate-100 shrink-0">
                                     <div>
                                         <div class="font-bold text-slate-900">${w.name}</div>
                                         <div class="text-xs text-slate-400 font-mono">${w.id} • ${getWageTypeLabel(w.wageType)}</div>
@@ -6586,11 +6571,11 @@
 
                     if (attCards) {
                         attCards.innerHTML += `
-                            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm space-y-3">
+                            <div class="bg-white rounded-3xl border-2 border-slate-900 p-4 shadow-sm space-y-3">
                                 <div class="flex items-center justify-between gap-2.5">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <input type="checkbox" value="${w.id}" onchange="syncWorkerCheckboxSelection('${w.id}', this.checked)" class="ca-worker-check w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer">
-                                        <img src="${w.photo}" alt="${w.name}" loading="lazy" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0">
+                                        <img src="${proofEntry ? proofEntry.photo : w.photo}" alt="${w.name}" loading="lazy" class="w-10 h-10 rounded-full object-cover border ${proofEntry ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} bg-slate-100 shrink-0">
                                         <div class="min-w-0">
                                             <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
                                             <div class="text-[11px] text-slate-500 font-mono truncate">${w.id} • ${w.dept} • ${getWageTypeLabel(w.wageType)}</div>
@@ -6642,39 +6627,32 @@
                 });
             }
 
-            // Filter Workers Directory by Worker ID / Name / Dept / Mobile
-            const workerSearchQ = (document.getElementById('ca-worker-id-search')?.value || '').trim().toLowerCase();
-            const clearSearchBtn = document.getElementById('ca-worker-search-clear');
-            if (clearSearchBtn) {
-                clearSearchBtn.classList.toggle('hidden', !workerSearchQ);
-            }
-            const filteredWorkers = compWorkers.filter(w => {
-                if (!workerSearchQ) return true;
-                const hay = `${w.id || ''} ${w.name || ''} ${w.dept || ''} ${w.phone || ''}`.toLowerCase();
-                return hay.includes(workerSearchQ);
-            });
-            const searchCountBadge = document.getElementById('ca-worker-search-count');
-            if (searchCountBadge) {
-                searchCountBadge.innerText = workerSearchQ
-                    ? `${filteredWorkers.length} / ${compWorkers.length} Matched`
-                    : `${compWorkers.length} Workers`;
-            }
-
             const workersTbody = document.getElementById('ca-workers-table');
             const workersCards = document.getElementById('ca-workers-cards');
+            const workerSearchRaw = (document.getElementById('ca-workers-search-input')?.value || '').trim();
+            const workerSearchQ = workerSearchRaw.toLowerCase();
+            const clearSearchBtn = document.getElementById('ca-workers-search-clear');
+            if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', workerSearchRaw.length === 0);
+
+            const filteredWorkersList = compWorkers.filter(w => {
+                if (!workerSearchQ) return true;
+                return String(w.id || '').toLowerCase().includes(workerSearchQ) ||
+                       String(w.name || '').toLowerCase().includes(workerSearchQ) ||
+                       String(w.dept || '').toLowerCase().includes(workerSearchQ) ||
+                       String(w.phone || '').includes(workerSearchQ);
+            });
+
             workersTbody.innerHTML = '';
             if (workersCards) workersCards.innerHTML = '';
 
-            if (filteredWorkers.length === 0) {
-                const emptyText = workerSearchQ
-                    ? `No worker found matching "${workerSearchQ}".`
-                    : 'No workers registered yet.';
+            if (filteredWorkersList.length === 0) {
+                const emptyText = workerSearchRaw ? `No worker found matching "${workerSearchRaw}".` : 'No workers registered yet.';
                 workersTbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-sm">${emptyText}</td></tr>`;
                 if (workersCards) {
                     workersCards.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200/80">${emptyText}</div>`;
                 }
             } else {
-                filteredWorkers.forEach(w => {
+                filteredWorkersList.forEach(w => {
                     const paySum = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                     const isPiece = (w.wageType === 'piece');
                     workersTbody.innerHTML += `
@@ -6718,7 +6696,7 @@
 
                     if (workersCards) {
                         workersCards.innerHTML += `
-                            <div class="bg-slate-50/80 rounded-3xl border border-slate-200/90 p-4 space-y-2.5">
+                            <div class="bg-white rounded-3xl border-2 border-slate-900 p-4 shadow-sm space-y-2.5">
                                 <div class="flex items-center justify-between gap-2.5">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <img src="${w.photo}" alt="${w.name}" loading="lazy" class="w-11 h-11 rounded-full object-cover border border-slate-200 bg-white shrink-0">
@@ -6968,6 +6946,7 @@
 
         function switchCaTab(tab) {
             currentCaTab = tab;
+            if (tab !== 'home') pushHistoryBackGuardState();
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
 
@@ -7000,10 +6979,9 @@
                 }
             }
 
-            if (tab === 'attendance') {
+            if (tab === 'attendance' || tab === 'payroll') {
                 fetchSelfieProofsFromCloud();
-            } else if (tab === 'payroll') {
-                syncWorkerPayrollData(false);
+                forceSyncAllCloudData(false);
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7029,12 +7007,6 @@
             const selAllMob = document.getElementById('ca-select-all-mobile');
             if (selAllDesk) selAllDesk.checked = allChecked;
             if (selAllMob) selAllMob.checked = allChecked;
-        }
-
-        function clearWorkerIdSearch() {
-            const inp = document.getElementById('ca-worker-id-search');
-            if (inp) inp.value = '';
-            renderCompanyAdmin();
         }
 
         function toggleSelectAllWorkers(isChecked) {
@@ -7104,8 +7076,7 @@
                 }, { merge: true }).catch(() => {});
                 await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
-
-            fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(docId)}?updateMask.fieldPaths=companyId&updateMask.fieldPaths=date&updateMask.fieldPaths=workerId&updateMask.fieldPaths=status&updateMask.fieldPaths=ot`, {
+            fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(docId)}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -7293,7 +7264,7 @@
             if (!checkCompanyWritable()) return;
             const comp = db.companies.find(c => c.id === activeCompanyId);
             const compWorkers = db.workers.filter(w => w.companyId === activeCompanyId);
-            const limit = PLANS[comp.plan] ? PLANS[comp.plan].limit : 100;
+            const limit = PLANS[comp.plan].limit;
 
             if (compWorkers.length >= limit) {
                 showToast(`Maximum limit of ${limit} workers reached on your ${comp.plan} plan! Please upgrade your plan.`, true);
@@ -7654,7 +7625,6 @@
                 await firestore.collection('wt_advances').doc(advId).set(advObj).catch(() => {});
                 await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
             }
-
             fetch(`${FS_REST_BASE}/wt_advances/${encodeURIComponent(advId)}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -7834,54 +7804,61 @@
             const fileName = `${slipNoText}.pdf`;
 
             if (typeof html2pdf !== 'undefined') {
-                // Render cleanly inside a non-scrolled off-screen wrapper so html2canvas never outputs a blank white page
-                const sandbox = document.createElement('div');
-                sandbox.style.position = 'fixed';
-                sandbox.style.left = '-9999px';
-                sandbox.style.top = '0';
-                sandbox.style.width = '720px';
-                sandbox.style.backgroundColor = '#ffffff';
-                sandbox.style.color = '#0f172a';
-                sandbox.style.padding = '20px';
-                sandbox.style.zIndex = '-1';
+                // Clone into a flat, unclipped, pure-white host at (0,0) so html2canvas never renders a blank page
+                const printHost = document.createElement('div');
+                printHost.style.position = 'fixed';
+                printHost.style.left = '0';
+                printHost.style.top = '0';
+                printHost.style.width = '720px';
+                printHost.style.backgroundColor = '#ffffff';
+                printHost.style.color = '#0f172a';
+                printHost.style.padding = '20px';
+                printHost.style.zIndex = '-9999';
+                printHost.style.opacity = '1';
+                printHost.style.pointerEvents = 'none';
 
                 const clonedSlip = slipEl.cloneNode(true);
-                clonedSlip.style.width = '100%';
                 clonedSlip.style.backgroundColor = '#ffffff';
                 clonedSlip.style.color = '#0f172a';
-                sandbox.appendChild(clonedSlip);
-                document.body.appendChild(sandbox);
+                clonedSlip.style.width = '100%';
+                clonedSlip.style.boxShadow = 'none';
+                printHost.appendChild(clonedSlip);
+                document.body.appendChild(printHost);
 
-                const opt = {
-                    margin: [8, 8, 8, 8],
-                    filename: fileName,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: {
-                        scale: 2,
-                        useCORS: true,
-                        backgroundColor: '#ffffff',
-                        scrollX: 0,
-                        scrollY: 0,
-                        windowWidth: 760
-                    },
-                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                const cleanupHost = () => {
+                    if (printHost && printHost.parentNode) {
+                        printHost.parentNode.removeChild(printHost);
+                    }
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = oldHtml;
+                    }
                 };
 
-                html2pdf().set(opt).from(clonedSlip).save().then(() => {
-                    if (sandbox.parentNode) document.body.removeChild(sandbox);
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = oldHtml;
-                    }
-                    showToast(`Official Salary Slip (${fileName}) downloaded!`);
-                }).catch(() => {
-                    if (sandbox.parentNode) document.body.removeChild(sandbox);
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = oldHtml;
-                    }
-                    showToast('Error downloading PDF!', true);
-                });
+                setTimeout(() => {
+                    const opt = {
+                        margin: [10, 10, 10, 10],
+                        filename: fileName,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: {
+                            scale: 2,
+                            useCORS: true,
+                            backgroundColor: '#ffffff',
+                            scrollX: 0,
+                            scrollY: 0,
+                            windowWidth: 760
+                        },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                    };
+
+                    html2pdf().set(opt).from(clonedSlip).save().then(() => {
+                        cleanupHost();
+                        showToast(`Official Salary Slip (${fileName}) downloaded!`);
+                    }).catch(() => {
+                        cleanupHost();
+                        showToast('Error downloading PDF!', true);
+                    });
+                }, 80);
             } else {
                 if (btn) {
                     btn.disabled = false;
@@ -8009,7 +7986,6 @@
             if (footer) footer.classList.add('pb-20');
             switchWTab('home');
             renderWorkerDashboard();
-            syncWorkerPayrollData(false);
             fetchCompanyRequestsCloud(false);
             showToast(`Welcome, ${worker.name}! (Session stays active for 5 days)`);
         }
@@ -8028,6 +8004,7 @@
 
         function switchWTab(tab) {
             currentWTab = tab;
+            if (tab !== 'home') pushHistoryBackGuardState();
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -8054,7 +8031,7 @@
             }
 
             if (tab === 'kharchi' || tab === 'attendance') {
-                syncWorkerPayrollData(false);
+                forceSyncAllCloudData(false);
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8246,7 +8223,7 @@
 
             const wMonthPicker = document.getElementById('wd-month-picker');
             if (wMonthPicker && !wMonthPicker.value) wMonthPicker.value = today.slice(0, 7);
-            const selectedMonth = wMonthPicker ? wMonthPicker.value : today.slice(0, 7);
+            const selectedMonth = String(wMonthPicker ? wMonthPicker.value : today.slice(0, 7)).slice(0, 7);
             ['wd-att-month-picker', 'wd-sal-month-picker'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el && el.value !== selectedMonth) el.value = selectedMonth;
@@ -8291,14 +8268,23 @@
             const historyList = document.getElementById('wd-history-list');
             historyList.innerHTML = '';
 
+            const normWCid = String(worker.companyId || '').trim().toLowerCase();
+            const normWId = String(worker.id || '').trim().toUpperCase();
             const dates = Object.keys(db.attendance)
-                .filter(k => k.startsWith(`${worker.companyId}_${selectedMonth}`))
-                .map(k => k.replace(`${worker.companyId}_`, ''))
+                .filter(k => {
+                    const kl = k.toLowerCase();
+                    if (!kl.startsWith(`${normWCid}_${selectedMonth}`)) return false;
+                    const suffixDate = k.slice(worker.companyId.length + 1);
+                    return suffixDate.slice(0, 7) === selectedMonth;
+                })
+                .map(k => k.slice(worker.companyId.length + 1))
                 .sort()
                 .reverse();
 
             const filteredDates = dates.filter(d => {
-                const rec = db.attendance[`${worker.companyId}_${d}`][worker.id];
+                const dayBucket = db.attendance[`${worker.companyId}_${d}`] || {};
+                const recKey = Object.keys(dayBucket).find(idK => String(idK).trim().toUpperCase() === normWId);
+                const rec = recKey ? dayBucket[recKey] : null;
                 if (!rec) return false;
                 if (attFilter === 'ALL') return true;
                 return rec.status === attFilter;
@@ -8308,7 +8294,10 @@
                 historyList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No attendance records found for the selected month (${selectedMonth}).</p>`;
             } else {
                 filteredDates.forEach(d => {
-                    const rec = db.attendance[`${worker.companyId}_${d}`][worker.id];
+                    const dayBucket = db.attendance[`${worker.companyId}_${d}`] || {};
+                    const recKey = Object.keys(dayBucket).find(idK => String(idK).trim().toUpperCase() === normWId);
+                    const rec = recKey ? dayBucket[recKey] : null;
+                    if (!rec) return;
                     const badge = rec.status === 'Present'
                         ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">✅ Present</span>`
                         : (rec.status === 'Absent'
@@ -8816,17 +8805,11 @@
         }
 
         function getWorkerSelfieProof(companyId, dateStr, workerId) {
-            const targetCid = String(companyId || '').trim().toUpperCase();
-            const targetWid = String(workerId || '').trim().toUpperCase();
-            const exactKey = `${companyId}_${dateStr}_${workerId}`;
-            let entry = selfieProofMap[exactKey];
-            if (!entry) {
-                const foundKey = Object.keys(selfieProofMap).find(k => k.toUpperCase() === `${targetCid}_${dateStr}_${targetWid}`);
-                if (foundKey) entry = selfieProofMap[foundKey];
-            }
+            const key = `${companyId}_${dateStr}_${workerId}`;
+            const entry = selfieProofMap[key];
             if (!entry) return null;
             if (entry.createdAt && (Date.now() - entry.createdAt) >= SELFIE_TTL_MS) {
-                delete selfieProofMap[exactKey];
+                delete selfieProofMap[key];
                 saveLocalSelfieProofs();
                 return null;
             }
@@ -8835,62 +8818,62 @@
 
         async function fetchSelfieProofsFromCloud() {
             try {
-                const [proofRes, attRes] = await Promise.all([
-                    fetchWithTimeout(`${FS_REST_BASE}/wt_selfie_proofs?pageSize=200`, 2800).catch(() => null),
-                    fetchWithTimeout(`${FS_REST_BASE}/wt_attendance?pageSize=500`, 2800).catch(() => null)
+                const [resProofs, resAtt] = await Promise.all([
+                    fetchWithTimeout(`${FS_REST_BASE}/wt_selfie_proofs?pageSize=200`, 2500).catch(() => null),
+                    fetchWithTimeout(`${FS_REST_BASE}/wt_attendance?pageSize=500`, 2500).catch(() => null)
                 ]);
                 const now = Date.now();
                 let updated = false;
 
-                if (proofRes && proofRes.ok) {
-                    const data = await proofRes.json();
+                if (resProofs && resProofs.ok) {
+                    const data = await resProofs.json();
                     (data.documents || []).forEach(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
                         const createdAt = Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0);
-                        const photoVal = f.photo?.stringValue || '';
-                        if (docId && photoVal && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
+                        const photoStr = f.photo?.stringValue || '';
+                        if (docId && photoStr && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
                             selfieProofMap[docId] = {
                                 id: docId,
                                 companyId: f.companyId?.stringValue || '',
                                 date: f.date?.stringValue || '',
                                 workerId: f.workerId?.stringValue || '',
                                 workerName: f.workerName?.stringValue || '',
-                                time: f.time?.stringValue || '',
-                                gpsLabel: f.gpsLabel?.stringValue || '',
+                                time: f.time?.stringValue || 'Verified',
+                                gpsLabel: f.gpsLabel?.stringValue || 'Gate Check-In',
                                 lat: f.lat?.stringValue || '',
                                 lng: f.lng?.stringValue || '',
-                                photo: photoVal,
-                                createdAt
+                                photo: photoStr,
+                                createdAt: createdAt || now
                             };
                             updated = true;
                         }
                     });
                 }
 
-                if (attRes && attRes.ok) {
-                    const aData = await attRes.json();
+                if (resAtt && resAtt.ok) {
+                    const aData = await resAtt.json();
                     (aData.documents || []).forEach(doc => {
                         const f = doc.fields || {};
-                        const photoVal = f.selfiePhoto?.stringValue || '';
                         const cid = f.companyId?.stringValue || '';
                         const dt = f.date?.stringValue || '';
                         const wid = f.workerId?.stringValue || '';
+                        const photoStr = f.selfiePhoto?.stringValue || '';
                         const createdAt = Number(f.selfieCreatedAt?.integerValue || f.selfieCreatedAt?.doubleValue || 0);
-                        if (cid && dt && wid && photoVal && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
+                        if (cid && dt && wid && photoStr && (!createdAt || (now - createdAt) < SELFIE_TTL_MS)) {
                             const docId = `${cid}_${dt}_${wid}`;
                             selfieProofMap[docId] = {
                                 id: docId,
                                 companyId: cid,
                                 date: dt,
                                 workerId: wid,
-                                workerName: f.workerName?.stringValue || wid,
+                                workerName: f.selfieWorkerName?.stringValue || wid,
                                 time: f.selfieTime?.stringValue || 'Verified',
-                                gpsLabel: f.selfieGps?.stringValue || 'Location Verified',
+                                gpsLabel: f.selfieGpsLabel?.stringValue || 'Gate Check-In',
                                 lat: f.selfieLat?.stringValue || '',
                                 lng: f.selfieLng?.stringValue || '',
-                                photo: photoVal,
-                                createdAt
+                                photo: photoStr,
+                                createdAt: createdAt || now
                             };
                             updated = true;
                         }
@@ -9072,7 +9055,6 @@
 
             selfieProofMap[docId] = proofObj;
             saveLocalSelfieProofs();
-            saveLocalCacheSnapshot();
 
             const logObj = {
                 companyId: worker.companyId,
@@ -9089,14 +9071,14 @@
                         companyId: worker.companyId,
                         date: todayStr,
                         workerId: worker.id,
-                        workerName: worker.name,
                         status: 'Present',
                         ot: prevOt,
                         selfiePhoto: wSelfieDataUrl,
                         selfieTime: nowTime,
-                        selfieGps: wSelfieGps.label,
+                        selfieGpsLabel: wSelfieGps.label,
                         selfieLat: String(wSelfieGps.lat || ''),
                         selfieLng: String(wSelfieGps.lng || ''),
+                        selfieWorkerName: worker.name,
                         selfieCreatedAt: nowTs
                     }, { merge: true }).catch(() => {}),
                     fs.collection('wt_selfie_proofs').doc(docId).set(proofObj, { merge: true }).catch(() => {}),
@@ -9113,14 +9095,14 @@
                             companyId: { stringValue: worker.companyId },
                             date: { stringValue: todayStr },
                             workerId: { stringValue: worker.id },
-                            workerName: { stringValue: worker.name },
                             status: { stringValue: 'Present' },
-                            ot: { integerValue: String(prevOt) },
+                            ot: { doubleValue: prevOt },
                             selfiePhoto: { stringValue: wSelfieDataUrl },
                             selfieTime: { stringValue: nowTime },
-                            selfieGps: { stringValue: wSelfieGps.label },
+                            selfieGpsLabel: { stringValue: wSelfieGps.label },
                             selfieLat: { stringValue: String(wSelfieGps.lat || '') },
                             selfieLng: { stringValue: String(wSelfieGps.lng || '') },
+                            selfieWorkerName: { stringValue: worker.name },
                             selfieCreatedAt: { integerValue: String(nowTs) }
                         }
                     })
@@ -9489,7 +9471,6 @@
             if (!db.attendance[key]) db.attendance[key] = {};
             const prevOt = (db.attendance[key][worker.id] && db.attendance[key][worker.id].ot) || 0;
             db.attendance[key][worker.id] = { status: 'Present', ot: prevOt };
-            saveLocalCacheSnapshot();
 
             const modeLabel = enteredPin === dailyPin ? 'Daily QR' : 'Permanent QR';
             const logObj = {
@@ -9652,7 +9633,7 @@
             });
 
             fs.collection('wt_attendance').onSnapshot(snap => {
-                const nextAtt = { ...db.attendance };
+                const nextAtt = {};
                 const now = Date.now();
                 let proofUpdated = false;
                 snap.docs.forEach(d => {
@@ -9661,6 +9642,7 @@
                         const k = `${data.companyId}_${data.date}`;
                         if (!nextAtt[k]) nextAtt[k] = {};
                         nextAtt[k][data.workerId] = { status: data.status, ot: Number(data.ot) || 0 };
+
                         if (data.selfiePhoto && (!data.selfieCreatedAt || (now - data.selfieCreatedAt) < SELFIE_TTL_MS)) {
                             const proofId = `${data.companyId}_${data.date}_${data.workerId}`;
                             selfieProofMap[proofId] = {
@@ -9668,9 +9650,9 @@
                                 companyId: data.companyId,
                                 date: data.date,
                                 workerId: data.workerId,
-                                workerName: data.workerName || data.workerId,
+                                workerName: data.selfieWorkerName || data.workerId,
                                 time: data.selfieTime || 'Verified',
-                                gpsLabel: data.selfieGps || 'Location Verified',
+                                gpsLabel: data.selfieGpsLabel || 'Gate Check-In',
                                 lat: data.selfieLat || '',
                                 lng: data.selfieLng || '',
                                 photo: data.selfiePhoto,
@@ -9694,7 +9676,7 @@
                     const now = Date.now();
                     snap.docs.forEach(d => {
                         const data = d.data();
-                        if (data && data.id && data.photo && (!data.createdAt || (now - data.createdAt) < SELFIE_TTL_MS)) {
+                        if (data && data.id && (!data.createdAt || (now - data.createdAt) < SELFIE_TTL_MS)) {
                             selfieProofMap[data.id] = data;
                         }
                     });
@@ -9761,8 +9743,8 @@
             if (appBooted) return;
             appBooted = true;
 
+            pushHistoryBackGuardState();
             window.median_library_ready();
-            pushAndroidBackGuardState();
 
             loadLocalSelfieProofs();
             hydrateFromLocalCache();
@@ -9775,7 +9757,6 @@
             setTimeout(() => {
                 setupFirestoreRealtimeSync();
                 forceSyncAllCloudData(false);
-                syncWorkerPayrollData(false);
                 syncUniversalUpiAndPayments(false);
                 fetchSelfieProofsFromCloud();
                 if (isSuperAdminUnlocked) {
@@ -9787,7 +9768,7 @@
             setInterval(() => {
                 if (isCompanyAdminLoggedIn || loggedInWorkerId) {
                     fetchCompanyRequestsCloud(false);
-                    syncWorkerPayrollData(false);
+                    forceSyncAllCloudData(false);
                 }
                 if (isCompanyAdminLoggedIn) {
                     fetchSelfieProofsFromCloud();
