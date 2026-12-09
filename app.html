@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -2997,9 +2997,40 @@
             } catch (e) {}
         }
 
+        let wtHistoryDepth = 0;
+        let skipNextPopstateHandle = false;
+
+        function pushInAppHistoryStep() {
+            try {
+                if (window.history && typeof window.history.pushState === 'function' && wtHistoryDepth === 0) {
+                    window.history.pushState({ wtStep: 1 }, '', window.location.pathname + window.location.search);
+                    wtHistoryDepth = 1;
+                }
+            } catch (e) {}
+        }
+
+        function releaseInAppHistoryStep() {
+            try {
+                if (wtHistoryDepth > 0 && window.history && typeof window.history.back === 'function') {
+                    wtHistoryDepth = 0;
+                    skipNextPopstateHandle = true;
+                    window.history.back();
+                }
+            } catch (e) {}
+        }
+
         function processUniversalAndroidBack() {
             // Step 1 & Step 2
             if (handleInAppStepBack()) {
+                const stillInner = Boolean(getTopOpenModalId()) ||
+                    (loggedInWorkerId && currentWTab !== 'home') ||
+                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
+                    (isSuperAdminUnlocked && currentSaTab !== 'home');
+                if (stillInner) {
+                    pushInAppHistoryStep();
+                } else {
+                    releaseInAppHistoryStep();
+                }
                 return true;
             }
 
@@ -3011,12 +3042,37 @@
             }
             lastExitBackPressTs = now;
             showToast('Press back again to exit');
+            pushInAppHistoryStep();
             return true;
         }
 
-        function pushHistoryBackGuardState() {
-            // Disabled intentionally: Median.co intercepts pushState/popstate and triggers offline/reload page
-        }
+        window.addEventListener('popstate', function() {
+            if (skipNextPopstateHandle) {
+                skipNextPopstateHandle = false;
+                return;
+            }
+            wtHistoryDepth = 0;
+            const handled = handleInAppStepBack();
+            if (handled) {
+                const stillInner = Boolean(getTopOpenModalId()) ||
+                    (loggedInWorkerId && currentWTab !== 'home') ||
+                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
+                    (isSuperAdminUnlocked && currentSaTab !== 'home');
+                if (stillInner) {
+                    pushInAppHistoryStep();
+                }
+                return;
+            }
+            // Already on Home screen: require double-tap within 2.5s to exit
+            const now = Date.now();
+            if (now - lastExitBackPressTs < 2500) {
+                triggerNativeAndroidExit();
+                return;
+            }
+            lastExitBackPressTs = now;
+            showToast('Press back again to exit');
+            pushInAppHistoryStep();
+        });
 
         window.gonative_back_button = function() {
             processUniversalAndroidBack();
@@ -3997,6 +4053,20 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
+            pushInAppHistoryStep();
+        }
+
+        function closeModal(id) {
+            if (id === 'modal-add-worker') stopWorkerProfileCam('new');
+            if (id === 'modal-edit-worker') stopWorkerProfileCam('edit');
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            const stillInner = Boolean(getTopOpenModalId()) ||
+                (loggedInWorkerId && currentWTab !== 'home') ||
+                (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
+                (isSuperAdminUnlocked && currentSaTab !== 'home');
+            if (!stillInner) releaseInAppHistoryStep();
         }
 
         function closeModal(id) {
@@ -4093,6 +4163,8 @@
 
         function switchSaTab(tab) {
             currentSaTab = tab;
+            if (tab !== 'home') pushInAppHistoryStep();
+            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -6964,6 +7036,8 @@
 
         function switchCaTab(tab) {
             currentCaTab = tab;
+            if (tab !== 'home') pushInAppHistoryStep();
+            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
             const crumbEl = document.getElementById('ca-subpage-crumb');
@@ -8028,6 +8102,8 @@
 
         function switchWTab(tab) {
             currentWTab = tab;
+            if (tab !== 'home') pushInAppHistoryStep();
+            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
