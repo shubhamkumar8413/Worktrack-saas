@@ -363,7 +363,7 @@
                         <div class="flex flex-col sm:flex-row gap-2">
                             <div class="flex-1 flex items-center bg-slate-900/90 border border-white/15 focus-within:border-emerald-400 rounded-xl px-3 py-2 transition">
                                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2 shrink-0"></i>
-                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
+                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search Order ID, 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
                                 <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shrink-0 cursor-pointer transition">
                                     <i class="fa-regular fa-paste mr-1"></i>Paste
                                 </button>
@@ -1501,7 +1501,7 @@
                 <div>
                     <span id="w-login-company-badge" class="hidden inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
                 </div>
-                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="w_login_title">Worker Portal Login</h2>
+                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="w_login_title">Worker / Staff Portal Login</h2>
                 <p class="text-xs text-slate-500 mt-1" data-i18n="w_login_sub">Login to view your attendance and overtime records</p>
             </div>
 
@@ -1511,7 +1511,7 @@
                 <form onsubmit="handleWorkerLogin(event)" class="space-y-4">
                     <input type="text" id="w-hp-trap" name="staff_homepage" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Worker / Staff ID</label>
                         <div class="relative">
                             <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-id-badge"></i></span>
                             <input type="text" id="w-login-id" required placeholder="W-101" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 uppercase tracking-wide transition">
@@ -1536,7 +1536,7 @@
                     <div class="flex items-center gap-2.5 min-w-0">
                         <img src="icon-worker.png" alt="WT Worker Logo" onerror="this.onerror=null; this.src='https://placehold.co/80x80/059669/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-emerald-600 shrink-0">
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 truncate">WT Worker Android App</div>
+                            <div class="text-xs font-bold text-slate-900 truncate">WT Worker / Staff Android App</div>
                             <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
                         </div>
                     </div>
@@ -2461,9 +2461,25 @@
                     </div>
                 </form>
 
+                <!-- Generated Order ID Receipt Banner -->
+                <div id="ca-upi-order-receipt" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i> Order Created • Pending Verification
+                        </span>
+                        <button type="button" onclick="copyCaLatestOrderId()" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold cursor-pointer">
+                            <i class="fa-regular fa-copy mr-0.5"></i> Copy Order ID
+                        </button>
+                    </div>
+                    <div class="bg-white border border-emerald-200 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-slate-500">Order ID:</span>
+                        <span id="ca-upi-latest-order-id" class="text-xs sm:text-sm font-mono font-black text-slate-950 select-all">ORD-20261209-0000</span>
+                    </div>
+                </div>
+
                 <div class="pt-2 border-t border-slate-100 space-y-1.5">
                     <div class="text-[10.5px] font-extrabold text-slate-500 uppercase">My Submitted Payment History</div>
-                    <div id="ca-upi-my-history" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+                    <div id="ca-upi-my-history" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
                 </div>
             </div>
         </div>
@@ -3533,7 +3549,7 @@
             en: {
                 role_super: "Super Admin",
                 role_company: "Company Admin",
-                role_worker: "Worker",
+                role_worker: "Worker / Staff",
                 sa_login_title: "Super Admin Security Login",
                 sa_login_sub: "Enter your master password to open control center",
                 sa_unlock_btn: "Unlock Control Center",
@@ -3608,7 +3624,7 @@
                 audit_badge_del: "Worker Deleted",
                 audit_badge_add: "Worker Added",
                 audit_badge_att: "Attendance / OT",
-                w_login_title: "Worker Portal Login",
+                w_login_title: "Worker / Staff Portal Login",
                 w_login_sub: "Login to view your attendance and overtime records",
                 w_login_btn: "Login",
                 w_logout: "Logout",
@@ -3666,7 +3682,7 @@
             hi: {
                 role_super: "Super Admin (आप)",
                 role_company: "Company Admin",
-                role_worker: "Worker",
+                role_worker: "Worker / Staff",
                 sa_login_title: "Super Admin सुरक्षा लॉगिन",
                 sa_login_sub: "नियंत्रण केंद्र खोलने के लिए अपना मास्टर पासवर्ड डालें",
                 sa_unlock_btn: "कंट्रोल सेंटर अनलॉक करें",
@@ -3741,7 +3757,7 @@
                 audit_badge_del: "वर्कर हटाया गया",
                 audit_badge_add: "नया वर्कर",
                 audit_badge_att: "हाज़िरी / OT अपडेट",
-                w_login_title: "Worker पोर्टल लॉगिन",
+                w_login_title: "Worker / Staff पोर्टल लॉगिन",
                 w_login_sub: "अपनी हाज़िरी और ओवरटाइम देखने के लिए लॉगिन करें",
                 w_login_btn: "लॉगिन करें",
                 w_logout: "लॉगआउट",
@@ -3799,7 +3815,7 @@
             gu: {
                 role_super: "Super Admin",
                 role_company: "Company Admin",
-                role_worker: "Worker",
+                role_worker: "Worker / Staff",
                 sa_login_title: "Super Admin સુરક્ષા લોગિન",
                 sa_login_sub: "કંટ્રોલ સેન્ટર ખોલવા માટે તમારો માસ્ટર પાસવર્ડ નાખો",
                 sa_unlock_btn: "કંટ્રોલ સેન્ટર અનલોક કરો",
@@ -3874,7 +3890,7 @@
                 audit_badge_del: "વર્કર દૂર કર્યા",
                 audit_badge_add: "નવો વર્કર",
                 audit_badge_att: "હાજરી / OT અપડેટ",
-                w_login_title: "Worker પોર્ટલ લોગિન",
+                w_login_title: "Worker / Staff પોર્ટલ લોગિન",
                 w_login_sub: "તમારી હાજરી અને ઓવરટાઇમ જોવા માટે લોગિન કરો",
                 w_login_btn: "લોગિન કરો",
                 w_logout: "લોગઆઉટ",
@@ -4099,7 +4115,7 @@
                 if (subEl) subEl.innerText = 'SaaS Control Center & Tenant Manager';
             } else if (role === 'worker') {
                 if (iconEl) iconEl.src = 'icon-worker.png';
-                if (titleEl) titleEl.innerText = 'WT Worker';
+                if (titleEl) titleEl.innerText = 'WT Worker / Staff';
                 if (pillEl) {
                     pillEl.innerText = 'STAFF';
                     pillEl.className = 'hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0';
@@ -5373,6 +5389,27 @@
         let caCheckoutPlan = 'Growth';
         let caCheckoutAmount = 999;
 
+        function generateSubscriptionOrderId(dateStr = null, seedNum = null) {
+            const dPart = String(dateStr || getToday()).replace(/\D/g, '').slice(0, 8) || getToday().replace(/\D/g, '');
+            const rand4 = seedNum !== null
+                ? String(Math.abs(Number(seedNum)) % 9000 + 1000)
+                : String(Math.floor(1000 + Math.random() * 9000));
+            return `ORD-${dPart}-${rand4}`;
+        }
+
+        function ensurePaymentOrderId(item) {
+            if (!item) return '';
+            if (item.orderId && String(item.orderId).startsWith('ORD-')) return item.orderId;
+            const seed = String(item.id || item.utr || Date.now()).replace(/\D/g, '').slice(-5) || '4821';
+            item.orderId = generateSubscriptionOrderId(item.date || getToday(), seed);
+            return item.orderId;
+        }
+
+        function copyCaLatestOrderId() {
+            const oid = document.getElementById('ca-upi-latest-order-id')?.innerText || '';
+            if (oid) copyRawText(oid, 'Order ID');
+        }
+
         function getLocalUpiPaymentsCache() {
             try {
                 return JSON.parse(localStorage.getItem('wt_univ_upi_payments') || '[]');
@@ -5599,6 +5636,7 @@
 
             const mergePayItem = (item) => {
                 if (!item || !item.id) return;
+                ensurePaymentOrderId(item);
                 const existing = map.get(item.id);
                 if (!existing || (item.updatedAt || item.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
                     map.set(item.id, item);
@@ -5633,6 +5671,7 @@
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
                         mergePayItem({
                             id: docId,
+                            orderId: f.orderId?.stringValue || '',
                             companyId: f.companyId?.stringValue || '',
                             companyName: f.companyName?.stringValue || '',
                             plan: f.plan?.stringValue || 'Growth',
@@ -5704,32 +5743,37 @@
             const statusF = document.getElementById('sa-utr-filter-select')?.value || 'ALL';
 
             const filtered = universalUpiPayments.filter(p => {
+                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
                 const matchesStatus = statusF === 'ALL' || st === statusF;
-                const hay = `${p.utr || ''} ${p.companyName || ''} ${p.companyId || ''} ${p.plan || ''}`.toLowerCase();
+                const hay = `${oid} ${p.utr || ''} ${p.companyName || ''} ${p.companyId || ''} ${p.plan || ''}`.toLowerCase();
                 const matchesSearch = !searchQ || hay.includes(searchQ);
                 return matchesStatus && matchesSearch;
             });
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center text-xs text-slate-400">No matching UTR or payment request found.</div>`;
+                listEl.innerHTML = `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center text-xs text-slate-400">No matching Order ID, UTR or payment request found.</div>`;
                 return;
             }
 
             listEl.innerHTML = filtered.map(p => {
+                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
                 const badge = st === 'Approved'
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
                         ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
                         : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300 whitespace-nowrap"><i class="fa-solid fa-clock"></i> Pending</span>`);
-                const exactHighlight = searchQ && String(p.utr || '').toLowerCase() === searchQ ? 'ring-2 ring-emerald-500' : '';
+                const exactHighlight = searchQ && (String(p.utr || '').toLowerCase() === searchQ || oid.toLowerCase() === searchQ) ? 'ring-2 ring-emerald-500' : '';
 
                 return `
                     <div class="rounded-2xl bg-slate-50/80 hover:bg-slate-50 text-slate-900 p-3.5 sm:p-4 space-y-2.5 border border-slate-200/90 transition ${exactHighlight}">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">${p.companyName || p.companyId}</div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 select-all">${oid}</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate mt-1">${p.companyName || p.companyId}</div>
                                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg mt-1">
                                     <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${p.plan} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
                                 </div>
@@ -5942,18 +5986,22 @@
                     listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No UTR submitted yet.</p>`;
                 } else {
                     listEl.innerHTML = mine.slice(0, 6).map(p => {
+                        const oid = ensurePaymentOrderId(p);
                         const badge = p.status === 'Approved'
                             ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                             : (p.status === 'Rejected'
                                 ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
                                 : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
                         return `
-                            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
-                                <div>
-                                    <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
-                                    <span class="font-mono text-[10px] text-slate-500 block">UTR: ${p.utr} • ${p.date}</span>
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="font-mono text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">${oid}</span>
+                                        <span class="font-bold text-slate-800">${p.plan} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-slate-500 block mt-0.5">UTR: ${p.utr} • ${p.date}</span>
                                 </div>
-                                <div>${badge}</div>
+                                <div class="shrink-0">${badge}</div>
                             </div>
                         `;
                     }).join('');
@@ -5976,6 +6024,7 @@
             }
 
             listEl.innerHTML = mine.map(p => {
+                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
                 const statusBadge = st === 'Approved'
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
@@ -5985,6 +6034,12 @@
                 return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                <button type="button" onclick="copyRawText('${oid}', 'Order ID')" class="inline-flex items-center gap-1 text-[10px] font-mono font-black px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer" title="Copy Order ID">
+                                    <span>${oid}</span>
+                                    <i class="fa-regular fa-copy text-[9px]"></i>
+                                </button>
+                            </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-xs font-black text-slate-900">${p.plan} Plan</span>
                                 <span class="text-xs font-extrabold text-indigo-700">• ₹${Number(p.amount || 0).toLocaleString('en-IN')}</span>
@@ -6002,6 +6057,7 @@
         async function openCompanyUpiCheckoutModal(plan = 'Growth', amount = 999) {
             selectCaCheckoutPlan(plan, Number(amount) || 999);
             document.getElementById('ca-upi-utr-input').value = '';
+            document.getElementById('ca-upi-order-receipt')?.classList.add('hidden');
             renderCaMyUpiHistory();
             openModal('modal-ca-upi-checkout');
             await syncUniversalUpiAndPayments(false);
@@ -6023,8 +6079,10 @@
             const now = Date.now();
             const payId = `UPI-${now}`;
             const dateStr = getToday();
+            const orderId = generateSubscriptionOrderId(dateStr);
             const payObj = {
                 id: payId,
+                orderId,
                 companyId: comp.id,
                 companyName: comp.name,
                 plan: caCheckoutPlan,
@@ -6040,6 +6098,11 @@
             saveLocalUpiPaymentsCache(universalUpiPayments);
             renderCaMyUpiHistory();
 
+            const receiptBox = document.getElementById('ca-upi-order-receipt');
+            const receiptIdEl = document.getElementById('ca-upi-latest-order-id');
+            if (receiptIdEl) receiptIdEl.innerText = orderId;
+            if (receiptBox) receiptBox.classList.remove('hidden');
+
             const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(payObj))}]`;
             const timeStr = `${dateStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
@@ -6049,7 +6112,7 @@
                     fs.collection('wt_upi_payments').doc(payId).set(payObj).catch(() => {}),
                     fs.collection('wt_demo_leads').doc(`LEAD_${payId}`).set({
                         id: `LEAD_${payId}`,
-                        name: `UPI Payment: ${utr}`,
+                        name: `Order ${orderId} • UTR: ${utr}`,
                         company: comp.name,
                         phone: '0000000000',
                         workers: `${caCheckoutPlan} ₹${caCheckoutAmount}`,
@@ -6062,7 +6125,7 @@
                     fs.collection('wt_audit_logs').add({
                         companyId: 'SYSTEM_UPI',
                         time: timeStr,
-                        text: `💳 UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}`,
+                        text: `Order ${orderId} • UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}`,
                         createdAt: now
                     }).catch(() => {})
                 ]);
@@ -6076,6 +6139,7 @@
                     body: JSON.stringify({
                         fields: {
                             id: { stringValue: payObj.id },
+                            orderId: { stringValue: payObj.orderId },
                             companyId: { stringValue: payObj.companyId },
                             companyName: { stringValue: payObj.companyName },
                             plan: { stringValue: payObj.plan },
@@ -6095,7 +6159,7 @@
                     body: JSON.stringify({
                         fields: {
                             id: { stringValue: `LEAD_${payId}` },
-                            name: { stringValue: `UPI Payment: ${utr}` },
+                            name: { stringValue: `Order ${orderId} • UTR: ${utr}` },
                             company: { stringValue: comp.name },
                             phone: { stringValue: '0000000000' },
                             workers: { stringValue: `${caCheckoutPlan} ₹${caCheckoutAmount}` },
@@ -6115,17 +6179,17 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
+                            text: { stringValue: `Order ${orderId} • UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
                 }).catch(() => null)
             ]);
 
-            addAuditLog(`Admin submitted UPI UTR ${utr} for ${caCheckoutPlan} Plan (₹${caCheckoutAmount})`);
+            addAuditLog(`Admin created Order ${orderId} (UTR ${utr}) for ${caCheckoutPlan} Plan (₹${caCheckoutAmount})`);
             if (btn) btn.disabled = false;
             document.getElementById('ca-upi-utr-input').value = '';
-            showToast('12-Digit UTR submitted! Owner will verify & activate +30 days shortly.');
+            showToast(`Order ${orderId} created! Owner will verify & activate +30 days shortly.`);
         }
 
         function getCompanyPendingRequests(companyId) {
