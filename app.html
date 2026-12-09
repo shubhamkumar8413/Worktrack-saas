@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" style="background-color:#0f172a;">
 <head>
@@ -2988,8 +2988,37 @@
         }
 
         function pushHistoryBackGuardState() {
-            // Intentionally disabled: Android APK WebViews intercept browser history & reload the page on back press
+            try {
+                if (window.history && typeof window.history.pushState === 'function') {
+                    if (window.location.hash !== '#wt') {
+                        window.history.pushState({ wtGuard: 1 }, '', '#wt');
+                    }
+                }
+            } catch (e) {}
         }
+
+        let ignoreNextPopstate = false;
+        window.addEventListener('popstate', function() {
+            if (ignoreNextPopstate) {
+                ignoreNextPopstate = false;
+                return;
+            }
+            const handled = handleInAppStepBack();
+            if (handled) {
+                // Re-arm the single #wt hash guard synchronously without any page reload
+                pushHistoryBackGuardState();
+                return;
+            }
+            // Already on Home screen: Double-tap back within 2.5s to exit
+            const now = Date.now();
+            if (now - lastExitBackPressTs < 2500) {
+                triggerNativeAndroidExit();
+                return;
+            }
+            lastExitBackPressTs = now;
+            showToast('Press back again to exit');
+            pushHistoryBackGuardState();
+        });
 
         window.gonative_back_button = function() {
             processUniversalAndroidBack();
@@ -9726,6 +9755,7 @@
             if (appBooted) return;
             appBooted = true;
 
+            pushHistoryBackGuardState();
             window.median_library_ready();
 
             loadLocalSelfieProofs();
@@ -9769,3 +9799,4 @@
     </script>
 </body>
 </html>
+```
