@@ -5546,8 +5546,10 @@
 
             const compWorkers = db.workers.filter(w => String(w.companyId || '').trim().toLowerCase() === normCid);
             const wageType = worker.wageType || 'daily';
-            const baseRate = Number(worker.dailyRate) || 500;
-            const otRate = Number(worker.otRate) || 75;
+            const parsedDaily = Number(worker.dailyRate);
+            const baseRate = Number.isFinite(parsedDaily) && parsedDaily >= 0 ? parsedDaily : 500;
+            const parsedOt = Number(worker.otRate);
+            const otRate = Number.isFinite(parsedOt) && parsedOt >= 0 ? parsedOt : 75;
             const daysInMonth = getDaysInSelectedMonth(targetMonth);
 
             let monthPresent = 0;
@@ -7848,8 +7850,10 @@
             const name = sanitizeInput(document.getElementById('new-w-name').value, 60);
             const dept = sanitizeInput(document.getElementById('new-w-dept').value, 40);
             const wageType = document.getElementById('new-w-wage-type').value || 'daily';
-            const dailyRate = Math.max(0, Number(document.getElementById('new-w-daily-rate').value) || 500);
-            const otRate = Math.max(0, Number(document.getElementById('new-w-ot-rate').value) || 75);
+            const rawDailyVal = document.getElementById('new-w-daily-rate').value.trim();
+            const rawOtVal = document.getElementById('new-w-ot-rate').value.trim();
+            const dailyRate = rawDailyVal === '' ? 0 : Math.max(0, Number(rawDailyVal) || 0);
+            const otRate = rawOtVal === '' ? 0 : Math.max(0, Number(rawOtVal) || 0);
             const phone = document.getElementById('new-w-phone').value.replace(/\D/g, '');
             const id = sanitizeInput(document.getElementById('new-w-id').value, 20).toUpperCase();
             const password = sanitizeInput(document.getElementById('new-w-pass').value, 30);
@@ -7945,8 +7949,10 @@
             document.getElementById('edit-w-name').value = worker.name;
             document.getElementById('edit-w-dept').value = worker.dept;
             document.getElementById('edit-w-wage-type').value = worker.wageType || 'daily';
-            document.getElementById('edit-w-daily-rate').value = Number(worker.dailyRate) || 500;
-            document.getElementById('edit-w-ot-rate').value = Number(worker.otRate) || 75;
+            const editDaily = Number(worker.dailyRate);
+            const editOt = Number(worker.otRate);
+            document.getElementById('edit-w-daily-rate').value = Number.isFinite(editDaily) && editDaily >= 0 ? editDaily : 500;
+            document.getElementById('edit-w-ot-rate').value = Number.isFinite(editOt) && editOt >= 0 ? editOt : 75;
             updateWorkerRateLabels('edit');
             document.getElementById('edit-w-pass').value = worker.password;
 
@@ -7977,8 +7983,10 @@
             const name = sanitizeInput(document.getElementById('edit-w-name').value, 60);
             const dept = sanitizeInput(document.getElementById('edit-w-dept').value, 40);
             const wageType = document.getElementById('edit-w-wage-type').value || 'daily';
-            const dailyRate = Math.max(0, Number(document.getElementById('edit-w-daily-rate').value) || 500);
-            const otRate = Math.max(0, Number(document.getElementById('edit-w-ot-rate').value) || 75);
+            const rawEditDaily = document.getElementById('edit-w-daily-rate').value.trim();
+            const rawEditOt = document.getElementById('edit-w-ot-rate').value.trim();
+            const dailyRate = rawEditDaily === '' ? 0 : Math.max(0, Number(rawEditDaily) || 0);
+            const otRate = rawEditOt === '' ? 0 : Math.max(0, Number(rawEditOt) || 0);
             const phone = document.getElementById('edit-w-phone').value.replace(/\D/g, '');
             const password = sanitizeInput(document.getElementById('edit-w-pass').value, 30);
 
