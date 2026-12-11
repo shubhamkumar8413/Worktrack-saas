@@ -34,6 +34,100 @@
             display: none !important;
             -webkit-appearance: none;
         }
+
+        /* ========================================== */
+        /* DARK MODE THEME OVERRIDES (html.dark)       */
+        /* ========================================== */
+        html.dark, html.dark body {
+            background-color: #020617 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark header#demo-top-bar,
+        html.dark nav#sa-bottom-nav,
+        html.dark nav#ca-bottom-nav,
+        html.dark nav#w-bottom-nav {
+            background-color: rgba(15, 23, 42, 0.96) !important;
+            border-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark .bg-white,
+        html.dark .bg-white\/95 {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/70,
+        html.dark .bg-slate-50\/80,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-100\/70 {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/70,
+        html.dark .border-slate-200\/80,
+        html.dark .border-slate-200\/90,
+        html.dark .border-slate-300,
+        html.dark .border-slate-900 {
+            border-color: #334155 !important;
+        }
+        html.dark .text-slate-950,
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        html.dark .text-slate-700,
+        html.dark .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        html.dark .text-slate-500,
+        html.dark .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #020617 !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        html.dark #portal-quick-tabs .bg-white {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+        }
+        html.dark .bg-emerald-50,
+        html.dark .bg-emerald-50\/40,
+        html.dark .bg-emerald-50\/60,
+        html.dark .bg-emerald-50\/70 {
+            background-color: rgba(6, 78, 59, 0.35) !important;
+        }
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/60,
+        html.dark .bg-amber-50\/70,
+        html.dark .bg-amber-50\/80 {
+            background-color: rgba(120, 53, 15, 0.35) !important;
+        }
+        html.dark .bg-indigo-50,
+        html.dark .bg-indigo-50\/60,
+        html.dark .bg-indigo-50\/70 {
+            background-color: rgba(49, 46, 129, 0.35) !important;
+        }
+        html.dark .bg-rose-50,
+        html.dark .bg-rose-50\/20,
+        html.dark .bg-rose-50\/70,
+        html.dark .bg-rose-50\/80 {
+            background-color: rgba(136, 19, 55, 0.35) !important;
+        }
+        html.dark .from-amber-50.via-white.to-emerald-50 {
+            background-image: linear-gradient(to right, rgba(120, 53, 15, 0.35), #0f172a, rgba(6, 78, 59, 0.35)) !important;
+        }
+        html.dark #printable-salary-slip,
+        html.dark #printable-salary-slip * {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
     </style>
     <link id="dynamic-manifest" rel="manifest" href="manifest.json">
     <meta id="dynamic-theme" name="theme-color" content="#4f46e5">
@@ -42,6 +136,9 @@
     <script>
         (function() {
             try {
+                if (localStorage.getItem('wt_theme_mode') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
                 const p = new URLSearchParams(window.location.search);
                 const appParam = p.get('app');
                 if (appParam) {
@@ -98,206 +195,11 @@
         .pb-safe {
             padding-bottom: env(safe-area-inset-bottom, 0px);
         }
-
-        /* ========================================== */
-        /* ENTERPRISE DARK MODE THEME OVERRIDES       */
-        /* ========================================== */
-        html.dark, html.dark body {
-            background-color: #020617 !important;
-            color: #f1f5f9 !important;
-        }
-        html.dark ::-webkit-scrollbar-track { background: #0f172a; }
-        html.dark ::-webkit-scrollbar-thumb { background: #334155; }
-        html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-        html.dark header#demo-top-bar,
-        html.dark nav#sa-bottom-nav,
-        html.dark nav#ca-bottom-nav,
-        html.dark nav#w-bottom-nav {
-            background-color: rgba(15, 23, 42, 0.94) !important;
-            border-color: #1e293b !important;
-            color: #f8fafc !important;
-        }
-        html.dark .bg-white {
-            background-color: #0f172a !important;
-        }
-        html.dark .bg-white\/95 {
-            background-color: rgba(15, 23, 42, 0.95) !important;
-        }
-        html.dark .bg-slate-50,
-        html.dark .bg-slate-50\/70,
-        html.dark .bg-slate-50\/80,
-        html.dark .bg-slate-50\/60 {
-            background-color: #1e293b !important;
-        }
-        html.dark .bg-slate-100,
-        html.dark .bg-slate-100\/70 {
-            background-color: #1e293b !important;
-        }
-        html.dark .border-slate-100,
-        html.dark .border-slate-200,
-        html.dark .border-slate-200\/70,
-        html.dark .border-slate-200\/80,
-        html.dark .border-slate-200\/90,
-        html.dark .border-slate-300 {
-            border-color: #334155 !important;
-        }
-        html.dark .border-slate-900 {
-            border-color: #475569 !important;
-        }
-        html.dark .text-slate-950,
-        html.dark .text-slate-900,
-        html.dark .text-slate-800 {
-            color: #f8fafc !important;
-        }
-        html.dark .text-slate-700,
-        html.dark .text-slate-600 {
-            color: #cbd5e1 !important;
-        }
-        html.dark .text-slate-500 {
-            color: #94a3b8 !important;
-        }
-        html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-            border-color: #1e293b !important;
-        }
-        html.dark .hover\:bg-slate-50:hover,
-        html.dark .hover\:bg-slate-50\/70:hover,
-        html.dark .hover\:bg-slate-100:hover,
-        html.dark .hover\:bg-slate-200:hover {
-            background-color: #334155 !important;
-        }
-        html.dark input:not([type="checkbox"]):not([type="radio"]),
-        html.dark select,
-        html.dark textarea {
-            background-color: #020617 !important;
-            color: #f8fafc !important;
-            border-color: #334155 !important;
-        }
-        html.dark input::placeholder,
-        html.dark textarea::placeholder {
-            color: #64748b !important;
-        }
-        html.dark .lang-selector option,
-        html.dark select option {
-            background-color: #0f172a;
-            color: #f8fafc;
-        }
-        html.dark .bg-emerald-50,
-        html.dark .bg-emerald-50\/40,
-        html.dark .bg-emerald-50\/60,
-        html.dark .bg-emerald-50\/70 {
-            background-color: rgba(16, 185, 129, 0.14) !important;
-        }
-        html.dark .text-emerald-950,
-        html.dark .text-emerald-900,
-        html.dark .text-emerald-800,
-        html.dark .text-emerald-700 {
-            color: #34d399 !important;
-        }
-        html.dark .border-emerald-100,
-        html.dark .border-emerald-200,
-        html.dark .border-emerald-200\/70,
-        html.dark .border-emerald-200\/80,
-        html.dark .border-emerald-300 {
-            border-color: rgba(52, 211, 153, 0.35) !important;
-        }
-        html.dark .bg-indigo-50,
-        html.dark .bg-indigo-50\/40,
-        html.dark .bg-indigo-50\/60,
-        html.dark .bg-indigo-50\/70 {
-            background-color: rgba(99, 102, 241, 0.16) !important;
-        }
-        html.dark .text-indigo-950,
-        html.dark .text-indigo-900,
-        html.dark .text-indigo-700,
-        html.dark .text-indigo-600 {
-            color: #a5b4fc !important;
-        }
-        html.dark .border-indigo-100,
-        html.dark .border-indigo-200,
-        html.dark .border-indigo-200\/70,
-        html.dark .border-indigo-200\/80,
-        html.dark .border-indigo-200\/90,
-        html.dark .border-indigo-300 {
-            border-color: rgba(129, 140, 248, 0.35) !important;
-        }
-        html.dark .bg-amber-50,
-        html.dark .bg-amber-50\/60,
-        html.dark .bg-amber-50\/70,
-        html.dark .bg-amber-50\/80 {
-            background-color: rgba(245, 158, 11, 0.15) !important;
-        }
-        html.dark .text-amber-950,
-        html.dark .text-amber-900,
-        html.dark .text-amber-800,
-        html.dark .text-amber-700 {
-            color: #fbbf24 !important;
-        }
-        html.dark .border-amber-200,
-        html.dark .border-amber-200\/70,
-        html.dark .border-amber-200\/80,
-        html.dark .border-amber-200\/90,
-        html.dark .border-amber-300,
-        html.dark .border-amber-400 {
-            border-color: rgba(251, 191, 36, 0.35) !important;
-        }
-        html.dark .bg-rose-50,
-        html.dark .bg-rose-50\/20,
-        html.dark .bg-rose-50\/40,
-        html.dark .bg-rose-50\/70,
-        html.dark .bg-rose-50\/80 {
-            background-color: rgba(244, 63, 94, 0.16) !important;
-        }
-        html.dark .text-rose-900,
-        html.dark .text-rose-800,
-        html.dark .text-rose-700,
-        html.dark .text-rose-600,
-        html.dark .text-rose-500 {
-            color: #fda4af !important;
-        }
-        html.dark .border-rose-100,
-        html.dark .border-rose-200,
-        html.dark .border-rose-200\/70,
-        html.dark .border-rose-200\/80 {
-            border-color: rgba(253, 164, 175, 0.35) !important;
-        }
-        html.dark .from-amber-50.via-white.to-emerald-50,
-        html.dark .from-emerald-50.via-white.to-amber-50,
-        html.dark .from-slate-50.via-indigo-50\/40.to-amber-50\/40 {
-            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95)) !important;
-        }
-        /* Keep Printable Salary Slip & QR Poster crisp white for PDF/Print */
-        html.dark #printable-salary-slip,
-        html.dark #printable-salary-slip *,
-        html.dark #printable-gate-qr-card,
-        html.dark #printable-gate-qr-card * {
-            color: #0f172a !important;
-        }
-        html.dark #printable-salary-slip,
-        html.dark #printable-gate-qr-card {
-            background-color: #ffffff !important;
-        }
-        html.dark #printable-salary-slip .bg-slate-900,
-        html.dark #printable-salary-slip .bg-slate-900 * {
-            background-color: #0f172a !important;
-            color: #ffffff !important;
-        }
     </style>
-    <script>
-        (function() {
-            try {
-                const savedTheme = localStorage.getItem('wt_theme_mode');
-                if (savedTheme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                }
-            } catch (e) {}
-        })();
-    </script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white min-h-screen flex flex-col">
 
-    <!-- Clean Bespoke White App Top Header -->
+    <!-- Clean Bespoke App Top Header -->
     <header id="demo-top-bar" class="bg-white/95 backdrop-blur-md text-slate-900 px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-slate-200/90">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -324,6 +226,10 @@
                     </button>
                 </div>
 
+                <button type="button" onclick="toggleThemeMode()" id="btn-theme-toggle" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 hover:text-slate-950 text-xs font-bold transition flex items-center gap-1 cursor-pointer" title="Switch Light / Dark Mode">
+                    <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
+                </button>
+
                 <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-2 py-1.5">
                     <i class="fa-solid fa-globe text-slate-500 text-xs mr-1"></i>
                     <select onchange="setAppLanguage(this.value)" class="lang-selector bg-transparent text-slate-800 text-[11px] font-bold focus:outline-none cursor-pointer">
@@ -332,10 +238,6 @@
                         <option value="gu">ગુજરાતી</option>
                     </select>
                 </div>
-
-                <button type="button" onclick="toggleAppThemeMode()" id="btn-theme-toggle" title="Switch Light / Dark Mode" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center text-xs transition cursor-pointer shrink-0">
-                    <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
-                </button>
             </div>
         </div>
     </header>
@@ -345,6 +247,9 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <span id="shared-link-label"><i class="fa-solid fa-building mr-1.5 text-indigo-400"></i> WorkTrack Client Portal</span>
             <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleThemeMode()" class="bg-indigo-900/90 border border-indigo-700 rounded-lg px-2 py-1 text-indigo-200 text-xs cursor-pointer" title="Switch Light / Dark Mode">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
                 <div class="flex items-center bg-indigo-900/90 border border-indigo-700 rounded-lg px-2 py-1">
                     <i class="fa-solid fa-language text-indigo-300 text-sm mr-1"></i>
                     <select onchange="setAppLanguage(this.value)" class="lang-selector bg-indigo-900 text-white text-[11px] font-semibold focus:outline-none cursor-pointer">
@@ -353,9 +258,6 @@
                         <option value="gu">ગુજરાતી</option>
                     </select>
                 </div>
-                <button type="button" onclick="toggleAppThemeMode()" title="Switch Light / Dark Mode" class="w-7 h-7 rounded-lg bg-indigo-900/90 hover:bg-indigo-800 border border-indigo-700 text-amber-300 flex items-center justify-center text-xs transition cursor-pointer">
-                    <i class="theme-toggle-icon-shared fa-solid fa-moon"></i>
-                </button>
                 <span class="hidden sm:flex text-[11px] text-indigo-300 font-medium items-center gap-1">
                     <i class="fa-solid fa-shield-halved text-emerald-400"></i> Secure
                 </span>
@@ -426,7 +328,9 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="icon-owner.png" alt="WT Owner" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-slate-900 shrink-0">
+                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-brands fa-android text-base"></i>
+                        </span>
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 truncate">WT Owner Android APK</div>
                             <div class="text-[10px] text-slate-500 truncate">Download direct APK for Android phone</div>
@@ -520,9 +424,9 @@
                         </div>
                         <select id="sa-demo-status-filter" onchange="renderDemoLeadsList()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
                             <option value="ALL">All Leads</option>
-                            <option value="New">New</option>
-                            <option value="Contacted">Contacted</option>
-                            <option value="Converted">Converted</option>
+                            <option value="New">🆕 New</option>
+                            <option value="Contacted">📞 Contacted</option>
+                            <option value="Converted">✅ Converted</option>
                         </select>
                     </div>
 
@@ -545,7 +449,7 @@
                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap">
                                     <i class="fa-solid fa-bolt text-[8.5px]"></i> 0% FEE DIRECT UPI
                                 </span>
-                                <h3 class="text-sm sm:text-lg font-extrabold text-white tracking-tight mt-1 leading-snug">Incoming UTR Payment Approvals</h3>
+                                <h3 class="text-sm sm:text-lg font-extrabold text-white tracking-tight mt-1 leading-snug">Incoming UTR & Order Approvals</h3>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -558,23 +462,23 @@
 
                     <div class="relative space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-indigo-200">1-Click Approve = Plan Upgrade + 30 Days</span>
+                            <span class="text-xs font-bold text-indigo-200">1-Click Approve = Plan / Add-On + 30 Days</span>
                             <span class="text-[10px] font-bold text-emerald-300 bg-emerald-400/15 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">Auto-Sync</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2">
                             <div class="flex-1 flex items-center bg-slate-900/90 border border-white/15 focus-within:border-emerald-400 rounded-xl px-3 py-2 transition">
                                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2 shrink-0"></i>
-                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search Order ID, 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
+                                <input type="text" id="sa-utr-search-input" oninput="renderOwnerUpiPaymentsList()" placeholder="Search Order ID (ORD-...), 12-digit UTR or company..." class="w-full min-w-0 bg-transparent text-xs font-mono font-bold text-white placeholder-slate-400 focus:outline-none">
                                 <button type="button" onclick="pasteUtrToOwnerSearch()" class="ml-2 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold whitespace-nowrap shrink-0 cursor-pointer transition">
                                     <i class="fa-regular fa-paste mr-1"></i>Paste
                                 </button>
                             </div>
                             <select id="sa-utr-filter-select" onchange="renderOwnerUpiPaymentsList()" class="bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none transition">
                                 <option value="ALL">All Payments</option>
-                                <option value="Pending">Pending Only</option>
-                                <option value="Approved">Approved</option>
-                                <option value="Rejected">Rejected</option>
+                                <option value="Pending">⏳ Pending Only</option>
+                                <option value="Approved">✅ Approved</option>
+                                <option value="Rejected">❌ Rejected</option>
                             </select>
                         </div>
 
@@ -663,7 +567,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h2 class="text-base font-bold text-slate-900">Client Companies (Tenants) & Portal Links</h2>
-                                <p class="text-[11px] text-slate-500">Edit each company's plan, ID/Password & expiry date, renew +30 days or share links</p>
+                                <p class="text-[11px] text-slate-500">Edit each company's plan, ID/Password & expiry date, renew +30 days or toggle QR Add-On</p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <button type="button" onclick="forceSyncAllCloudData(true)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
@@ -682,9 +586,9 @@
                             </div>
                             <select id="sa-company-filter" onchange="renderSuperAdmin()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <option value="ALL">All Status</option>
-                                <option value="Active">Active Only</option>
-                                <option value="Expired">Expired Only</option>
-                                <option value="Suspended">Suspended Only</option>
+                                <option value="Active">✅ Active Only</option>
+                                <option value="Expired">⏰ Expired Only</option>
+                                <option value="Suspended">⛔ Suspended Only</option>
                             </select>
                         </div>
                     </div>
@@ -960,7 +864,9 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="icon-admin.png" alt="WT Admin" onerror="this.onerror=null; this.src='https://placehold.co/80x80/0f172a/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-slate-900 shrink-0">
+                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-brands fa-android text-base"></i>
+                        </span>
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 truncate">WT Admin Android App</div>
                             <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
@@ -1023,10 +929,10 @@
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live
                                     </span>
                                 </div>
-                                <p id="ca-time-greeting" class="text-sm sm:text-base font-extrabold text-emerald-700 mt-2 flex items-center gap-2">
-                                    <i class="fa-solid fa-sun text-amber-500 text-base"></i>
+                                <div id="ca-time-greeting" class="text-sm sm:text-base font-extrabold text-indigo-600 mt-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-sun text-amber-500 text-sm"></i>
                                     <span>Good Morning</span>
-                                </p>
+                                </div>
                                 <h1 id="ca-company-name" class="text-lg sm:text-2xl font-extrabold text-slate-950 tracking-tight mt-0.5 truncate">Company Name</h1>
                                 <p class="text-[11px] text-slate-500 mt-0.5 truncate" data-i18n="ca_header_sub">Company Admin Dashboard • Attendance & Overtime Management</p>
                             </div>
@@ -1082,7 +988,7 @@
                     </div>
                 </div>
 
-                <!-- FACTORY GATE QR CODE POSTER CARD (ADMIN) -->
+                <!-- QR CODE + LIVE SELFIE & GPS ATTENDANCE CARD (ADMIN) -->
                 <div class="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 text-slate-900 border-2 border-amber-400 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center text-base shrink-0">
@@ -1091,12 +997,12 @@
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <h3 class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">QR Code + Live Selfie & GPS Attendance</h3>
-                                <span id="ca-qr-gate-badge" class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">ADD-ON / BUSINESS</span>
+                                <span id="ca-qr-gate-badge" class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40">BUSINESS</span>
                             </div>
-                            <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-600 mt-0.5 truncate">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
+                            <p id="ca-qr-gate-desc" class="text-[10.5px] text-slate-600 mt-0.5">Open Permanent (1-Time Print) or Daily QR Poster for factory gate</p>
                         </div>
                     </div>
-                    <div id="ca-qr-gate-actions" class="shrink-0">
+                    <div id="ca-qr-gate-actions" class="shrink-0 flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster
                         </button>
@@ -1232,7 +1138,7 @@
                             </span>
                             <div class="min-w-0">
                                 <h3 class="text-xs sm:text-sm font-black text-slate-900 truncate">Subscription & Renewal History</h3>
-                                <p class="text-[10.5px] text-slate-500 truncate">Track when you renewed, amount paid, UTR & approval status</p>
+                                <p class="text-[10.5px] text-slate-500 truncate">Track Order ID, plan renewed, amount paid, UTR & approval status</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1259,7 +1165,7 @@
                     </div>
                 </div>
 
-                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD (BOTTOM OF HOME TAB) -->
+                <!-- COMPANY CLOUD BACKUP & SAFE RESTORE CARD -->
                 <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -1301,7 +1207,6 @@
             </div>
 
             <div id="ca-main-card" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-                <!-- Clean Zero-Reload In-App Back Bar -->
                 <div class="bg-white px-4 py-2.5 border-b border-slate-200/80 flex items-center justify-between gap-2">
                     <button type="button" onclick="switchCaTab('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition cursor-pointer">
                         <i class="fa-solid fa-arrow-left text-indigo-600"></i>
@@ -1416,7 +1321,6 @@
                         </div>
                     </div>
 
-                    <!-- Worker ID / Name Search Bar -->
                     <div class="mb-4 flex items-center gap-2 bg-slate-50 border border-slate-200 focus-within:border-indigo-500 focus-within:bg-white rounded-2xl px-3.5 py-2.5 transition">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs shrink-0"></i>
                         <input type="text" id="ca-workers-search-input" oninput="renderCompanyAdmin()" placeholder="Search by Worker ID (e.g. W-101) or Name..." class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none">
@@ -1465,7 +1369,7 @@
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                                         <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] sm:text-[10px] font-extrabold uppercase">
-                                            <i class="fa-solid fa-star text-indigo-600 mr-0.5"></i> POPULAR
+                                            ⭐ POPULAR
                                         </span>
                                         <span class="text-[9.5px] sm:text-xs font-extrabold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded-md">
                                             100 Workers
@@ -1511,7 +1415,7 @@
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                                         <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] sm:text-[10px] font-extrabold uppercase">
-                                            <i class="fa-solid fa-crown text-amber-300 mr-0.5"></i> PRO MAX
+                                            👑 PRO MAX
                                         </span>
                                         <span class="text-[9.5px] sm:text-xs font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.5 rounded-md">
                                             1,000 Workers
@@ -1628,9 +1532,9 @@
                             </div>
                             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
                                 <button type="button" onclick="setAuditFilter('ALL')" id="audit-filter-ALL" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-500 text-white shadow-xs whitespace-nowrap transition" data-i18n="audit_f_all">All Logs</button>
-                                <button type="button" onclick="setAuditFilter('ATTENDANCE')" id="audit-filter-ATTENDANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i><span data-i18n="audit_f_att">Attendance/OT</span></button>
-                                <button type="button" onclick="setAuditFilter('ADVANCE')" id="audit-filter-ADVANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-indian-rupee-sign text-amber-400 mr-1"></i><span data-i18n="audit_f_adv">Advance/EMI</span></button>
-                                <button type="button" onclick="setAuditFilter('WORKER')" id="audit-filter-WORKER" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition"><i class="fa-solid fa-users text-sky-400 mr-1"></i><span data-i18n="audit_f_wrk">Workers</span></button>
+                                <button type="button" onclick="setAuditFilter('ATTENDANCE')" id="audit-filter-ATTENDANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_att">✅ Attendance/OT</button>
+                                <button type="button" onclick="setAuditFilter('ADVANCE')" id="audit-filter-ADVANCE" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_adv">💰 Advance/EMI</button>
+                                <button type="button" onclick="setAuditFilter('WORKER')" id="audit-filter-WORKER" class="audit-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-slate-200 hover:bg-white/20 whitespace-nowrap transition" data-i18n="audit_f_wrk">👷 Workers</button>
                             </div>
                         </div>
                     </div>
@@ -1707,7 +1611,7 @@
                 <div>
                     <span id="w-login-company-badge" class="hidden inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5"></span>
                 </div>
-                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="w_login_title">Worker / Staff Portal Login</h2>
+                <h2 class="text-xl font-extrabold text-slate-950 tracking-tight" data-i18n="w_login_title">Worker Portal Login</h2>
                 <p class="text-xs text-slate-500 mt-1" data-i18n="w_login_sub">Login to view your attendance and overtime records</p>
             </div>
 
@@ -1717,7 +1621,7 @@
                 <form onsubmit="handleWorkerLogin(event)" class="space-y-4">
                     <input type="text" id="w-hp-trap" name="staff_homepage" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Worker / Staff ID</label>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Worker ID</label>
                         <div class="relative">
                             <span class="absolute left-3.5 top-3 text-slate-400 text-sm"><i class="fa-solid fa-id-badge"></i></span>
                             <input type="text" id="w-login-id" required placeholder="W-101" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 uppercase tracking-wide transition">
@@ -1740,9 +1644,11 @@
 
                 <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="icon-worker.png" alt="WT Worker Logo" onerror="this.onerror=null; this.src='https://placehold.co/80x80/059669/ffffff?text=WT';" class="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-emerald-600 shrink-0">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-brands fa-android text-base"></i>
+                        </span>
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 truncate">WT Worker / Staff Android App</div>
+                            <div class="text-xs font-bold text-slate-900 truncate">WT Worker Android App</div>
                             <div class="text-[10px] text-slate-500 truncate">Download APK to install on phone</div>
                         </div>
                     </div>
@@ -1784,7 +1690,7 @@
                 </div>
 
                 <!-- LIVE SELFIE + GPS VERIFIED ATTENDANCE CARD -->
-                <div id="w-selfie-gps-banner" class="rounded-3xl bg-white border-2 border-slate-900 p-4 shadow-sm flex items-center justify-between gap-3">
+                <div id="w-selfie-gps-banner" class="hidden rounded-3xl bg-white border-2 border-slate-900 p-4 shadow-sm flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <span class="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LIVE SELFIE + GPS ATTENDANCE
@@ -1854,7 +1760,7 @@
                     <input type="month" id="wd-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full border border-indigo-200 rounded-xl px-3 py-2 text-xs font-extrabold text-indigo-700 bg-indigo-50/60 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
-                <div onclick="switchWTab('kharchi')" class="cursor-pointer bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm hover:border-emerald-400 transition">
+                <div id="wd-home-net-sal-card" onclick="switchWTab('kharchi')" class="cursor-pointer bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm hover:border-emerald-400 transition">
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                             <i class="fa-solid fa-wallet text-emerald-600"></i> <span data-i18n="w_net_bal_title">Net Salary Balance</span>
@@ -1918,13 +1824,13 @@
             </div>
 
             <div id="w-content-attendance" class="w-tab-content hidden fade-in space-y-4">
+                <div>
+                    <button type="button" onclick="switchWTab('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-900 text-xs font-extrabold transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left text-emerald-600"></i>
+                        <span>Back to Home</span>
+                    </button>
+                </div>
                 <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
-                    <div class="mb-3">
-                        <button type="button" onclick="switchWTab('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition cursor-pointer">
-                            <i class="fa-solid fa-arrow-left text-emerald-600"></i>
-                            <span>Back to Home</span>
-                        </button>
-                    </div>
                     <div class="space-y-2.5 mb-3.5 pb-3 border-b border-slate-100">
                         <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
                             <i class="fa-solid fa-calendar-days text-emerald-600"></i> <span data-i18n="w_history_title">Monthly Attendance & Overtime</span>
@@ -1933,8 +1839,8 @@
                             <input type="month" id="wd-att-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full min-w-0 bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-2.5 text-xs font-extrabold text-indigo-700 focus:outline-none">
                             <select id="wd-att-filter" onchange="renderWorkerDashboard()" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none">
                                 <option value="ALL" data-i18n="w_filter_all">All Days</option>
-                                <option value="Present">Present</option>
-                                <option value="Absent">Absent</option>
+                                <option value="Present">✅ Present</option>
+                                <option value="Absent">❌ Absent</option>
                             </select>
                         </div>
                     </div>
@@ -1949,7 +1855,7 @@
                         <span>Back to Home</span>
                     </button>
                 </div>
-                <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-sm border border-slate-800 space-y-3">
+                <div id="wd-sal-summary-box" class="bg-slate-950 text-white rounded-3xl p-5 shadow-sm border border-slate-800 space-y-3">
                     <div class="space-y-2">
                         <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider block" data-i18n="w_sal_box_title">Monthly Salary & Installment Summary</span>
                         <input type="month" id="wd-sal-month-picker" onchange="syncWorkerMonthPicker(this.value)" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
@@ -2066,7 +1972,7 @@
                             </span>
                         </div>
 
-                        <div class="flex items-start justify-between gap-3 pb-2 border-b border-slate-200/80">
+                        <div id="wd-card-rates-row" class="flex items-start justify-between gap-3 pb-2 border-b border-slate-200/80">
                             <span class="text-slate-500 font-semibold flex items-center gap-1.5 shrink-0">
                                 <i class="fa-solid fa-indian-rupee-sign text-amber-600"></i> Wage / OT
                             </span>
@@ -2308,7 +2214,6 @@
                 <button type="button" onclick="closeModal('modal-add-worker')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form onsubmit="handleAddWorker(event)" class="space-y-3.5">
-                <!-- Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
@@ -2327,13 +2232,7 @@
                         </div>
                     </div>
                     <div id="new-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
-                        <div class="relative">
-                            <video id="new-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
-                            <button type="button" onclick="toggleWorkerProfileCamFacing('new')" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-slate-900/85 hover:bg-slate-900 text-white border border-white/20 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer">
-                                <i class="fa-solid fa-camera-rotate text-emerald-400"></i>
-                                <span id="new-w-cam-facing-lbl">Back Cam</span>
-                            </button>
-                        </div>
+                        <video id="new-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="snapWorkerProfileCam('new')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                                 <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
@@ -2467,7 +2366,6 @@
             </div>
             <form onsubmit="handleEditWorker(event)" class="space-y-3.5">
                 <input type="hidden" id="edit-w-id">
-                <!-- Edit Worker Profile Photo: Live Camera + Gallery Upload (Auto 50-120 KB) -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Worker Profile Photo</span>
@@ -2486,13 +2384,7 @@
                         </div>
                     </div>
                     <div id="edit-w-cam-box" class="hidden rounded-2xl bg-slate-950 p-2.5 space-y-2">
-                        <div class="relative">
-                            <video id="edit-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
-                            <button type="button" onclick="toggleWorkerProfileCamFacing('edit')" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-slate-900/85 hover:bg-slate-900 text-white border border-white/20 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer">
-                                <i class="fa-solid fa-camera-rotate text-emerald-400"></i>
-                                <span id="edit-w-cam-facing-lbl">Back Cam</span>
-                            </button>
-                        </div>
+                        <video id="edit-w-cam-video" autoplay muted playsinline webkit-playsinline class="w-full h-44 object-cover rounded-xl"></video>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="snapWorkerProfileCam('edit')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                                 <i class="fa-solid fa-circle-dot mr-1"></i> Snap Photo
@@ -2619,7 +2511,18 @@
             </div>
 
             <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-                <div id="ca-chk-plans-grid" class="grid grid-cols-3 gap-2">
+                <div id="ca-upi-receipt-banner" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-3.5 space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Order Receipt Generated</span>
+                        <button type="button" onclick="copyCaLatestOrderId()" class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold cursor-pointer">Copy ID</button>
+                    </div>
+                    <div class="bg-white rounded-xl px-3 py-1.5 border border-emerald-200 flex items-center justify-between font-mono">
+                        <span class="text-[11px] text-slate-500">Order ID:</span>
+                        <span id="ca-upi-receipt-order-id" class="font-black text-slate-950 select-all">ORD-20261211-0000</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectCaCheckoutPlan('Starter', 499)" id="ca-chk-plan-Starter" class="ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer">
                         <div class="text-[11px] font-extrabold text-slate-700">Starter</div>
                         <div class="text-base font-black text-slate-900 mt-0.5">₹499</div>
@@ -2637,25 +2540,16 @@
                     </button>
                 </div>
 
-                <!-- Exclusive ₹299 Add-On Card (Visible ONLY for Starter ₹499 & Growth ₹999 companies) -->
                 <div id="ca-chk-addon-wrap" class="hidden">
-                    <button type="button" onclick="selectCaCheckoutPlan('QR_Selfie_Addon', 299)" id="ca-chk-plan-QR_Selfie_Addon" class="ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-50 via-white to-amber-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
-                                <i class="fa-solid fa-qrcode"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-xs font-black text-slate-950">QR + Live Selfie & GPS Add-On</span>
-                                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">ADD-ON PACK</span>
-                                </div>
-                                <div class="text-[10.5px] text-slate-600 truncate">Unlock Gate QR Scanner + Live Photo & GPS on your current plan</div>
+                    <button type="button" onclick="selectCaCheckoutPlan('QR_ADDON', 299)" id="ca-chk-plan-QR_ADDON" class="ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-amber-400 bg-amber-50/80 text-left flex items-center justify-between gap-2 transition cursor-pointer">
+                        <div>
+                            <div class="text-xs font-black text-amber-950 flex items-center gap-1.5">
+                                <i class="fa-solid fa-qrcode text-amber-700"></i>
+                                <span>QR Code + Live Selfie & GPS Add-On</span>
                             </div>
+                            <div class="text-[10.5px] text-amber-800 mt-0.5">For Starter (₹499) & Growth (₹999) plans • 30 Days</div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <div class="text-base font-black text-emerald-700">₹299</div>
-                            <div class="text-[9.5px] font-bold text-slate-500">/ mo</div>
-                        </div>
+                        <div class="text-base font-black text-amber-950 shrink-0">₹299</div>
                     </button>
                 </div>
 
@@ -2689,25 +2583,9 @@
                     </div>
                 </form>
 
-                <!-- Generated Order ID Receipt Banner -->
-                <div id="ca-upi-order-receipt" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3 space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-check text-emerald-600"></i> Order Created • Pending Verification
-                        </span>
-                        <button type="button" onclick="copyCaLatestOrderId()" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold cursor-pointer">
-                            <i class="fa-regular fa-copy mr-0.5"></i> Copy Order ID
-                        </button>
-                    </div>
-                    <div class="bg-white border border-emerald-200 rounded-xl px-3 py-1.5 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-slate-500">Order ID:</span>
-                        <span id="ca-upi-latest-order-id" class="text-xs sm:text-sm font-mono font-black text-slate-950 select-all">ORD-20261209-0000</span>
-                    </div>
-                </div>
-
                 <div class="pt-2 border-t border-slate-100 space-y-1.5">
                     <div class="text-[10.5px] font-extrabold text-slate-500 uppercase">My Submitted Payment History</div>
-                    <div id="ca-upi-my-history" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                    <div id="ca-upi-my-history" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
                 </div>
             </div>
         </div>
@@ -2846,10 +2724,10 @@
 
             <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
                 <button type="button" id="qr-mode-btn-permanent" onclick="switchQrPosterMode('permanent')" class="py-2 px-2.5 rounded-xl text-[11px] font-black bg-indigo-600 text-white shadow-xs transition cursor-pointer">
-                    <i class="fa-solid fa-thumbtack mr-1"></i> Permanent (1-Time Print)
+                    📌 Permanent (1-Time Print)
                 </button>
                 <button type="button" id="qr-mode-btn-daily" onclick="switchQrPosterMode('daily')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    <i class="fa-solid fa-rotate mr-1"></i> Daily QR (Changes Daily)
+                    🔄 Daily QR (Changes Daily)
                 </button>
             </div>
 
@@ -3026,6 +2904,48 @@
         }
 
         // ==========================================
+        // LIGHT & DARK THEME TOGGLE + LIVE GREETING
+        // ==========================================
+        function applyThemeMode(mode) {
+            const isDark = mode === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            try { localStorage.setItem('wt_theme_mode', isDark ? 'dark' : 'light'); } catch (e) {}
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+            }
+        }
+
+        function toggleThemeMode() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyThemeMode(isCurrentlyDark ? 'light' : 'dark');
+            showToast(isCurrentlyDark ? 'Light Mode enabled' : 'Dark Mode enabled');
+        }
+
+        function updateCompanyTimeGreeting() {
+            const el = document.getElementById('ca-time-greeting');
+            if (!el) return;
+            const hr = new Date().getHours();
+            let text = 'Good Morning';
+            let iconHtml = '<i class="fa-solid fa-sun text-amber-500 text-sm"></i>';
+
+            if (hr >= 5 && hr < 12) {
+                text = currentLang === 'hi' ? 'सुप्रभात (Good Morning)' : (currentLang === 'gu' ? 'સુપ્રભાત (Good Morning)' : 'Good Morning');
+                iconHtml = '<i class="fa-solid fa-sun text-amber-500 text-sm"></i>';
+            } else if (hr >= 12 && hr < 17) {
+                text = currentLang === 'hi' ? 'नमस्कार (Good Afternoon)' : (currentLang === 'gu' ? 'શુભ બપોર (Good Afternoon)' : 'Good Afternoon');
+                iconHtml = '<i class="fa-solid fa-cloud-sun text-orange-500 text-sm"></i>';
+            } else if (hr >= 17 && hr < 21) {
+                text = currentLang === 'hi' ? 'शुभ संध्या (Good Evening)' : (currentLang === 'gu' ? 'શુભ સાંજ (Good Evening)' : 'Good Evening');
+                iconHtml = '<i class="fa-solid fa-sunset text-indigo-500 text-sm"></i>';
+            } else {
+                text = currentLang === 'hi' ? 'शुभ रात्रि (Good Night)' : (currentLang === 'gu' ? 'શુભ રાત્રિ (Good Night)' : 'Good Night');
+                iconHtml = '<i class="fa-solid fa-moon text-indigo-400 text-sm"></i>';
+            }
+            el.innerHTML = `${iconHtml}<span>${text}</span>`;
+        }
+
+        // ==========================================
         // TRIPLE-REDUNDANT 5-DAY WORKER & ADMIN SESSIONS
         // ==========================================
         const WORKER_SESSION_TTL_MS = 5 * 24 * 60 * 60 * 1000;
@@ -3069,8 +2989,8 @@
                 dept: worker.dept || 'Staff',
                 phone: worker.phone || '',
                 wageType: worker.wageType || 'daily',
-                dailyRate: worker.dailyRate || 500,
-                otRate: worker.otRate || 75,
+                dailyRate: worker.dailyRate ?? 500,
+                otRate: worker.otRate ?? 75,
                 expiresAt: Date.now() + WORKER_SESSION_TTL_MS
             }), WORKER_SESSION_TTL_MS);
         }
@@ -3095,8 +3015,8 @@
                         dept: parsed.dept || 'Staff',
                         phone: parsed.phone || '',
                         wageType: parsed.wageType || 'daily',
-                        dailyRate: parsed.dailyRate || 500,
-                        otRate: parsed.otRate || 75,
+                        dailyRate: parsed.dailyRate ?? 500,
+                        otRate: parsed.otRate ?? 75,
                         photo: 'https://placehold.co/100x100/059669/ffffff?text=WK'
                     };
                 }
@@ -3124,6 +3044,7 @@
                 companyId,
                 name: compData ? compData.name : companyId,
                 plan: compData ? compData.plan : 'Growth',
+                qrGateAddon: Boolean(compData && compData.qrGateAddon),
                 expiryDate: compData ? compData.expiryDate : '',
                 status: compData ? compData.status : 'Active',
                 expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
@@ -3147,6 +3068,7 @@
                         id: parsed.companyId,
                         name: parsed.name,
                         plan: parsed.plan || 'Growth',
+                        qrGateAddon: Boolean(parsed.qrGateAddon),
                         expiryDate: parsed.expiryDate || getPlusDays(30),
                         status: parsed.status || 'Active',
                         color: 'bg-indigo-600'
@@ -3180,7 +3102,7 @@
         resetIdleSecurityTimer();
 
         // ==========================================
-        // ZERO-RELOAD MEDIAN.CO & ANDROID BACK HANDLER
+        // UNIVERSAL 3-STEP ANDROID BACK BUTTON HANDLER
         // ==========================================
         let currentCaTab = 'home';
         let currentWTab = 'home';
@@ -3198,7 +3120,6 @@
         }
 
         function handleInAppStepBack() {
-            // STEP 1: Close topmost open modal/popup
             const openModalId = getTopOpenModalId();
             if (openModalId) {
                 if (openModalId === 'modal-worker-qr-scanner') {
@@ -3211,7 +3132,6 @@
                 return true;
             }
 
-            // STEP 2: Return to Home tab from any inner tab
             if (loggedInWorkerId && currentWTab !== 'home') {
                 switchWTab('home');
                 return true;
@@ -3247,44 +3167,10 @@
             } catch (e) {}
         }
 
-        let wtHistoryDepth = 0;
-        let skipNextPopstateHandle = false;
-
-        function pushInAppHistoryStep() {
-            try {
-                if (window.history && typeof window.history.pushState === 'function' && wtHistoryDepth === 0) {
-                    window.history.pushState({ wtStep: 1 }, '', window.location.pathname + window.location.search);
-                    wtHistoryDepth = 1;
-                }
-            } catch (e) {}
-        }
-
-        function releaseInAppHistoryStep() {
-            try {
-                if (wtHistoryDepth > 0 && window.history && typeof window.history.back === 'function') {
-                    wtHistoryDepth = 0;
-                    skipNextPopstateHandle = true;
-                    window.history.back();
-                }
-            } catch (e) {}
-        }
-
         function processUniversalAndroidBack() {
-            // Step 1 & Step 2
             if (handleInAppStepBack()) {
-                const stillInner = Boolean(getTopOpenModalId()) ||
-                    (loggedInWorkerId && currentWTab !== 'home') ||
-                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
-                    (isSuperAdminUnlocked && currentSaTab !== 'home');
-                if (stillInner) {
-                    pushInAppHistoryStep();
-                } else {
-                    releaseInAppHistoryStep();
-                }
                 return true;
             }
-
-            // Step 3: Double-Tap Back to Exit on Home screen
             const now = Date.now();
             if (now - lastExitBackPressTs < 2500) {
                 triggerNativeAndroidExit();
@@ -3292,37 +3178,12 @@
             }
             lastExitBackPressTs = now;
             showToast('Press back again to exit');
-            pushInAppHistoryStep();
             return true;
         }
 
-        window.addEventListener('popstate', function() {
-            if (skipNextPopstateHandle) {
-                skipNextPopstateHandle = false;
-                return;
-            }
-            wtHistoryDepth = 0;
-            const handled = handleInAppStepBack();
-            if (handled) {
-                const stillInner = Boolean(getTopOpenModalId()) ||
-                    (loggedInWorkerId && currentWTab !== 'home') ||
-                    (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
-                    (isSuperAdminUnlocked && currentSaTab !== 'home');
-                if (stillInner) {
-                    pushInAppHistoryStep();
-                }
-                return;
-            }
-            // Already on Home screen: require double-tap within 2.5s to exit
-            const now = Date.now();
-            if (now - lastExitBackPressTs < 2500) {
-                triggerNativeAndroidExit();
-                return;
-            }
-            lastExitBackPressTs = now;
-            showToast('Press back again to exit');
-            pushInAppHistoryStep();
-        });
+        function pushHistoryBackGuardState() {
+            // Intentionally no-op so Android WebView wrappers do not reload on back press
+        }
 
         window.gonative_back_button = function() {
             processUniversalAndroidBack();
@@ -3344,16 +3205,6 @@
                 }
             } catch (e) {}
         };
-
-        // Re-bind Median Back Handler whenever user wakes phone or returns to app from background
-        document.addEventListener('visibilitychange', function() {
-            if (document.visibilityState === 'visible') {
-                window.median_library_ready();
-            }
-        });
-        window.addEventListener('pageshow', function() {
-            window.median_library_ready();
-        });
 
         document.addEventListener('backbutton', function(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -3439,13 +3290,24 @@
 
         function hasQrAndSelfieAccess(comp) {
             if (!comp) return false;
-            const planInfo = PLANS[comp.plan];
-            return Boolean((planInfo && planInfo.qrGate) || comp.qrGateAddon === true);
+            const p = PLANS[comp.plan];
+            return Boolean((p && p.qrGate) || comp.qrGateAddon === true);
         }
 
-        function getPlanDisplayName(planKey) {
-            if (planKey === 'QR_Selfie_Addon') return 'QR + Selfie & GPS Add-On';
-            return planKey || 'Growth';
+        function generateOrderId(dateStr = getToday(), seedStr = '') {
+            const cleanDate = String(dateStr || getToday()).replace(/\D/g, '').slice(0, 8) || getToday().replace(/\D/g, '');
+            if (seedStr) {
+                let hash = 0;
+                const s = String(seedStr);
+                for (let i = 0; i < s.length; i++) {
+                    hash = ((hash << 5) - hash) + s.charCodeAt(i);
+                    hash |= 0;
+                }
+                const four = String((Math.abs(hash) % 9000) + 1000);
+                return `ORD-${cleanDate}-${four}`;
+            }
+            const randFour = Math.floor(1000 + Math.random() * 9000);
+            return `ORD-${cleanDate}-${randFour}`;
         }
 
         let superAdminPassword = localStorage.getItem('wt_sa_pass') || 'admin@1234';
@@ -3562,6 +3424,8 @@
                     const f = doc.fields || {};
                     const docId = f.id?.stringValue || doc.name.split('/').pop();
                     if (docId) {
+                        const rawDaily = f.dailyRate?.integerValue ?? f.dailyRate?.doubleValue;
+                        const rawOt = f.otRate?.integerValue ?? f.otRate?.doubleValue;
                         const w = {
                             id: docId,
                             companyId: f.companyId?.stringValue || '',
@@ -3570,8 +3434,8 @@
                             role: f.role?.stringValue || '',
                             phone: f.phone?.stringValue || '',
                             wageType: f.wageType?.stringValue || 'daily',
-                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
-                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
+                            dailyRate: rawDaily !== undefined ? Number(rawDaily) : 500,
+                            otRate: rawOt !== undefined ? Number(rawOt) : 75,
                             password: f.password?.stringValue || '1234',
                             photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
                         };
@@ -3632,6 +3496,8 @@
                     const fetchedWorkers = (wJson.documents || []).map(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        const rawDaily = f.dailyRate?.integerValue ?? f.dailyRate?.doubleValue;
+                        const rawOt = f.otRate?.integerValue ?? f.otRate?.doubleValue;
                         return {
                             id: docId,
                             companyId: f.companyId?.stringValue || '',
@@ -3640,8 +3506,8 @@
                             role: f.role?.stringValue || '',
                             phone: f.phone?.stringValue || '',
                             wageType: f.wageType?.stringValue || 'daily',
-                            dailyRate: Number(f.dailyRate?.integerValue || f.dailyRate?.doubleValue || 500),
-                            otRate: Number(f.otRate?.integerValue || f.otRate?.doubleValue || 75),
+                            dailyRate: rawDaily !== undefined ? Number(rawDaily) : 500,
+                            otRate: rawOt !== undefined ? Number(rawOt) : 75,
                             password: f.password?.stringValue || '1234',
                             photo: f.photo?.stringValue || `https://placehold.co/100x100/4f46e5/ffffff?text=WK`
                         };
@@ -3789,7 +3655,7 @@
             en: {
                 role_super: "Super Admin",
                 role_company: "Company Admin",
-                role_worker: "Worker / Staff",
+                role_worker: "Worker",
                 sa_login_title: "Super Admin Security Login",
                 sa_login_sub: "Enter your master password to open control center",
                 sa_unlock_btn: "Unlock Control Center",
@@ -3857,14 +3723,14 @@
                 audit_dl_btn: "Download Log CSV",
                 audit_search_ph: "Search worker name, ID or change...",
                 audit_f_all: "All Logs",
-                audit_f_att: "Attendance/OT",
-                audit_f_adv: "Advance/EMI",
-                audit_f_wrk: "Workers",
+                audit_f_att: "✅ Attendance/OT",
+                audit_f_adv: "💰 Advance/EMI",
+                audit_f_wrk: "👷 Workers",
                 audit_badge_adv: "Advance / EMI",
                 audit_badge_del: "Worker Deleted",
                 audit_badge_add: "Worker Added",
                 audit_badge_att: "Attendance / OT",
-                w_login_title: "Worker / Staff Portal Login",
+                w_login_title: "Worker Portal Login",
                 w_login_sub: "Login to view your attendance and overtime records",
                 w_login_btn: "Login",
                 w_logout: "Logout",
@@ -3888,8 +3754,8 @@
                 w_loan_paid: "Total EMI Paid",
                 w_loan_rem: "Remaining Balance",
                 w_passbook_title: "Advance & Installment Passbook",
-                w_pb_paid: "Installment Paid (Deducted from Salary)",
-                w_pb_taken: "New Advance Taken",
+                w_pb_paid: "✅ Installment Paid (Deducted from Salary)",
+                w_pb_taken: "💰 New Advance Taken",
                 w_tab_idcard: "ID Card",
                 unit_days: "Days",
                 unit_hours: "Hours",
@@ -3922,7 +3788,7 @@
             hi: {
                 role_super: "Super Admin (आप)",
                 role_company: "Company Admin",
-                role_worker: "Worker / Staff",
+                role_worker: "Worker",
                 sa_login_title: "Super Admin सुरक्षा लॉगिन",
                 sa_login_sub: "नियंत्रण केंद्र खोलने के लिए अपना मास्टर पासवर्ड डालें",
                 sa_unlock_btn: "कंट्रोल सेंटर अनलॉक करें",
@@ -3990,14 +3856,14 @@
                 audit_dl_btn: "Log रिपोर्ट डाउनलोड",
                 audit_search_ph: "वर्कर का नाम, ID या बदलाव खोजें...",
                 audit_f_all: "सभी (All)",
-                audit_f_att: "हाज़िरी/OT",
-                audit_f_adv: "खर्ची/एडवांस",
-                audit_f_wrk: "वर्कर्स",
+                audit_f_att: "✅ हाज़िरी/OT",
+                audit_f_adv: "💰 खर्ची/एडवांस",
+                audit_f_wrk: "👷 वर्कर्स",
                 audit_badge_adv: "खर्ची / एडवांस",
                 audit_badge_del: "वर्कर हटाया गया",
                 audit_badge_add: "नया वर्कर",
                 audit_badge_att: "हाज़िरी / OT अपडेट",
-                w_login_title: "Worker / Staff पोर्टल लॉगिन",
+                w_login_title: "Worker पोर्टल लॉगिन",
                 w_login_sub: "अपनी हाज़िरी और ओवरटाइम देखने के लिए लॉगिन करें",
                 w_login_btn: "लॉगिन करें",
                 w_logout: "लॉगआउट",
@@ -4021,8 +3887,8 @@
                 w_loan_paid: "कुल किस्त जमा",
                 w_loan_rem: "बकाया एडवांस",
                 w_passbook_title: "एडवांस व किस्त कटौती पासबुक (Passbook)",
-                w_pb_paid: "किस्त जमा (सैलरी से कटौती)",
-                w_pb_taken: "नया एडवांस लिया",
+                w_pb_paid: "✅ किस्त जमा (सैलरी से कटौती)",
+                w_pb_taken: "💰 नया एडवांस लिया",
                 w_tab_idcard: "ID Card",
                 unit_days: "दिन",
                 unit_hours: "घंटे",
@@ -4055,7 +3921,7 @@
             gu: {
                 role_super: "Super Admin",
                 role_company: "Company Admin",
-                role_worker: "Worker / Staff",
+                role_worker: "Worker",
                 sa_login_title: "Super Admin સુરક્ષા લોગિન",
                 sa_login_sub: "કંટ્રોલ સેન્ટર ખોલવા માટે તમારો માસ્ટર પાસવર્ડ નાખો",
                 sa_unlock_btn: "કંટ્રોલ સેન્ટર અનલોક કરો",
@@ -4123,14 +3989,14 @@
                 audit_dl_btn: "Log રિપોર્ટ ડાઉનલોડ",
                 audit_search_ph: "વર્કરનું નામ, ID અથવા ફેરફાર શોધો...",
                 audit_f_all: "બધા (All)",
-                audit_f_att: "હાજરી/OT",
-                audit_f_adv: "ખર્ચી/એડવાન્સ",
-                audit_f_wrk: "વર્કર્સ",
+                audit_f_att: "✅ હાજરી/OT",
+                audit_f_adv: "💰 ખર્ચી/એડવાન્સ",
+                audit_f_wrk: "👷 વર્કર્સ",
                 audit_badge_adv: "ખર્ચી / એડવાન્સ",
                 audit_badge_del: "વર્કર દૂર કર્યા",
                 audit_badge_add: "નવો વર્કર",
                 audit_badge_att: "હાજરી / OT અપડેટ",
-                w_login_title: "Worker / Staff પોર્ટલ લોગિન",
+                w_login_title: "Worker પોર્ટલ લોગિન",
                 w_login_sub: "તમારી હાજરી અને ઓવરટાઇમ જોવા માટે લોગિન કરો",
                 w_login_btn: "લોગિન કરો",
                 w_logout: "લોગઆઉટ",
@@ -4154,8 +4020,8 @@
                 w_loan_paid: "કુલ હપ્તો જમા",
                 w_loan_rem: "બાકી એડવાન્સ",
                 w_passbook_title: "એડવાન્સ અને હપ્તા કપાત પાસબુક (Passbook)",
-                w_pb_paid: "હપ્તો જમા (પગારમાંથી કપાત)",
-                w_pb_taken: "નવો એડવાન્સ લીધો",
+                w_pb_paid: "✅ હપ્તો જમા (પગારમાંથી કપાત)",
+                w_pb_taken: "💰 નવો એડવાન્સ લીધો",
                 w_tab_idcard: "ID Card",
                 unit_days: "દિવસ",
                 unit_hours: "કલાક",
@@ -4288,34 +4154,24 @@
 
             const advType = document.getElementById('adv-entry-type')?.value || 'GIVEN';
             setAdvanceEntryType(advType);
+            updateCompanyTimeGreeting();
 
             renderSuperAdmin();
             renderCompanyAdmin();
             if (loggedInWorkerId) renderWorkerDashboard();
         }
 
-        function applyAppThemeMode(mode) {
-            const isDark = mode === 'dark';
-            document.documentElement.classList.toggle('dark', isDark);
-            try { localStorage.setItem('wt_theme_mode', isDark ? 'dark' : 'light'); } catch (e) {}
-
-            const mainIcon = document.getElementById('theme-toggle-icon');
-            if (mainIcon) {
-                mainIcon.className = isDark
-                    ? 'fa-solid fa-sun text-amber-400'
-                    : 'fa-solid fa-moon text-slate-700';
-            }
-            document.querySelectorAll('.theme-toggle-icon-shared').forEach(ic => {
-                ic.className = isDark
-                    ? 'theme-toggle-icon-shared fa-solid fa-sun text-amber-300'
-                    : 'theme-toggle-icon-shared fa-solid fa-moon text-indigo-200';
-            });
-        }
-
-        function toggleAppThemeMode() {
-            const nextMode = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-            applyAppThemeMode(nextMode);
-            showToast(nextMode === 'dark' ? 'Dark Mode enabled' : 'Light Mode enabled');
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').innerText = msg;
+            icon.className = isError
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-lg shrink-0"
+                : "fa-solid fa-circle-check text-emerald-400 text-lg shrink-0";
+            toast.classList.remove('translate-y-28', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 3200);
         }
 
         function openModal(id) {
@@ -4326,7 +4182,6 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
-            pushInAppHistoryStep();
         }
 
         function closeModal(id) {
@@ -4335,11 +4190,6 @@
             const el = document.getElementById(id);
             el.classList.add('hidden');
             el.classList.remove('flex');
-            const stillInner = Boolean(getTopOpenModalId()) ||
-                (loggedInWorkerId && currentWTab !== 'home') ||
-                (isCompanyAdminLoggedIn && currentCaTab !== 'home') ||
-                (isSuperAdminUnlocked && currentSaTab !== 'home');
-            if (!stillInner) releaseInAppHistoryStep();
         }
 
         function updateAppBranding(role) {
@@ -4358,7 +4208,7 @@
                 if (subEl) subEl.innerText = 'SaaS Control Center & Tenant Manager';
             } else if (role === 'worker') {
                 if (iconEl) iconEl.src = 'icon-worker.png';
-                if (titleEl) titleEl.innerText = 'WT Worker / Staff';
+                if (titleEl) titleEl.innerText = 'WT Worker';
                 if (pillEl) {
                     pillEl.innerText = 'STAFF';
                     pillEl.className = 'hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 shrink-0';
@@ -4428,8 +4278,6 @@
 
         function switchSaTab(tab) {
             currentSaTab = tab;
-            if (tab !== 'home') pushInAppHistoryStep();
-            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.sa-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`sa-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -4748,7 +4596,7 @@
                             date: f.date?.stringValue || today,
                             createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0)
                         };
-                    });
+                    }).filter(d => !String(d.status || '').startsWith('UPI_') && d.status !== 'SYSTEM_UPI');
                     liveDemoLeads = parsed;
                     if (statusBadge) {
                         statusBadge.innerText = `● Cloud Live (${parsed.length})`;
@@ -4878,7 +4726,7 @@
             db.companies.forEach(c => {
                 const exp = formatExpiryInfo(c.expiryDate);
                 if (c.status === 'Active' && !exp.isExpired) {
-                    mrr += PLANS[c.plan].price;
+                    mrr += PLANS[c.plan].price + (c.qrGateAddon && c.plan !== 'Business' ? 299 : 0);
                     activeCount++;
                 } else {
                     suspendedCount++;
@@ -4961,7 +4809,7 @@
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 gap-2">
                                 <div class="min-w-0">
                                     <div class="text-xs font-bold text-slate-900 truncate">${comp.name}</div>
-                                    <div class="text-[10px] text-slate-500 font-mono truncate">${comp.plan} • ${wCount} Workers • Exp: ${exp.formattedDate}</div>
+                                    <div class="text-[10px] text-slate-500 font-mono truncate">${comp.plan}${comp.qrGateAddon && comp.plan !== 'Business' ? ' + ₹299 QR' : ''} • ${wCount} Workers • Exp: ${exp.formattedDate}</div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     ${statusPill}
@@ -5007,6 +4855,7 @@
                 const limit = PLANS[comp.plan].limit;
                 const exp = formatExpiryInfo(comp.expiryDate);
                 const isEffActive = comp.status === 'Active' && !exp.isExpired;
+                const hasAddon = Boolean(comp.qrGateAddon && comp.plan !== 'Business');
 
                 const statusBadge = exp.isExpired
                     ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Expired</span>`
@@ -5018,22 +4867,26 @@
                     ? `<span class="text-[11px] font-bold text-rose-600 block mt-1"><i class="fa-solid fa-circle-exclamation mr-0.5"></i>Expired (${Math.abs(exp.diffDays)} days ago)</span>`
                     : `<span class="text-[11px] font-semibold ${exp.diffDays <= 5 ? 'text-amber-600' : 'text-emerald-600'} block mt-1"><i class="fa-solid fa-hourglass-half mr-0.5"></i>${exp.diffDays} days left</span>`;
 
+                const addonToggleBtn = comp.plan !== 'Business'
+                    ? `<button type="button" onclick="toggleCompanyQrAddon('${comp.id}')" class="mt-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${hasAddon ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'} transition cursor-pointer">
+                           <i class="fa-solid fa-qrcode mr-0.5"></i> ${hasAddon ? 'QR+Selfie Add-On: ON (₹299)' : 'QR+Selfie Add-On: OFF'}
+                       </button>`
+                    : `<span class="mt-1 inline-block text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">QR + Selfie Included</span>`;
+
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-50/70 transition">
                         <td class="py-4 px-6">
                             <div class="font-bold text-slate-900">${comp.name}</div>
                             <div class="text-xs text-slate-400 font-mono mt-0.5">ID: ${comp.adminId} • Pass: <span class="text-slate-600 font-semibold">${comp.adminPass}</span></div>
+                            ${addonToggleBtn}
                         </td>
                         <td class="py-4 px-6">
                             <div class="flex flex-col gap-1">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                        <option value="Starter" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter (₹499/mo)</option>
-                                        <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth (₹999/mo)</option>
-                                        <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business (₹1,399/mo)</option>
-                                    </select>
-                                    ${comp.plan !== 'Business' ? `<button type="button" onclick="toggleCompanyQrAddon('${comp.id}')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold border transition cursor-pointer ${comp.qrGateAddon ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-amber-50'}" title="Toggle ₹299 QR + Selfie & GPS Add-On">${comp.qrGateAddon ? 'QR+Selfie ON' : '+₹299 Add-On'}</button>` : ''}
-                                </div>
+                                <select onchange="changeCompanyPlan('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Starter" ${comp.plan === 'Starter' ? 'selected' : ''}>Starter (₹499/mo)</option>
+                                    <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth (₹999/mo)</option>
+                                    <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business (₹1,399/mo)</option>
+                                </select>
                                 <div class="flex items-center gap-1.5">
                                     <input type="date" value="${exp.expStr}" onchange="updateCompanyExpiryDate('${comp.id}', this.value)" class="border border-slate-200 rounded-lg px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-700 bg-slate-50">
                                     <button type="button" onclick="renewCompanyPlan('${comp.id}', 30)" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition" title="Extend 30 days">+30d</button>
@@ -5082,6 +4935,7 @@
                                 <div class="min-w-0">
                                     <div class="font-extrabold text-slate-900 text-base truncate">${comp.name}</div>
                                     <div class="text-[11px] text-slate-500 font-mono mt-0.5 break-all">ID: ${comp.adminId} • Pass: <span class="font-bold text-slate-800">${comp.adminPass}</span></div>
+                                    ${addonToggleBtn}
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="openEditCompanyModal('${comp.id}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 active:scale-95 transition">
@@ -5106,14 +4960,6 @@
                                         <option value="Growth" ${comp.plan === 'Growth' ? 'selected' : ''}>Growth Plan — ₹999 / mo (100 Workers)</option>
                                         <option value="Business" ${comp.plan === 'Business' ? 'selected' : ''}>Business Plan — ₹1,399 / mo (1,000 Workers)</option>
                                     </select>
-                                    ${comp.plan !== 'Business' ? `
-                                        <div class="mt-2 flex items-center justify-between bg-white/10 rounded-xl px-3 py-1.5 border border-white/15">
-                                            <span class="text-[10.5px] font-bold text-emerald-200">QR + Selfie & GPS Add-On (₹299)</span>
-                                            <button type="button" onclick="toggleCompanyQrAddon('${comp.id}')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer ${comp.qrGateAddon ? 'bg-emerald-400 text-slate-950' : 'bg-white/20 text-white'}">
-                                                ${comp.qrGateAddon ? 'ACTIVE' : 'OFF (Tap to Enable)'}
-                                            </button>
-                                        </div>
-                                    ` : ''}
                                 </div>
 
                                 <div class="grid grid-cols-12 gap-2 items-end pt-1 border-t border-white/10">
@@ -5133,7 +4979,7 @@
                                 <div class="flex items-center justify-between pt-1 text-[11px]">
                                     <span class="text-slate-300 font-medium">Validity Status:</span>
                                     <span class="font-extrabold px-2.5 py-0.5 rounded-full ${exp.isExpired ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40' : (exp.diffDays <= 5 ? 'bg-amber-400/25 text-amber-200 border border-amber-400/40' : 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/35')}">
-                                        ${exp.isExpired ? `<i class="fa-solid fa-triangle-exclamation mr-1"></i>Expired (${Math.abs(exp.diffDays)} days ago)` : `<i class="fa-solid fa-hourglass-half mr-1"></i>${exp.diffDays} days left`}
+                                        ${exp.isExpired ? `⚠️ Expired (${Math.abs(exp.diffDays)} days ago)` : `⏳ ${exp.diffDays} days left`}
                                     </span>
                                 </div>
                             </div>
@@ -5162,6 +5008,24 @@
                     `;
                 }
             });
+        }
+
+        async function toggleCompanyQrAddon(compId) {
+            const comp = db.companies.find(c => c.id === compId);
+            if (!comp) return;
+            comp.qrGateAddon = !Boolean(comp.qrGateAddon);
+            if (firestore) {
+                await firestore.collection('wt_companies').doc(compId).set({ qrGateAddon: comp.qrGateAddon }, { merge: true }).catch(() => {});
+            }
+            await fetch(`${FS_REST_BASE}/wt_companies/${encodeURIComponent(compId)}?updateMask.fieldPaths=qrGateAddon`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fields: { qrGateAddon: { booleanValue: comp.qrGateAddon } } })
+            }).catch(() => null);
+            saveLocalCacheSnapshot();
+            renderSuperAdmin();
+            renderCompanyAdmin();
+            showToast(`${comp.name}: QR + Live Selfie & GPS Add-On ${comp.qrGateAddon ? 'Enabled' : 'Disabled'}`);
         }
 
         function copyDirectPortalLink(role, compId) {
@@ -5205,6 +5069,7 @@
             comp.adminId = newAdminId;
             comp.adminPass = newAdminPass;
             comp.plan = newPlan;
+            if (newPlan === 'Business') comp.qrGateAddon = false;
             comp.expiryDate = newExpiry;
 
             if (firestore) {
@@ -5213,6 +5078,7 @@
                     adminId: newAdminId,
                     adminPass: newAdminPass,
                     plan: newPlan,
+                    qrGateAddon: Boolean(comp.qrGateAddon),
                     expiryDate: newExpiry
                 }, { merge: true }).catch(() => {});
             }
@@ -5259,13 +5125,13 @@
         }
 
         function exportAllTenantsCSV() {
-            let csv = "Company ID,Company Name,Admin ID,Plan,Monthly Price,Expiry Date,Status,Workers Count\n";
+            let csv = "Company ID,Company Name,Admin ID,Plan,QR Add-On,Monthly Price,Expiry Date,Status,Workers Count\n";
             db.companies.forEach(c => {
                 const wCount = db.workers.filter(w => w.companyId === c.id).length;
-                const price = PLANS[c.plan] ? PLANS[c.plan].price : 0;
+                const price = (PLANS[c.plan] ? PLANS[c.plan].price : 0) + (c.qrGateAddon && c.plan !== 'Business' ? 299 : 0);
                 const exp = formatExpiryInfo(c.expiryDate);
                 const st = exp.isExpired ? 'Expired' : c.status;
-                csv += `"${c.id}","${c.name}","${c.adminId}","${c.plan}","₹${price}","${exp.formattedDate}","${st}",${wCount}\n`;
+                csv += `"${c.id}","${c.name}","${c.adminId}","${c.plan}","${c.qrGateAddon ? 'Yes' : 'No'}","₹${price}","${exp.formattedDate}","${st}",${wCount}\n`;
             });
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -5282,31 +5148,13 @@
             comp.plan = newPlan;
             if (newPlan === 'Business') comp.qrGateAddon = false;
             if (firestore) {
-                await firestore.collection('wt_companies').doc(compId).set({
-                    plan: newPlan,
-                    qrGateAddon: Boolean(comp.qrGateAddon)
-                }, { merge: true }).catch(() => {});
+                await firestore.collection('wt_companies').doc(compId).set({ plan: newPlan, qrGateAddon: Boolean(comp.qrGateAddon) }, { merge: true }).catch(() => {});
             }
             saveLocalCacheSnapshot();
             renderSuperAdmin();
             updateCompanySelector();
             renderCompanyAdmin();
             showToast(`${comp.name} plan changed to ${newPlan}!`);
-        }
-
-        async function toggleCompanyQrAddon(compId) {
-            const comp = db.companies.find(c => c.id === compId);
-            if (!comp) return;
-            comp.qrGateAddon = !comp.qrGateAddon;
-            if (firestore) {
-                await firestore.collection('wt_companies').doc(compId).set({
-                    qrGateAddon: Boolean(comp.qrGateAddon)
-                }, { merge: true }).catch(() => {});
-            }
-            saveLocalCacheSnapshot();
-            renderSuperAdmin();
-            renderCompanyAdmin();
-            showToast(`${comp.name}: QR + Selfie & GPS Add-On is now ${comp.qrGateAddon ? 'ACTIVE' : 'OFF'}!`);
         }
 
         async function toggleCompanyStatus(compId) {
@@ -5400,6 +5248,7 @@
                 adminId,
                 adminPass,
                 plan,
+                qrGateAddon: false,
                 expiryDate,
                 status: 'Active',
                 color: colors[db.companies.length % colors.length],
@@ -5550,6 +5399,7 @@
             const baseRate = Number.isFinite(parsedDaily) && parsedDaily >= 0 ? parsedDaily : 500;
             const parsedOt = Number(worker.otRate);
             const otRate = Number.isFinite(parsedOt) && parsedOt >= 0 ? parsedOt : 75;
+            const isAdvanceOnly = (baseRate === 0 && otRate === 0);
             const daysInMonth = getDaysInSelectedMonth(targetMonth);
 
             let monthPresent = 0;
@@ -5577,7 +5427,10 @@
             let grossPay = 0;
             let rateSummaryText = '';
 
-            if (wageType === 'monthly') {
+            if (isAdvanceOnly) {
+                grossPay = 0;
+                rateSummaryText = 'Advance / Kharchi Only';
+            } else if (wageType === 'monthly') {
                 effectiveDailyRate = baseRate / 26;
                 grossPay = Math.round((effectiveDays * effectiveDailyRate) + (monthOT * otRate));
                 rateSummaryText = `₹${baseRate.toLocaleString('en-IN')}/mo (26d) + ₹${otRate}/hr`;
@@ -5616,10 +5469,11 @@
                 .filter(a => (a.type || 'GIVEN') === 'GIVEN' && String(a.date || '').startsWith(targetMonth))
                 .reduce((sum, a) => sum + Number(a.amount || 0), 0);
 
-            const netPay = Math.max(0, grossPay - monthDeducted);
+            const netPay = isAdvanceOnly ? 0 : Math.max(0, grossPay - monthDeducted);
 
             return {
                 wageType,
+                isAdvanceOnly,
                 baseRate,
                 otRate,
                 rateSummaryText,
@@ -5652,7 +5506,7 @@
         }
 
         // ==========================================
-        // UNIVERSAL ALL-DEVICE DIRECT UPI & UTR SYSTEM
+        // UNIVERSAL ALL-DEVICE DIRECT UPI, UTR & ORDER ID SYSTEM
         // ==========================================
         const FS_REST_BASE = 'https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents';
         let universalMerchantUpi = {
@@ -5664,25 +5518,9 @@
         let caCheckoutPlan = 'Growth';
         let caCheckoutAmount = 999;
 
-        function generateSubscriptionOrderId(dateStr = null, seedNum = null) {
-            const dPart = String(dateStr || getToday()).replace(/\D/g, '').slice(0, 8) || getToday().replace(/\D/g, '');
-            const rand4 = seedNum !== null
-                ? String(Math.abs(Number(seedNum)) % 9000 + 1000)
-                : String(Math.floor(1000 + Math.random() * 9000));
-            return `ORD-${dPart}-${rand4}`;
-        }
-
-        function ensurePaymentOrderId(item) {
-            if (!item) return '';
-            if (item.orderId && String(item.orderId).startsWith('ORD-')) return item.orderId;
-            const seed = String(item.id || item.utr || Date.now()).replace(/\D/g, '').slice(-5) || '4821';
-            item.orderId = generateSubscriptionOrderId(item.date || getToday(), seed);
-            return item.orderId;
-        }
-
-        function copyCaLatestOrderId() {
-            const oid = document.getElementById('ca-upi-latest-order-id')?.innerText || '';
-            if (oid) copyRawText(oid, 'Order ID');
+        function getPlanDisplayName(planKey) {
+            if (planKey === 'QR_ADDON') return 'QR + Live Selfie & GPS Add-On';
+            return `${planKey || 'Growth'} Plan`;
         }
 
         function getLocalUpiPaymentsCache() {
@@ -5827,7 +5665,7 @@
                         upiId,
                         merchantName,
                         time: timeStr,
-                        text: `Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
+                        text: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}`,
                         createdAt: now,
                         updatedAt: now
                     }, { merge: true }).catch(() => {}),
@@ -5886,7 +5724,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
+                            text: { stringValue: `⚙️ Merchant UPI Updated to ${upiId} (${merchantName}) ${upiTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -5902,16 +5740,27 @@
 
         async function fetchUniversalUpiPayments() {
             const map = new Map();
-            getLocalUpiPaymentsCache().forEach(p => {
-                if (p && p.id) map.set(p.id, p);
+            const normalizePay = (p) => {
+                if (!p || !p.id) return null;
+                const dt = p.date || getToday();
+                return {
+                    ...p,
+                    orderId: p.orderId || generateOrderId(dt, p.id + (p.utr || ''))
+                };
+            };
+
+            getLocalUpiPaymentsCache().forEach(raw => {
+                const p = normalizePay(raw);
+                if (p) map.set(p.id, p);
             });
-            universalUpiPayments.forEach(p => {
-                if (p && p.id) map.set(p.id, p);
+            universalUpiPayments.forEach(raw => {
+                const p = normalizePay(raw);
+                if (p) map.set(p.id, p);
             });
 
-            const mergePayItem = (item) => {
-                if (!item || !item.id) return;
-                ensurePaymentOrderId(item);
+            const mergePayItem = (rawItem) => {
+                const item = normalizePay(rawItem);
+                if (!item) return;
                 const existing = map.get(item.id);
                 if (!existing || (item.updatedAt || item.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
                     map.set(item.id, item);
@@ -5944,16 +5793,18 @@
                     (data.documents || []).forEach(doc => {
                         const f = doc.fields || {};
                         const docId = f.id?.stringValue || doc.name.split('/').pop();
+                        const dt = f.date?.stringValue || getToday();
+                        const utrVal = f.utr?.stringValue || '';
                         mergePayItem({
                             id: docId,
-                            orderId: f.orderId?.stringValue || '',
+                            orderId: f.orderId?.stringValue || generateOrderId(dt, docId + utrVal),
                             companyId: f.companyId?.stringValue || '',
                             companyName: f.companyName?.stringValue || '',
                             plan: f.plan?.stringValue || 'Growth',
                             amount: Number(f.amount?.integerValue || f.amount?.doubleValue || 999),
-                            utr: f.utr?.stringValue || '',
+                            utr: utrVal,
                             status: f.status?.stringValue || 'Pending',
-                            date: f.date?.stringValue || getToday(),
+                            date: dt,
                             createdAt: Number(f.createdAt?.integerValue || f.createdAt?.doubleValue || 0),
                             updatedAt: Number(f.updatedAt?.integerValue || f.createdAt?.integerValue || 0)
                         });
@@ -5987,7 +5838,7 @@
                 fetchUniversalMerchantUpi(),
                 fetchUniversalUpiPayments()
             ]);
-            if (showMsg) showToast('UPI settings & UTR payment proofs synced from Cloud!');
+            if (showMsg) showToast('UPI settings, Order IDs & UTR payment proofs synced from Cloud!');
         }
 
         async function pasteUtrToOwnerSearch() {
@@ -5998,12 +5849,12 @@
                 if (text) {
                     inp.value = text.trim();
                     renderOwnerUpiPaymentsList();
-                    showToast(`Pasted "${text.trim()}" in UTR search!`);
+                    showToast(`Pasted "${text.trim()}" in search!`);
                     return;
                 }
             } catch (e) {}
             inp.focus();
-            showToast('Long-press & paste your copied UTR into the search box!');
+            showToast('Long-press & paste your copied Order ID or UTR into the search box!');
         }
 
         function renderOwnerUpiPaymentsList() {
@@ -6018,10 +5869,9 @@
             const statusF = document.getElementById('sa-utr-filter-select')?.value || 'ALL';
 
             const filtered = universalUpiPayments.filter(p => {
-                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
                 const matchesStatus = statusF === 'ALL' || st === statusF;
-                const hay = `${oid} ${p.utr || ''} ${p.companyName || ''} ${p.companyId || ''} ${p.plan || ''}`.toLowerCase();
+                const hay = `${p.orderId || ''} ${p.utr || ''} ${p.companyName || ''} ${p.companyId || ''} ${p.plan || ''}`.toLowerCase();
                 const matchesSearch = !searchQ || hay.includes(searchQ);
                 return matchesStatus && matchesSearch;
             });
@@ -6032,25 +5882,27 @@
             }
 
             listEl.innerHTML = filtered.map(p => {
-                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
+                const oid = p.orderId || generateOrderId(p.date, p.id + (p.utr || ''));
                 const badge = st === 'Approved'
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
                         ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
                         : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300 whitespace-nowrap"><i class="fa-solid fa-clock"></i> Pending</span>`);
-                const exactHighlight = searchQ && (String(p.utr || '').toLowerCase() === searchQ || oid.toLowerCase() === searchQ) ? 'ring-2 ring-emerald-500' : '';
+                const exactHighlight = searchQ && (String(p.utr || '').toLowerCase() === searchQ || String(oid).toLowerCase() === searchQ) ? 'ring-2 ring-emerald-500' : '';
 
                 return `
                     <div class="rounded-2xl bg-slate-50/80 hover:bg-slate-50 text-slate-900 p-3.5 sm:p-4 space-y-2.5 border border-slate-200/90 transition ${exactHighlight}">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 select-all">${oid}</span>
-                                </div>
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate mt-1">${p.companyName || p.companyId}</div>
-                                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg mt-1">
-                                    <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${getPlanDisplayName(p.plan)} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-950 truncate">${p.companyName || p.companyId}</div>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-lg">
+                                        <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i> ${getPlanDisplayName(p.plan)} • ₹${Number(p.amount || 0).toLocaleString('en-IN')}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 text-[10.5px] font-mono font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg select-all">
+                                        Order: ${oid}
+                                    </span>
                                 </div>
                             </div>
                             <div class="shrink-0">${badge}</div>
@@ -6079,12 +5931,14 @@
             if (!item) return;
 
             const now = Date.now();
+            const oid = item.orderId || generateOrderId(item.date, item.id + (item.utr || ''));
+            item.orderId = oid;
             item.status = decision;
             item.updatedAt = now;
             saveLocalUpiPaymentsCache(universalUpiPayments);
             renderOwnerUpiPaymentsList();
 
-            const updatedObj = { ...item, status: decision, updatedAt: now };
+            const updatedObj = { ...item, orderId: oid, status: decision, updatedAt: now };
             const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(updatedObj))}]`;
             const timeStr = `${getToday()} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
@@ -6094,10 +5948,10 @@
                     fs.collection('wt_upi_payments').doc(payId).set(updatedObj, { merge: true }).catch(() => {}),
                     fs.collection('wt_demo_leads').doc(`LEAD_${payId}`).set({
                         id: `LEAD_${payId}`,
-                        name: `UPI ${decision}: ${item.utr}`,
+                        name: `Order ${oid} (${decision}): ${item.utr}`,
                         company: item.companyName || item.companyId,
                         phone: '0000000000',
-                        workers: `${item.plan} ₹${item.amount}`,
+                        workers: `${getPlanDisplayName(item.plan)} ₹${item.amount}`,
                         city: payTag,
                         status: `UPI_${decision.toUpperCase()}`,
                         date: item.date || getToday(),
@@ -6107,19 +5961,20 @@
                     fs.collection('wt_audit_logs').add({
                         companyId: 'SYSTEM_UPI',
                         time: timeStr,
-                        text: `Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}`,
+                        text: `💳 Owner ${decision} Order ${oid} (UTR ${item.utr}) for ${item.companyName} ${payTag}`,
                         createdAt: now
                     }).catch(() => {})
                 ]);
             }
 
             await Promise.all([
-                fetch(`${FS_REST_BASE}/wt_upi_payments/${encodeURIComponent(payId)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt`, {
+                fetch(`${FS_REST_BASE}/wt_upi_payments/${encodeURIComponent(payId)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=orderId`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     cache: 'no-store',
                     body: JSON.stringify({
                         fields: {
+                            orderId: { stringValue: oid },
                             status: { stringValue: decision },
                             updatedAt: { integerValue: String(now) }
                         }
@@ -6132,10 +5987,10 @@
                     body: JSON.stringify({
                         fields: {
                             id: { stringValue: `LEAD_${payId}` },
-                            name: { stringValue: `UPI ${decision}: ${item.utr}` },
+                            name: { stringValue: `Order ${oid} (${decision}): ${item.utr}` },
                             company: { stringValue: item.companyName || item.companyId },
                             phone: { stringValue: '0000000000' },
-                            workers: { stringValue: `${item.plan} ₹${item.amount}` },
+                            workers: { stringValue: `${getPlanDisplayName(item.plan)} ₹${item.amount}` },
                             city: { stringValue: payTag },
                             status: { stringValue: `UPI_${decision.toUpperCase()}` },
                             date: { stringValue: item.date || getToday() },
@@ -6152,7 +6007,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `Owner ${decision} UTR ${item.utr} for ${item.companyName} ${payTag}` },
+                            text: { stringValue: `💳 Owner ${decision} Order ${oid} (UTR ${item.utr}) for ${item.companyName} ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -6162,21 +6017,24 @@
             if (decision === 'Approved') {
                 const comp = db.companies.find(c => c.id === item.companyId);
                 if (comp) {
-                    const isAddonOrder = item.plan === 'QR_Selfie_Addon' || Number(item.amount) === 299;
-                    const validPlan = isAddonOrder ? comp.plan : (PLANS[item.plan] ? item.plan : comp.plan);
-                    const nextAddonState = isAddonOrder ? true : (validPlan === 'Business' ? false : Boolean(comp.qrGateAddon));
+                    const isAddon = item.plan === 'QR_ADDON';
+                    const validPlan = isAddon ? comp.plan : (PLANS[item.plan] ? item.plan : comp.plan);
+                    if (isAddon) {
+                        comp.qrGateAddon = true;
+                    } else if (validPlan === 'Business') {
+                        comp.qrGateAddon = false;
+                    }
                     const exp = formatExpiryInfo(comp.expiryDate);
                     const baseDate = exp.isExpired ? getToday() : exp.expStr;
-                    const nextExpiry = isAddonOrder ? (exp.isExpired ? getPlusDays(30) : exp.expStr) : getPlusDays(30, baseDate);
+                    const nextExpiry = getPlusDays(30, baseDate);
                     comp.plan = validPlan;
-                    comp.qrGateAddon = nextAddonState;
                     comp.expiryDate = nextExpiry;
                     comp.status = 'Active';
 
                     if (firestore) {
                         await firestore.collection('wt_companies').doc(comp.id).set({
                             plan: validPlan,
-                            qrGateAddon: nextAddonState,
+                            qrGateAddon: Boolean(comp.qrGateAddon),
                             expiryDate: nextExpiry,
                             status: 'Active'
                         }, { merge: true }).catch(() => {});
@@ -6188,7 +6046,7 @@
                         body: JSON.stringify({
                             fields: {
                                 plan: { stringValue: validPlan },
-                                qrGateAddon: { booleanValue: nextAddonState },
+                                qrGateAddon: { booleanValue: Boolean(comp.qrGateAddon) },
                                 expiryDate: { stringValue: nextExpiry },
                                 status: { stringValue: 'Active' }
                             }
@@ -6198,14 +6056,14 @@
                     saveLocalCacheSnapshot();
                     renderSuperAdmin();
                     renderCompanyAdmin();
-                    showToast(isAddonOrder
-                        ? `Approved! ${comp.name} QR + Live Selfie & GPS Add-On unlocked!`
-                        : `Approved! ${comp.name} upgraded to ${validPlan} & +30 days added!`);
+                    showToast(isAddon
+                        ? `Approved Order ${oid}! QR + Live Selfie & GPS Add-On activated for ${comp.name}!`
+                        : `Approved Order ${oid}! ${comp.name} upgraded to ${validPlan} & +30 days added!`);
                 } else {
-                    showToast(`Payment UTR ${item.utr} approved!`);
+                    showToast(`Payment Order ${oid} (UTR ${item.utr}) approved!`);
                 }
             } else {
-                showToast(`Payment UTR ${item.utr} marked as Rejected.`);
+                showToast(`Payment Order ${oid} marked as Rejected.`);
             }
         }
 
@@ -6213,16 +6071,16 @@
             caCheckoutPlan = plan;
             caCheckoutAmount = amount;
             document.querySelectorAll('.ca-chk-plan-btn').forEach(btn => {
-                if (btn.id === 'ca-chk-plan-QR_Selfie_Addon') {
-                    btn.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 via-white to-amber-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer';
+                if (btn.id === 'ca-chk-plan-QR_ADDON') {
+                    btn.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-amber-300 bg-amber-50/70 text-left flex items-center justify-between gap-2 transition cursor-pointer';
                 } else {
                     btn.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-center transition cursor-pointer';
                 }
             });
             const active = document.getElementById(`ca-chk-plan-${plan}`);
             if (active) {
-                if (plan === 'QR_Selfie_Addon') {
-                    active.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-emerald-600 ring-2 ring-emerald-400/40 bg-emerald-50 text-left flex items-center justify-between gap-2.5 transition cursor-pointer';
+                if (plan === 'QR_ADDON') {
+                    active.className = 'ca-chk-plan-btn w-full p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-left flex items-center justify-between gap-2 transition cursor-pointer ring-2 ring-indigo-300';
                 } else {
                     active.className = 'ca-chk-plan-btn p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-center transition cursor-pointer';
                 }
@@ -6235,10 +6093,9 @@
             const mName = universalMerchantUpi.merchantName || 'Ankit kumar';
             const comp = db.companies.find(c => c.id === activeCompanyId);
             const compName = comp ? comp.name : 'WorkTrack Client';
-            const planLabel = getPlanDisplayName(caCheckoutPlan);
 
             const subEl = document.getElementById('ca-upi-comp-subtitle');
-            if (subEl) subEl.innerText = `${compName} • ${planLabel}`;
+            if (subEl) subEl.innerText = `${compName} • ${getPlanDisplayName(caCheckoutPlan)}`;
             const nameEl = document.getElementById('ca-upi-merchant-name');
             if (nameEl) nameEl.innerText = mName;
             const amtEl = document.getElementById('ca-upi-amount-label');
@@ -6246,7 +6103,7 @@
             const idEl = document.getElementById('ca-upi-id-text');
             if (idEl) idEl.innerText = upiId;
 
-            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${caCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + planLabel + ' - ' + compName)}`;
+            const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(mName)}&am=${caCheckoutAmount}&cu=INR&tn=${encodeURIComponent('WorkTrack ' + caCheckoutPlan + ' - ' + compName)}`;
             const linkEl = document.getElementById('ca-upi-deeplink');
             if (linkEl) linkEl.href = upiUri;
 
@@ -6269,6 +6126,11 @@
             copyRawText(upi, 'Merchant UPI ID');
         }
 
+        function copyCaLatestOrderId() {
+            const oid = document.getElementById('ca-upi-receipt-order-id')?.innerText || '';
+            if (oid) copyRawText(oid, 'Order ID');
+        }
+
         function renderCaMyUpiHistory() {
             const listEl = document.getElementById('ca-upi-my-history');
             const mine = universalUpiPayments.filter(p => p.companyId === activeCompanyId);
@@ -6277,20 +6139,18 @@
                     listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">No UTR submitted yet.</p>`;
                 } else {
                     listEl.innerHTML = mine.slice(0, 6).map(p => {
-                        const oid = ensurePaymentOrderId(p);
+                        const oid = p.orderId || generateOrderId(p.date, p.id + (p.utr || ''));
                         const badge = p.status === 'Approved'
-                            ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
+                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved (+30d)</span>`
                             : (p.status === 'Rejected'
-                                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
-                                : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
                         return `
                             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-mono text-[10px] font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">${oid}</span>
-                                        <span class="font-bold text-slate-800">${getPlanDisplayName(p.plan)} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
-                                    </div>
-                                    <span class="font-mono text-[10px] text-slate-500 block mt-0.5">UTR: ${p.utr} • ${p.date}</span>
+                                    <div class="font-mono text-[10.5px] font-black text-indigo-700">Order ID: ${oid}</div>
+                                    <span class="font-bold text-slate-800 block mt-0.5">${getPlanDisplayName(p.plan)} • ₹${Number(p.amount).toLocaleString('en-IN')}</span>
+                                    <span class="font-mono text-[10px] text-slate-500 block">UTR: ${p.utr} • ${p.date}</span>
                                 </div>
                                 <div class="shrink-0">${badge}</div>
                             </div>
@@ -6315,8 +6175,8 @@
             }
 
             listEl.innerHTML = mine.map(p => {
-                const oid = ensurePaymentOrderId(p);
                 const st = p.status || 'Pending';
+                const oid = p.orderId || generateOrderId(p.date, p.id + (p.utr || ''));
                 const statusBadge = st === 'Approved'
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> Approved (+30d)</span>`
                     : (st === 'Rejected'
@@ -6326,9 +6186,9 @@
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                                <button type="button" onclick="copyRawText('${oid}', 'Order ID')" class="inline-flex items-center gap-1 text-[10px] font-mono font-black px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer" title="Copy Order ID">
-                                    <span>${oid}</span>
-                                    <i class="fa-regular fa-copy text-[9px]"></i>
+                                <span class="text-[10.5px] font-mono font-black text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">Order ID: ${oid}</span>
+                                <button type="button" onclick="copyRawText('${oid}', 'Order ID')" class="text-[10px] font-bold text-slate-500 hover:text-indigo-700 px-1.5 py-0.5 rounded bg-white border border-slate-200 cursor-pointer" title="Copy Order ID">
+                                    <i class="fa-regular fa-copy"></i>
                                 </button>
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
@@ -6349,12 +6209,12 @@
             const comp = db.companies.find(c => c.id === activeCompanyId);
             const addonWrap = document.getElementById('ca-chk-addon-wrap');
             if (addonWrap) {
-                const showAddonOption = Boolean(comp && (comp.plan === 'Starter' || comp.plan === 'Growth') && !comp.qrGateAddon);
-                addonWrap.classList.toggle('hidden', !showAddonOption);
+                const showAddon = Boolean(comp && (comp.plan === 'Starter' || comp.plan === 'Growth') && !comp.qrGateAddon);
+                addonWrap.classList.toggle('hidden', !showAddon);
             }
+            document.getElementById('ca-upi-receipt-banner')?.classList.add('hidden');
             selectCaCheckoutPlan(plan, Number(amount) || 999);
             document.getElementById('ca-upi-utr-input').value = '';
-            document.getElementById('ca-upi-order-receipt')?.classList.add('hidden');
             renderCaMyUpiHistory();
             openModal('modal-ca-upi-checkout');
             await syncUniversalUpiAndPayments(false);
@@ -6376,7 +6236,7 @@
             const now = Date.now();
             const payId = `UPI-${now}`;
             const dateStr = getToday();
-            const orderId = generateSubscriptionOrderId(dateStr);
+            const orderId = generateOrderId(dateStr);
             const payObj = {
                 id: payId,
                 orderId,
@@ -6395,10 +6255,10 @@
             saveLocalUpiPaymentsCache(universalUpiPayments);
             renderCaMyUpiHistory();
 
-            const receiptBox = document.getElementById('ca-upi-order-receipt');
-            const receiptIdEl = document.getElementById('ca-upi-latest-order-id');
+            const receiptBanner = document.getElementById('ca-upi-receipt-banner');
+            const receiptIdEl = document.getElementById('ca-upi-receipt-order-id');
             if (receiptIdEl) receiptIdEl.innerText = orderId;
-            if (receiptBox) receiptBox.classList.remove('hidden');
+            if (receiptBanner) receiptBanner.classList.remove('hidden');
 
             const payTag = `[WTUPIPAY:${encodeURIComponent(JSON.stringify(payObj))}]`;
             const timeStr = `${dateStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
@@ -6412,7 +6272,7 @@
                         name: `Order ${orderId} • UTR: ${utr}`,
                         company: comp.name,
                         phone: '0000000000',
-                        workers: `${caCheckoutPlan} ₹${caCheckoutAmount}`,
+                        workers: `${getPlanDisplayName(caCheckoutPlan)} ₹${caCheckoutAmount}`,
                         city: payTag,
                         status: 'UPI_PENDING',
                         date: dateStr,
@@ -6422,7 +6282,7 @@
                     fs.collection('wt_audit_logs').add({
                         companyId: 'SYSTEM_UPI',
                         time: timeStr,
-                        text: `Order ${orderId} • UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}`,
+                        text: `💳 Order ${orderId} • UPI UTR ${utr} submitted by ${comp.name} (${getPlanDisplayName(caCheckoutPlan)} ₹${caCheckoutAmount}) ${payTag}`,
                         createdAt: now
                     }).catch(() => {})
                 ]);
@@ -6459,7 +6319,7 @@
                             name: { stringValue: `Order ${orderId} • UTR: ${utr}` },
                             company: { stringValue: comp.name },
                             phone: { stringValue: '0000000000' },
-                            workers: { stringValue: `${caCheckoutPlan} ₹${caCheckoutAmount}` },
+                            workers: { stringValue: `${getPlanDisplayName(caCheckoutPlan)} ₹${caCheckoutAmount}` },
                             city: { stringValue: payTag },
                             status: { stringValue: 'UPI_PENDING' },
                             date: { stringValue: dateStr },
@@ -6476,17 +6336,17 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: timeStr },
-                            text: { stringValue: `Order ${orderId} • UPI Payment UTR ${utr} submitted by ${comp.name} (${caCheckoutPlan} ₹${caCheckoutAmount}) ${payTag}` },
+                            text: { stringValue: `💳 Order ${orderId} • UPI UTR ${utr} submitted by ${comp.name} (${getPlanDisplayName(caCheckoutPlan)} ₹${caCheckoutAmount}) ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
                 }).catch(() => null)
             ]);
 
-            addAuditLog(`Admin created Order ${orderId} (UTR ${utr}) for ${caCheckoutPlan} Plan (₹${caCheckoutAmount})`);
+            addAuditLog(`Admin submitted Order ${orderId} (UTR ${utr}) for ${getPlanDisplayName(caCheckoutPlan)} (₹${caCheckoutAmount})`);
             if (btn) btn.disabled = false;
             document.getElementById('ca-upi-utr-input').value = '';
-            showToast(`Order ${orderId} created! Owner will verify & activate +30 days shortly.`);
+            showToast(`Order ${orderId} submitted! Owner will verify & activate +30 days shortly.`);
         }
 
         function getCompanyPendingRequests(companyId) {
@@ -6611,13 +6471,13 @@
             listEl.innerHTML = allReqs.map(req => {
                 const isPending = req.status === 'Pending';
                 const statusBadge = req.status === 'Approved'
-                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved</span>`
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved</span>`
                     : (req.status === 'Rejected'
-                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
-                        : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
                 const typeBadge = req.type === 'advance'
-                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200"><i class="fa-solid fa-hand-holding-dollar"></i> Advance: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
-                    : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200"><i class="fa-solid fa-calendar-minus"></i> Leave Request</span>`;
+                    ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">💰 Advance: ₹${Number(req.amount || 0).toLocaleString('en-IN')}</span>`
+                    : `<span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">🏖️ Leave Request</span>`;
                 return `
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-2">
@@ -6631,11 +6491,11 @@
                         <p class="text-xs text-slate-600 bg-white p-2 rounded-xl border border-slate-100">Reason: ${req.reason}</p>
                         ${isPending ? `
                             <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1">
-                                    <i class="fa-solid fa-check"></i> Approve
+                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                                    ✅ Approve
                                 </button>
-                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1">
-                                    <i class="fa-solid fa-xmark"></i> Reject
+                                <button type="button" onclick="handleAdminRequestDecision('${req.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                                    ❌ Reject
                                 </button>
                             </div>
                         ` : ''}
@@ -6752,40 +6612,6 @@
             renderCompanyAdmin();
         }
 
-        function getTimeBasedGreeting() {
-            const hr = new Date().getHours();
-            const lang = currentLang || 'en';
-            if (hr >= 5 && hr < 12) {
-                return {
-                    icon: 'fa-sun text-amber-500',
-                    text: lang === 'hi' ? 'सुप्रभात (Good Morning)' : (lang === 'gu' ? 'સુપ્રભાત (Good Morning)' : 'Good Morning')
-                };
-            }
-            if (hr >= 12 && hr < 17) {
-                return {
-                    icon: 'fa-cloud-sun text-orange-500',
-                    text: lang === 'hi' ? 'नमस्कार (Good Afternoon)' : (lang === 'gu' ? 'શુભ બપોર (Good Afternoon)' : 'Good Afternoon')
-                };
-            }
-            if (hr >= 17 && hr < 21) {
-                return {
-                    icon: 'fa-moon text-indigo-500',
-                    text: lang === 'hi' ? 'शुभ संध्या (Good Evening)' : (lang === 'gu' ? 'શુભ સાંજ (Good Evening)' : 'Good Evening')
-                };
-            }
-            return {
-                icon: 'fa-star-and-crescent text-slate-600',
-                text: lang === 'hi' ? 'शुभ रात्रि (Good Night)' : (lang === 'gu' ? 'શુભ રાત્રિ (Good Night)' : 'Good Night')
-            };
-        }
-
-        function updateCompanyGreetingBanner() {
-            const greetEl = document.getElementById('ca-time-greeting');
-            if (!greetEl) return;
-            const g = getTimeBasedGreeting();
-            greetEl.innerHTML = `<i class="fa-solid ${g.icon}"></i><span>${g.text}</span>`;
-        }
-
         function renderCompanyAdmin() {
             const comp = db.companies.find(c => c.id === activeCompanyId);
             if (!comp) {
@@ -6817,6 +6643,8 @@
             dashWrapper.classList.remove('hidden');
             if (footer) footer.classList.add('pb-20');
 
+            updateCompanyTimeGreeting();
+
             const datePicker = document.getElementById('ca-date-picker');
             if (!datePicker.value) datePicker.value = today;
             const selectedDate = datePicker.value;
@@ -6832,10 +6660,10 @@
             const expInfo = formatExpiryInfo(comp.expiryDate);
 
             document.getElementById('ca-company-logo').innerText = comp.name.charAt(0).toUpperCase();
-            updateCompanyGreetingBanner();
             document.getElementById('ca-company-name').innerText = comp.name;
-            const addonPillHtml = (comp.plan !== 'Business' && comp.qrGateAddon) ? ' + QR/SELFIE' : '';
-            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()}${addonPillHtml} • ${compWorkers.length}/${planInfo.limit}`;
+            const addonBadgeTxt = (comp.qrGateAddon && comp.plan !== 'Business') ? ' + QR ADD-ON' : '';
+            document.getElementById('ca-plan-badge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 text-[9px]"></i> ${comp.plan.toUpperCase()}${addonBadgeTxt} • ${compWorkers.length}/${planInfo.limit}`;
+
             const expDateText = document.getElementById('ca-expiry-date-text');
             if (expDateText) {
                 expDateText.innerText = expInfo.isExpired
@@ -6885,7 +6713,6 @@
                 }
             });
 
-            // Update Today's Attendance Rate (%) Card
             const attRatePct = compWorkers.length > 0 ? Math.round((presentCount / compWorkers.length) * 100) : 0;
             const pendingWorkersCount = Math.max(0, compWorkers.length - markedCount);
             const rateDateEl = document.getElementById('ca-att-rate-date');
@@ -6959,12 +6786,12 @@
                 }
             }
 
+            const qrBadge = document.getElementById('ca-qr-gate-badge');
             const qrDesc = document.getElementById('ca-qr-gate-desc');
             const qrActions = document.getElementById('ca-qr-gate-actions');
-            const qrBadge = document.getElementById('ca-qr-gate-badge');
-            const hasQrSelfie = hasQrAndSelfieAccess(comp);
+            const qrUnlocked = hasQrAndSelfieAccess(comp);
             if (qrDesc && qrActions) {
-                if (hasQrSelfie) {
+                if (qrUnlocked) {
                     if (qrBadge) {
                         qrBadge.innerText = comp.plan === 'Business' ? 'BUSINESS ACTIVE' : '₹299 ADD-ON ACTIVE';
                         qrBadge.className = 'text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
@@ -6973,11 +6800,17 @@
                     qrActions.innerHTML = `<button type="button" onclick="openCompanyQrPosterModal('permanent')" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-qrcode text-amber-400"></i> Open Gate QR Poster</button>`;
                 } else {
                     if (qrBadge) {
-                        qrBadge.innerText = '₹299 ADD-ON';
+                        qrBadge.innerText = 'ADD-ON ₹299/MO';
                         qrBadge.className = 'text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-900 border border-amber-400/40';
                     }
-                    qrDesc.innerText = 'Unlock Gate QR Scanner + Live Selfie & GPS Attendance for just ₹299/mo on your current plan';
-                    qrActions.innerHTML = `<button type="button" onclick="openCompanyUpiCheckoutModal('QR_Selfie_Addon', 299)" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"><i class="fa-solid fa-qrcode"></i> Unlock ₹299/mo</button>`;
+                    qrDesc.innerText = 'Unlock QR Gate Attendance + Live Selfie & GPS for ₹299/mo (or upgrade to Business ₹1,399)';
+                    qrActions.innerHTML = `
+                        <button type="button" onclick="openCompanyUpiCheckoutModal('QR_ADDON', 299)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-qrcode"></i> Unlock ₹299/mo
+                        </button>
+                        <button type="button" onclick="handleUpgradePlanRequest('Business', 1399)" class="bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 px-3 py-2 rounded-xl text-xs font-black shadow-sm transition flex items-center gap-1 cursor-pointer">
+                            Business ₹1,399
+                        </button>`;
                 }
             }
 
@@ -7030,7 +6863,7 @@
                                     <img src="${proofEntry ? proofEntry.photo : w.photo}" alt="${w.name}" loading="lazy" class="w-9 h-9 rounded-full object-cover border ${proofEntry ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} bg-slate-100 shrink-0">
                                     <div>
                                         <div class="font-bold text-slate-900">${w.name}</div>
-                                        <div class="text-xs text-slate-400 font-mono">${w.id} • ${getWageTypeLabel(w.wageType)}</div>
+                                        <div class="text-xs text-slate-400 font-mono">${w.id} • ${paySum.isAdvanceOnly ? 'Advance Only' : getWageTypeLabel(w.wageType)}</div>
                                         ${proofBtnHtml}
                                     </div>
                                 </div>
@@ -7046,10 +6879,10 @@
                             <td class="py-3.5 px-4">
                                 <select id="att-status-${w.id}" onchange="syncAttendanceField('${w.id}', 'status', this.value)" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                     <option value="" ${rec.status === '' ? 'selected' : ''}>-- Select --</option>
-                                    <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>Present</option>
-                                    <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>Half-Day</option>
-                                    <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>Absent</option>
-                                    <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>Leave</option>
+                                    <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>✅ Present</option>
+                                    <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>🌗 Half-Day</option>
+                                    <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
+                                    <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>🏖️ Leave</option>
                                 </select>
                             </td>
                             <td class="py-3.5 px-4">
@@ -7080,7 +6913,7 @@
                                         <img src="${proofEntry ? proofEntry.photo : w.photo}" alt="${w.name}" loading="lazy" class="w-10 h-10 rounded-full object-cover border ${proofEntry ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} bg-slate-100 shrink-0">
                                         <div class="min-w-0">
                                             <div class="font-extrabold text-slate-900 text-sm truncate">${w.name}</div>
-                                            <div class="text-[11px] text-slate-500 font-mono truncate">${w.id} • ${w.dept} • ${getWageTypeLabel(w.wageType)}</div>
+                                            <div class="text-[11px] text-slate-500 font-mono truncate">${w.id} • ${w.dept} • ${paySum.isAdvanceOnly ? 'Advance Only' : getWageTypeLabel(w.wageType)}</div>
                                             ${proofBtnHtml}
                                         </div>
                                     </div>
@@ -7103,10 +6936,10 @@
                                         <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
                                         <select id="att-status-m-${w.id}" onchange="syncAttendanceField('${w.id}', 'status', this.value)" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                             <option value="" ${rec.status === '' ? 'selected' : ''}>-- Select --</option>
-                                            <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>Present</option>
-                                            <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>Half-Day</option>
-                                            <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>Absent</option>
-                                            <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>Leave</option>
+                                            <option value="Present" ${rec.status === 'Present' ? 'selected' : ''}>✅ Present</option>
+                                            <option value="Half-Day" ${rec.status === 'Half-Day' ? 'selected' : ''}>🌗 Half-Day</option>
+                                            <option value="Absent" ${rec.status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
+                                            <option value="Leave" ${rec.status === 'Leave' ? 'selected' : ''}>🏖️ Leave</option>
                                         </select>
                                     </div>
                                     <div class="col-span-5">
@@ -7179,8 +7012,8 @@
                                 <span class="bg-amber-50 text-amber-800 px-2 py-1 rounded font-bold border border-amber-200/60">${w.password}</span>
                             </td>
                             <td class="py-3.5 px-5 text-xs">
-                                <div class="font-semibold text-slate-700">${w.dept} <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">${getWageTypeLabel(w.wageType)}</span></div>
-                                <div class="text-emerald-700 font-bold mt-0.5">${paySum.rateSummaryText}</div>
+                                <div class="font-semibold text-slate-700">${w.dept} <span class="text-[10px] font-bold ${paySum.isAdvanceOnly ? 'text-amber-700 bg-amber-50' : 'text-indigo-600 bg-indigo-50'} px-1.5 py-0.5 rounded">${paySum.isAdvanceOnly ? 'Advance Only' : getWageTypeLabel(w.wageType)}</span></div>
+                                <div class="${paySum.isAdvanceOnly ? 'text-amber-700' : 'text-emerald-700'} font-bold mt-0.5">${paySum.rateSummaryText}</div>
                             </td>
                             <td class="py-3.5 px-5 text-xs font-mono text-slate-600">${w.phone}</td>
                             <td class="py-3.5 px-5 text-right">
@@ -7235,7 +7068,7 @@
                                 <div class="flex items-center justify-between pt-1 border-t border-slate-200/70 text-[11px] font-mono">
                                     <span>ID: <strong class="text-slate-900">${w.id}</strong></span>
                                     <span>PIN: <strong class="text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded">${w.password}</strong></span>
-                                    <span class="text-emerald-700 font-sans font-bold">${paySum.rateSummaryText}</span>
+                                    <span class="${paySum.isAdvanceOnly ? 'text-amber-700' : 'text-emerald-700'} font-sans font-bold">${paySum.rateSummaryText}</span>
                                 </div>
                             </div>
                         `;
@@ -7266,36 +7099,39 @@
                     compWorkers.forEach(w => {
                         const pay = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
                         const isPiece = (w.wageType === 'piece');
+                        const isAdvOnly = pay.isAdvanceOnly;
 
                         payTbody.innerHTML += `
                             <tr class="hover:bg-slate-50/70">
                                 <td class="py-3.5 px-5">
                                     <div class="font-bold text-slate-900">${w.name} <span class="text-xs font-mono text-slate-400">(${w.id})</span></div>
-                                    <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">${pay.rateSummaryText}</div>
+                                    <div class="text-[11px] ${isAdvOnly ? 'text-amber-700' : 'text-indigo-600'} font-semibold mt-0.5">${pay.rateSummaryText}</div>
                                 </td>
                                 <td class="py-3.5 px-5 text-xs">
                                     <span class="font-bold text-emerald-700">${pay.effectiveDays} ${t('unit_days')}</span> •
                                     <span class="font-bold text-amber-700">${pay.monthOT} ${isPiece ? 'pcs' : t('unit_hours')}</span>
                                 </td>
-                                <td class="py-3.5 px-5 font-semibold text-slate-800">₹${pay.grossPay.toLocaleString('en-IN')}</td>
+                                <td class="py-3.5 px-5 font-semibold text-slate-800">${isAdvOnly ? '<span class="text-xs text-slate-400">—</span>' : `₹${pay.grossPay.toLocaleString('en-IN')}`}</td>
                                 <td class="py-3.5 px-5 font-bold text-amber-700">- ₹${pay.monthDeducted.toLocaleString('en-IN')}</td>
                                 <td class="py-3.5 px-5">
                                     <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${pay.remainingBalance > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-500'}">
                                         ₹${pay.remainingBalance.toLocaleString('en-IN')}
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-5 font-extrabold text-emerald-600 text-base">₹${pay.netPay.toLocaleString('en-IN')}</td>
+                                <td class="py-3.5 px-5 font-extrabold text-emerald-600 text-base">${isAdvOnly ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Advance Only</span>' : `₹${pay.netPay.toLocaleString('en-IN')}`}</td>
                                 <td class="py-3.5 px-5 text-right">
                                     <div class="inline-flex items-center gap-1.5">
                                         <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300/80 text-xs font-bold transition">
                                             <i class="fa-solid fa-scissors mr-1"></i>${t('btn_deduct_inst')}
                                         </button>
+                                        ${isAdvOnly ? '' : `
                                         <button type="button" onclick="openSalarySlipPreview('${w.id}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition" title="Official PDF Salary Slip">
                                             <i class="fa-solid fa-file-pdf mr-1"></i>PDF Slip
                                         </button>
                                         <button type="button" onclick="shareSalarySlipWhatsApp('${w.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition" title="Send Salary Slip on WhatsApp">
                                             <i class="fa-brands fa-whatsapp"></i>
                                         </button>
+                                        `}
                                     </div>
                                 </td>
                             </tr>
@@ -7307,18 +7143,20 @@
                                     <div class="flex items-start justify-between gap-2">
                                         <div>
                                             <div class="font-extrabold text-slate-900 text-sm">${w.name} <span class="text-xs font-mono text-slate-400">(${w.id})</span></div>
-                                            <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">${pay.rateSummaryText}</div>
+                                            <div class="text-[11px] ${isAdvOnly ? 'text-amber-700' : 'text-indigo-600'} font-semibold mt-0.5">${pay.rateSummaryText}</div>
                                         </div>
                                         <span class="text-[11px] font-bold bg-white border border-slate-200 px-2.5 py-1 rounded-xl text-slate-700 shrink-0">
                                             ${pay.effectiveDays}d • ${pay.monthOT} ${isPiece ? 'pcs' : 'OT'}
                                         </span>
                                     </div>
 
-                                    <div class="grid grid-cols-3 gap-2 text-center bg-white rounded-2xl p-2.5 border border-slate-200/70">
+                                    <div class="grid ${isAdvOnly ? 'grid-cols-2' : 'grid-cols-3'} gap-2 text-center bg-white rounded-2xl p-2.5 border border-slate-200/70">
+                                        ${isAdvOnly ? '' : `
                                         <div>
                                             <span class="text-[10px] text-slate-400 font-semibold block">${t('card_gross')}</span>
                                             <span class="text-xs font-extrabold text-slate-800">₹${pay.grossPay.toLocaleString('en-IN')}</span>
                                         </div>
+                                        `}
                                         <div>
                                             <span class="text-[10px] text-amber-600 font-semibold block">${t('card_month_inst')}</span>
                                             <span class="text-xs font-extrabold text-amber-700">-₹${pay.monthDeducted.toLocaleString('en-IN')}</span>
@@ -7330,20 +7168,29 @@
                                     </div>
 
                                     <div class="flex items-center justify-between pt-0.5">
+                                        ${isAdvOnly ? `
+                                        <div>
+                                            <span class="text-[10px] font-bold text-amber-700 uppercase block">Account Mode</span>
+                                            <span class="text-sm font-extrabold text-slate-900">Advance / Kharchi Only</span>
+                                        </div>
+                                        ` : `
                                         <div>
                                             <span class="text-[10px] font-bold text-slate-500 uppercase block">${t('card_net_sal')}</span>
                                             <span class="text-lg font-extrabold text-emerald-600">₹${pay.netPay.toLocaleString('en-IN')}</span>
                                         </div>
+                                        `}
                                         <div class="flex flex-wrap items-center justify-end gap-1.5">
                                             <button type="button" onclick="openAdvanceModal('DEDUCTED', '${w.id}')" class="px-2.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 text-xs font-bold active:scale-95 transition">
                                                 <i class="fa-solid fa-scissors mr-1"></i>${t('btn_deduct_inst')}
                                             </button>
+                                            ${isAdvOnly ? '' : `
                                             <button type="button" onclick="openSalarySlipPreview('${w.id}')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-xs active:scale-95 transition">
                                                 <i class="fa-solid fa-file-pdf mr-1"></i>PDF
                                             </button>
                                             <button type="button" onclick="shareSalarySlipWhatsApp('${w.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-xs active:scale-95 transition">
                                                 <i class="fa-brands fa-whatsapp text-sm"></i>
                                             </button>
+                                            `}
                                         </div>
                                     </div>
                                 </div>
@@ -7448,8 +7295,6 @@
 
         function switchCaTab(tab) {
             currentCaTab = tab;
-            if (tab !== 'home') pushInAppHistoryStep();
-            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.ca-tab-content').forEach(el => el.classList.add('hidden'));
             const mainCard = document.getElementById('ca-main-card');
             const crumbEl = document.getElementById('ca-subpage-crumb');
@@ -7663,9 +7508,8 @@
         // WORKER PROFILE PHOTO: LIVE CAMERA + GALLERY (50-120 KB AUTO-RESIZE)
         // ==========================================
         const wkProfileStreams = { new: null, edit: null };
-        const wkProfileFacing = { new: 'environment', edit: 'environment' };
 
-        function resizeProfilePhotoToTargetKb(sourceEl, srcW, srcH, mirrorHorizontal = false) {
+        function resizeProfilePhotoToTargetKb(sourceEl, srcW, srcH) {
             const canvas = document.createElement('canvas');
             const side = Math.min(srcW, srcH);
             const sx = Math.max(0, Math.floor((srcW - side) / 2));
@@ -7674,10 +7518,6 @@
             canvas.width = targetDim;
             canvas.height = targetDim;
             const ctx = canvas.getContext('2d');
-            if (mirrorHorizontal) {
-                ctx.translate(targetDim, 0);
-                ctx.scale(-1, 1);
-            }
             ctx.drawImage(sourceEl, sx, sy, side, side, 0, 0, targetDim, targetDim);
 
             let quality = 0.88;
@@ -7714,35 +7554,12 @@
             document.getElementById(`${mode}-w-photo-reset-row`)?.classList.add('hidden');
         }
 
-        function updateWorkerProfileCamUi(mode) {
-            const video = document.getElementById(`${mode}-w-cam-video`);
-            const lbl = document.getElementById(`${mode}-w-cam-facing-lbl`);
-            const isFront = wkProfileFacing[mode] === 'user';
-            if (video) {
-                video.classList.toggle('scale-x-[-1]', isFront);
-            }
-            if (lbl) {
-                lbl.innerText = isFront ? 'Front Cam (Flip)' : 'Back Cam (Flip)';
-            }
-        }
-
-        async function toggleWorkerProfileCamFacing(mode) {
-            wkProfileFacing[mode] = wkProfileFacing[mode] === 'user' ? 'environment' : 'user';
-            await startWorkerProfileCam(mode, wkProfileFacing[mode]);
-        }
-
-        async function startWorkerProfileCam(mode, preferredFacing = null) {
+        async function startWorkerProfileCam(mode) {
             stopWorkerProfileCam(mode);
-            if (preferredFacing) {
-                wkProfileFacing[mode] = preferredFacing;
-            }
-            const facing = wkProfileFacing[mode] || 'environment';
             const box = document.getElementById(`${mode}-w-cam-box`);
             const video = document.getElementById(`${mode}-w-cam-video`);
-            updateWorkerProfileCamUi(mode);
-
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } } });
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
                 wkProfileStreams[mode] = stream;
                 if (video) {
                     video.srcObject = stream;
@@ -7775,11 +7592,10 @@
         function snapWorkerProfileCam(mode) {
             const video = document.getElementById(`${mode}-w-cam-video`);
             if (!video || !video.videoWidth) return;
-            const isFront = wkProfileFacing[mode] === 'user';
-            const res = resizeProfilePhotoToTargetKb(video, video.videoWidth, video.videoHeight, isFront);
+            const res = resizeProfilePhotoToTargetKb(video, video.videoWidth, video.videoHeight);
             stopWorkerProfileCam(mode);
             applyProfilePhotoPreview(mode, res.dataUrl, res.kb);
-            showToast(`Live photo captured (${isFront ? 'Front' : 'Back'} Cam • ${res.kb} KB)!`);
+            showToast(`Live photo captured & resized (${res.kb} KB)!`);
         }
 
         function handleWorkerProfileFile(e, mode) {
@@ -7850,10 +7666,10 @@
             const name = sanitizeInput(document.getElementById('new-w-name').value, 60);
             const dept = sanitizeInput(document.getElementById('new-w-dept').value, 40);
             const wageType = document.getElementById('new-w-wage-type').value || 'daily';
-            const rawDailyVal = document.getElementById('new-w-daily-rate').value.trim();
-            const rawOtVal = document.getElementById('new-w-ot-rate').value.trim();
-            const dailyRate = rawDailyVal === '' ? 0 : Math.max(0, Number(rawDailyVal) || 0);
-            const otRate = rawOtVal === '' ? 0 : Math.max(0, Number(rawOtVal) || 0);
+            const rawDailyVal = document.getElementById('new-w-daily-rate').value;
+            const dailyRate = rawDailyVal === '' ? 500 : Math.max(0, Number(rawDailyVal));
+            const rawOtVal = document.getElementById('new-w-ot-rate').value;
+            const otRate = rawOtVal === '' ? 75 : Math.max(0, Number(rawOtVal));
             const phone = document.getElementById('new-w-phone').value.replace(/\D/g, '');
             const id = sanitizeInput(document.getElementById('new-w-id').value, 20).toUpperCase();
             const password = sanitizeInput(document.getElementById('new-w-pass').value, 30);
@@ -7885,10 +7701,11 @@
                 photo: finalPhoto,
                 createdAt: Date.now()
             };
+            const rateDesc = (dailyRate === 0 && otRate === 0) ? 'Advance / Kharchi Only' : `${getWageTypeLabel(wageType)} ₹${dailyRate}`;
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin added new worker ${name} (${id}) — ${getWageTypeLabel(wageType)} ₹${dailyRate}`,
+                text: `Admin added new worker ${name} (${id}) — ${rateDesc}`,
                 createdAt: Date.now()
             };
 
@@ -7949,10 +7766,10 @@
             document.getElementById('edit-w-name').value = worker.name;
             document.getElementById('edit-w-dept').value = worker.dept;
             document.getElementById('edit-w-wage-type').value = worker.wageType || 'daily';
-            const editDaily = Number(worker.dailyRate);
-            const editOt = Number(worker.otRate);
-            document.getElementById('edit-w-daily-rate').value = Number.isFinite(editDaily) && editDaily >= 0 ? editDaily : 500;
-            document.getElementById('edit-w-ot-rate').value = Number.isFinite(editOt) && editOt >= 0 ? editOt : 75;
+            const parsedDaily = Number(worker.dailyRate);
+            document.getElementById('edit-w-daily-rate').value = Number.isFinite(parsedDaily) && parsedDaily >= 0 ? parsedDaily : 500;
+            const parsedOt = Number(worker.otRate);
+            document.getElementById('edit-w-ot-rate').value = Number.isFinite(parsedOt) && parsedOt >= 0 ? parsedOt : 75;
             updateWorkerRateLabels('edit');
             document.getElementById('edit-w-pass').value = worker.password;
 
@@ -7983,10 +7800,10 @@
             const name = sanitizeInput(document.getElementById('edit-w-name').value, 60);
             const dept = sanitizeInput(document.getElementById('edit-w-dept').value, 40);
             const wageType = document.getElementById('edit-w-wage-type').value || 'daily';
-            const rawEditDaily = document.getElementById('edit-w-daily-rate').value.trim();
-            const rawEditOt = document.getElementById('edit-w-ot-rate').value.trim();
-            const dailyRate = rawEditDaily === '' ? 0 : Math.max(0, Number(rawEditDaily) || 0);
-            const otRate = rawEditOt === '' ? 0 : Math.max(0, Number(rawEditOt) || 0);
+            const rawDailyVal = document.getElementById('edit-w-daily-rate').value;
+            const dailyRate = rawDailyVal === '' ? 500 : Math.max(0, Number(rawDailyVal));
+            const rawOtVal = document.getElementById('edit-w-ot-rate').value;
+            const otRate = rawOtVal === '' ? 75 : Math.max(0, Number(rawOtVal));
             const phone = document.getElementById('edit-w-phone').value.replace(/\D/g, '');
             const password = sanitizeInput(document.getElementById('edit-w-pass').value, 30);
 
@@ -8009,10 +7826,11 @@
             worker.password = password;
             worker.photo = updatedPhoto;
 
+            const rateDesc = (dailyRate === 0 && otRate === 0) ? 'Advance / Kharchi Only' : `${getWageTypeLabel(wageType)} ₹${dailyRate}`;
             const logObj = {
                 companyId: activeCompanyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `Admin updated worker ${name} (${worker.id}) rate (${getWageTypeLabel(wageType)} ₹${dailyRate}) & profile`,
+                text: `Admin updated worker ${name} (${worker.id}) rate (${rateDesc}) & profile`,
                 createdAt: Date.now()
             };
 
@@ -8227,7 +8045,7 @@
             let csv = "Company,Month,Worker ID,Worker Name,Department,Wage Type,Base Rate,OT Rate,Present Days,Half Days,Absent Days,Total OT/Pieces,Gross Salary,Installment Deducted,Remaining Advance,Net Payable Salary\n";
             compWorkers.forEach(w => {
                 const pay = calculateWorkerPaySummary(w, selectedMonth, activeCompanyId);
-                csv += `"${comp.name}","${selectedMonth}","${w.id}","${w.name}","${w.dept}","${getWageTypeLabel(w.wageType)}",${pay.baseRate},${pay.otRate},${pay.monthPresent},${pay.monthHalfDay},${pay.monthAbsent},${pay.monthOT},${pay.grossPay},${pay.monthDeducted},${pay.remainingBalance},${pay.netPay}\n`;
+                csv += `"${comp.name}","${selectedMonth}","${w.id}","${w.name}","${w.dept}","${pay.isAdvanceOnly ? 'Advance Only' : getWageTypeLabel(w.wageType)}",${pay.baseRate},${pay.otRate},${pay.monthPresent},${pay.monthHalfDay},${pay.monthAbsent},${pay.monthOT},${pay.grossPay},${pay.monthDeducted},${pay.remainingBalance},${pay.netPay}\n`;
             });
 
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
@@ -8549,8 +8367,6 @@
 
         function switchWTab(tab) {
             currentWTab = tab;
-            if (tab !== 'home') pushInAppHistoryStep();
-            else if (!getTopOpenModalId()) releaseInAppHistoryStep();
             document.querySelectorAll('.w-tab-content').forEach(el => el.classList.add('hidden'));
             const content = document.getElementById(`w-content-${tab}`);
             if (content) content.classList.remove('hidden');
@@ -8661,7 +8477,7 @@
             const auditEntry = {
                 companyId: reqObj.companyId,
                 time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: `${worker.name} (${reqObj.workerId}) submitted a request for ${labelTxt} ${mirrorTag}`,
+                text: `📩 ${worker.name} (${reqObj.workerId}) submitted a request for ${labelTxt} ${mirrorTag}`,
                 createdAt: nowTs
             };
             db.auditLogs.unshift(auditEntry);
@@ -8702,14 +8518,14 @@
             document.getElementById('wd-phone').innerText = worker.phone;
             document.getElementById('wd-photo').src = worker.photo;
 
-            const hasGateFeatures = hasQrAndSelfieAccess(comp);
+            const hasQrSelfie = hasQrAndSelfieAccess(comp);
             const wSelfieBanner = document.getElementById('w-selfie-gps-banner');
             if (wSelfieBanner) {
-                wSelfieBanner.classList.toggle('hidden', !hasGateFeatures);
+                wSelfieBanner.classList.toggle('hidden', !hasQrSelfie);
             }
             const wQrBanner = document.getElementById('w-qr-scan-banner');
             if (wQrBanner) {
-                wQrBanner.classList.toggle('hidden', !hasGateFeatures);
+                wQrBanner.classList.toggle('hidden', !hasQrSelfie);
             }
 
             const myReqs = getCompanyPendingRequests(worker.companyId).filter(r =>
@@ -8724,13 +8540,11 @@
                 } else {
                     myReqList.innerHTML = myReqs.slice(0, 5).map(r => {
                         const stBadge = r.status === 'Approved'
-                            ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-circle-check"></i> Approved</span>`
+                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✅ Approved</span>`
                             : (r.status === 'Rejected'
-                                ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`
-                                : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><i class="fa-solid fa-clock"></i> Pending</span>`);
-                        const label = r.type === 'advance'
-                            ? `<i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-1"></i>Advance ₹${Number(r.amount).toLocaleString('en-IN')}`
-                            : `<i class="fa-solid fa-calendar-minus text-amber-600 mr-1"></i>Leave`;
+                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">❌ Rejected</span>`
+                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Pending</span>`);
+                        const label = r.type === 'advance' ? `💰 Advance ₹${Number(r.amount).toLocaleString('en-IN')}` : `🏖️ Leave`;
                         return `
                             <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
                                 <div class="min-w-0 truncate">
@@ -8799,9 +8613,17 @@
 
             const pay = calculateWorkerPaySummary(worker, selectedMonth, worker.companyId);
             const isPiece = (worker.wageType === 'piece');
+            const isAdvOnly = pay.isAdvanceOnly;
 
+            const cardRatesRow = document.getElementById('wd-card-rates-row');
+            if (cardRatesRow) cardRatesRow.classList.toggle('hidden', isAdvOnly);
             const cardRates = document.getElementById('wd-card-rates');
             if (cardRates) cardRates.innerText = pay.rateSummaryText;
+
+            const homeSalCard = document.getElementById('wd-home-net-sal-card');
+            if (homeSalCard) homeSalCard.classList.toggle('hidden', isAdvOnly);
+            const salSummaryBox = document.getElementById('wd-sal-summary-box');
+            if (salSummaryBox) salSummaryBox.classList.toggle('hidden', isAdvOnly);
 
             const daysBadge = document.getElementById('wd-calc-days-badge');
             if (daysBadge) daysBadge.innerText = `${pay.effectiveDays} ${t('unit_days')} • ${pay.monthOT} ${isPiece ? 'pcs' : 'OT'}`;
@@ -8851,10 +8673,10 @@
                     const rec = recKey ? dayBucket[recKey] : null;
                     if (!rec) return;
                     const badge = rec.status === 'Present'
-                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70"><i class="fa-solid fa-circle-check"></i> Present</span>`
+                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">✅ Present</span>`
                         : (rec.status === 'Absent'
-                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/70"><i class="fa-solid fa-circle-xmark"></i> Absent</span>`
-                            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200/70"><i class="fa-solid fa-circle-info"></i> ${rec.status}</span>`);
+                            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/70">❌ Absent</span>`
+                            : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200/70">${rec.status}</span>`);
 
                     historyList.innerHTML += `
                         <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
@@ -8899,10 +8721,7 @@
                     return `
                         <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
                             <div>
-                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'} flex items-center gap-1.5">
-                                    <i class="fa-solid ${isDed ? 'fa-circle-check text-emerald-600' : 'fa-hand-holding-dollar text-rose-600'}"></i>
-                                    <span>${isDed ? t('w_pb_paid') : t('w_pb_taken')}</span>
-                                </div>
+                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
                                 <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
                             </div>
                             <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
@@ -9480,6 +9299,12 @@
 
         function openWorkerSelfieGpsModal() {
             if (!loggedInWorkerId) return;
+            const worker = db.workers.find(w => w.id === loggedInWorkerId);
+            const comp = worker ? db.companies.find(c => c.id === worker.companyId) : null;
+            if (!hasQrAndSelfieAccess(comp)) {
+                showToast('Live Selfie + GPS Attendance is available on Business Plan or ₹299 Add-On!', true);
+                return;
+            }
             retakeWorkerSelfie();
             detectWorkerSelfieGps();
             openModal('modal-worker-selfie-gps');
@@ -9614,7 +9439,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${todayStr} (${nowTime})`,
-                text: `${worker.name} (${worker.id}) marked Present via Live Selfie (${wSelfieKb} KB) + GPS (${wSelfieGps.label})`,
+                text: `🤳 ${worker.name} (${worker.id}) marked Present via Live Selfie (${wSelfieKb} KB) + GPS (${wSelfieGps.label})`,
                 createdAt: nowTs
             };
             db.auditLogs.unshift(logObj);
@@ -9710,7 +9535,7 @@
         }
 
         // ==========================================
-        // QR CODE GATE ATTENDANCE (BUSINESS ₹1,399)
+        // QR CODE GATE ATTENDANCE (BUSINESS OR ₹299 ADD-ON)
         // ==========================================
         let qrPosterMode = 'permanent';
         let activeQrCameraStream = null;
@@ -9731,7 +9556,7 @@
             const comp = db.companies.find(c => c.id === activeCompanyId);
             if (!comp) return;
             if (!hasQrAndSelfieAccess(comp)) {
-                showToast('Unlock the ₹299/mo QR + Live Selfie & GPS Add-On (or upgrade to Business) first!', true);
+                showToast('QR Code + Live Selfie & GPS Attendance requires Business Plan or ₹299/mo Add-On!', true);
                 return;
             }
             switchQrPosterMode(mode);
@@ -10029,7 +9854,7 @@
             const logObj = {
                 companyId: worker.companyId,
                 time: `${todayStr} (${nowTime})`,
-                text: `${worker.name} (${worker.id}) marked Present by scanning ${modeLabel}`,
+                text: `📷 ${worker.name} (${worker.id}) marked Present by scanning ${modeLabel}`,
                 createdAt: Date.now()
             };
 
@@ -10047,7 +9872,7 @@
             db.auditLogs.unshift(logObj);
             closeWorkerQrScannerModal();
             renderWorkerDashboard();
-            showToast(`Today's attendance (Present • ${nowTime}) marked successfully!`);
+            showToast(`✅ Today's attendance (Present • ${nowTime}) marked successfully!`);
         }
 
         function handleInitialUrlRoute() {
@@ -10088,6 +9913,7 @@
                         id: savedAdminSess.companyId,
                         name: savedAdminSess.companyId,
                         plan: 'Growth',
+                        qrGateAddon: false,
                         expiryDate: getPlusDays(30),
                         status: 'Active',
                         color: 'bg-indigo-600'
@@ -10296,7 +10122,7 @@
             if (appBooted) return;
             appBooted = true;
 
-            applyAppThemeMode(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            applyThemeMode(localStorage.getItem('wt_theme_mode') || 'light');
             window.median_library_ready();
 
             loadLocalSelfieProofs();
@@ -10304,6 +10130,8 @@
             updateCompanySelector();
             handleInitialUrlRoute();
             setAppLanguage(currentLang);
+            updateCompanyTimeGreeting();
+            setInterval(updateCompanyTimeGreeting, 60000);
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
@@ -10319,7 +10147,6 @@
             }, 60);
 
             setInterval(() => {
-                updateCompanyGreetingBanner();
                 if (isCompanyAdminLoggedIn || loggedInWorkerId) {
                     fetchCompanyRequestsCloud(false);
                     forceSyncAllCloudData(false);
