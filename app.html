@@ -199,7 +199,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white min-h-screen flex flex-col">
 
-    <!-- Clean Bespoke App Top Header -->
+    <!-- Clean Bespoke White App Top Header -->
     <header id="demo-top-bar" class="bg-white/95 backdrop-blur-md text-slate-900 px-3.5 sm:px-5 py-2.5 sticky top-0 z-50 border-b border-slate-200/90">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -3332,6 +3332,31 @@
             auditLogs: []
         };
 
+        function deduplicateAdvancesList(list) {
+            const byId = new Map();
+            (list || []).forEach(item => {
+                if (!item || !item.companyId || !item.workerId) return;
+                const docId = item.id || `${item.companyId}_${item.workerId}_${item.createdAt || Date.now()}`;
+                byId.set(docId, { ...item, id: docId });
+            });
+            const uniqueById = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const finalClean = [];
+            uniqueById.forEach(item => {
+                const isNearDuplicate = finalClean.some(existing =>
+                    String(existing.companyId).trim().toLowerCase() === String(item.companyId).trim().toLowerCase() &&
+                    String(existing.workerId).trim().toUpperCase() === String(item.workerId).trim().toUpperCase() &&
+                    (existing.type || 'GIVEN') === (item.type || 'GIVEN') &&
+                    Number(existing.amount || 0) === Number(item.amount || 0) &&
+                    String(existing.date || '') === String(item.date || '') &&
+                    Math.abs(Number(existing.createdAt || 0) - Number(item.createdAt || 0)) < 5000
+                );
+                if (!isNearDuplicate) {
+                    finalClean.push(item);
+                }
+            });
+            return finalClean;
+        }
+
         function saveLocalCacheSnapshot() {
             try {
                 if (db.companies.length > 0) {
@@ -3344,7 +3369,7 @@
                     localStorage.setItem('wt_cached_attendance', JSON.stringify(db.attendance));
                 }
                 if (db.advances.length > 0) {
-                    localStorage.setItem('wt_cached_advances', JSON.stringify(db.advances));
+                    localStorage.setItem('wt_cached_advances', JSON.stringify(deduplicateAdvancesList(db.advances)));
                 }
             } catch (e) {}
         }
@@ -3367,7 +3392,7 @@
                     db.attendance = cachedAtt;
                 }
                 if (Array.isArray(cachedAdv) && cachedAdv.length > 0 && db.advances.length === 0) {
-                    db.advances = cachedAdv;
+                    db.advances = deduplicateAdvancesList(cachedAdv);
                 }
             } catch (e) {}
         }
@@ -3577,10 +3602,7 @@
                         };
                     }).filter(a => a.id && a.companyId && a.workerId);
                     if (fetchedAdvs.length > 0) {
-                        const advMap = new Map();
-                        db.advances.forEach(a => advMap.set(a.id, a));
-                        fetchedAdvs.forEach(a => advMap.set(a.id, a));
-                        db.advances = Array.from(advMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        db.advances = deduplicateAdvancesList([...db.advances, ...fetchedAdvs]);
                     }
                 }
 
@@ -4675,19 +4697,158 @@
             }).join('');
         }
 
-        async function updateDemoLeadStatus(leadId, newStatus) {
-            const local = getLocalDemoLeads();
-            const idx = local.findIndex(x => x.id === leadId);
-            if (idx !== -1) {
-                local[idx].status = newStatus;
-                saveLocalDemoLeads(local);
-            }
-            const cIdx = liveDemoLeads.findIndex(x => x.id === leadId);
-            if (cIdx !== -1) liveDemoLeads[cIdx].status = newStatus;
-            renderDemoLeadsList();
+        let isProcessingRequestDecision = false;
+        async function handleAdminRequestDecision(reqId, decision) {
+            if (isProcessingRequestDecision) return;
+            const allReqs = getCompanyPendingRequests(activeCompanyId);
+            const req = allReqs.find(r => r.id === reqId);
+            if (!req) return;
 
-            if (firestore) {
-                await firestore.collection('wt_demo_leads').doc(leadId).update({ status: newStatus }).catch(() => {});
+            isProcessingRequestDecision = true;
+            try {
+                const nowTs = Date.now();
+                const exactAmount = Math.max(0, Number(req.amount) || 0);
+                req.status = decision;
+                req.updatedAt = nowTs;
+
+                const localList = getLocalRequestsFallback();
+                const lIdx = localList.findIndex(r => r.id === reqId);
+                if (lIdx !== -1) {
+                    localList[lIdx].status = decision;
+                    localList[lIdx].updatedAt = nowTs;
+                } else {
+                    localList.unshift({ ...req });
+                }
+                saveLocalRequestsFallback(localList);
+
+                const dbIdx = db.requests.findIndex(r => r.id === reqId);
+                if (dbIdx !== -1) {
+                    db.requests[dbIdx].status = decision;
+                    db.requests[dbIdx].updatedAt = nowTs;
+                } else {
+                    db.requests.unshift({ ...req });
+                }
+
+                if (firestore) {
+                    await firestore.collection('wt_requests').doc(reqId).set({ status: decision, updatedAt: nowTs }, { merge: true }).catch(() => {});
+                }
+                fetch(`${FS_REST_BASE}/wt_requests/${encodeURIComponent(reqId)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            status: { stringValue: decision },
+                            updatedAt: { integerValue: String(nowTs) }
+                        }
+                    })
+                }).catch(() => {});
+
+                const updatedReqPayload = { ...req, amount: exactAmount, status: decision, updatedAt: nowTs };
+                const mirrorTag = `[WTREQ:${encodeURIComponent(JSON.stringify(updatedReqPayload))}]`;
+                const statusLog = {
+                    companyId: String(req.companyId || '').trim(),
+                    time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
+                    text: `Admin ${decision} request from ${req.workerName} (${req.workerId}) ${mirrorTag}`,
+                    createdAt: nowTs
+                };
+                db.auditLogs.unshift(statusLog);
+                if (firestore) {
+                    await firestore.collection('wt_audit_logs').add(statusLog).catch(() => {});
+                }
+                fetch(`${FS_REST_BASE}/wt_audit_logs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fields: {
+                            companyId: { stringValue: statusLog.companyId },
+                            time: { stringValue: statusLog.time },
+                            text: { stringValue: statusLog.text },
+                            createdAt: { integerValue: String(statusLog.createdAt) }
+                        }
+                    })
+                }).catch(() => {});
+
+                if (decision === 'Approved') {
+                    if (req.type === 'leave') {
+                        const key = `${req.companyId}_${req.date}`;
+                        if (!db.attendance[key]) db.attendance[key] = {};
+                        db.attendance[key][req.workerId] = { status: 'Leave', ot: 0 };
+                        if (firestore) {
+                            await firestore.collection('wt_attendance').doc(`${key}_${req.workerId}`).set({
+                                companyId: req.companyId,
+                                date: req.date,
+                                workerId: req.workerId,
+                                status: 'Leave',
+                                ot: 0
+                            }, { merge: true }).catch(() => {});
+                        }
+                        fetch(`${FS_REST_BASE}/wt_attendance/${encodeURIComponent(key + '_' + req.workerId)}`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                fields: {
+                                    companyId: { stringValue: req.companyId },
+                                    date: { stringValue: req.date },
+                                    workerId: { stringValue: req.workerId },
+                                    status: { stringValue: 'Leave' },
+                                    ot: { doubleValue: 0 }
+                                }
+                            })
+                        }).catch(() => {});
+                        addAuditLog(`Admin approved Leave for ${req.workerName} (${req.workerId}) on ${req.date}`);
+                    } else if (req.type === 'advance') {
+                        const advId = `ADV_${req.id}`;
+                        const advObj = {
+                            id: advId,
+                            companyId: String(req.companyId || '').trim(),
+                            workerId: String(req.workerId || '').trim().toUpperCase(),
+                            type: 'GIVEN',
+                            amount: exactAmount,
+                            date: req.date || today,
+                            note: `Approved Request: ${req.reason || 'Advance'}`,
+                            createdAt: nowTs
+                        };
+                        if (firestore) {
+                            await firestore.collection('wt_advances').doc(advId).set(advObj, { merge: true }).catch(() => {});
+                        }
+                        await fetch(`${FS_REST_BASE}/wt_advances/${encodeURIComponent(advId)}`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                fields: {
+                                    id: { stringValue: advId },
+                                    companyId: { stringValue: advObj.companyId },
+                                    workerId: { stringValue: advObj.workerId },
+                                    type: { stringValue: 'GIVEN' },
+                                    amount: { doubleValue: exactAmount },
+                                    date: { stringValue: advObj.date },
+                                    note: { stringValue: advObj.note },
+                                    createdAt: { integerValue: String(advObj.createdAt) }
+                                }
+                            })
+                        }).catch(() => {});
+
+                        const existingIdx = db.advances.findIndex(a => a.id === advId);
+                        if (existingIdx !== -1) {
+                            db.advances[existingIdx] = advObj;
+                        } else {
+                            db.advances = deduplicateAdvancesList([advObj, ...db.advances]);
+                        }
+                        saveLocalCacheSnapshot();
+                        addAuditLog(`Admin approved ₹${exactAmount.toLocaleString('en-IN')} Advance request for ${req.workerName} (${req.workerId})`);
+                    }
+                } else {
+                    addAuditLog(`Admin rejected ${req.type === 'advance' ? 'Advance' : 'Leave'} request from ${req.workerName} (${req.workerId})`);
+                }
+
+                renderAdminRequestsModal();
+                renderCompanyAdmin();
+                if (loggedInWorkerId === req.workerId) renderWorkerDashboard();
+                showToast(decision === 'Approved' && req.type === 'advance'
+                    ? `Approved! ₹${exactAmount.toLocaleString('en-IN')} added to ${req.workerName}'s Payroll & Passbook!`
+                    : `Request marked as ${decision}!`);
+            } finally {
+                setTimeout(() => { isProcessingRequestDecision = false; }, 800);
             }
         }
 
@@ -5448,7 +5609,8 @@
                 rateSummaryText = `₹${baseRate}/day + ₹${otRate}/hr`;
             }
 
-            const workerAdvs = db.advances.filter(a =>
+            const cleanAllAdvances = deduplicateAdvancesList(db.advances);
+            const workerAdvs = cleanAllAdvances.filter(a =>
                 String(a.companyId || '').trim().toLowerCase() === normCid &&
                 String(a.workerId || '').trim().toUpperCase() === normWid
             );
@@ -6593,7 +6755,7 @@
                             }
                         })
                     }).catch(() => {});
-                    db.advances.unshift(advObj);
+                    db.advances = deduplicateAdvancesList([advObj, ...db.advances]);
                     saveLocalCacheSnapshot();
                     addAuditLog(`Admin approved ₹${advObj.amount} Advance request for ${req.workerName} (${req.workerId})`);
                 }
@@ -7943,77 +8105,90 @@
             remValEl.innerText = `₹${pay.remainingBalance.toLocaleString('en-IN')}`;
         }
 
+        let isSubmittingAdvance = false;
         async function handleAddAdvance(e) {
             e.preventDefault();
             if (!checkCompanyWritable()) return;
-            if (isRateLimited(1000)) return;
-            const entryType = document.getElementById('adv-entry-type').value || 'GIVEN';
-            const workerId = document.getElementById('adv-worker-select').value;
-            const amount = parseFloat(document.getElementById('adv-amount').value);
-            const date = document.getElementById('adv-date').value;
-            const note = sanitizeInput(document.getElementById('adv-note').value, 100);
-            const worker = db.workers.find(w => w.id === workerId);
-            if (!worker || isNaN(amount) || amount <= 0) return;
+            if (isSubmittingAdvance || isRateLimited(2500)) return;
+            isSubmittingAdvance = true;
 
-            const selectedMonth = document.getElementById('ca-month-picker')?.value || today.slice(0, 7);
-            const pay = calculateWorkerPaySummary(worker, selectedMonth, activeCompanyId);
+            const submitBtn = document.getElementById('adv-submit-btn');
+            if (submitBtn) submitBtn.disabled = true;
 
-            if (entryType === 'DEDUCTED' && amount > pay.remainingBalance) {
-                showToast(`Remaining advance balance is only ₹${pay.remainingBalance.toLocaleString('en-IN')}! Cannot deduct more than due.`, true);
-                return;
+            try {
+                const entryType = document.getElementById('adv-entry-type').value || 'GIVEN';
+                const workerId = document.getElementById('adv-worker-select').value;
+                const amount = parseFloat(document.getElementById('adv-amount').value);
+                const date = document.getElementById('adv-date').value;
+                const note = sanitizeInput(document.getElementById('adv-note').value, 100);
+                const worker = db.workers.find(w => w.id === workerId);
+                if (!worker || isNaN(amount) || amount <= 0) return;
+
+                const selectedMonth = document.getElementById('ca-month-picker')?.value || today.slice(0, 7);
+                const pay = calculateWorkerPaySummary(worker, selectedMonth, activeCompanyId);
+
+                if (entryType === 'DEDUCTED' && amount > pay.remainingBalance) {
+                    showToast(`Remaining advance balance is only ₹${pay.remainingBalance.toLocaleString('en-IN')}! Cannot deduct more than due.`, true);
+                    return;
+                }
+
+                const defaultNote = entryType === 'DEDUCTED' ? 'Monthly Salary Installment Deduction' : 'New Advance Given';
+                const nowTs = Date.now();
+                const advId = `ADV-${nowTs}`;
+                const advObj = {
+                    id: advId,
+                    companyId: activeCompanyId,
+                    workerId,
+                    type: entryType,
+                    amount,
+                    date,
+                    note: note || defaultNote,
+                    createdAt: nowTs
+                };
+                const logText = entryType === 'DEDUCTED'
+                    ? `Admin deducted ₹${amount} EMI from ${worker.name} (${worker.id}) advance (Remaining due: ₹${Math.max(0, pay.remainingBalance - amount)})`
+                    : `Admin gave ₹${amount} new advance to ${worker.name} (${worker.id})`;
+                const logObj = {
+                    companyId: activeCompanyId,
+                    time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
+                    text: logText,
+                    createdAt: nowTs
+                };
+
+                db.advances = deduplicateAdvancesList([advObj, ...db.advances]);
+                saveLocalCacheSnapshot();
+                db.auditLogs.unshift(logObj);
+
+                closeModal('modal-add-advance');
+                renderCompanyAdmin();
+                if (loggedInWorkerId === workerId) renderWorkerDashboard();
+                showToast(entryType === 'DEDUCTED' ? `₹${amount} EMI deduction recorded for ${worker.name}!` : `₹${amount} new advance saved for ${worker.name}!`);
+
+                if (firestore) {
+                    await firestore.collection('wt_advances').doc(advId).set(advObj).catch(() => {});
+                    await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
+                } else {
+                    fetch(`${FS_REST_BASE}/wt_advances/${encodeURIComponent(advId)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            fields: {
+                                id: { stringValue: advId },
+                                companyId: { stringValue: activeCompanyId },
+                                workerId: { stringValue: workerId },
+                                type: { stringValue: entryType },
+                                amount: { doubleValue: amount },
+                                date: { stringValue: date },
+                                note: { stringValue: advObj.note },
+                                createdAt: { integerValue: String(advObj.createdAt) }
+                            }
+                        })
+                    }).catch(() => {});
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                setTimeout(() => { isSubmittingAdvance = false; }, 1200);
             }
-
-            const defaultNote = entryType === 'DEDUCTED' ? 'Monthly Salary Installment Deduction' : 'New Advance Given';
-            const advId = `ADV-${Date.now()}`;
-            const advObj = {
-                id: advId,
-                companyId: activeCompanyId,
-                workerId,
-                type: entryType,
-                amount,
-                date,
-                note: note || defaultNote,
-                createdAt: Date.now()
-            };
-            const logText = entryType === 'DEDUCTED'
-                ? `Admin deducted ₹${amount} EMI from ${worker.name} (${worker.id}) advance (Remaining due: ₹${Math.max(0, pay.remainingBalance - amount)})`
-                : `Admin gave ₹${amount} new advance to ${worker.name} (${worker.id})`;
-            const logObj = {
-                companyId: activeCompanyId,
-                time: `${today} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`,
-                text: logText,
-                createdAt: Date.now()
-            };
-
-            if (firestore) {
-                await firestore.collection('wt_advances').doc(advId).set(advObj).catch(() => {});
-                await firestore.collection('wt_audit_logs').add(logObj).catch(() => {});
-            }
-            fetch(`${FS_REST_BASE}/wt_advances/${encodeURIComponent(advId)}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    fields: {
-                        id: { stringValue: advId },
-                        companyId: { stringValue: activeCompanyId },
-                        workerId: { stringValue: workerId },
-                        type: { stringValue: entryType },
-                        amount: { doubleValue: amount },
-                        date: { stringValue: date },
-                        note: { stringValue: advObj.note },
-                        createdAt: { integerValue: String(advObj.createdAt) }
-                    }
-                })
-            }).catch(() => {});
-
-            db.advances.unshift(advObj);
-            saveLocalCacheSnapshot();
-            db.auditLogs.unshift(logObj);
-
-            closeModal('modal-add-advance');
-            renderCompanyAdmin();
-            if (loggedInWorkerId === workerId) renderWorkerDashboard();
-            showToast(entryType === 'DEDUCTED' ? `₹${amount} EMI deduction recorded for ${worker.name}!` : `₹${amount} new advance saved for ${worker.name}!`);
         }
 
         function exportCSV() {
@@ -9106,7 +9281,7 @@
                 if (Array.isArray(d.companies)) db.companies = d.companies;
                 if (Array.isArray(d.workers)) db.workers = d.workers;
                 if (d.attendance && typeof d.attendance === 'object') db.attendance = d.attendance;
-                if (Array.isArray(d.advances)) db.advances = d.advances;
+                if (Array.isArray(d.advances)) db.advances = deduplicateAdvancesList(d.advances);
                 if (Array.isArray(d.requests)) db.requests = d.requests;
 
                 if (firestore) {
@@ -9128,7 +9303,7 @@
                     db.workers = [...db.workers.filter(w => w.companyId !== cid), ...d.workers];
                 }
                 if (Array.isArray(d.advances)) {
-                    db.advances = [...db.advances.filter(a => a.companyId !== cid), ...d.advances];
+                    db.advances = deduplicateAdvancesList([...db.advances.filter(a => a.companyId !== cid), ...d.advances]);
                 }
                 if (d.attendance && typeof d.attendance === 'object') {
                     Object.keys(db.attendance).forEach(k => {
@@ -9299,12 +9474,6 @@
 
         function openWorkerSelfieGpsModal() {
             if (!loggedInWorkerId) return;
-            const worker = db.workers.find(w => w.id === loggedInWorkerId);
-            const comp = worker ? db.companies.find(c => c.id === worker.companyId) : null;
-            if (!hasQrAndSelfieAccess(comp)) {
-                showToast('Live Selfie + GPS Attendance is available on Business Plan or ₹299 Add-On!', true);
-                return;
-            }
             retakeWorkerSelfie();
             detectWorkerSelfieGps();
             openModal('modal-worker-selfie-gps');
@@ -9535,7 +9704,7 @@
         }
 
         // ==========================================
-        // QR CODE GATE ATTENDANCE (BUSINESS OR ₹299 ADD-ON)
+        // QR CODE GATE ATTENDANCE
         // ==========================================
         let qrPosterMode = 'permanent';
         let activeQrCameraStream = null;
@@ -9556,7 +9725,7 @@
             const comp = db.companies.find(c => c.id === activeCompanyId);
             if (!comp) return;
             if (!hasQrAndSelfieAccess(comp)) {
-                showToast('QR Code + Live Selfie & GPS Attendance requires Business Plan or ₹299/mo Add-On!', true);
+                showToast('QR Code Gate Attendance is available on Business plan or ₹299/mo Add-On!', true);
                 return;
             }
             switchQrPosterMode(mode);
@@ -10066,7 +10235,11 @@
 
             fs.collection('wt_advances').onSnapshot(snap => {
                 if (!snap.empty) {
-                    db.advances = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    const cloudAdvs = snap.docs.map(d => {
+                        const item = d.data();
+                        return { ...item, id: item.id || d.id };
+                    });
+                    db.advances = deduplicateAdvancesList(cloudAdvs);
                     saveLocalCacheSnapshot();
                     renderCompanyAdmin();
                     if (loggedInWorkerId) renderWorkerDashboard();
@@ -10123,6 +10296,9 @@
             appBooted = true;
 
             applyThemeMode(localStorage.getItem('wt_theme_mode') || 'light');
+            updateCompanyTimeGreeting();
+            setInterval(updateCompanyTimeGreeting, 60000);
+
             window.median_library_ready();
 
             loadLocalSelfieProofs();
@@ -10130,8 +10306,6 @@
             updateCompanySelector();
             handleInitialUrlRoute();
             setAppLanguage(currentLang);
-            updateCompanyTimeGreeting();
-            setInterval(updateCompanyTimeGreeting, 60000);
             startLockoutTicker();
             ['sa', 'ca', 'w'].forEach(k => updateLockoutUI(k));
 
