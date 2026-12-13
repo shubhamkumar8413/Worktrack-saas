@@ -8839,12 +8839,12 @@
                 advListEl.innerHTML = pay.workerAdvs.map(a => {
                     const isDed = a.type === 'DEDUCTED';
                     return `
-                        <div class="flex items-center justify-between p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
-                            <div>
-                                <div class="font-bold ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">${a.note} • <span class="font-mono">${a.date}</span></div>
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl ${isDed ? 'bg-emerald-50/70 border-emerald-200/80' : 'bg-rose-50/70 border-rose-200/80'} border text-xs">
+                            <div class="min-w-0 flex-1">
+                                <div class="font-bold leading-snug ${isDed ? 'text-emerald-900' : 'text-rose-900'}">${isDed ? t('w_pb_paid') : t('w_pb_taken')}</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 truncate">${a.note} • <span class="font-mono">${a.date}</span></div>
                             </div>
-                            <span class="font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
+                            <span class="shrink-0 whitespace-nowrap text-right font-extrabold ${isDed ? 'text-emerald-700' : 'text-rose-600'} text-sm">${isDed ? '-' : '+'} ₹${Number(a.amount).toLocaleString('en-IN')}</span>
                         </div>
                     `;
                 }).join('');
