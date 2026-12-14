@@ -135,8 +135,8 @@
                         Book a Demo
                     </button>
                 </form>
-                <div id="quick-hero-msg" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl max-w-md">
-                    ✅ Demo request received! Our team will call/WhatsApp you within 10 minutes.
+                <div id="quick-hero-msg" class="hidden text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3.5 py-2 rounded-xl max-w-md">
+                    👇 Your mobile number is pre-filled below! Please complete your Name & Company details to activate your 7-Day Free Demo.
                 </div>
 
                 <!-- Direct Portal Buttons -->
@@ -526,13 +526,17 @@
 
             <!-- Right: Complete 7-Day Free Demo Form -->
             <div class="lg:col-span-6">
-                <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div id="demo-form-card" class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm transition-all duration-300">
                     <div class="flex items-center justify-between mb-2">
                         <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">7-DAY FREE TRIAL</span>
                         <span class="text-xs font-bold text-slate-500"><i class="fa-solid fa-headset text-emerald-600 mr-1"></i> 10-Min Setup</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Schedule Your Free Demo</h3>
                     <p class="text-xs text-slate-600 mt-1 mb-5">Share your details below — we will activate your trial company account right away.</p>
+                    <div id="demo-prefill-notice" class="hidden mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i>
+                        <span>Mobile number pre-filled! Now enter your Name & Company Name and click "Activate 7-Day Free Demo".</span>
+                    </div>
 
                     <form onsubmit="submitLandingDemoLead(event)" class="space-y-3.5">
                         <input type="text" id="lead-hp-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
@@ -678,12 +682,12 @@
                         </div>
                     </div>
                     <button type="submit" id="l-upi-submit-btn" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-extrabold py-3 rounded-2xl text-xs shadow-sm transition cursor-pointer">
-                        <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Submit UTR & Activate Subscription
-                    </button>
-                </form>
-
-                <div id="l-upi-success" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold text-center leading-relaxed">
-                    ✅ Payment proof submitted! Our team will verify your UTR and activate your account within 10 minutes.
+                <div id="l-upi-success" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold text-center leading-relaxed space-y-2">
+                    <div>✅ Payment proof submitted! Our team will verify your UTR and activate your account within 10 minutes.</div>
+                    <div class="bg-white border border-emerald-200 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-500">Your Order ID:</span>
+                        <span id="l-upi-order-id" class="font-mono font-black text-slate-950 select-all">ORD-20261209-0000</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -708,47 +712,47 @@
             ['att', 'pay', 'adv'].forEach(k => {
                 const scr = document.getElementById('mock-screen-' + k);
                 const btn = document.getElementById('mock-btn-' + k);
-                if (scr) scr.classList.toggle('hidden', k !== tab);
-                if (btn) {
-                    btn.className = k === tab
-                        ? 'px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
-                        : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
-                }
-            });
-        }
-
-        async function submitQuickMobileDemo(e) {
+        function submitQuickMobileDemo(e) {
             e.preventDefault();
-            const phone = document.getElementById('quick-hero-phone').value.replace(/\D/g, '').slice(0, 10);
-            if (phone.length !== 10) return;
-            const btn = document.getElementById('quick-hero-btn');
-            if (btn) btn.disabled = true;
+            const phoneInp = document.getElementById('quick-hero-phone');
+            const phone = (phoneInp ? phoneInp.value : '').replace(/\D/g, '').slice(0, 10);
+            if (phone.length !== 10) {
+                if (phoneInp) phoneInp.focus();
+                return;
+            }
 
-            const now = Date.now();
-            const leadId = `LEAD-${now}`;
-            const dateStr = new Date().toISOString().slice(0, 10);
-            try {
-                await fetch(`https://firestore.googleapis.com/v1/projects/worktrack-saas-b70ae/databases/(default)/documents/wt_demo_leads?documentId=${encodeURIComponent(leadId)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        fields: {
-                            id: { stringValue: leadId },
-                            name: { stringValue: `Quick Demo (+91 ${phone})` },
-                            company: { stringValue: `Mobile Lead ${phone}` },
-                            phone: { stringValue: phone },
-                            workers: { stringValue: '25-100 Workers' },
-                            city: { stringValue: 'Quick Hero CTA' },
-                            status: { stringValue: 'New' },
-                            date: { stringValue: dateStr },
-                            createdAt: { integerValue: String(now) }
-                        }
-                    })
-                });
-            } catch (err) {}
-            if (btn) btn.disabled = false;
-            document.getElementById('quick-hero-phone').value = '';
-            document.getElementById('quick-hero-msg').classList.remove('hidden');
+            const targetPhoneInp = document.getElementById('lead-phone');
+            const targetNameInp = document.getElementById('lead-name');
+            const formSection = document.getElementById('demo-form');
+            const formCard = document.getElementById('demo-form-card');
+            const prefillNotice = document.getElementById('demo-prefill-notice');
+            const heroMsg = document.getElementById('quick-hero-msg');
+
+            if (targetPhoneInp) {
+                targetPhoneInp.value = phone;
+                targetPhoneInp.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-500');
+                setTimeout(() => {
+                    targetPhoneInp.classList.remove('ring-2', 'ring-emerald-500', 'border-emerald-500');
+                }, 2500);
+            }
+
+            if (prefillNotice) prefillNotice.classList.remove('hidden');
+            if (heroMsg) heroMsg.classList.remove('hidden');
+
+            if (formCard) {
+                formCard.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-400');
+                setTimeout(() => {
+                    formCard.classList.remove('ring-2', 'ring-emerald-500', 'border-emerald-400');
+                }, 2500);
+            }
+
+            if (formSection) {
+                formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            setTimeout(() => {
+                if (targetNameInp) targetNameInp.focus();
+            }, 450);
         }
 
         let landingUpiConfig = {
@@ -892,8 +896,10 @@
             const now = Date.now();
             const payId = `UPI-${now}`;
             const dateStr = new Date().toISOString().slice(0, 10);
+            const orderId = `ORD-${dateStr.replace(/\D/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
             const payObj = {
                 id: payId,
+                orderId,
                 companyId: `WEB-${phone}`,
                 companyName: `${compName} (${phone})`,
                 plan: activeLandingPlan,
@@ -915,6 +921,7 @@
                     body: JSON.stringify({
                         fields: {
                             id: { stringValue: payObj.id },
+                            orderId: { stringValue: payObj.orderId },
                             companyId: { stringValue: payObj.companyId },
                             companyName: { stringValue: payObj.companyName },
                             plan: { stringValue: payObj.plan },
@@ -933,7 +940,7 @@
                     body: JSON.stringify({
                         fields: {
                             id: { stringValue: `LEAD_${payId}` },
-                            name: { stringValue: `UPI Payment: ${utr}` },
+                            name: { stringValue: `Order ${orderId} • UTR: ${utr}` },
                             company: { stringValue: payObj.companyName },
                             phone: { stringValue: phone },
                             workers: { stringValue: `${payObj.plan} ₹${payObj.amount}` },
@@ -952,7 +959,7 @@
                         fields: {
                             companyId: { stringValue: 'SYSTEM_UPI' },
                             time: { stringValue: `${dateStr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})` },
-                            text: { stringValue: `💳 Website UPI Payment UTR ${utr} by ${payObj.companyName} (${payObj.plan} ₹${payObj.amount}) ${payTag}` },
+                            text: { stringValue: `Order ${orderId} • Website UPI Payment UTR ${utr} by ${payObj.companyName} (${payObj.plan} ₹${payObj.amount}) ${payTag}` },
                             createdAt: { integerValue: String(now) }
                         }
                     })
@@ -961,6 +968,8 @@
 
             if (btn) btn.disabled = false;
             document.getElementById('l-upi-utr').value = '';
+            const oidEl = document.getElementById('l-upi-order-id');
+            if (oidEl) oidEl.innerText = orderId;
             document.getElementById('l-upi-success').classList.remove('hidden');
         }
 
