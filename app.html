@@ -141,12 +141,13 @@
                 }
                 const p = new URLSearchParams(window.location.search);
                 const appParam = p.get('app');
-                if (appParam) {
+                const masterKey = p.get('wt_master');
+                if (appParam && appParam !== 'owner') {
                     localStorage.setItem('wt_locked_app', appParam);
                 }
                 const appMode = appParam;
 
-                if (appMode === 'owner') {
+                if (appMode === 'owner' && masterKey === 'WT2026OWNER') {
                     document.title = 'WorkTrack Owner';
                     document.getElementById('dynamic-manifest').setAttribute('href', 'manifest-owner.json');
                     document.getElementById('dynamic-favicon').setAttribute('href', 'icon-owner.png');
@@ -4484,11 +4485,9 @@
 
         function isOwnerEntryAllowed() {
             const params = new URLSearchParams(window.location.search);
-            const appParam = params.get('app');
-            const portalParam = params.get('portal');
+            const masterKey = params.get('wt_master');
             return (
-                appParam === 'owner' ||
-                portalParam === 'owner' ||
+                masterKey === 'WT2026OWNER' ||
                 isSuperAdminUnlocked
             );
         }
@@ -10148,6 +10147,15 @@
                 dedicatedAppMode = appParam;
                 const quickTabs = document.getElementById('portal-quick-tabs');
                 if (quickTabs) quickTabs.classList.add('hidden');
+            }
+
+            const masterKeyParam = params.get('wt_master');
+            if (masterKeyParam === 'WT2026OWNER') {
+                dedicatedAppMode = 'owner';
+                const quickTabs = document.getElementById('portal-quick-tabs');
+                if (quickTabs) quickTabs.classList.add('hidden');
+                switchRole('super_admin');
+                return;
             }
 
             if (appParam === 'owner') {
