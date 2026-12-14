@@ -59,7 +59,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[10px] tracking-wide uppercase">NEW</span>
             <span class="font-medium text-slate-200">QR Code Gate Attendance & 1-Click Cloud Backup Vault is now live.</span>
-            <a href="#demo-form" class="font-bold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">Try 7-Day Free Demo →</a>
+            <a href="#demo-form" onclick="scrollToDemoForm(event)" class="font-bold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">Try 7-Day Free Demo →</a>
         </div>
     </div>
 
@@ -96,7 +96,7 @@
                     Admin Login
                 </a>
 
-                <a href="#demo-form" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                <a href="#demo-form" onclick="scrollToDemoForm(event)" class="bg-slate-950 hover:bg-slate-800 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
                     <span>Book a Demo</span>
                     <i class="fa-solid fa-arrow-right text-[10px] text-emerald-400"></i>
                 </a>
@@ -124,17 +124,17 @@
                     Attendance, Overtime (OT), Kharchi/Advance Passbook, and 1-Click PDF Salary Slips. Run your entire workforce from one beautifully simple suite — starting at <strong class="text-slate-900">₹499/mo</strong>.
                 </p>
 
-                <!-- Quick 1-Field Mobile Demo Capture (myHisaab Style) -->
-                <form onsubmit="submitQuickMobileDemo(event)" class="max-w-md bg-white p-1.5 rounded-2xl border-2 border-slate-300 focus-within:border-slate-950 shadow-sm flex items-center gap-1.5 transition">
+                <!-- Quick 1-Field Mobile Demo Redirect (Zero-Reload Safe) -->
+                <div id="quick-hero-form" class="max-w-md bg-white p-1.5 rounded-2xl border-2 border-slate-300 focus-within:border-slate-950 shadow-sm flex items-center gap-1.5 transition">
                     <div class="flex items-center gap-1.5 pl-3 pr-2 py-2 bg-slate-100 rounded-xl text-xs font-extrabold text-slate-800 shrink-0">
                         <span>🇮🇳</span>
                         <span>+91</span>
                     </div>
-                    <input type="tel" id="quick-hero-phone" required maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="Enter 10-digit mobile number" class="w-full min-w-0 bg-transparent px-2 py-2 text-sm font-bold text-slate-900 placeholder-slate-400 focus:outline-none">
-                    <button type="submit" id="quick-hero-btn" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer whitespace-nowrap">
+                    <input type="tel" id="quick-hero-phone" maxlength="10" oninput="syncHeroPhoneToMainForm(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitQuickMobileDemo(event);}" placeholder="Enter 10-digit mobile number" class="w-full min-w-0 bg-transparent px-2 py-2 text-sm font-bold text-slate-900 placeholder-slate-400 focus:outline-none">
+                    <button type="button" id="quick-hero-btn" onclick="submitQuickMobileDemo(event)" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer whitespace-nowrap">
                         Book a Demo
                     </button>
-                </form>
+                </div>
                 <div id="quick-hero-msg" class="hidden text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3.5 py-2 rounded-xl max-w-md">
                     👇 Your mobile number is pre-filled below! Please complete your Name & Company details to activate your 7-Day Free Demo.
                 </div>
@@ -298,7 +298,7 @@
 
                     <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
                         <span><i class="fa-solid fa-lock text-emerald-600 mr-1"></i> Encrypted Cloud Data</span>
-                        <a href="#demo-form" class="text-slate-950 font-bold hover:underline">Get Free Trial →</a>
+                        <a href="#demo-form" onclick="scrollToDemoForm(event)" class="text-slate-950 font-bold hover:underline">Get Free Trial →</a>
                     </div>
                 </div>
             </div>
@@ -712,14 +712,30 @@
             ['att', 'pay', 'adv'].forEach(k => {
                 const scr = document.getElementById('mock-screen-' + k);
                 const btn = document.getElementById('mock-btn-' + k);
+                if (scr) scr.classList.toggle('hidden', k !== tab);
+                if (btn) {
+                    btn.className = k === tab
+                        ? 'px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-2xs transition cursor-pointer'
+                        : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                }
+            });
+        }
+
+        function syncHeroPhoneToMainForm(inp) {
+            if (!inp) return;
+            const digits = inp.value.replace(/\D/g, '').slice(0, 10);
+            inp.value = digits;
+            const mainPhone = document.getElementById('lead-phone');
+            if (mainPhone) {
+                mainPhone.value = digits;
+            }
+        }
+
         function submitQuickMobileDemo(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             const phoneInp = document.getElementById('quick-hero-phone');
             const phone = (phoneInp ? phoneInp.value : '').replace(/\D/g, '').slice(0, 10);
-            if (phone.length !== 10) {
-                if (phoneInp) phoneInp.focus();
-                return;
-            }
+            if (phoneInp) phoneInp.value = phone;
 
             const targetPhoneInp = document.getElementById('lead-phone');
             const targetNameInp = document.getElementById('lead-name');
@@ -728,7 +744,7 @@
             const prefillNotice = document.getElementById('demo-prefill-notice');
             const heroMsg = document.getElementById('quick-hero-msg');
 
-            if (targetPhoneInp) {
+            if (targetPhoneInp && phone) {
                 targetPhoneInp.value = phone;
                 targetPhoneInp.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-500');
                 setTimeout(() => {
@@ -736,8 +752,10 @@
                 }, 2500);
             }
 
-            if (prefillNotice) prefillNotice.classList.remove('hidden');
-            if (heroMsg) heroMsg.classList.remove('hidden');
+            if (phone.length === 10) {
+                if (prefillNotice) prefillNotice.classList.remove('hidden');
+                if (heroMsg) heroMsg.classList.remove('hidden');
+            }
 
             if (formCard) {
                 formCard.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-400');
@@ -747,12 +765,22 @@
             }
 
             if (formSection) {
-                formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const topY = formSection.getBoundingClientRect().top + window.pageYOffset - 70;
+                window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
             }
 
             setTimeout(() => {
-                if (targetNameInp) targetNameInp.focus();
-            }, 450);
+                if (phone.length === 10 && targetNameInp) {
+                    targetNameInp.focus();
+                } else if (targetPhoneInp) {
+                    targetPhoneInp.focus();
+                }
+            }, 350);
+        }
+
+        function scrollToDemoForm(e) {
+            if (e) e.preventDefault();
+            submitQuickMobileDemo(e);
         }
 
         let landingUpiConfig = {
